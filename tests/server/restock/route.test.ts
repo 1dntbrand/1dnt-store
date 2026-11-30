@@ -38,8 +38,13 @@ function mockRedis(t: TestContext) {
     enableAutoPipelining: false,
   });
   const fromEnv = t.mock.method(Redis, "fromEnv", () => redis);
+  // @upstash/ratelimit picks evalsha or eval depending on the Redis host,
+  // so both are answered with "limit exceeded".
   const evalsha = t.mock.method(redis, "evalsha", async () => [-1, 5]);
-  return { fromEnv, evalsha };
+  const evalScript = t.mock.method(redis, "eval", async () => [-1, 5]);
+  const limitCalls = () =>
+    evalsha.mock.callCount() + evalScript.mock.callCount();
+  return { fromEnv, limitCalls };
 }
 
 function restockRequest(headers: Record<string, string> = {}) {
@@ -52,7 +57,7 @@ function restockRequest(headers: Record<string, string> = {}) {
 
 test("returns 429 in Production before reading the body or writing to Sheets when the restock limit is exceeded", async (t) => {
   setEnv(t, { VERCEL_ENV: "production" });
-  const { evalsha } = mockRedis(t);
+  const { limitCalls } = mockRedis(t);
   const fetchMock = t.mock.method(globalThis, "fetch", async () => {
     throw new Error("Unexpected network request");
   });
@@ -60,7 +65,7 @@ test("returns 429 in Production before reading the body or writing to Sheets whe
 
   const response = await POST(request);
 
-  assert.equal(evalsha.mock.callCount(), 1);
+  assert.equal(limitCalls(), 1);
   assert.equal(response.status, 429);
   assert.deepEqual(await response.json(), { ok: false, code: "rate_limited" });
   assert.equal(request.bodyUsed, false);
