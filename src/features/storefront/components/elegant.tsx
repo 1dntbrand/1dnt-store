@@ -10,7 +10,6 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import {
   elegantColours,
   elegantProducts,
-  elegantViews,
   type ElegantColour,
   type ElegantProduct,
 } from "../data/elegant-products";
@@ -26,6 +25,7 @@ import { ProductPurchase } from "./product-purchase";
 import { ProductSizeOptions } from "./product-size-options";
 import { CollectionSwitch } from "./collection-switch";
 import { MediaGallery } from "./media-gallery";
+import { variantPhotos } from "../data/product-photos";
 import { useTabIndicator } from "../lib/use-tab-indicator";
 import { showCategory } from "../lib/category-nav";
 import { useFadeOnChange } from "../lib/fade-on-change";
@@ -182,11 +182,13 @@ function ElegantProductPanel({
         <div className="elegant-product">
           <MediaGallery
             className="product-gallery elegant-gallery"
-            photos={elegantViews.map(({ id, label }) => ({
-              src: `/assets/${product.gallery[colour][id]}`,
-              alt: `${title} · ${colourName} · ${t(label)}`,
-              label: t(label),
+            photos={variantPhotos(variant).map((photo, index) => ({
+              src: photo.src,
+              alt: `${title} · ${colourName} · ${t("galleryPhoto")} ${index + 1}`,
+              label: `${t("galleryPhoto")} ${index + 1}`,
+              contain: photo.landscape,
             }))}
+            missing={`${title} · ${colourName}`}
             index={view}
             onIndexChange={setView}
             sizes={imageSizes}

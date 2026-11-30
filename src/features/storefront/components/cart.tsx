@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useStorefront } from "../storefront-context";
 import { itemPrice, type CartItem } from "@/domain/commerce/catalog";
 import { variantLimit } from "@/domain/commerce/availability";
-import { variantPhoto } from "../lib/catalog";
+import { VariantThumb } from "./variant-thumb";
 import { productTitleKey } from "../lib/product-options";
 import { suggestSetItem } from "../lib/set-suggestion";
 import { groupBag, type BagItem, type BagSet } from "../lib/cart-groups";
@@ -94,13 +94,7 @@ function PieceInfo({
   return (
     <>
       <div className="cart-photo">
-        <Image
-          src={variantPhoto(item)}
-          alt=""
-          fill
-          sizes="80px"
-          {...blurProps(variantPhoto(item))}
-        />
+        <VariantThumb variant={item} sizes="80px" />
       </div>
       <div className="cart-item-body">
         <h3>
@@ -444,22 +438,21 @@ function SetSuggestionNote() {
   );
 }
 
-/* The same upright shots as the catalogue's category previews: each piece
-   whole in the 4:5 frame. */
+/* The same shots as the catalogue's category previews. */
 const emptyBagPicks = [
   {
     href: "#collection/collars",
-    src: "/assets/collar-orange.webp",
+    src: "/assets/products/dscf6080.webp",
     label: "cat_collars",
   },
   {
     href: "#collection/leashes",
-    src: "/assets/leash-khaki.webp",
+    src: "/assets/products/dscf5947.webp",
     label: "cat_leashes",
   },
   {
     href: "#collection/harnesses",
-    src: "/assets/harness-black-orange.webp",
+    src: "/assets/products/dscf6630.webp",
     label: "cat_harnesses",
   },
 ];

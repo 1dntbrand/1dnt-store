@@ -30,7 +30,7 @@ export function ProductDetail({ kind }: { kind: ProductKind }) {
     size,
     colour,
     active,
-    chooseColour,
+    chooseOption,
     setField,
     openSizeGuide,
     money,
@@ -39,12 +39,17 @@ export function ProductDetail({ kind }: { kind: ProductKind }) {
     size: state.fields[config.sizeField],
     colour: state.fields[config.colourField],
     active: state.categories.base === config.category,
-    chooseColour: state.chooseColour,
+    chooseOption: state.chooseOption,
     setField: state.setField,
     openSizeGuide: state.openSizeGuide,
     money: state.money,
   }));
   const variant: ProductVariant = { collection: "base", kind, colour, size };
+  // Leash photos differ by length, like every piece's by colour.
+  const chooseSize = (value: string) =>
+    kind === "leash"
+      ? chooseOption(config.sizeField, value, kind)
+      : setField(config.sizeField, value);
   useFadeOnChange(paneRef, active, active);
   return (
     <StickyBuyScope>
@@ -70,19 +75,15 @@ export function ProductDetail({ kind }: { kind: ProductKind }) {
               }))}
               selected={colour}
               onSelect={(value) =>
-                chooseColour(config.colourField, value, kind)
+                chooseOption(config.colourField, value, kind)
               }
             />
             <ProductSizeOptions
               kind={kind}
               options={withStock(config.sizes, variant)}
               selected={size}
-              onSelect={(value) => setField(config.sizeField, value)}
-              onOpenGuide={() =>
-                openSizeGuide(kind, size, (value) =>
-                  setField(config.sizeField, value),
-                )
-              }
+              onSelect={chooseSize}
+              onOpenGuide={() => openSizeGuide(kind, size, chooseSize)}
             />
             <ProductPurchase
               active={active}

@@ -27,7 +27,6 @@ interface ProductConfiguration {
   sizeField: FieldName;
   colours: readonly string[];
   sizes: VariantOption[];
-  galleryLabels: string[];
 }
 export const productOptions: Record<ProductKind, ProductConfiguration> = {
   collar: {
@@ -41,7 +40,6 @@ export const productOptions: Record<ProductKind, ProductConfiguration> = {
       label: item.size,
       detail: `${item.neck} cm`,
     })),
-    galleryLabels: ["galleryProduct", "galleryLeft", "galleryRight"],
   },
   leash: {
     category: "leashes",
@@ -53,7 +51,6 @@ export const productOptions: Record<ProductKind, ProductConfiguration> = {
       { value: "1.5", label: "1.5 m" },
       { value: "2.5", label: "2.5 m" },
     ],
-    galleryLabels: ["galleryProduct", "galleryWalk"],
   },
   harness: {
     category: "harnesses",
@@ -66,7 +63,6 @@ export const productOptions: Record<ProductKind, ProductConfiguration> = {
       label: item.size,
       detail: `${item.neck} / ${item.chest} cm`,
     })),
-    galleryLabels: ["galleryProduct", "galleryWalk"],
   },
 };
 export const swatchColours: Record<string, string> = {

@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { variantPhoto } from "../lib/catalog";
+import { VariantThumb } from "./variant-thumb";
 import { productTitleKey } from "../lib/product-options";
 import type { AddedNotice } from "../store";
 import { useStorefront } from "../storefront-context";
@@ -74,7 +73,7 @@ function ToastCard({ notice }: { notice: AddedNotice }) {
       }}
     >
       <span className="added-toast-photo">
-        <Image src={variantPhoto(first)} alt="" fill sizes="56px" />
+        <VariantThumb variant={first} sizes="56px" />
       </span>
       <div className="added-toast-body">
         <p className="added-toast-title">

@@ -562,7 +562,8 @@ html:lang(uk) .hero-copy h1 em {
   gap: clamp(24px, 4vw, 64px);
 }
 .product-gallery {
-  --frame: 1;
+  /* The shoot is upright 2:3; a 4:5 frame keeps each piece in view. */
+  --frame: 0.8;
   position: sticky;
   top: calc(var(--header-height) + var(--space-4));
   min-width: 0;
@@ -588,21 +589,49 @@ html:lang(uk) .hero-copy h1 em {
   border-radius: var(--media-radius);
   background: var(--surface);
 }
-/* Every photo fills its gallery's frame. The frame suits the product's
-   own photos, so none of them crops the piece itself: collars are shot
-   square-ish, harnesses wide, leashes tall. */
+/* Every photo fills its gallery's frame; a landscape shot is shown whole. */
 .product-gallery .media-stage {
   aspect-ratio: var(--frame);
 }
-.harness-gallery {
-  --frame: 0.9;
+/* A product still waiting for its photos: an empty frame that says so. */
+.photo-missing {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--paper) 55%, transparent) 50%,
+      transparent 70%
+    )
+    var(--surface);
+  background-size: 250% 100%;
+  color: var(--muted);
+  text-align: center;
+  animation: photo-missing-shimmer 2.4s linear infinite;
 }
-.leash-gallery {
-  --frame: 0.8;
+.photo-missing-detail {
+  font-size: 0.85em;
+  opacity: 0.8;
 }
-/* Elegant photos are all 4:5; the gallery sizes and sticks like Base. */
-.elegant-gallery {
-  --frame: 0.8;
+@keyframes photo-missing-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -150% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-missing {
+    animation: none;
+  }
 }
 .media-track {
   display: flex;

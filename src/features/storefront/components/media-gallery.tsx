@@ -14,6 +14,8 @@ export interface GalleryPhoto {
   label: string;
   /** Which part of the photo stays in view when the frame crops it. */
   position?: string;
+  /** Shown whole inside the frame instead of filling it. */
+  contain?: boolean;
 }
 
 /** Scroll a snap track to a slide without fighting the user's own swipe. */
@@ -127,17 +129,20 @@ export function MediaGallery({
   onIndexChange,
   sizes,
   className,
+  missing,
 }: {
   photos: readonly GalleryPhoto[];
   index: number;
   onIndexChange: (index: number) => void;
   sizes: string;
   className?: string;
+  /** Names the product in the "photo coming soon" frame shown without photos. */
+  missing: string;
 }) {
   const t = useStorefront((state) => state.t);
   const track = useRef<HTMLDivElement>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
-  const active = Math.min(index, photos.length - 1);
+  const active = Math.max(0, Math.min(index, photos.length - 1));
   const multiple = photos.length > 1;
   useSlideSync(track, active, onIndexChange, photos[0]?.src);
 
@@ -164,6 +169,18 @@ export function MediaGallery({
         [next]?.focus({ preventScroll: true });
   }
 
+  if (!photos.length)
+    return (
+      <div className={`media-gallery ${className ?? ""}`}>
+        <div className="media-stage">
+          <p className="photo-missing">
+            <span>{t("photoMissing")}</span>
+            <span className="photo-missing-detail">{missing}</span>
+          </p>
+        </div>
+      </div>
+    );
+
   return (
     <div className={`media-gallery ${className ?? ""}`}>
       <div className="media-stage" onKeyDown={onKeyDown}>
@@ -183,11 +200,10 @@ export function MediaGallery({
                 alt=""
                 fill
                 sizes={sizes}
-                style={
-                  photo.position
-                    ? { objectPosition: photo.position }
-                    : undefined
-                }
+                style={{
+                  objectPosition: photo.position,
+                  objectFit: photo.contain ? "contain" : undefined,
+                }}
                 {...blurProps(photo.src)}
               />
             </button>

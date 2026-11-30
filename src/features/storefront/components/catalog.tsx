@@ -90,12 +90,12 @@ export function Catalog() {
           >
             <span className="catalog-preview-media">
               <Image
-                src="/assets/collar-orange.webp"
-                {...blurProps("/assets/collar-orange.webp")}
+                src="/assets/products/dscf6080.webp"
+                {...blurProps("/assets/products/dscf6080.webp")}
                 alt=""
                 loading="lazy"
-                width={1086}
-                height={1448}
+                width={1333}
+                height={2000}
                 sizes={categoryImageSizes}
               />
             </span>
@@ -119,12 +119,12 @@ export function Catalog() {
           >
             <span className="catalog-preview-media">
               <Image
-                src="/assets/leash-khaki.webp"
-                {...blurProps("/assets/leash-khaki.webp")}
+                src="/assets/products/dscf5947.webp"
+                {...blurProps("/assets/products/dscf5947.webp")}
                 alt=""
                 loading="lazy"
-                width={1086}
-                height={1448}
+                width={1333}
+                height={2000}
                 sizes={categoryImageSizes}
               />
             </span>
@@ -148,12 +148,12 @@ export function Catalog() {
           >
             <span className="catalog-preview-media">
               <Image
-                src="/assets/harness-black-orange.webp"
-                {...blurProps("/assets/harness-black-orange.webp")}
+                src="/assets/products/dscf6630.webp"
+                {...blurProps("/assets/products/dscf6630.webp")}
                 alt=""
                 loading="lazy"
-                width={1122}
-                height={1402}
+                width={1333}
+                height={2000}
                 sizes={categoryImageSizes}
               />
             </span>

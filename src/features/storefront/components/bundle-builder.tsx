@@ -1,7 +1,6 @@
 "use client";
 
 import { CheckIcon } from "./icons";
-import Image from "next/image";
 import { useRecentlyAdded } from "../lib/use-recently-added";
 import { useId, useRef } from "react";
 import { usePublishSetOffer } from "./sticky-buy";
@@ -17,7 +16,7 @@ import {
   type ProductKind,
   type ProductVariant,
 } from "@/domain/commerce/catalog";
-import { variantPhoto } from "../lib/catalog";
+import { VariantThumb } from "./variant-thumb";
 import {
   productBundleId,
   productOptions,
@@ -36,10 +35,10 @@ export type BundlePartSelection = {
 };
 
 export function BundleBuilder({ kind }: { kind: ProductKind }) {
-  const { fields, setField, chooseColour } = useStorefront((state) => ({
+  const { fields, setField, chooseOption } = useStorefront((state) => ({
     fields: state.fields,
     setField: state.setField,
-    chooseColour: state.chooseColour,
+    chooseOption: state.chooseOption,
   }));
   const current = productOptions[kind];
   const part = (
@@ -55,10 +54,15 @@ export function BundleBuilder({ kind }: { kind: ProductKind }) {
     },
     chooseColour: (colour) => {
       if (colourField === current.colourField)
-        chooseColour(colourField, colour, kind);
+        chooseOption(colourField, colour, kind);
       else setField(colourField, colour);
     },
-    chooseSize: (size) => setField(sizeField, size),
+    // Leash photos differ by length, like every piece's by colour.
+    chooseSize: (size) => {
+      if (sizeField === current.sizeField && kind === "leash")
+        chooseOption(sizeField, size, kind);
+      else setField(sizeField, size);
+    },
   });
   const primary = part(kind, current.colourField, current.sizeField);
   if (kind === "leash") {
@@ -237,7 +241,7 @@ function BundlePart({
         summary={
           <>
             <span className="bundle-photo">
-              <Image src={variantPhoto(variant)} alt="" fill sizes="48px" />
+              <VariantThumb variant={variant} sizes="48px" />
             </span>
             <span className="bundle-part-summary">
               <span className="bundle-part-title">
