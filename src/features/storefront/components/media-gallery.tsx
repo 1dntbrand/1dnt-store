@@ -14,8 +14,6 @@ export interface GalleryPhoto {
   label: string;
   /** Which part of the photo stays in view when the frame crops it. */
   position?: string;
-  /** Shown whole inside the frame instead of filling it. */
-  contain?: boolean;
 }
 
 /** Scroll a snap track to a slide without fighting the user's own swipe. */
@@ -200,10 +198,11 @@ export function MediaGallery({
                 alt=""
                 fill
                 sizes={sizes}
-                style={{
-                  objectPosition: photo.position,
-                  objectFit: photo.contain ? "contain" : undefined,
-                }}
+                style={
+                  photo.position
+                    ? { objectPosition: photo.position }
+                    : undefined
+                }
                 {...blurProps(photo.src)}
               />
             </button>

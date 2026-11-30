@@ -182,11 +182,10 @@ function ElegantProductPanel({
         <div className="elegant-product">
           <MediaGallery
             className="product-gallery elegant-gallery"
-            photos={variantPhotos(variant).map((photo, index) => ({
-              src: photo.src,
+            photos={variantPhotos(variant).map((src, index) => ({
+              src,
               alt: `${title} · ${colourName} · ${t("galleryPhoto")} ${index + 1}`,
               label: `${t("galleryPhoto")} ${index + 1}`,
-              contain: photo.landscape,
             }))}
             missing={`${title} · ${colourName}`}
             index={view}
