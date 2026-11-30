@@ -121,7 +121,8 @@ interface StorefrontActions {
   setLanguage: (language: string) => void;
   setField: (name: FieldName, value: string) => void;
   setView: (kind: ProductKind, view: number) => void;
-  chooseColour: (name: FieldName, value: string, kind: ProductKind) => void;
+  /** A choice that changes the product's photos: the gallery starts over. */
+  chooseOption: (name: FieldName, value: string, kind: ProductKind) => void;
   setCategory: (collection: Collection, category: Category) => void;
   setBundleExtra: (collection: Collection, includeExtra: boolean) => void;
   openDialog: (id: string) => void;
@@ -212,7 +213,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       setView(kind, view) {
         set((state) => ({ views: { ...state.views, [kind]: view } }));
       },
-      chooseColour(name, value, kind) {
+      chooseOption(name, value, kind) {
         if (updateField(name, value)) get().setView(kind, 0);
       },
       setCategory(collection, category) {

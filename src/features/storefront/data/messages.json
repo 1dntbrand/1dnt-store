@@ -167,35 +167,11 @@
     "ru": "Размер",
     "uk": "Розмір"
   },
-  "galleryProduct": {
-    "en": "Product photo",
-    "pl": "Zdjęcie produktu",
-    "ru": "Фото изделия",
-    "uk": "Фото виробу"
-  },
-  "galleryLeft": {
-    "en": "On dog — left view",
-    "pl": "Na psie — widok z lewej",
-    "ru": "На собаке — вид слева",
-    "uk": "На собаці — вигляд зліва"
-  },
-  "galleryRight": {
-    "en": "On dog — right view",
-    "pl": "Na psie — widok z prawej",
-    "ru": "На собаке — вид справа",
-    "uk": "На собаці — вигляд справа"
-  },
   "leashColour": {
     "en": "Leash colour",
     "pl": "Kolor smyczy",
     "ru": "Цвет поводка",
     "uk": "Колір повідця"
-  },
-  "galleryWalk": {
-    "en": "On a walk",
-    "pl": "Na spacerze",
-    "ru": "На прогулке",
-    "uk": "На прогулянці"
   },
   "mixHarnessSet": {
     "en": "Choose any colours and sizes for your set.",
@@ -1360,6 +1336,18 @@
     "pl": "otwórz na pełnym ekranie",
     "ru": "открыть на весь экран",
     "uk": "відкрити на весь екран"
+  },
+  "galleryPhoto": {
+    "en": "Photo",
+    "pl": "Zdjęcie",
+    "ru": "Фото",
+    "uk": "Фото"
+  },
+  "photoMissing": {
+    "en": "Photo coming soon",
+    "pl": "Zdjęcie wkrótce",
+    "ru": "Фото скоро появится",
+    "uk": "Фото незабаром з’явиться"
   },
   "galleryPrev": {
     "en": "Previous photo",
