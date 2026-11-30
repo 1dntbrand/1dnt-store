@@ -18,6 +18,17 @@ if (!source) {
 const output = join(process.cwd(), "public/assets/products");
 await mkdir(output, { recursive: true });
 
+/**
+ * Fixes for single shots: a turn the file lacks, or an upright 4:5 cut of a
+ * landscape shot. `left` is where the cut starts, as a share of the width.
+ */
+const adjustments = {
+  dscf5761: { rotate: -90 },
+  dscf5823: { left: 0.21 },
+  dscf5854: { left: 0.12 },
+  dscf6195: { left: 0.17 },
+};
+
 const files = (await readdir(source, { recursive: true }))
   .filter((name) => /\.jpe?g$/i.test(name))
   .sort();
@@ -29,8 +40,24 @@ for (const file of files) {
   if (written.has(name)) continue;
   written.add(name);
   const target = join(output, `${name}.webp`);
-  await sharp(join(source, file))
-    .rotate()
+  const { rotate = 0, left } = adjustments[name] ?? {};
+  // A turn needs the upright pixels first; a lossless step keeps the quality.
+  let photo = rotate
+    ? sharp(await sharp(join(source, file)).rotate().png().toBuffer()).rotate(
+        rotate,
+      )
+    : sharp(join(source, file)).rotate();
+  if (left !== undefined) {
+    const { width, height } = await photo.metadata();
+    const cut = Math.round(height * 0.8);
+    photo = photo.extract({
+      left: Math.min(width - cut, Math.round(width * left)),
+      top: 0,
+      width: cut,
+      height,
+    });
+  }
+  await photo
     .resize(2000, 2000, { fit: "inside", withoutEnlargement: true })
     .webp({ quality: 80, effort: 6 })
     .toFile(target);

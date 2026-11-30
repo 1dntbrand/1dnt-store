@@ -77,31 +77,20 @@ const photos: Partial<Record<string, readonly string[]>> = {
   "base/harness/khaki-orange": ["dscf6332", "dscf6361", "dscf6345", "dscf6316"],
 };
 
-/** Shot in landscape: shown whole, since filling a portrait frame would cut the dog out. */
-const landscape = new Set(["dscf5761", "dscf5823", "dscf5854", "dscf6195"]);
-
-export interface ProductPhoto {
-  src: string;
-  landscape: boolean;
-}
-
 /** Leashes differ in photos by length; the other pieces only by colour. */
 export function variantPhotos({
   collection,
   kind,
   colour,
   size,
-}: ProductVariant): ProductPhoto[] {
+}: ProductVariant): string[] {
   const key = [collection, kind, colour, kind === "leash" ? size : null]
     .filter(Boolean)
     .join("/");
-  return (photos[key] ?? []).map((name) => ({
-    src: `/assets/products/${name}.webp`,
-    landscape: landscape.has(name),
-  }));
+  return (photos[key] ?? []).map((name) => `/assets/products/${name}.webp`);
 }
 
 /** The photo that stands for a product in the bag, or none yet. */
 export function variantPhoto(variant: ProductVariant): string | undefined {
-  return variantPhotos(variant)[0]?.src;
+  return variantPhotos(variant)[0];
 }

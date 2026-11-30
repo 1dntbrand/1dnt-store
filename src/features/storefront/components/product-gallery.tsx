@@ -24,11 +24,10 @@ export function ProductGallery({ kind }: { kind: ProductKind }) {
     kind,
     colour,
     size,
-  }).map((photo, index) => ({
-    src: photo.src,
+  }).map((src, index) => ({
+    src,
     alt: `${name} · ${t("galleryPhoto")} ${index + 1}`,
     label: `${t("galleryPhoto")} ${index + 1}`,
-    contain: photo.landscape,
   }));
   return (
     <MediaGallery

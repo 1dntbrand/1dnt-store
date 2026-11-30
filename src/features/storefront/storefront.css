@@ -589,7 +589,7 @@ html:lang(uk) .hero-copy h1 em {
   border-radius: var(--media-radius);
   background: var(--surface);
 }
-/* Every photo fills its gallery's frame; a landscape shot is shown whole. */
+/* Every photo fills its gallery's frame. */
 .product-gallery .media-stage {
   aspect-ratio: var(--frame);
 }
