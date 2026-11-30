@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## 1DNT project conventions
 
-- Use Node 24 for local development and CI. Run `npm run check` for ESLint, TypeScript, and formatting, and `npm run build` to verify the production build.
+- Use Node 26 for local development, CI, and Vercel. Run `npm run check` for ESLint, TypeScript, and formatting, and `npm run build` to verify the production build.
 - Keep catalogue rules, prices, discounts, and availability in `src/domain/commerce`. Reuse them in the storefront and in server code.
 - Keep payment, delivery, and storage adapters on the server. The storefront calls server operations through HTTP routes.
 - After changing a storefront interaction, verify the affected flow on a narrow viewport and check keyboard navigation.
