@@ -5,16 +5,6 @@ import {
 import { quoteCart } from "@/domain/commerce/quote-cart";
 import { z } from "zod";
 
-/*
- * TODO(02) Реализуй parseCheckoutInput(input: unknown).
- * Вход — attemptId, items, contact { firstName, lastName, email, phone },
- * language и pickupPointId.
- * Выход — { ok: true, value } с нормализованным контактом, результатом
- * quoteCart и страной PL либо { ok: false, code, field? }.
- * Пример — имя " Anna " становится "Anna", PL задаётся на сервере.
- * Проверь пустой pickupPointId и неверный email. Точку проверим в 09.
- */
-
 export const parseCheckoutInput = (input: unknown) => {
   const contractSchema = z.object({
     firstName: z.string().trim().min(2).max(99),

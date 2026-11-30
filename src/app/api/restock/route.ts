@@ -2,10 +2,14 @@ import { checkRestockRateLimit } from "@/server/integrations/rate-limit";
 import { writeRestockRequest } from "@/server/integrations/sheets";
 import { parseRestockInput } from "@/server/restock/restock-input";
 
-export async function POST(request: Request) {
-  const clientKey =
-    request.headers.get("x-vercel-forwarded-for") ??
-    (process.env.NODE_ENV === "development" ? "local" : null);
+// Redis is provisioned for Production only. Decide by environment, not by
+// missing variables, so a forgotten Production secret still fails closed.
+const rateLimitApplies = () => process.env.VERCEL_ENV === "production";
+
+const limitRestockRequest = async (
+  request: Request,
+): Promise<Response | null> => {
+  const clientKey = request.headers.get("x-vercel-forwarded-for");
 
   if (!clientKey) {
     return Response.json(
@@ -13,23 +17,27 @@ export async function POST(request: Request) {
       { status: 503 },
     );
   }
-  let input: unknown;
 
   try {
-    const rateLimit = await checkRestockRateLimit(clientKey);
+    if (await checkRestockRateLimit(clientKey)) return null;
 
-    if (!rateLimit) {
-      return Response.json(
-        { ok: false, code: "rate_limited" },
-        { status: 429 },
-      );
-    }
+    return Response.json({ ok: false, code: "rate_limited" }, { status: 429 });
   } catch {
     return Response.json(
       { ok: false, code: "rate_limit_unavailable" },
       { status: 503 },
     );
   }
+};
+
+export async function POST(request: Request) {
+  if (rateLimitApplies()) {
+    const limitResponse = await limitRestockRequest(request);
+
+    if (limitResponse) return limitResponse;
+  }
+
+  let input: unknown;
 
   try {
     const reader = request.body?.getReader();
