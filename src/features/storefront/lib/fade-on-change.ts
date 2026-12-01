@@ -12,7 +12,7 @@ export function markPageReady() {
   );
 }
 
-function pageReady() {
+export function pageReady() {
   return document.documentElement.hasAttribute("data-ready");
 }
 

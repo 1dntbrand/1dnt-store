@@ -2,14 +2,22 @@
 
 import { ArrowIcon } from "./icons";
 import Image from "next/image";
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { blurProps } from "../lib/image-placeholder";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+  type PointerEvent,
+} from "react";
+import { flushSync } from "react-dom";
 import { useStorefront } from "../storefront-context";
 import { CloseButton } from "./close-button";
 import { playDialogExit } from "../lib/exit-motion";
 import { captureReturnFocus, returnFocus } from "../lib/focus-return";
 import type { GalleryPhoto } from "./media-gallery";
-import { useSlideSync } from "./media-gallery";
+import { carouselSlides, nearSlide, useCarousel } from "../lib/use-carousel";
+import { SlidePhoto } from "./slide-photo";
+import { EASE_OUT, MOTION, prefersReducedMotion } from "../lib/motion";
 import {
   dropOverlayEntry,
   onOverlayBack,
@@ -18,15 +26,66 @@ import {
 
 const ZOOM = 2.2;
 
+/** With a mouse, the zoomed photo follows the cursor across the screen. */
+function followsPointer() {
+  return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+}
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+/** Where a photo shown whole ("contain") sits inside its frame. */
+function photoRect(frame: HTMLElement) {
+  const box = frame.getBoundingClientRect();
+  const image = frame.querySelector("img");
+  if (!image?.naturalWidth) return box;
+  const scale = Math.min(
+    box.width / image.naturalWidth,
+    box.height / image.naturalHeight,
+  );
+  const width = image.naturalWidth * scale;
+  const height = image.naturalHeight * scale;
+  return new DOMRect(
+    box.left + (box.width - width) / 2,
+    box.top + (box.height - height) / 2,
+    width,
+    height,
+  );
+}
+
+interface Zoom {
+  slide: number;
+  /** The zoomed photo's size: only the photo pans, never empty margins. */
+  width: number;
+  height: number;
+}
+
+/**
+ * Pans a zoomed photo to (x, y): with `follow`, fractions of the screen
+ * mapped onto the whole photo (a mouse); otherwise the fraction of the
+ * photo to centre (a tap).
+ */
+function panTo(scroller: HTMLElement, x: number, y: number, follow: boolean) {
+  const { scrollWidth, scrollHeight, clientWidth, clientHeight } = scroller;
+  scroller.scrollLeft = follow
+    ? x * (scrollWidth - clientWidth)
+    : x * scrollWidth - clientWidth / 2;
+  scroller.scrollTop = follow
+    ? y * (scrollHeight - clientHeight)
+    : y * scrollHeight - clientHeight / 2;
+}
+
 /** Fullscreen photos: swipe or arrows between photos, tap to zoom and pan. */
 export function Lightbox({
   open,
+  previews,
   photos,
   index,
   onIndexChange,
   onClose,
 }: {
   open: boolean;
+  /** Gallery copies already loaded, shown while the full-size ones load. */
+  previews: Readonly<Record<string, string>>;
   photos: readonly GalleryPhoto[];
   index: number;
   onIndexChange: (index: number) => void;
@@ -34,12 +93,19 @@ export function Lightbox({
 }) {
   const t = useStorefront((state) => state.t);
   const dialog = useRef<HTMLDialogElement>(null);
-  const track = useRef<HTMLDivElement>(null);
-  const [zoomed, setZoomed] = useState<number | null>(null);
+  const [zoom, setZoom] = useState<Zoom | null>(null);
+  const zoomed = zoom?.slide ?? null;
   const multiple = photos.length > 1;
-  useSlideSync(track, index, (next) => {
-    setZoomed(null);
-    onIndexChange(next);
+  const viewport = useRef<HTMLDivElement>(null);
+  const carousel = useCarousel(viewport, {
+    photos,
+    index,
+    onIndexChange: (next) => {
+      setZoom(null);
+      onIndexChange(next);
+    },
+    // A zoomed photo pans under the finger instead of turning.
+    locked: zoomed !== null,
   });
 
   useEffect(() => {
@@ -55,8 +121,6 @@ export function Lightbox({
     pushOverlayEntry();
     const stopBack = onOverlayBack(onClose);
     document.body.style.overflow = "hidden";
-    // Jump straight to the photo that was tapped.
-    track.current?.scrollTo({ left: index * track.current.clientWidth });
     return () => {
       stopBack();
       dropOverlayEntry();
@@ -64,7 +128,7 @@ export function Lightbox({
       // Fade out over the photo as it is (zoom included), then close and
       // reset, so nothing snaps during the fade.
       const finish = () => {
-        setZoomed(null);
+        setZoom(null);
         element.close();
         element.getAnimations().forEach((animation) => animation.cancel());
         returnFocus(previousFocus, element);
@@ -73,33 +137,67 @@ export function Lightbox({
       if (running) running.finished.then(finish, () => {});
       else finish();
     };
-    // Opening position only; later changes come from swiping.
+    // Opening and closing only.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
   function go(step: number) {
-    setZoomed(null);
-    onIndexChange((index + step + photos.length) % photos.length);
+    setZoom(null);
+    carousel.go(step);
   }
 
   function toggleZoom(event: MouseEvent<HTMLButtonElement>, slide: number) {
-    if (zoomed === slide) {
-      setZoomed(null);
-      return;
-    }
     const frame = event.currentTarget;
-    const bounds = frame.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    setZoomed(slide);
-    // Centre the zoomed image on the point that was tapped.
-    requestAnimationFrame(() => {
-      const scroller = frame.parentElement;
-      if (!scroller) return;
-      scroller.scrollLeft = x * scroller.scrollWidth - scroller.clientWidth / 2;
-      scroller.scrollTop =
-        y * scroller.scrollHeight - scroller.clientHeight / 2;
-    });
+    const scroller = frame.parentElement;
+    if (!scroller) return;
+    const zoomIn = zoomed !== slide;
+    const first = photoRect(frame);
+    const follow = followsPointer();
+    // A mouse maps the whole screen onto the photo; a tap (or Enter, in the
+    // middle) picks the point of the photo to centre.
+    const area = follow ? scroller.getBoundingClientRect() : first;
+    const keyboard = event.detail === 0;
+    const x = keyboard ? 0.5 : clamp((event.clientX - area.left) / area.width);
+    const y = keyboard ? 0.5 : clamp((event.clientY - area.top) / area.height);
+    flushSync(() =>
+      setZoom(
+        zoomIn
+          ? { slide, width: first.width * ZOOM, height: first.height * ZOOM }
+          : null,
+      ),
+    );
+    if (zoomIn) panTo(scroller, x, y, follow);
+    if (prefersReducedMotion()) return;
+    // The photo grows from (or shrinks back to) where it was, around the
+    // point that was tapped, instead of jumping.
+    const frameBox = frame.getBoundingClientRect();
+    const last = photoRect(frame);
+    const scale = first.width / last.width;
+    const dx = first.left - frameBox.left - scale * (last.left - frameBox.left);
+    const dy = first.top - frameBox.top - scale * (last.top - frameBox.top);
+    frame.animate(
+      [
+        {
+          transformOrigin: "0 0",
+          transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+        },
+        { transformOrigin: "0 0", transform: "none" },
+      ],
+      { duration: MOTION.slow, easing: EASE_OUT },
+    );
+  }
+
+  function followPointer(event: PointerEvent<HTMLDivElement>, slide: number) {
+    if (zoomed !== slide || event.pointerType !== "mouse") return;
+    if (!followsPointer()) return;
+    const scroller = event.currentTarget;
+    const box = scroller.getBoundingClientRect();
+    panTo(
+      scroller,
+      clamp((event.clientX - box.left) / box.width),
+      clamp((event.clientY - box.top) / box.height),
+      true,
+    );
   }
 
   return (
@@ -121,13 +219,13 @@ export function Lightbox({
         event.preventDefault();
         const next = (index + step + photos.length) % photos.length;
         go(step);
-        if (
-          event.target instanceof HTMLElement &&
-          track.current?.contains(event.target)
-        )
-          track.current
-            .querySelectorAll<HTMLElement>(".lightbox-frame")
-            [next]?.focus({ preventScroll: true });
+        const track = viewport.current;
+        if (event.target instanceof Node && track?.contains(event.target))
+          track
+            .querySelector<HTMLElement>(
+              `[data-slide="${next}"] .lightbox-frame`,
+            )
+            ?.focus({ preventScroll: true });
       }}
     >
       <div className="lightbox-top">
@@ -140,32 +238,56 @@ export function Lightbox({
           onClick={onClose}
         />
       </div>
-      <div className="lightbox-track" ref={track}>
-        {photos.map((photo, slide) => (
+      <div className="carousel lightbox-carousel" ref={viewport}>
+        {carouselSlides(photos, carousel.ghost).map(({ photo, slide }) => (
           <div
-            key={slide}
-            className="lightbox-slide"
+            key={photo.src}
+            className="carousel-slide lightbox-slide"
+            data-key={photo.src}
+            data-slide={slide ?? undefined}
+            data-active={slide === index || undefined}
             aria-hidden={slide !== index}
+            onPointerMove={(event) =>
+              slide !== null && followPointer(event, slide)
+            }
           >
             <button
               type="button"
               className="lightbox-frame"
               style={
-                zoomed === slide
-                  ? { width: `${ZOOM * 100}%`, height: `${ZOOM * 100}%` }
+                zoom && zoom.slide === slide
+                  ? { width: zoom.width, height: zoom.height }
                   : undefined
               }
               aria-label={`${photo.alt} · ${t(zoomed === slide ? "galleryZoomOut" : "galleryZoomIn")}`}
               tabIndex={slide === index ? 0 : -1}
-              onClick={(event) => toggleZoom(event, slide)}
+              onClick={(event) => slide !== null && toggleZoom(event, slide)}
             >
-              <Image
+              <SlidePhoto
                 src={photo.src}
-                alt=""
-                fill
-                sizes={zoomed === slide ? "220vw" : "100vw"}
-                {...blurProps(photo.src)}
-              />
+                sizes="100vw"
+                fit="contain"
+                preview={previews[photo.src]}
+                eager={
+                  open &&
+                  slide !== null &&
+                  nearSlide(slide, index, photos.length)
+                }
+              >
+                {zoom && zoom.slide === slide && (
+                  // The sharp copy settles over the enlarged one once it
+                  // has loaded; until then the photo stays on screen.
+                  <Image
+                    className="lightbox-detail"
+                    src={photo.src}
+                    alt=""
+                    fill
+                    sizes={`${Math.ceil(zoom.width)}px`}
+                    draggable={false}
+                    style={{ objectFit: "contain" }}
+                  />
+                )}
+              </SlidePhoto>
             </button>
           </div>
         ))}
