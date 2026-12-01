@@ -2,11 +2,13 @@
 
 import { ArrowIcon } from "./icons";
 import Image from "next/image";
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { blurProps } from "../lib/image-placeholder";
 import { useStorefront } from "../storefront-context";
 import { Lightbox } from "./lightbox";
-import { scrollBehavior } from "../lib/motion";
+import { carouselSlides, useCarousel } from "../lib/use-carousel";
+import { SlidePhoto } from "./slide-photo";
+import { useFadeOnChange } from "../lib/fade-on-change";
 
 export interface GalleryPhoto {
   src: string;
@@ -16,110 +18,20 @@ export interface GalleryPhoto {
   position?: string;
 }
 
-/** Scroll a snap track to a slide without fighting the user's own swipe. */
-function scrollToSlide(
-  track: HTMLElement | null,
-  index: number,
-  instant = false,
-) {
-  if (!track) return;
-  const left = index * track.clientWidth;
-  if (Math.abs(track.scrollLeft - left) < 2) return;
-  const behavior = instant ? "instant" : scrollBehavior();
-  // While an arrow or thumbnail glides the track, its passing positions are
-  // not the shopper choosing a photo; the sync waits for the target.
-  if (behavior === "smooth") track.dataset.gliding = String(left);
-  track.scrollTo({ left, behavior });
-}
-
-/** Keep the active index in step with a horizontally scrolled snap track. */
-export function useSlideSync(
-  track: React.RefObject<HTMLElement | null>,
-  index: number,
-  onIndexChange: (index: number) => void,
-  /** Changes when the photo set itself changes (a new colour). */
-  resetKey?: string,
-) {
-  const latest = useRef({ index, onIndexChange });
-  const shownSet = useRef(resetKey);
-  // The photo the shopper's own swipe has reached: the track is already
-  // moving there, so it must not be scrolled again.
-  const swipedTo = useRef<number | null>(null);
-  useEffect(() => {
-    latest.current = { index, onIndexChange };
+/** The photos a carousel already shows, to stand in while larger copies load. */
+export function loadedCopies(viewport: HTMLElement | null) {
+  const copies: Record<string, string> = {};
+  viewport?.querySelectorAll<HTMLElement>("[data-key]").forEach((slide) => {
+    const image = slide.querySelector("img");
+    if (slide.dataset.key && image?.complete && image.naturalWidth)
+      copies[slide.dataset.key] = image.currentSrc;
   });
-
-  useEffect(() => {
-    const element = track.current;
-    if (!element) return;
-    let frame = 0;
-    let settle = 0;
-    const stopGliding = () => {
-      window.clearTimeout(settle);
-      delete element.dataset.gliding;
-    };
-    const onScroll = () => {
-      const gliding = element.dataset.gliding;
-      if (gliding !== undefined) {
-        // Not there yet: let the glide finish (with a safety net in case
-        // the browser never reports the end).
-        if (Math.abs(element.scrollLeft - Number(gliding)) >= 2) {
-          window.clearTimeout(settle);
-          settle = window.setTimeout(() => {
-            stopGliding();
-            onScroll();
-          }, 600);
-          return;
-        }
-        stopGliding();
-      }
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        // A hidden track (closed viewer, inactive tab) has no width; its
-        // scroll position says nothing about the photo being shown.
-        const width = element.clientWidth;
-        if (!width) return;
-        const next = Math.round(element.scrollLeft / width);
-        if (next === latest.current.index) return;
-        swipedTo.current = next;
-        latest.current.onIndexChange(next);
-      });
-    };
-    // A finger or wheel on the track takes over from any glide at once.
-    const takeOver = () => stopGliding();
-    element.addEventListener("scroll", onScroll, { passive: true });
-    element.addEventListener("scrollend", onScroll);
-    element.addEventListener("pointerdown", takeOver, { passive: true });
-    element.addEventListener("touchstart", takeOver, { passive: true });
-    element.addEventListener("wheel", takeOver, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      stopGliding();
-      element.removeEventListener("scroll", onScroll);
-      element.removeEventListener("scrollend", onScroll);
-      element.removeEventListener("pointerdown", takeOver);
-      element.removeEventListener("touchstart", takeOver);
-      element.removeEventListener("wheel", takeOver);
-    };
-  }, [track]);
-
-  useEffect(() => {
-    // A new colour starts on its first photo at once; arrows and thumbs glide.
-    const newSet = shownSet.current !== resetKey;
-    shownSet.current = resetKey;
-    // An index that came from the swipe only moves the dots: scrolling
-    // here would take the track out of the shopper's hand mid-flick, and
-    // the next swipe would have to wait for it.
-    const fromSwipe = swipedTo.current === index;
-    swipedTo.current = null;
-    if (fromSwipe && !newSet) return;
-    scrollToSlide(track.current, index, newSet);
-  }, [track, index, resetKey]);
+  return copies;
 }
 
 /**
- * Product photos: swipe on touch screens, arrows and thumbnails with a
- * pointer, and a fullscreen view with zoom on click or tap.
+ * Product photos: swipe or drag, arrows, keys and thumbnails, and a
+ * fullscreen view with zoom on click or tap.
  */
 export function MediaGallery({
   photos,
@@ -138,15 +50,31 @@ export function MediaGallery({
   missing: string;
 }) {
   const t = useStorefront((state) => state.t);
-  const track = useRef<HTMLDivElement>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [previews, setPreviews] = useState<Record<string, string>>({});
   const active = Math.max(0, Math.min(index, photos.length - 1));
   const multiple = photos.length > 1;
-  useSlideSync(track, active, onIndexChange, photos[0]?.src);
+  const viewport = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  // A variant with photos after one without (or back) eases in.
+  useFadeOnChange(stage, photos.length > 0);
+  const carousel = useCarousel(viewport, {
+    photos,
+    index: active,
+    onIndexChange,
+  });
+  const setKey = photos.map((photo) => photo.src).join("|");
+  // Once the shopper turns to this gallery (or picks another colour), all
+  // of its photos load, so no swipe or thumbnail lands on a blur. Galleries
+  // in hidden tabs load nothing extra.
+  const [firstSet] = useState(setKey);
+  const [engaged, setEngaged] = useState(false);
+  const engage = () => setEngaged(true);
+  const loadAll = engaged || setKey !== firstSet;
 
-  function go(step: number) {
-    const next = (active + step + photos.length) % photos.length;
-    onIndexChange(next);
+  function openLightbox() {
+    setPreviews(loadedCopies(viewport.current));
+    setLightboxOpen(true);
   }
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -155,22 +83,20 @@ export function MediaGallery({
       event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
+    carousel.go(step);
+    // Keep focus on the photo being shown, not on the one that just left.
+    const track = viewport.current;
     const next = (active + step + photos.length) % photos.length;
-    onIndexChange(next);
-    // Keep focus on the photo being shown, not on the one that just hid.
-    if (
-      event.target instanceof HTMLElement &&
-      track.current?.contains(event.target)
-    )
-      track.current
-        .querySelectorAll<HTMLElement>(".media-slide")
-        [next]?.focus({ preventScroll: true });
+    if (event.target instanceof Node && track?.contains(event.target))
+      track
+        .querySelector<HTMLElement>(`[data-slide="${next}"] .media-slide`)
+        ?.focus({ preventScroll: true });
   }
 
   if (!photos.length)
     return (
       <div className={`media-gallery ${className ?? ""}`}>
-        <div className="media-stage">
+        <div className="media-stage" ref={stage}>
           <p className="photo-missing">
             <span>{t("photoMissing")}</span>
             <span className="photo-missing-detail">{missing}</span>
@@ -180,32 +106,40 @@ export function MediaGallery({
     );
 
   return (
-    <div className={`media-gallery ${className ?? ""}`}>
-      <div className="media-stage" onKeyDown={onKeyDown}>
-        <div className="media-track" ref={track}>
-          {photos.map((photo, slide) => (
-            <button
-              key={slide}
-              type="button"
-              className="media-slide"
-              aria-label={`${photo.alt} · ${t("galleryOpen")}`}
+    <div
+      className={`media-gallery ${className ?? ""}`}
+      onPointerEnter={engaged ? undefined : engage}
+      onTouchStart={engaged ? undefined : engage}
+      onFocus={engaged ? undefined : engage}
+    >
+      <div className="media-stage" ref={stage} onKeyDown={onKeyDown}>
+        <div className="carousel" ref={viewport}>
+          {carouselSlides(photos, carousel.ghost).map(({ photo, slide }) => (
+            // Keyed by photo: a new colour brings new elements, while the
+            // photo leaving keeps its own and never reloads.
+            <div
+              key={photo.src}
+              className="carousel-slide"
+              data-key={photo.src}
+              data-slide={slide ?? undefined}
+              data-active={slide === active || undefined}
               aria-hidden={slide !== active}
-              tabIndex={slide === active ? 0 : -1}
-              onClick={() => setLightboxOpen(true)}
             >
-              <Image
-                src={photo.src}
-                alt=""
-                fill
-                sizes={sizes}
-                style={
-                  photo.position
-                    ? { objectPosition: photo.position }
-                    : undefined
-                }
-                {...blurProps(photo.src)}
-              />
-            </button>
+              <button
+                type="button"
+                className="media-slide"
+                aria-label={`${photo.alt} · ${t("galleryOpen")}`}
+                tabIndex={slide === active ? 0 : -1}
+                onClick={openLightbox}
+              >
+                <SlidePhoto
+                  src={photo.src}
+                  sizes={sizes}
+                  position={photo.position}
+                  eager={loadAll || slide === null}
+                />
+              </button>
+            </div>
           ))}
         </div>
         {multiple && (
@@ -214,7 +148,7 @@ export function MediaGallery({
               type="button"
               className="media-arrow media-arrow-prev"
               aria-label={t("galleryPrev")}
-              onClick={() => go(-1)}
+              onClick={() => carousel.go(-1)}
             >
               <ArrowIcon direction="left" />
             </button>
@@ -222,7 +156,7 @@ export function MediaGallery({
               type="button"
               className="media-arrow media-arrow-next"
               aria-label={t("galleryNext")}
-              onClick={() => go(1)}
+              onClick={() => carousel.go(1)}
             >
               <ArrowIcon />
             </button>
@@ -249,13 +183,20 @@ export function MediaGallery({
               aria-pressed={slide === active}
               onClick={() => onIndexChange(slide)}
             >
-              <Image src={photo.src} alt="" fill sizes="72px" />
+              <Image
+                src={photo.src}
+                alt=""
+                fill
+                sizes="72px"
+                {...blurProps(photo.src)}
+              />
             </button>
           ))}
         </div>
       )}
       <Lightbox
         open={lightboxOpen}
+        previews={previews}
         photos={photos}
         index={active}
         onIndexChange={onIndexChange}

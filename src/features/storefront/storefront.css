@@ -633,32 +633,78 @@ html:lang(uk) .hero-copy h1 em {
     animation: none;
   }
 }
-.media-track {
-  display: flex;
+/* Shared carousel (lib/use-carousel.ts): the slides lie on top of each
+   other and move by transform, so the photo shown never depends on a
+   scroll position the browser could reset or re-snap. Before the script
+   runs, only the shown slide is visible. */
+.carousel {
+  position: relative;
   height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
+  overflow: hidden;
+  overflow: clip;
+  /* A photo held over the others never rises above arrows and dots. */
+  isolation: isolate;
+  /* Vertical swipes scroll the page; horizontal ones turn the photos. */
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
-.media-track::-webkit-scrollbar {
-  display: none;
+.carousel[data-dragging],
+.carousel[data-dragging] * {
+  cursor: grabbing;
+}
+.carousel-slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  transform: translate3d(100%, 0, 0);
+  backface-visibility: hidden;
+}
+.carousel-slide[data-active] {
+  visibility: visible;
+  transform: none;
+}
+/* A photo in a carousel: a blurred preview holds its place, and a photo
+   that arrives late fades in instead of popping (slide-photo.tsx). */
+.photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+}
+.photo-blur,
+.photo-preview {
+  position: absolute;
+  inset: 0;
+  background-repeat: no-repeat;
+}
+.photo-blur {
+  filter: blur(18px);
+  transform: scale(1.12);
+}
+.photo[data-fit="contain"] .photo-blur {
+  transform: none;
+}
+.photo > img {
+  transition: opacity 280ms var(--ease-out);
+}
+.photo[data-pending] > img {
+  opacity: 0;
+}
+/* Under a crossfade the incoming photo is simply there. */
+.carousel[data-crossfading] .photo > img {
+  transition: none;
 }
 .media-slide {
   position: relative;
-  flex: 0 0 100%;
+  display: block;
+  width: 100%;
   height: 100%;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: zoom-in;
-  /* No forced stop on every photo: a second flick while the first is
-     still settling carries on to the next photo, as in Photos. */
-  scroll-snap-align: start;
-}
-.media-slide img {
-  object-fit: cover;
 }
 .media-slide:focus-visible {
   outline: 2px solid var(--olive);
@@ -767,33 +813,22 @@ html:lang(uk) .hero-copy h1 em {
   border-radius: 50%;
   background: color-mix(in srgb, var(--paper) 85%, transparent);
 }
-.lightbox-track {
-  display: flex;
+.lightbox-carousel {
   width: 100%;
   height: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior: contain;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-.lightbox-track::-webkit-scrollbar,
-.lightbox-slide::-webkit-scrollbar {
-  display: none;
-}
-.lightbox[data-zoomed] .lightbox-track {
-  overflow: hidden;
 }
 .lightbox-slide {
   display: flex;
-  flex: 0 0 100%;
-  height: 100%;
   overflow: hidden;
-  scroll-snap-align: start;
 }
+.lightbox-slide::-webkit-scrollbar {
+  display: none;
+}
+/* A zoomed photo pans under the finger, mouse or trackpad. */
 .lightbox[data-zoomed] .lightbox-slide {
   overflow: auto;
   scrollbar-width: none;
+  touch-action: pan-x pan-y pinch-zoom;
 }
 .lightbox-frame {
   position: relative;
@@ -806,6 +841,8 @@ html:lang(uk) .hero-copy h1 em {
   cursor: zoom-in;
 }
 .lightbox[data-zoomed] .lightbox-frame {
+  /* Sized to the photo; centred while smaller than the screen. */
+  margin: auto;
   cursor: zoom-out;
 }
 .lightbox-frame img {
