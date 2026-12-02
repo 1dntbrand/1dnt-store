@@ -1,4 +1,5 @@
-function hasValidRestockSignature(issuedAt, body, signature) {
+// Verifies the HMAC the Next.js server puts on every request.
+function hasValidSignature(issuedAt, body, signature) {
   const maxAgeMs = 5 * 60 * 1000;
 
   if (
@@ -42,7 +43,7 @@ function doPost(e) {
 
   const { issuedAt, body, signature } = request ?? {};
 
-  if (!hasValidRestockSignature(issuedAt, body, signature)) {
+  if (!hasValidSignature(issuedAt, body, signature)) {
     return jsonResponse({ ok: false, code: "invalid_signature" });
   }
 
@@ -54,11 +55,17 @@ function doPost(e) {
     return jsonResponse({ ok: false, code: "invalid_body" });
   }
 
-  if (command?.action !== "restock.create") {
-    return jsonResponse({ ok: false, code: "unsupported_action" });
+  switch (command?.action) {
+    case "restock.create":
+      return handleRestockCreate(command.payload);
+    case "order.upsert":
+      return handleOrderUpsert(command.payload);
+    default:
+      return jsonResponse({ ok: false, code: "unsupported_action" });
   }
+}
 
-  const payload = command.payload;
+function handleRestockCreate(payload) {
   const requiredFields = [
     "requestedAt",
     "productLabel",
@@ -67,12 +74,10 @@ function doPost(e) {
     "variantKey",
   ];
 
-  const hasAllFields = requiredFields.every((field) => {
-    const value = payload?.[field];
-    return typeof value === "string" && value.trim().length > 0;
-  });
-
-  if (!hasAllFields || !Number.isFinite(Date.parse(payload.requestedAt))) {
+  if (
+    !hasRequiredText(payload, requiredFields) ||
+    !Number.isFinite(Date.parse(payload.requestedAt))
+  ) {
     return jsonResponse({ ok: false, code: "invalid_payload" });
   }
 
@@ -81,6 +86,14 @@ function doPost(e) {
   } catch {
     return jsonResponse({ ok: false, code: "storage_error" });
   }
+}
+
+// Every listed field is a non-blank string.
+function hasRequiredText(payload, fields) {
+  return fields.every((field) => {
+    const value = payload?.[field];
+    return typeof value === "string" && value.trim().length > 0;
+  });
 }
 
 function jsonResponse(data) {
@@ -95,12 +108,41 @@ function buildRestockDetails(payload) {
     payload.email,
     payload.languageLabel,
     "Ожидает",
-  ].map((rowItem) => ({
-    userEnteredValue: { stringValue: rowItem },
-  }));
+  ].map(textCell);
 }
 
-function getRestockSheet() {
+// A literal text cell: "=1+1" stays text instead of becoming a formula.
+function textCell(value) {
+  return { userEnteredValue: { stringValue: value } };
+}
+
+// updateCells fails outside the sheet grid, so a write to the row just past
+// the last one first appends a row.
+function buildRowGrowth(sheet, rowIndex) {
+  if (rowIndex < sheet.getMaxRows()) return [];
+  return [
+    {
+      appendDimension: {
+        sheetId: sheet.getSheetId(),
+        dimension: "ROWS",
+        length: rowIndex - sheet.getMaxRows() + 1,
+      },
+    },
+  ];
+}
+
+// Overwrites cell values in one row starting at columnIndex, keeping formats.
+function buildCellsUpdate(sheetId, rowIndex, columnIndex, cells) {
+  return {
+    updateCells: {
+      start: { sheetId, rowIndex, columnIndex },
+      rows: [{ values: cells }],
+      fields: "userEnteredValue",
+    },
+  };
+}
+
+function getBookSheet(name, notFoundCode) {
   const spreadsheetId =
     PropertiesService.getScriptProperties().getProperty("SPREADSHEET_ID");
 
@@ -110,18 +152,33 @@ function getRestockSheet() {
 
   const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
 
-  const sheet = spreadsheet.getSheetByName("Заявки на поступление");
+  const sheet = spreadsheet.getSheetByName(name);
 
   if (!sheet) {
-    throw new Error("restock_sheet_not_found");
+    throw new Error(notFoundCode);
   }
 
   return sheet;
 }
 
+function getRestockSheet() {
+  return getBookSheet("Заявки на поступление", "restock_sheet_not_found");
+}
+
 function buildRestockDateUpdate(sheetId, rowIndex, requestedAt, timeZone) {
+  return buildDateTimeUpdate(sheetId, rowIndex, 0, requestedAt, timeZone);
+}
+
+// Writes an ISO date as a local date-time cell in the book's time zone.
+function buildDateTimeUpdate(
+  sheetId,
+  rowIndex,
+  columnIndex,
+  isoDate,
+  timeZone,
+) {
   const localDateTime = Utilities.formatDate(
-    new Date(requestedAt),
+    new Date(isoDate),
     timeZone,
     "yyyy-MM-dd'T'HH:mm:ss.SSS",
   );
@@ -133,7 +190,7 @@ function buildRestockDateUpdate(sheetId, rowIndex, requestedAt, timeZone) {
 
   return {
     updateCells: {
-      start: { sheetId, rowIndex, columnIndex: 0 },
+      start: { sheetId, rowIndex, columnIndex },
       rows: [
         {
           values: [
@@ -155,21 +212,7 @@ function buildRestockDateUpdate(sheetId, rowIndex, requestedAt, timeZone) {
 }
 
 function buildRestockUpdateCells(sheetId, rowIndex, payload) {
-  return {
-    updateCells: {
-      start: {
-        sheetId,
-        rowIndex,
-        columnIndex: 1,
-      },
-      rows: [
-        {
-          values: buildRestockDetails(payload),
-        },
-      ],
-      fields: "userEnteredValue",
-    },
-  };
+  return buildCellsUpdate(sheetId, rowIndex, 1, buildRestockDetails(payload));
 }
 
 function buildRestockMetadata(sheetId, rowIndex, variantKey) {
@@ -227,6 +270,7 @@ function saveRestockRequest(payload) {
     const rowIndex = sheet.getLastRow();
 
     const requests = [
+      ...buildRowGrowth(sheet, rowIndex),
       buildRestockDateUpdate(
         sheetId,
         rowIndex,
@@ -282,6 +326,117 @@ function normalizeRestockDates() {
       Sheets.Spreadsheets.batchUpdate({ requests }, spreadsheet.getId());
     }
     return requests.length;
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Orders sheet «Заказы»
+// ---------------------------------------------------------------------------
+// Columns A–H are written by the site: № заказа, Дата оплаты, Что изготовить,
+// Покупатель, Телефон, Эл. почта, Пункт InPost, Оплата.
+// Column I «Статус заказа» is set to «Новый» once, on creation.
+// Columns I «Статус заказа» and J «Трек-номер» belong to Nadya after that and
+// are never overwritten. The server sends the current order state every time,
+// so a repeated call is safe.
+
+function getOrdersSheet() {
+  return getBookSheet("Заказы", "orders_sheet_not_found");
+}
+
+function handleOrderUpsert(payload) {
+  const requiredFields = [
+    "orderId",
+    "paidAt",
+    "itemsLabel",
+    "customerName",
+    "phone",
+    "email",
+    "pickupPointLabel",
+    "paymentLabel",
+  ];
+
+  if (
+    !hasRequiredText(payload, requiredFields) ||
+    !Number.isFinite(Date.parse(payload.paidAt))
+  ) {
+    return jsonResponse({ ok: false, code: "invalid_payload" });
+  }
+
+  try {
+    return jsonResponse(saveOrderRow(payload));
+  } catch {
+    return jsonResponse({ ok: false, code: "storage_error" });
+  }
+}
+
+// Text cells C–H in sheet order. Written as stringValue so a value such as
+// "=1+1" or a phone number with a leading zero stays literal text.
+function buildOrderDetails(payload) {
+  return [
+    payload.itemsLabel,
+    payload.customerName,
+    payload.phone,
+    payload.email,
+    payload.pickupPointLabel,
+    payload.paymentLabel,
+  ].map(textCell);
+}
+
+// 1-based row number of the order, or null if the sheet has no such order.
+// Compares whole values in column A, so ord_1 never finds ord_10.
+// TextFinder.findNext() is not used: it starts after the first cell of the
+// range and missed an order in A2.
+function findOrderRow(sheet, orderId) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow < 2) return null;
+
+  const orderIds = sheet.getRange(2, 1, lastRow - 1, 1).getValues();
+  const index = orderIds.findIndex(([value]) => String(value) === orderId);
+
+  return index === -1 ? null : index + 2;
+}
+
+function saveOrderRow(payload) {
+  const lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) {
+    return { ok: false, code: "storage_busy" };
+  }
+
+  try {
+    const sheet = getOrdersSheet();
+    const spreadsheet = sheet.getParent();
+    const sheetId = sheet.getSheetId();
+    const existingRow = findOrderRow(sheet, payload.orderId);
+    const isNew = existingRow === null;
+    // batchUpdate counts rows from 0; getLastRow is 1-based, so for a new
+    // order it already points at the first empty row.
+    const rowIndex = isNew ? sheet.getLastRow() : existingRow - 1;
+
+    const requests = [
+      ...(isNew ? buildRowGrowth(sheet, rowIndex) : []),
+      buildCellsUpdate(sheetId, rowIndex, 0, [textCell(payload.orderId)]),
+      buildDateTimeUpdate(
+        sheetId,
+        rowIndex,
+        1,
+        payload.paidAt,
+        spreadsheet.getSpreadsheetTimeZone(),
+      ),
+      buildCellsUpdate(sheetId, rowIndex, 2, buildOrderDetails(payload)),
+    ];
+
+    // Nadya owns «Статус заказа» after creation and «Трек-номер» always.
+    if (isNew) {
+      requests.push(
+        buildCellsUpdate(sheetId, rowIndex, 8, [textCell("Новый")]),
+      );
+    }
+
+    Sheets.Spreadsheets.batchUpdate({ requests }, spreadsheet.getId());
+
+    return { ok: true, status: isNew ? "created" : "updated" };
   } finally {
     lock.releaseLock();
   }

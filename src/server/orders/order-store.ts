@@ -1,0 +1,370 @@
+import pg from "pg";
+import { databaseUrl } from "@/server/database";
+import type { OrderSnapshot } from "./order-snapshot";
+
+// ---------------------------------------------------------------------------
+// Connection
+// ---------------------------------------------------------------------------
+
+let pool: pg.Pool | undefined;
+
+// Created on first use: importing the module must not require DATABASE_URL
+// (build, tests, routes that never touch orders).
+const getPool = (): pg.Pool => {
+  if (!pool) {
+    pool = new pg.Pool({
+      connectionString: databaseUrl("DATABASE_URL"),
+      max: 5,
+    });
+    pool.on("error", (error) => {
+      console.error("Postgres pool error", error);
+    });
+  }
+  return pool;
+};
+
+// Runs fn in a single transaction on one pooled client.
+const withTransaction = async <T>(
+  fn: (client: pg.PoolClient) => Promise<T>,
+): Promise<T> => {
+  const client = await getPool().connect();
+  let broken = false;
+  try {
+    await client.query("BEGIN");
+    const result = await fn(client);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    try {
+      await client.query("ROLLBACK");
+    } catch {
+      broken = true;
+    }
+    throw error;
+  } finally {
+    client.release(broken);
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+export type PaymentStatus =
+  | "pending"
+  | "paid"
+  | "partially_refunded"
+  | "refunded"
+  | "expired"
+  // An asynchronous payment method failed after Checkout completed.
+  | "failed";
+
+export type TaskType = "sheets_sync" | "telegram";
+
+export type StoredOrder = {
+  orderId: string;
+  attemptId: string;
+  snapshot: OrderSnapshot;
+  amountTotal: number;
+  paymentStatus: PaymentStatus;
+  amountRefunded: number;
+  stripeSessionId: string | null;
+  paidAt: Date | null;
+  createdAt: Date;
+  updatedAt: Date;
+  // request_fingerprint stays inside this module: callers only need the
+  // conflict outcome, not the stored hash.
+};
+
+// A row as pg returns it: snake_case, jsonb already parsed, timestamptz as
+// Date, integer as number.
+type OrderRow = {
+  order_id: string;
+  attempt_id: string;
+  request_fingerprint: string;
+  snapshot: OrderSnapshot;
+  amount_total: number;
+  payment_status: PaymentStatus;
+  amount_refunded: number;
+  stripe_session_id: string | null;
+  paid_at: Date | null;
+  created_at: Date;
+  updated_at: Date;
+};
+
+const toStoredOrder = (row: OrderRow): StoredOrder => ({
+  orderId: row.order_id,
+  attemptId: row.attempt_id,
+  snapshot: row.snapshot,
+  amountTotal: row.amount_total,
+  paymentStatus: row.payment_status,
+  amountRefunded: row.amount_refunded,
+  stripeSessionId: row.stripe_session_id,
+  paidAt: row.paid_at,
+  createdAt: row.created_at,
+  updatedAt: row.updated_at,
+});
+
+// ---------------------------------------------------------------------------
+// Reads
+// ---------------------------------------------------------------------------
+
+export const getOrderById = async (
+  orderId: string,
+): Promise<StoredOrder | null> => {
+  const result = await getPool().query<OrderRow>(
+    "SELECT * FROM orders WHERE order_id = $1",
+    [orderId],
+  );
+  const row = result.rows[0];
+  return row ? toStoredOrder(row) : null;
+};
+
+export const getOrderByAttemptId = async (
+  attemptId: string,
+): Promise<StoredOrder | null> => {
+  const result = await getPool().query<OrderRow>(
+    "SELECT * FROM orders WHERE attempt_id = $1",
+    [attemptId],
+  );
+  const row = result.rows[0];
+  return row ? toStoredOrder(row) : null;
+};
+
+// ---------------------------------------------------------------------------
+// Create (used by checkout)
+// ---------------------------------------------------------------------------
+
+export type CreateOrderInput = {
+  attemptId: string;
+  requestFingerprint: string;
+  snapshot: OrderSnapshot;
+};
+
+export type CreateOrderResult =
+  | { ok: true; created: boolean; order: StoredOrder }
+  | { ok: false; code: "attempt_conflict" };
+
+export const createOrReadOrder = async (
+  input: CreateOrderInput,
+): Promise<CreateOrderResult> => {
+  const { snapshot, attemptId, requestFingerprint } = input;
+  const result = await getPool().query<OrderRow>(
+    `
+    INSERT INTO orders (order_id, attempt_id, request_fingerprint, snapshot, amount_total)
+    VALUES ($1, $2, $3, $4, $5)
+    ON CONFLICT (attempt_id) DO NOTHING
+    RETURNING *
+    `,
+    [snapshot.orderId, attemptId, requestFingerprint, snapshot, snapshot.total],
+  );
+
+  const row = result.rows[0];
+
+  if (!row) {
+    const existing = await getPool().query<OrderRow>(
+      "SELECT * FROM orders WHERE attempt_id = $1",
+      [attemptId],
+    );
+
+    const existingRow = existing.rows[0];
+
+    if (existingRow.request_fingerprint === requestFingerprint) {
+      return { ok: true, created: false, order: toStoredOrder(existingRow) };
+    } else {
+      return { ok: false, code: "attempt_conflict" };
+    }
+  }
+
+  return { ok: true, created: true, order: toStoredOrder(row) };
+};
+
+// ---------------------------------------------------------------------------
+// Updates with a check of the current state
+// ---------------------------------------------------------------------------
+
+// Binds the Stripe Checkout session to a pending order.
+// Returns false if the order is no longer pending or already has a different
+// session: the caller must not open a second payment.
+export const attachStripeSession = async (
+  orderId: string,
+  sessionId: string,
+): Promise<boolean> => {
+  const result = await getPool().query(
+    `
+        UPDATE orders SET stripe_session_id = $2, updated_at = now() 
+        WHERE order_id = $1 AND payment_status = 'pending'
+        AND (stripe_session_id IS NULL OR stripe_session_id = $2)
+        `,
+    [orderId, sessionId],
+  );
+  return result.rowCount === 1;
+};
+
+// Moves payment_status only if it still equals `from`. Returns false when the
+// order has already moved on: a late "pending" must not overwrite "paid".
+// Payment confirmation goes through markOrderPaid.
+export const transitionPaymentStatus = async (input: {
+  orderId: string;
+  from: PaymentStatus;
+  to: Exclude<PaymentStatus, "paid">;
+}): Promise<boolean> => {
+  const { orderId, from, to } = input;
+  const result = await getPool().query(
+    `
+        UPDATE orders SET payment_status = $3, updated_at = now()
+        WHERE order_id = $1 AND payment_status = $2
+        `,
+    [orderId, from, to],
+  );
+  return result.rowCount === 1;
+};
+
+// ---------------------------------------------------------------------------
+// Payment confirmation transaction (used by the Stripe webhook)
+// ---------------------------------------------------------------------------
+
+export type MarkOrderPaidInput = {
+  eventId: string;
+  eventType: string;
+  orderId: string;
+  sessionId: string;
+  amountTotal: number;
+  paidAt: Date;
+};
+
+export type MarkOrderPaidResult =
+  | { ok: true; outcome: "paid" | "already_paid" | "duplicate_event" }
+  | {
+      ok: false;
+      code:
+        | "order_not_found"
+        | "session_mismatch"
+        | "amount_mismatch"
+        // Payment event for an expired or failed order.
+        | "unexpected_state";
+    };
+
+export const markOrderPaid = async (
+  input: MarkOrderPaidInput,
+): Promise<MarkOrderPaidResult> => {
+  return await withTransaction(async (client): Promise<MarkOrderPaidResult> => {
+    const recordOutcome = (outcome: string) =>
+      client.query(
+        "UPDATE stripe_events SET outcome = $2 WHERE event_id = $1",
+        [input.eventId, outcome],
+      );
+    const resultOrderSelect = await client.query<OrderRow>(
+      `
+        SELECT * FROM orders WHERE order_id = $1 
+        FOR UPDATE
+        `,
+      [input.orderId],
+    );
+
+    const row = resultOrderSelect.rows[0];
+
+    if (!row) {
+      return { ok: false, code: "order_not_found" };
+    }
+
+    const eventInsert = await client.query(
+      `
+        INSERT INTO stripe_events (event_id, order_id, event_type, outcome)
+        VALUES ($1, $2, $3, 'processing')
+        ON CONFLICT (event_id) DO NOTHING
+        `,
+      [input.eventId, input.orderId, input.eventType],
+    );
+
+    if (eventInsert.rowCount === 0) {
+      return { ok: true, outcome: "duplicate_event" };
+    }
+
+    if (
+      row.stripe_session_id !== null &&
+      row.stripe_session_id !== input.sessionId
+    ) {
+      await recordOutcome("session_mismatch");
+      return { ok: false, code: "session_mismatch" };
+    }
+
+    if (row.amount_total !== input.amountTotal) {
+      await recordOutcome("amount_mismatch");
+      return { ok: false, code: "amount_mismatch" };
+    }
+
+    if (
+      ["paid", "partially_refunded", "refunded"].includes(row.payment_status)
+    ) {
+      await recordOutcome("already_paid");
+      return { ok: true, outcome: "already_paid" };
+    }
+
+    if (["expired", "failed"].includes(row.payment_status)) {
+      await recordOutcome("unexpected_state");
+      console.error("unexpected_state", input.orderId);
+      return { ok: false, code: "unexpected_state" };
+    }
+
+    await client.query(
+      `
+         UPDATE orders
+         SET payment_status = 'paid', paid_at = $2, stripe_session_id = $3,
+            updated_at = now()
+        WHERE order_id = $1
+        `,
+      [input.orderId, input.paidAt, input.sessionId],
+    );
+
+    await enqueueTelegram(client, input.orderId);
+    await requestSheetsSync(client, input.orderId);
+
+    await recordOutcome("paid");
+    return { ok: true, outcome: "paid" };
+  });
+};
+
+// ---------------------------------------------------------------------------
+// Jobs (outbox). Always called inside the transaction that changes the order.
+// ---------------------------------------------------------------------------
+
+// One notification per order: UNIQUE (order_id, task_type) makes a second
+// call a no-op.
+const enqueueTelegram = async (
+  client: pg.PoolClient,
+  orderId: string,
+): Promise<void> => {
+  await client.query(
+    `
+        INSERT INTO jobs (order_id, task_type) VALUES ($1, 'telegram')
+        ON CONFLICT (order_id, task_type) DO NOTHING
+    `,
+    [orderId],
+  );
+};
+
+// The sheet row mirrors the current order state, so it is synced after
+// payment and again after every refund. A new request re-arms the existing
+// job and bumps its generation; the worker reads the order state at delivery
+// time and marks the job sent only for the generation it claimed.
+const requestSheetsSync = async (
+  client: pg.PoolClient,
+  orderId: string,
+): Promise<void> => {
+  await client.query(
+    `
+        INSERT INTO jobs (order_id, task_type) VALUES ($1, 'sheets_sync')
+        ON CONFLICT (order_id, task_type) 
+        DO UPDATE SET 
+            status = 'pending', 
+            attempts = 0, 
+            next_attempt_at = now(), 
+            locked_until = NULL, 
+            last_error = NULL,
+            generation = jobs.generation + 1, 
+            updated_at = now()
+    `,
+    [orderId],
+  );
+};

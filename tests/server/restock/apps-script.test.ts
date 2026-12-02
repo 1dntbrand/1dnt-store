@@ -314,6 +314,7 @@ function createRestockWriter({
     return {
       getSheetId: () => 0,
       getLastRow: () => 1,
+      getMaxRows: () => 1000,
       getParent: () => ({
         getId: () => "test-book-id",
         getSpreadsheetTimeZone: () => "Europe/Warsaw",

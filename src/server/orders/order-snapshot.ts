@@ -28,7 +28,7 @@ type BuildOrderSnapshotInput = {
   createdAt: string; // ISO-строка
 };
 
-type OrderSnapshot = {
+export type OrderSnapshot = {
   orderId: string;
   items: OrderLine[];
   total: number;
@@ -37,8 +37,9 @@ type OrderSnapshot = {
   attemptId: string;
   currency: "PLN";
   shippingAmount: number;
-  paymentStatus: "pending" | "new";
-  fulfillmentStatus: "pending" | "new";
+  // Initial states at creation. After that, Postgres is the source of truth.
+  paymentStatus: "pending";
+  fulfillmentStatus: "new";
   contact: {
     firstName: string;
     lastName: string;

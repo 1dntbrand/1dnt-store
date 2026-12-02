@@ -1,8 +1,10 @@
+import { type ProductVariant } from "@/domain/commerce/catalog";
 import messages from "@/features/storefront/data/messages.json";
 import {
   productTitleKey,
   variantColourLabel,
 } from "@/features/storefront/lib/product-options";
+import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
 
@@ -14,7 +16,9 @@ type RestockWritePayload = {
   variantKey: string;
 };
 
-type signedRestockRequest = {
+type SheetsAction = "restock.create" | "order.upsert";
+
+type SignedSheetsRequest = {
   issuedAt: number;
   body: string;
   signature: string;
@@ -33,32 +37,53 @@ const languageLabels: Record<RestockRequest["language"], string> = {
 
 const translateToRussian = (key: string): string => dictionary[key]?.ru ?? key;
 
+const variantLabel = (variant: ProductVariant): string => {
+  const title = translateToRussian(productTitleKey(variant));
+  const colour = variantColourLabel(variant.colour, translateToRussian);
+  const size =
+    variant.kind === "leash"
+      ? `${variant.size.replace(".", ",")} ${messages.mUnit.ru}`
+      : variant.size;
+
+  return [title, colour, size].join(" · ");
+};
+
+const formatZloty = (amount: number): string =>
+  `${(amount / 100).toFixed(2).replace(".", ",")} zł`;
+
+const paymentLabel = (order: StoredOrder): string => {
+  switch (order.paymentStatus) {
+    case "paid":
+      return `Оплачено · ${formatZloty(order.amountTotal)}`;
+    case "partially_refunded":
+      return `Частичный возврат · возвращено ${formatZloty(order.amountRefunded)}`;
+    case "refunded":
+      return `Возврат · возвращено ${formatZloty(order.amountRefunded)}`;
+    default:
+      throw new Error(`Order ${order.orderId} is not paid`);
+  }
+};
+
 export const buildRestockWritePayload = (
   value: RestockRequest,
   requestDate: Date,
 ): RestockWritePayload => {
-  const title = translateToRussian(productTitleKey(value));
-  const colour = variantColourLabel(value.colour, translateToRussian);
-  const size =
-    value.kind === "leash"
-      ? `${value.size.replace(".", ",")} ${messages.mUnit.ru}`
-      : value.size;
-
   return {
     requestedAt: requestDate.toISOString(),
-    productLabel: [title, colour, size].join(" · "),
+    productLabel: variantLabel(value),
     email: value.email,
     languageLabel: languageLabels[value.language],
     variantKey: value.variantKey,
   };
 };
 
-export const signRestockRequest = (
-  payload: RestockWritePayload,
+export const signSheetsRequest = (
+  action: SheetsAction,
+  payload: object,
   secret: string,
   issuedAt: number,
-): signedRestockRequest => {
-  const body = JSON.stringify({ action: "restock.create", payload });
+): SignedSheetsRequest => {
+  const body = JSON.stringify({ action, payload });
   const message = `${issuedAt}.${body}`;
   return {
     issuedAt,
@@ -69,19 +94,32 @@ export const signRestockRequest = (
   };
 };
 
-export const writeRestockRequest = async (value: RestockRequest) => {
+export const signRestockRequest = (
+  payload: RestockWritePayload,
+  secret: string,
+  issuedAt: number,
+): SignedSheetsRequest =>
+  signSheetsRequest("restock.create", payload, secret, issuedAt);
+
+// Signs one action and posts it to the Apps Script web app. Returns the
+// parsed JSON body, or null when Sheets is not configured, unreachable or
+// answers with a non-2xx status.
+const postToSheets = async (
+  action: SheetsAction,
+  buildPayload: (issuedAt: number) => object,
+  timeoutMs: number,
+): Promise<unknown> => {
   const { GOOGLE_SHEETS_SCRIPT_URL, GOOGLE_SHEETS_SIGNING_SECRET } =
     process.env;
 
   if (!GOOGLE_SHEETS_SCRIPT_URL || !GOOGLE_SHEETS_SIGNING_SECRET) {
-    return { ok: false, code: "storage_error" };
+    return null;
   }
 
   const issuedAt = Date.now();
-
-  const payload = buildRestockWritePayload(value, new Date(issuedAt));
-  const signedRequest = signRestockRequest(
-    payload,
+  const signedRequest = signSheetsRequest(
+    action,
+    buildPayload(issuedAt),
     GOOGLE_SHEETS_SIGNING_SECRET,
     issuedAt,
   );
@@ -91,21 +129,100 @@ export const writeRestockRequest = async (value: RestockRequest) => {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(signedRequest),
-      signal: AbortSignal.timeout(15_000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
 
-    const result = await response.json();
-
-    if (
-      response.ok &&
-      result?.ok === true &&
-      (result.status === "created" || result.status === "duplicate")
-    ) {
-      return { ok: true, status: result.status };
-    } else {
-      return { ok: false, code: "storage_error" };
+    if (!response.ok) {
+      return null;
     }
+    return await response.json();
   } catch {
-    return { ok: false, code: "storage_error" };
+    return null;
   }
+};
+
+// The success status from a Sheets reply, or null for anything else.
+const successStatus = <Status extends string>(
+  result: unknown,
+  allowed: readonly Status[],
+): Status | null => {
+  if (typeof result !== "object" || result === null) {
+    return null;
+  }
+  const { ok, status } = result as { ok?: unknown; status?: unknown };
+  return ok === true && allowed.includes(status as Status)
+    ? (status as Status)
+    : null;
+};
+
+export const writeRestockRequest = async (value: RestockRequest) => {
+  // A customer is waiting on the restock form.
+  const result = await postToSheets(
+    "restock.create",
+    (issuedAt) => buildRestockWritePayload(value, new Date(issuedAt)),
+    15_000,
+  );
+  const status = successStatus(result, ["created", "duplicate"] as const);
+
+  return status
+    ? { ok: true as const, status }
+    : { ok: false as const, code: "storage_error" as const };
+};
+
+// ---------------------------------------------------------------------------
+// Orders sheet «Заказы»
+// ---------------------------------------------------------------------------
+
+// One row of «Заказы», columns A–H. Labels are formatted here so the script
+// stays a thin writer. Nadya's columns (status, tracking number) are not part
+// of the payload.
+export type OrderSheetPayload = {
+  orderId: string;
+  paidAt: string;
+  itemsLabel: string;
+  customerName: string;
+  phone: string;
+  email: string;
+  pickupPointLabel: string;
+  paymentLabel: string;
+};
+
+export const buildOrderSheetPayload = (
+  order: StoredOrder,
+): OrderSheetPayload => {
+  const { snapshot, orderId, paidAt } = order;
+  if (!paidAt) throw new Error(`Order ${orderId} has no payment date`);
+
+  return {
+    orderId,
+    paidAt: paidAt.toISOString(),
+    itemsLabel: snapshot.items
+      .map((item) => `${variantLabel(item)} \u00d7 ${item.qty}`)
+      .join("\n"),
+    customerName: `${snapshot.contact.firstName} ${snapshot.contact.lastName}`,
+    phone: snapshot.contact.phone,
+    email: snapshot.contact.email,
+    pickupPointLabel: `${snapshot.pickupPoint.id} · ${snapshot.pickupPoint.address}`,
+    paymentLabel: paymentLabel(order),
+  };
+};
+
+export const writeOrderRow = async (
+  order: StoredOrder,
+): Promise<
+  | { ok: true; status: "created" | "updated" }
+  | { ok: false; code: "storage_error" }
+> => {
+  const result = await postToSheets(
+    "order.upsert",
+    () => buildOrderSheetPayload(order),
+    // Runs in the background. Apps Script answers in 3–15 s and sometimes
+    // slower; a timeout only means a retry, the write itself is idempotent.
+    30_000,
+  );
+  const status = successStatus(result, ["created", "updated"] as const);
+
+  return status
+    ? { ok: true as const, status }
+    : { ok: false as const, code: "storage_error" as const };
 };
