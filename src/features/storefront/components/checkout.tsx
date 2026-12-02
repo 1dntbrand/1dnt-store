@@ -1,5 +1,5 @@
 "use client";
-import { ArrowIcon, CheckIcon } from "./icons";
+import { CheckIcon } from "./icons";
 import { parseContactPhone } from "@/domain/commerce/phone";
 import type { CountryCode } from "libphonenumber-js/max";
 import {
@@ -15,6 +15,8 @@ import { CloseButton } from "./close-button";
 import { phoneLayoutQuery } from "../lib/motion";
 import { OrderItems, OrderTotals } from "./cart";
 import { CheckoutPhone } from "./checkout-phone";
+import { type PickupPoint } from "../lib/inpost-geowidget";
+import { InpostPickup } from "./inpost-pickup";
 
 const compactQuery = phoneLayoutQuery;
 function subscribeToLayout(listener: () => void) {
@@ -68,13 +70,13 @@ export function Checkout() {
   const [touched, setTouched] = useState<ReadonlySet<ContactField>>(
     () => new Set(),
   );
+  const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
   const leave = (name: ContactField) => {
     if (values[name].trim())
       setTouched((current) => new Set(current).add(name));
   };
   const showError = (name: ContactField) =>
     (submitted || touched.has(name)) && invalid(name);
-  const [pickupNotice, setPickupNotice] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const pickup = useRef<HTMLButtonElement>(null);
   const id = useId();
@@ -101,8 +103,10 @@ export function Checkout() {
         ?.focus();
       return;
     }
-    setPickupNotice(true);
-    pickup.current?.focus();
+    if (!pickupPoint) {
+      pickup.current?.focus();
+      return;
+    }
   }
   return (
     <Dialog
@@ -262,21 +266,12 @@ export function Checkout() {
             >
               <h3 id="deliveryTitle">{t("deliveryTitle")}</h3>
               <p>{t("pickupDescription")}</p>
-              <button
-                ref={pickup}
-                className="pickup-button"
-                type="button"
-                onClick={() => setPickupNotice(true)}
-              >
-                <span className="inpost-name">InPost</span>
-                <span>{t("choosePickupPoint")}</span>
-                <ArrowIcon />
-              </button>
-              {pickupNotice && (
-                <p className="integration-notice state-in" role="status">
-                  {t("pickupPreviewNotice")}
-                </p>
-              )}
+              <InpostPickup
+                value={pickupPoint}
+                onChange={setPickupPoint}
+                buttonRef={pickup}
+                missing={submitted && !pickupPoint}
+              />
             </section>
             <div className="checkout-submit">
               <button className="btn" type="submit">

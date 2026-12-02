@@ -80,6 +80,9 @@ export function Dialog({
       aria-labelledby={labelledBy}
       tabIndex={-1}
       onCancel={(event) => {
+        // React passes a nested dialog's cancel up the component tree;
+        // that Escape belongs to the nested dialog.
+        if (event.target !== event.currentTarget) return;
         event.preventDefault();
         closeDialog();
       }}
