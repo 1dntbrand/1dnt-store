@@ -1019,6 +1019,48 @@
     "ru": "Выбор пунктов выдачи будет доступен после запуска магазина.",
     "uk": "Вибір пунктів видачі буде доступний після запуску магазину."
   },
+  "pickupChange": {
+    "en": "Change",
+    "pl": "Zmień",
+    "ru": "Изменить",
+    "uk": "Змінити"
+  },
+  "pickupMapTitle": {
+    "en": "Choose an InPost pickup point",
+    "pl": "Wybierz punkt odbioru InPost",
+    "ru": "Выберите пункт выдачи InPost",
+    "uk": "Оберіть пункт видачі InPost"
+  },
+  "pickupLoading": {
+    "en": "Loading the map…",
+    "pl": "Ładowanie mapy…",
+    "ru": "Загружаем карту…",
+    "uk": "Завантажуємо карту…"
+  },
+  "pickupLoadError": {
+    "en": "The map didn't load. Check your connection and try again.",
+    "pl": "Nie udało się załadować mapy. Sprawdź połączenie i spróbuj ponownie.",
+    "ru": "Карта не загрузилась. Проверьте соединение и попробуйте ещё раз.",
+    "uk": "Карта не завантажилася. Перевірте з'єднання і спробуйте ще раз."
+  },
+  "pickupRetry": {
+    "en": "Try again",
+    "pl": "Spróbuj ponownie",
+    "ru": "Повторить",
+    "uk": "Повторити"
+  },
+  "pickupRequired": {
+    "en": "Choose a pickup point to continue.",
+    "pl": "Wybierz punkt odbioru, aby kontynuować.",
+    "ru": "Выберите пункт выдачи, чтобы продолжить.",
+    "uk": "Оберіть пункт видачі, щоб продовжити."
+  },
+  "pickupDemoNotice": {
+    "en": "Test points: the real map appears once the InPost token is set.",
+    "pl": "Punkty testowe: prawdziwa mapa pojawi się po ustawieniu tokenu InPost.",
+    "ru": "Тестовые пункты: настоящая карта появится после настройки токена InPost.",
+    "uk": "Тестові пункти: справжня карта з'явиться після налаштування токена InPost."
+  },
   "continuePayment": {
     "en": "Continue to payment",
     "pl": "Przejdź do płatności",
