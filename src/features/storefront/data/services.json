@@ -128,6 +128,13 @@
                 "photos or videos, if they help"
               ]
             },
+            "If you like, attach the completed complaint form: it helps us review your request faster.",
+            {
+              "download": {
+                "label": "Download the complaint form (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             {
               "rows": [
                 ["Our reply", "Within 14 days"],
@@ -279,6 +286,13 @@
           "blocks": [
             "If a defect is found or the item does not conform to the contract, the buyer has the right to make a complaint.",
             "To make a complaint, email 1DNT at 1dntbrand@gmail.com, stating the order number and describing the problem.",
+            "For convenience and faster handling, we recommend completing the official 1DNT complaint form and sending it to that email address.",
+            {
+              "download": {
+                "label": "Download the complaint form (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             "If needed, the buyer may attach photos or videos showing the defect or lack of conformity.",
             "We respond to a complaint within 14 calendar days of receiving it.",
             "If the item does not conform to the contract, the buyer has the right to request a repair, a replacement or a proportionate price reduction, or to withdraw from the contract in the cases provided for by applicable law.",
@@ -457,6 +471,13 @@
                 "фото или видео, если они помогут"
               ]
             },
+            "По желанию приложите заполненную форму рекламации: с ней мы быстрее рассмотрим обращение.",
+            {
+              "download": {
+                "label": "Скачать форму рекламации (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             {
               "rows": [
                 ["Ответ", "В течение 14 дней"],
@@ -614,6 +635,13 @@
           "blocks": [
             "В случае обнаружения дефекта или несоответствия изделия условиям договора покупатель имеет право подать рекламацию.",
             "Для оформления рекламации необходимо обратиться на электронную почту 1DNT: 1dntbrand@gmail.com, указав номер заказа и описав возникшую проблему.",
+            "Для удобства и оперативного рассмотрения обращения рекомендуем заполнить официальную форму рекламации 1DNT и направить её на указанный электронный адрес.",
+            {
+              "download": {
+                "label": "Скачать форму рекламации (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             "При необходимости покупатель может приложить фотографии или видеоматериалы, демонстрирующие выявленный дефект или несоответствие изделия.",
             "Срок предоставления ответа на рекламацию составляет 14 календарных дней с момента её получения.",
             "В случае несоответствия изделия условиям договора покупатель имеет право потребовать ремонта, замены изделия, соразмерного уменьшения его стоимости либо отказаться от договора в случаях, предусмотренных действующим законодательством.",
@@ -789,6 +817,13 @@
                 "zdjęcia lub nagrania, jeśli pomogą"
               ]
             },
+            "Jeśli chcesz, dołącz wypełniony formularz reklamacji: dzięki niemu szybciej rozpatrzymy zgłoszenie.",
+            {
+              "download": {
+                "label": "Pobierz formularz reklamacji (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             {
               "rows": [
                 ["Odpowiedź", "W ciągu 14 dni"],
@@ -943,6 +978,13 @@
           "blocks": [
             "W przypadku stwierdzenia wady lub niezgodności produktu z umową kupujący ma prawo złożyć reklamację.",
             "Aby złożyć reklamację, należy napisać do 1DNT na adres e-mail: 1dntbrand@gmail.com, podając numer zamówienia i opisując problem.",
+            "Dla wygody i sprawnego rozpatrzenia zgłoszenia zalecamy wypełnienie oficjalnego formularza reklamacji 1DNT i przesłanie go na wskazany adres e-mail.",
+            {
+              "download": {
+                "label": "Pobierz formularz reklamacji (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             "W razie potrzeby kupujący może dołączyć zdjęcia lub nagrania wideo przedstawiające stwierdzoną wadę lub niezgodność produktu.",
             "Odpowiedź na reklamację udzielana jest w terminie 14 dni kalendarzowych od jej otrzymania.",
             "W przypadku niezgodności produktu z umową kupujący ma prawo żądać naprawy lub wymiany produktu, proporcjonalnego obniżenia ceny albo odstąpić od umowy w przypadkach przewidzianych obowiązującymi przepisami.",
@@ -1118,6 +1160,13 @@
                 "фото або відео, якщо вони допоможуть"
               ]
             },
+            "За бажанням додайте заповнену форму рекламації: з нею ми швидше розглянемо звернення.",
+            {
+              "download": {
+                "label": "Завантажити форму рекламації (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             {
               "rows": [
                 ["Відповідь", "Протягом 14 днів"],
@@ -1272,6 +1321,13 @@
           "blocks": [
             "У разі виявлення дефекту або невідповідності виробу умовам договору покупець має право подати рекламацію.",
             "Для оформлення рекламації необхідно звернутися на електронну пошту 1DNT: 1dntbrand@gmail.com, вказавши номер замовлення та описавши проблему.",
+            "Для зручності та оперативного розгляду звернення радимо заповнити офіційну форму рекламації 1DNT і надіслати її на вказану електронну адресу.",
+            {
+              "download": {
+                "label": "Завантажити форму рекламації (PDF)",
+                "href": "/forms/1dnt-complaint-form.pdf"
+              }
+            },
             "За потреби покупець може додати фотографії або відеоматеріали, що демонструють виявлений дефект або невідповідність виробу.",
             "Строк надання відповіді на рекламацію становить 14 календарних днів з моменту її отримання.",
             "У разі невідповідності виробу умовам договору покупець має право вимагати ремонту, заміни виробу, пропорційного зменшення його вартості або відмовитися від договору у випадках, передбачених чинним законодавством.",
