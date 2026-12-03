@@ -12,6 +12,7 @@ const checkout = {
   },
   language: "pl",
   pickupPointId: " WAW-DEMO ",
+  termsAccepted: true,
   items: [
     { collection: "base", kind: "collar", colour: "khaki", size: "S", qty: 1 },
     { collection: "base", kind: "leash", colour: "black", size: "1.5", qty: 1 },
@@ -58,6 +59,10 @@ test("returns the field path for invalid checkout fields and contacts", () => {
     [{ ...checkout, attemptId: "invalid" }, "attemptId"],
     [{ ...checkout, pickupPointId: "  " }, "pickupPointId"],
     [{ ...checkout, language: "xx" }, "language"],
+    [{ ...checkout, termsAccepted: false }, "termsAccepted"],
+    [{ ...checkout, termsAccepted: "true" }, "termsAccepted"],
+    [{ ...checkout, termsAccepted: undefined }, "termsAccepted"],
+    [{ ...checkout, replacesAttemptId: "previous" }, "replacesAttemptId"],
     [{ ...checkout, contact: [] }, "contact"],
     [
       { ...checkout, contact: { ...checkout.contact, firstName: "  " } },

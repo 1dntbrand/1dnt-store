@@ -56,6 +56,7 @@ function storedOrder(
     },
     language,
     pickupPointId: "WAW-DEMO",
+    termsAccepted: true,
     items,
   });
   assert.ok(parsed.ok);
@@ -73,6 +74,7 @@ function storedOrder(
     paymentStatus: "pending",
     amountRefunded: 0,
     stripeSessionId: null,
+    stripePaymentIntentId: null,
     paidAt: null,
     createdAt: new Date(createdAt),
     updatedAt: new Date(createdAt),

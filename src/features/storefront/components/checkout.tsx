@@ -93,9 +93,11 @@ export function Checkout() {
     return false;
   }
   // TODO(12) Замени тестовый сценарий вызовом POST /api/checkout после 08 и 11.
-  // Вход — корзина, контакты с нормализованным phone.number, pickupPointId, язык и attemptId.
+  // Вход — корзина, контакты с нормализованным phone.number, pickupPointId, язык,
+  // attemptId и termsAccepted: true (сервер без него не создаст заказ).
   // Выход — переход в Stripe либо понятная ошибка с возможностью повтора.
   // Проверь двойной клик, смену итоговой суммы и отмену с сохранением корзины.
+  // Коды already_paid, attempt_closed и replacesAttemptId — в описании задания 12.
   function submit(event: FormEvent) {
     event.preventDefault();
     setSubmitted(true);

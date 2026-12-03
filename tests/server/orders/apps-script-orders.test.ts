@@ -17,6 +17,7 @@ const header = [
   "Покупатель",
   "Телефон",
   "Эл. почта",
+  "Язык",
   "Пункт InPost",
   "Оплата",
   "Статус заказа",
@@ -31,6 +32,7 @@ const order = {
   customerName: "Anna Nowak",
   phone: "+48 500 000 000",
   email: "anna@example.com",
+  languageLabel: "Польский",
   pickupPointLabel: "WAW-DEMO · Adres testowy",
   paymentLabel: "Оплачено · 282,99 zł",
 };
@@ -146,23 +148,24 @@ test("creates a row with the site columns, a payment date and the status «Но�
   const row = book.state.rows[1];
   assert.equal(row[0], order.orderId);
   assert.equal(typeof row[1], "number");
-  assert.deepEqual(row.slice(2, 8), [
+  assert.deepEqual(row.slice(2, 9), [
     order.itemsLabel,
     order.customerName,
     order.phone,
     order.email,
+    order.languageLabel,
     order.pickupPointLabel,
     order.paymentLabel,
   ]);
-  assert.equal(row[8], "Новый");
-  assert.equal(row[9], undefined);
+  assert.equal(row[9], "Новый");
+  assert.equal(row[10], undefined);
 });
 
 test("updates the same row and keeps Nadya's status and tracking number", () => {
   const book = createOrdersBook();
   book.submit(order);
-  book.state.rows[1][8] = "Отправлен";
-  book.state.rows[1][9] = "TRACK-123";
+  book.state.rows[1][9] = "Отправлен";
+  book.state.rows[1][10] = "TRACK-123";
 
   const refunded = {
     ...order,
@@ -171,9 +174,9 @@ test("updates the same row and keeps Nadya's status and tracking number", () => 
   assert.deepEqual(book.submit(refunded), { ok: true, status: "updated" });
 
   assert.equal(book.state.rows.length, 2);
-  assert.equal(book.state.rows[1][7], refunded.paymentLabel);
-  assert.equal(book.state.rows[1][8], "Отправлен");
-  assert.equal(book.state.rows[1][9], "TRACK-123");
+  assert.equal(book.state.rows[1][8], refunded.paymentLabel);
+  assert.equal(book.state.rows[1][9], "Отправлен");
+  assert.equal(book.state.rows[1][10], "TRACK-123");
 });
 
 test("a repeated identical call changes nothing but reports an update", () => {
@@ -226,6 +229,7 @@ test("rejects incomplete payloads without writing", () => {
     {},
     { ...order, phone: "" },
     { ...order, paymentLabel: "  " },
+    { ...order, languageLabel: "" },
     { ...order, paidAt: "not a date" },
     { ...order, orderId: 1 },
   ]) {
