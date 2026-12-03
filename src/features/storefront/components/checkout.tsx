@@ -40,16 +40,16 @@ const contactFields: {
 ];
 
 export function Checkout() {
-  const { t, openDialog, closeDialog, cartCount, money, total } = useStorefront(
-    (state) => ({
+  const { t, openDialog, closeDialog, openService, cartCount, money, total } =
+    useStorefront((state) => ({
       t: state.t,
       openDialog: state.openDialog,
       closeDialog: state.closeDialog,
+      openService: state.openService,
       cartCount: state.cartCount,
       money: state.money,
       total: state.pricing.grandTotal,
-    }),
-  );
+    }));
   const [values, setValues] = useState<Record<ContactField, string>>({
     firstName: "",
     lastName: "",
@@ -292,7 +292,15 @@ export function Checkout() {
                   </svg>
                   {t("securePayment")}
                 </span>
-                <span>{t("productReturnPolicy")}</span>
+                {/* The returns page opens over the checkout and closes back
+                    to it, with everything entered still in place. */}
+                <button
+                  type="button"
+                  className="text-button"
+                  onClick={() => openService("returns", "checkoutPanel")}
+                >
+                  {t("productReturnPolicy")}
+                </button>
               </p>
               <p className="field-hint">{t("checkoutPreviewNotice")}</p>
             </div>

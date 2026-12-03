@@ -53,9 +53,10 @@ export function forgetStaleOverlayEntry() {
 export function onOverlayBack(close: () => void) {
   const listener = () => {
     ownEntry = null;
-    close();
     forgetStaleOverlayEntry();
     window.history.scrollRestoration = "auto";
+    // Last: closing may reopen the dialog underneath with a new entry.
+    close();
   };
   window.addEventListener("popstate", listener);
   return () => window.removeEventListener("popstate", listener);

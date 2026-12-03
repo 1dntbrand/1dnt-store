@@ -54,7 +54,7 @@ export function StorefrontProvider({
       window.cancelAnimationFrame(pendingScroll);
       const [section, requested] = window.location.hash.slice(1).split("/");
       const state = store.getState();
-      state.closeDialog();
+      state.closeAllDialogs();
       const collection =
         section === "collection"
           ? "base"
@@ -93,7 +93,11 @@ export function StorefrontProvider({
       if (!state.activeDialog && previous.activeDialog) dropOverlayEntry();
     });
     const stopBack = onOverlayBack(() => {
-      if (store.getState().activeDialog) store.getState().closeDialog();
+      if (!store.getState().activeDialog) return;
+      store.getState().closeDialog();
+      // Back from a page opened over another dialog returns to that dialog,
+      // which needs a history entry of its own for the next Back.
+      if (store.getState().activeDialog) pushOverlayEntry();
     });
     window.addEventListener("hashchange", onHashChange);
     return () => {

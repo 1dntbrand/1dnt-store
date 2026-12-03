@@ -126,14 +126,24 @@ interface StorefrontActions {
   setCategory: (collection: Collection, category: Category) => void;
   setBundleExtra: (collection: Collection, includeExtra: boolean) => void;
   openDialog: (id: string) => void;
+  /**
+   * One step back: a customer-care page opened from another dialog returns
+   * to it, any other dialog closes.
+   */
   closeDialog: () => void;
+  /** Closes whatever is open, without stepping back to an earlier dialog. */
+  closeAllDialogs: () => void;
   openSizeGuide: (
     kind: ProductKind,
     size: string,
     onSelect?: (size: string) => void,
   ) => void;
   applyGuideSize: (size: string) => void;
-  openService: (id: ServiceId) => void;
+  /**
+   * Opens a customer-care page. From another dialog, pass its id: closing
+   * the page goes back there instead of to the storefront.
+   */
+  openService: (id: ServiceId, returnTo?: string) => void;
   addItems: (variants: readonly ProductVariant[]) => void;
   changeQuantity: (id: string, quantity: number) => void;
   /** Several lines at once, e.g. every piece of a set: one update. */
@@ -155,6 +165,8 @@ export type StorefrontState = Snapshot &
     cartNotice: string | null;
     lastAdded: AddedNotice | null;
     serviceIndex: number;
+    /** The dialog the customer-care page was opened from, if any. */
+    serviceReturn: string | null;
     views: Record<ProductKind, number>;
   };
 
@@ -166,7 +178,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       activeDialog: string,
       extra: Partial<StorefrontState> = {},
     ) {
-      set({ ...extra, activeDialog, lastAdded: null });
+      set({ serviceReturn: null, ...extra, activeDialog, lastAdded: null });
     }
     function updateField(name: FieldName, value: string) {
       if (get().fields[name] === value || !validField(name, value))
@@ -188,6 +200,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       activeDialog: null,
       guideSize: "S",
       serviceIndex: 0,
+      serviceReturn: null,
       views: { collar: 0, leash: 0, harness: 0 },
       restore() {
         const snapshot = readSnapshot(get().language);
@@ -235,7 +248,15 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       },
       closeDialog() {
         applySize = undefined;
-        set({ activeDialog: null });
+        const { activeDialog, serviceReturn } = get();
+        set({
+          activeDialog: activeDialog === "serviceDialog" ? serviceReturn : null,
+          serviceReturn: null,
+        });
+      },
+      closeAllDialogs() {
+        applySize = undefined;
+        set({ activeDialog: null, serviceReturn: null });
       },
       openSizeGuide(kind, size, onSelect) {
         applySize = onSelect;
@@ -245,9 +266,12 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
         applySize?.(size);
         get().closeDialog();
       },
-      openService(id) {
+      openService(id, returnTo) {
         applySize = undefined;
-        showDialog("serviceDialog", { serviceIndex: serviceIds.indexOf(id) });
+        showDialog("serviceDialog", {
+          serviceIndex: serviceIds.indexOf(id),
+          serviceReturn: returnTo ?? null,
+        });
       },
       addItems(variants) {
         if (!variants.length) return;

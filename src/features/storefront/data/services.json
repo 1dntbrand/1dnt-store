@@ -43,11 +43,16 @@
         {
           "title": "Delivery",
           "blocks": [
+            "Every 1DNT piece is made by hand once you order, so from payment to delivery it usually takes 4–10 working days.",
             {
               "rows": [
                 ["Where", "InPost pickup points in Poland"],
                 ["Cost", "{shippingPrice} per order"],
-                ["Dispatch", null]
+                ["Making", "1–3 working days after payment"],
+                [
+                  "In transit",
+                  "3–7 working days after we hand the parcel to InPost"
+                ]
               ]
             }
           ]
@@ -65,7 +70,7 @@
         {
           "title": "Withdrawal from a purchase",
           "blocks": [
-            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason."
+            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. This does not apply to custom orders, see below."
           ]
         },
         {
@@ -73,17 +78,40 @@
           "blocks": [
             {
               "steps": [
-                "Email us at 1dntbrand@gmail.com that you are withdrawing from the purchase.",
-                "Send the item to the returns address below."
+                "Email us at 1dntbrand@gmail.com that you are withdrawing from the purchase. A short message is enough.",
+                "If you like, attach the completed return form: it helps us handle your request faster. You can fill it in on your computer.",
+                "Within 14 days of your email, send the item to the address below."
               ]
             },
             {
-              "address": "1DNT\nul. Nowa 17d/13\n05-500 Stara Iwiczna"
+              "download": {
+                "label": "Download the return form (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
             },
             {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna"
+            }
+          ]
+        },
+        {
+          "title": "Refund",
+          "blocks": [
+            {
               "rows": [
-                ["Return shipping", null],
-                ["Refund", null]
+                ["When", "Within 14 days of your email"],
+                [
+                  "How",
+                  "To the payment method you used, unless we agree otherwise"
+                ]
+              ]
+            },
+            {
+              "list": [
+                "If you withdraw from the whole order, we also refund the original delivery.",
+                "You pay for sending the item back.",
+                "We may wait until the item arrives or you send proof of postage before we refund you.",
+                "If the item was worn longer than needed to try it on, we may deduct what it has lost in value."
               ]
             }
           ]
@@ -91,15 +119,32 @@
         {
           "title": "Complaints",
           "blocks": [
-            "If an item is faulty or does not match its description, email us at 1dntbrand@gmail.com or send it to the returns address. Please include:",
+            "If an item is faulty or not as described, email us at 1dntbrand@gmail.com. Please include:",
             {
               "list": [
                 "your order number",
                 "what is wrong",
-                "what you would like us to do",
-                "photos, if they help"
+                "what you would like: a repair, a replacement, a price reduction or withdrawal from the contract",
+                "photos or videos, if they help"
+              ]
+            },
+            {
+              "rows": [
+                ["Our reply", "Within 14 days"],
+                ["Period", "2 years from delivery"],
+                [
+                  "Costs",
+                  "If the complaint is justified, we pay for shipping, repair or replacement"
+                ]
               ]
             }
+          ]
+        },
+        {
+          "title": "Custom orders",
+          "blocks": [
+            "We can make a piece to your measurements or wishes. Email us at 1dntbrand@gmail.com with what you need and we will agree the details, price and timing. We start once everything is agreed and paid.",
+            "The 14-day right to return does not apply to custom pieces. If one is faulty or differs from what we agreed, you can still make a complaint."
           ]
         }
       ],
@@ -198,7 +243,90 @@
       ]
     ],
     "safetyTitle": "Safety information",
-    "safetyMore": "All safety information"
+    "safetyMore": "All safety information",
+    "returnsPolicy": {
+      "title": "Full terms",
+      "sections": [
+        {
+          "title": "1. Returns",
+          "blocks": [
+            "The buyer may withdraw from the purchase of a standard item within 14 calendar days of receiving it, without giving a reason.",
+            "To withdraw, the buyer must notify 1DNT by email at 1dntbrand@gmail.com.",
+            "For convenience and faster processing, we recommend completing the official 1DNT return form and sending it to that email address.",
+            {
+              "download": {
+                "label": "Download the return form (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
+            },
+            "After notifying us of the withdrawal, the buyer must send the item back within 14 calendar days.",
+            "The cost of sending the items back is paid by the buyer.",
+            "The buyer is liable for any decrease in the value of the item resulting from using it beyond what is necessary to establish its characteristics, properties and functioning."
+          ]
+        },
+        {
+          "title": "2. Refunds",
+          "blocks": [
+            "Refunds are made without undue delay and no later than 14 calendar days from receipt of the buyer’s notice of withdrawal.",
+            "1DNT may withhold the refund until it has received the returned item or the buyer has provided proof of having actually sent it back, whichever comes first.",
+            "If the buyer withdraws from the contract for the entire order, they are refunded the full price of the items purchased and the cost of the original delivery.",
+            "The cost of sending the items back is paid by the buyer.",
+            "Refunds are made using the same payment method that was used for the order, unless otherwise agreed with the buyer."
+          ]
+        },
+        {
+          "title": "3. Complaints",
+          "blocks": [
+            "If a defect is found or the item does not conform to the contract, the buyer has the right to make a complaint.",
+            "To make a complaint, email 1DNT at 1dntbrand@gmail.com, stating the order number and describing the problem.",
+            "If needed, the buyer may attach photos or videos showing the defect or lack of conformity.",
+            "We respond to a complaint within 14 calendar days of receiving it.",
+            "If the item does not conform to the contract, the buyer has the right to request a repair, a replacement or a proportionate price reduction, or to withdraw from the contract in the cases provided for by applicable law.",
+            "The seller is liable for any lack of conformity of the item with the contract that appears within two years of the item being delivered to the buyer, in accordance with applicable law.",
+            "Costs related to a justified complaint, including necessary transport, repair or replacement of the item, are borne by the seller."
+          ]
+        },
+        {
+          "title": "4. Custom orders",
+          "blocks": [
+            "A custom order is an order for an item made to the buyer’s individual specification or adapted to their personal needs.",
+            "To place a custom order, the buyer should contact 1DNT by email at 1dntbrand@gmail.com and describe what they would like.",
+            "The item’s characteristics, price and production time are agreed individually.",
+            "Production starts once all details of the order have been finally agreed and payment has been received.",
+            "The price of a custom item may differ from the price of the standard item shown on the website.",
+            "The 14-day right of withdrawal does not apply to items made to the buyer’s individual specification or adapted to their personal needs.",
+            "The buyer nevertheless retains the statutory right to make a complaint if the item is defective or does not conform to the agreed terms of the order."
+          ]
+        },
+        {
+          "title": "5. Production & delivery",
+          "blocks": [
+            "All 1DNT items are made by hand after the order is placed.",
+            {
+              "list": [
+                "Production time: 1–3 working days from confirmation and payment of the order.",
+                "Delivery time: 3–7 working days from handing the order to the carrier.",
+                "Total estimated production and delivery time: 4–10 working days."
+              ]
+            },
+            "Production times for custom orders are agreed separately.",
+            "Delivery times may vary depending on the carrier."
+          ]
+        },
+        {
+          "title": "6. Contact & return address",
+          "blocks": [
+            {
+              "rows": [["Email", "1dntbrand@gmail.com"]]
+            },
+            "Address for sending items back:",
+            {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
+            }
+          ]
+        }
+      ]
+    }
   },
   "ru": {
     "heading": "Для покупателей",
@@ -247,11 +375,13 @@
         {
           "title": "Доставка",
           "blocks": [
+            "Каждое изделие 1DNT мы делаем вручную после заказа, поэтому от оплаты до получения обычно проходит 4–10 рабочих дней.",
             {
               "rows": [
                 ["Куда", "Пункты InPost по Польше"],
                 ["Стоимость", "{shippingPrice} за заказ"],
-                ["Отправка", null]
+                ["Изготовление", "1–3 рабочих дня после оплаты"],
+                ["В пути", "3–7 рабочих дней после передачи посылки в InPost"]
               ]
             }
           ]
@@ -269,7 +399,7 @@
         {
           "title": "Отказ от покупки",
           "blocks": [
-            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин."
+            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. Это не касается индивидуальных заказов — о них ниже."
           ]
         },
         {
@@ -277,17 +407,40 @@
           "blocks": [
             {
               "steps": [
-                "Напишите на 1dntbrand@gmail.com, что отказываетесь от покупки.",
-                "Отправьте изделие на адрес для возвратов ниже."
+                "Напишите на 1dntbrand@gmail.com, что отказываетесь от покупки. Достаточно короткого письма.",
+                "По желанию приложите заполненную форму возврата: с ней мы быстрее обработаем запрос. Заполнить её можно прямо на компьютере.",
+                "В течение 14 дней после письма отправьте изделие на адрес ниже."
               ]
             },
             {
-              "address": "1DNT\nul. Nowa 17d/13\n05-500 Stara Iwiczna"
+              "download": {
+                "label": "Скачать форму возврата (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
             },
             {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna"
+            }
+          ]
+        },
+        {
+          "title": "Возврат денег",
+          "blocks": [
+            {
               "rows": [
-                ["Обратная пересылка", null],
-                ["Возврат денег", null]
+                ["Когда", "В течение 14 дней после вашего письма"],
+                [
+                  "Как",
+                  "Тем же способом, которым вы платили, если не договоримся иначе"
+                ]
+              ]
+            },
+            {
+              "list": [
+                "Если вы отказываетесь от всего заказа, возвращаем и стоимость первой доставки.",
+                "Обратную пересылку оплачиваете вы.",
+                "Мы можем дождаться, пока изделие придёт или вы пришлёте подтверждение отправки, и только тогда вернуть деньги.",
+                "Если изделие носили дольше, чем нужно для примерки, сумму возврата можем уменьшить на то, сколько оно потеряло в цене."
               ]
             }
           ]
@@ -295,15 +448,32 @@
         {
           "title": "Претензии к качеству",
           "blocks": [
-            "Если изделие с дефектом или не соответствует описанию, напишите на 1dntbrand@gmail.com или отправьте его на адрес для возвратов. Укажите:",
+            "Если изделие с дефектом или не соответствует описанию, напишите на 1dntbrand@gmail.com. Укажите:",
             {
               "list": [
                 "номер заказа",
                 "в чём проблема",
-                "какое решение вы хотите",
-                "фото, если они помогут"
+                "какое решение вы хотите: ремонт, замену, снижение цены или отказ от договора",
+                "фото или видео, если они помогут"
+              ]
+            },
+            {
+              "rows": [
+                ["Ответ", "В течение 14 дней"],
+                ["Срок", "2 года после получения"],
+                [
+                  "Расходы",
+                  "Если претензия обоснована, пересылку, ремонт или замену оплачиваем мы"
+                ]
               ]
             }
+          ]
+        },
+        {
+          "title": "Индивидуальные заказы",
+          "blocks": [
+            "Можем сделать изделие по вашим меркам или пожеланиям. Напишите на 1dntbrand@gmail.com, что вам нужно, и мы согласуем детали, цену и срок. Начинаем работу после согласования и оплаты.",
+            "Право вернуть изделие в течение 14 дней на индивидуальные заказы не распространяется. Если такое изделие с дефектом или отличается от согласованного, претензию можно подать как обычно."
           ]
         }
       ],
@@ -408,7 +578,90 @@
       ]
     ],
     "safetyTitle": "Информация о безопасности",
-    "safetyMore": "Вся информация о безопасности"
+    "safetyMore": "Вся информация о безопасности",
+    "returnsPolicy": {
+      "title": "Полный текст условий",
+      "sections": [
+        {
+          "title": "1. Возврат товара",
+          "blocks": [
+            "Покупатель имеет право отказаться от приобретённого стандартного товара в течение 14 календарных дней с момента его получения без объяснения причины.",
+            "Для оформления возврата покупателю необходимо уведомить 1DNT по электронной почте: 1dntbrand@gmail.com.",
+            "Для удобства и оперативной обработки возврата рекомендуем заполнить официальную форму возврата 1DNT и направить её на указанный электронный адрес.",
+            {
+              "download": {
+                "label": "Скачать форму возврата (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
+            },
+            "После уведомления об отказе от покупки покупатель должен отправить изделие обратно не позднее 14 календарных дней.",
+            "Расходы на обратную отправку изделий оплачивает покупатель.",
+            "Покупатель несёт ответственность за уменьшение стоимости изделия вследствие его использования сверх необходимого для проверки его характеристик, свойств и функциональности."
+          ]
+        },
+        {
+          "title": "2. Возврат денежных средств",
+          "blocks": [
+            "Возврат денежных средств осуществляется без неоправданной задержки, не позднее 14 календарных дней с момента получения заявления покупателя об отказе от покупки.",
+            "1DNT оставляет за собой право приостановить возврат денежных средств до момента получения возвращённого изделия либо предоставления покупателем подтверждения его фактической обратной отправки, в зависимости от того, какое из этих событий наступит раньше.",
+            "При отказе от договора в отношении всего заказа покупателю возвращается полная стоимость приобретённых изделий, а также стоимость первоначальной доставки.",
+            "Расходы на обратную отправку изделий оплачивает покупатель.",
+            "Возврат денежных средств осуществляется тем же способом оплаты, который использовался при оформлении заказа, если иное не согласовано с покупателем."
+          ]
+        },
+        {
+          "title": "3. Рекламации",
+          "blocks": [
+            "В случае обнаружения дефекта или несоответствия изделия условиям договора покупатель имеет право подать рекламацию.",
+            "Для оформления рекламации необходимо обратиться на электронную почту 1DNT: 1dntbrand@gmail.com, указав номер заказа и описав возникшую проблему.",
+            "При необходимости покупатель может приложить фотографии или видеоматериалы, демонстрирующие выявленный дефект или несоответствие изделия.",
+            "Срок предоставления ответа на рекламацию составляет 14 календарных дней с момента её получения.",
+            "В случае несоответствия изделия условиям договора покупатель имеет право потребовать ремонта, замены изделия, соразмерного уменьшения его стоимости либо отказаться от договора в случаях, предусмотренных действующим законодательством.",
+            "Ответственность продавца распространяется на несоответствия изделия условиям договора, выявленные в течение двух лет с момента передачи изделия покупателю, в соответствии с действующим законодательством.",
+            "Расходы, связанные с обоснованной рекламацией, включая необходимую транспортировку, ремонт или замену изделия, несёт продавец."
+          ]
+        },
+        {
+          "title": "4. Индивидуальные заказы",
+          "blocks": [
+            "Индивидуальным заказом считается заказ, предусматривающий изготовление изделия по индивидуальной спецификации покупателя или его адаптацию под персональные потребности.",
+            "Для оформления индивидуального заказа покупателю необходимо связаться с 1DNT по электронной почте: 1dntbrand@gmail.com и описать свои пожелания.",
+            "Характеристики изделия, стоимость и сроки изготовления согласовываются индивидуально.",
+            "Изготовление начинается после окончательного согласования всех деталей заказа и получения оплаты.",
+            "Стоимость индивидуального изделия может отличаться от стоимости стандартного изделия, представленного на сайте.",
+            "Право на отказ от покупки в течение 14 календарных дней не распространяется на изделия, изготовленные по индивидуальной спецификации покупателя или адаптированные под его персональные потребности.",
+            "При этом покупатель сохраняет законное право на рекламацию в случае дефекта или несоответствия изделия согласованным условиям заказа."
+          ]
+        },
+        {
+          "title": "5. Сроки изготовления и доставки",
+          "blocks": [
+            "Все изделия 1DNT изготавливаются вручную после оформления заказа.",
+            {
+              "list": [
+                "Срок изготовления — 1–3 рабочих дня с момента подтверждения и оплаты заказа.",
+                "Срок доставки — 3–7 рабочих дней с момента передачи заказа перевозчику.",
+                "Общий ориентировочный срок изготовления и доставки — 4–10 рабочих дней."
+              ]
+            },
+            "Сроки изготовления индивидуальных заказов согласовываются отдельно.",
+            "Сроки доставки могут варьироваться в зависимости от перевозчика."
+          ]
+        },
+        {
+          "title": "6. Контактные данные и адрес возврата",
+          "blocks": [
+            {
+              "rows": [["Почта", "1dntbrand@gmail.com"]]
+            },
+            "Адрес для обратной отправки изделий:",
+            {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
+            }
+          ]
+        }
+      ]
+    }
   },
   "pl": {
     "heading": "Obsługa klienta",
@@ -454,11 +707,13 @@
         {
           "title": "Dostawa",
           "blocks": [
+            "Każdy produkt 1DNT wykonujemy ręcznie po złożeniu zamówienia, dlatego od płatności do odbioru mija zwykle 4–10 dni roboczych.",
             {
               "rows": [
                 ["Gdzie", "Punkty InPost na terenie Polski"],
                 ["Koszt", "{shippingPrice} za zamówienie"],
-                ["Wysyłka", null]
+                ["Wykonanie", "1–3 dni robocze od płatności"],
+                ["W drodze", "3–7 dni roboczych od nadania przesyłki w InPost"]
               ]
             }
           ]
@@ -476,7 +731,7 @@
         {
           "title": "Odstąpienie od umowy",
           "blocks": [
-            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania przesyłki, bez podania przyczyny."
+            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania przesyłki, bez podania przyczyny. Nie dotyczy to zamówień indywidualnych — więcej poniżej."
           ]
         },
         {
@@ -484,17 +739,40 @@
           "blocks": [
             {
               "steps": [
-                "Napisz na 1dntbrand@gmail.com, że odstępujesz od umowy.",
-                "Odeślij produkt na adres do zwrotów poniżej."
+                "Napisz na 1dntbrand@gmail.com, że odstępujesz od umowy. Wystarczy krótka wiadomość.",
+                "Jeśli chcesz, dołącz wypełniony formularz zwrotu: dzięki niemu szybciej obsłużymy zgłoszenie. Możesz go wypełnić na komputerze.",
+                "W ciągu 14 dni od wiadomości odeślij produkt na adres poniżej."
               ]
             },
             {
-              "address": "1DNT\nul. Nowa 17d/13\n05-500 Stara Iwiczna"
+              "download": {
+                "label": "Pobierz formularz zwrotu (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
             },
             {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna"
+            }
+          ]
+        },
+        {
+          "title": "Zwrot pieniędzy",
+          "blocks": [
+            {
               "rows": [
-                ["Koszt odesłania", null],
-                ["Zwrot pieniędzy", null]
+                ["Kiedy", "Do 14 dni od Twojej wiadomości"],
+                [
+                  "Jak",
+                  "Tą samą metodą, której użyto do płatności, chyba że ustalimy inaczej"
+                ]
+              ]
+            },
+            {
+              "list": [
+                "Przy odstąpieniu od całego zamówienia zwracamy też koszt pierwotnej dostawy.",
+                "Koszt odesłania produktu ponosisz Ty.",
+                "Możemy wstrzymać zwrot do czasu otrzymania produktu albo dowodu jego nadania.",
+                "Jeśli produkt był noszony dłużej, niż potrzeba do przymierzenia, możemy pomniejszyć zwrot o utratę jego wartości."
               ]
             }
           ]
@@ -502,15 +780,32 @@
         {
           "title": "Reklamacje",
           "blocks": [
-            "Jeśli produkt jest wadliwy lub niezgodny z opisem, napisz na 1dntbrand@gmail.com lub odeślij go na adres do zwrotów. Podaj:",
+            "Jeśli produkt jest wadliwy lub niezgodny z opisem, napisz na 1dntbrand@gmail.com. Podaj:",
             {
               "list": [
                 "numer zamówienia",
                 "na czym polega problem",
-                "jakiego rozwiązania oczekujesz",
-                "zdjęcia, jeśli pomogą"
+                "czego oczekujesz: naprawy, wymiany, obniżenia ceny lub odstąpienia od umowy",
+                "zdjęcia lub nagrania, jeśli pomogą"
+              ]
+            },
+            {
+              "rows": [
+                ["Odpowiedź", "W ciągu 14 dni"],
+                ["Okres", "2 lata od wydania produktu"],
+                [
+                  "Koszty",
+                  "Przy uzasadnionej reklamacji przesyłkę, naprawę lub wymianę opłacamy my"
+                ]
               ]
             }
+          ]
+        },
+        {
+          "title": "Zamówienia indywidualne",
+          "blocks": [
+            "Możemy wykonać produkt według Twoich wymiarów lub życzeń. Napisz na 1dntbrand@gmail.com, czego potrzebujesz, a ustalimy szczegóły, cenę i termin. Pracę zaczynamy po uzgodnieniu wszystkiego i opłaceniu.",
+            "Prawo do odstąpienia od umowy w ciągu 14 dni nie obejmuje produktów wykonanych indywidualnie. Jeśli taki produkt jest wadliwy lub niezgodny z ustaleniami, możesz złożyć reklamację."
           ]
         }
       ],
@@ -612,7 +907,90 @@
       ]
     ],
     "safetyTitle": "Informacje o bezpieczeństwie",
-    "safetyMore": "Wszystkie informacje o bezpieczeństwie"
+    "safetyMore": "Wszystkie informacje o bezpieczeństwie",
+    "returnsPolicy": {
+      "title": "Pełna treść warunków",
+      "sections": [
+        {
+          "title": "1. Zwrot towaru",
+          "blocks": [
+            "Kupujący ma prawo odstąpić od umowy zakupu produktu standardowego w terminie 14 dni kalendarzowych od jego otrzymania, bez podawania przyczyny.",
+            "Aby odstąpić od umowy, kupujący powinien powiadomić 1DNT drogą elektroniczną na adres: 1dntbrand@gmail.com.",
+            "Dla wygody i sprawnej obsługi zwrotu zalecamy wypełnienie oficjalnego formularza zwrotu 1DNT i przesłanie go na wskazany adres e-mail.",
+            {
+              "download": {
+                "label": "Pobierz formularz zwrotu (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
+            },
+            "Po powiadomieniu o odstąpieniu od umowy kupujący powinien odesłać produkt nie później niż w ciągu 14 dni kalendarzowych.",
+            "Koszty odesłania produktów ponosi kupujący.",
+            "Kupujący ponosi odpowiedzialność za zmniejszenie wartości produktu będące wynikiem korzystania z niego w sposób wykraczający poza konieczny do stwierdzenia jego charakteru, cech i funkcjonowania."
+          ]
+        },
+        {
+          "title": "2. Zwrot płatności",
+          "blocks": [
+            "Zwrot płatności następuje niezwłocznie, nie później niż w ciągu 14 dni kalendarzowych od otrzymania oświadczenia kupującego o odstąpieniu od umowy.",
+            "1DNT może wstrzymać się ze zwrotem płatności do chwili otrzymania zwracanego produktu lub dostarczenia przez kupującego dowodu jego odesłania, w zależności od tego, które zdarzenie nastąpi wcześniej.",
+            "W przypadku odstąpienia od umowy w odniesieniu do całego zamówienia kupującemu zwracana jest pełna cena zakupionych produktów oraz koszt pierwotnej dostawy.",
+            "Koszty odesłania produktów ponosi kupujący.",
+            "Zwrot płatności następuje przy użyciu tego samego sposobu płatności, którego użyto przy składaniu zamówienia, chyba że uzgodniono z kupującym inaczej."
+          ]
+        },
+        {
+          "title": "3. Reklamacje",
+          "blocks": [
+            "W przypadku stwierdzenia wady lub niezgodności produktu z umową kupujący ma prawo złożyć reklamację.",
+            "Aby złożyć reklamację, należy napisać do 1DNT na adres e-mail: 1dntbrand@gmail.com, podając numer zamówienia i opisując problem.",
+            "W razie potrzeby kupujący może dołączyć zdjęcia lub nagrania wideo przedstawiające stwierdzoną wadę lub niezgodność produktu.",
+            "Odpowiedź na reklamację udzielana jest w terminie 14 dni kalendarzowych od jej otrzymania.",
+            "W przypadku niezgodności produktu z umową kupujący ma prawo żądać naprawy lub wymiany produktu, proporcjonalnego obniżenia ceny albo odstąpić od umowy w przypadkach przewidzianych obowiązującymi przepisami.",
+            "Sprzedawca odpowiada za niezgodność produktu z umową ujawnioną w ciągu dwóch lat od wydania produktu kupującemu, zgodnie z obowiązującymi przepisami.",
+            "Koszty związane z uzasadnioną reklamacją, w tym niezbędnego transportu, naprawy lub wymiany produktu, ponosi sprzedawca."
+          ]
+        },
+        {
+          "title": "4. Zamówienia indywidualne",
+          "blocks": [
+            "Zamówieniem indywidualnym jest zamówienie obejmujące wykonanie produktu według indywidualnej specyfikacji kupującego lub dostosowanie go do zindywidualizowanych potrzeb kupującego.",
+            "Aby złożyć zamówienie indywidualne, kupujący powinien skontaktować się z 1DNT drogą elektroniczną na adres: 1dntbrand@gmail.com i opisać swoje oczekiwania.",
+            "Cechy produktu, cena i termin wykonania są ustalane indywidualnie.",
+            "Wykonanie rozpoczyna się po ostatecznym uzgodnieniu wszystkich szczegółów zamówienia i otrzymaniu płatności.",
+            "Cena produktu indywidualnego może różnić się od ceny produktu standardowego prezentowanego na stronie.",
+            "Prawo odstąpienia od umowy w terminie 14 dni kalendarzowych nie przysługuje w odniesieniu do produktów wykonanych według indywidualnej specyfikacji kupującego lub dostosowanych do jego zindywidualizowanych potrzeb.",
+            "Kupujący zachowuje przy tym ustawowe prawo do reklamacji w przypadku wady lub niezgodności produktu z uzgodnionymi warunkami zamówienia."
+          ]
+        },
+        {
+          "title": "5. Terminy wykonania i dostawy",
+          "blocks": [
+            "Wszystkie produkty 1DNT są wykonywane ręcznie po złożeniu zamówienia.",
+            {
+              "list": [
+                "Czas wykonania — 1–3 dni robocze od potwierdzenia i opłacenia zamówienia.",
+                "Czas dostawy — 3–7 dni roboczych od przekazania zamówienia przewoźnikowi.",
+                "Łączny orientacyjny czas wykonania i dostawy — 4–10 dni roboczych."
+              ]
+            },
+            "Terminy wykonania zamówień indywidualnych są ustalane osobno.",
+            "Czas dostawy może się różnić w zależności od przewoźnika."
+          ]
+        },
+        {
+          "title": "6. Kontakt i adres do zwrotów",
+          "blocks": [
+            {
+              "rows": [["E-mail", "1dntbrand@gmail.com"]]
+            },
+            "Adres do odsyłania produktów:",
+            {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
+            }
+          ]
+        }
+      ]
+    }
   },
   "uk": {
     "heading": "Для покупців",
@@ -658,11 +1036,13 @@
         {
           "title": "Доставка",
           "blocks": [
+            "Кожен виріб 1DNT ми робимо вручну після замовлення, тож від оплати до отримання зазвичай минає 4–10 робочих днів.",
             {
               "rows": [
                 ["Куди", "Пункти InPost у межах Польщі"],
                 ["Вартість", "{shippingPrice} за замовлення"],
-                ["Відправлення", null]
+                ["Виготовлення", "1–3 робочі дні після оплати"],
+                ["У дорозі", "3–7 робочих днів після передачі посилки в InPost"]
               ]
             }
           ]
@@ -680,7 +1060,7 @@
         {
           "title": "Відмова від покупки",
           "blocks": [
-            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин."
+            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. Це не стосується індивідуальних замовлень — про них нижче."
           ]
         },
         {
@@ -688,17 +1068,40 @@
           "blocks": [
             {
               "steps": [
-                "Напишіть на 1dntbrand@gmail.com, що відмовляєтеся від покупки.",
-                "Надішліть виріб на адресу для повернень нижче."
+                "Напишіть на 1dntbrand@gmail.com, що відмовляєтеся від покупки. Достатньо короткого листа.",
+                "За бажанням додайте заповнену форму повернення: з нею ми швидше опрацюємо запит. Заповнити її можна просто на комп’ютері.",
+                "Протягом 14 днів після листа надішліть виріб на адресу нижче."
               ]
             },
             {
-              "address": "1DNT\nul. Nowa 17d/13\n05-500 Stara Iwiczna"
+              "download": {
+                "label": "Завантажити форму повернення (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
             },
             {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna"
+            }
+          ]
+        },
+        {
+          "title": "Повернення грошей",
+          "blocks": [
+            {
               "rows": [
-                ["Зворотна пересилка", null],
-                ["Повернення грошей", null]
+                ["Коли", "Протягом 14 днів після вашого листа"],
+                [
+                  "Як",
+                  "Тим самим способом, яким ви платили, якщо не домовимося інакше"
+                ]
+              ]
+            },
+            {
+              "list": [
+                "Якщо ви відмовляєтеся від усього замовлення, повертаємо й вартість першої доставки.",
+                "Зворотну пересилку оплачуєте ви.",
+                "Ми можемо дочекатися, поки виріб надійде або ви надішлете підтвердження відправлення, і лише тоді повернути гроші.",
+                "Якщо виріб носили довше, ніж потрібно для приміряння, суму повернення можемо зменшити на те, скільки він втратив у ціні."
               ]
             }
           ]
@@ -706,15 +1109,32 @@
         {
           "title": "Претензії щодо якості",
           "blocks": [
-            "Якщо виріб має дефект або не відповідає опису, напишіть на 1dntbrand@gmail.com або надішліть його на адресу для повернень. Вкажіть:",
+            "Якщо виріб має дефект або не відповідає опису, напишіть на 1dntbrand@gmail.com. Вкажіть:",
             {
               "list": [
                 "номер замовлення",
                 "у чому проблема",
-                "яке рішення ви хочете",
-                "фото, якщо вони допоможуть"
+                "яке рішення ви хочете: ремонт, заміну, зниження ціни чи відмову від договору",
+                "фото або відео, якщо вони допоможуть"
+              ]
+            },
+            {
+              "rows": [
+                ["Відповідь", "Протягом 14 днів"],
+                ["Строк", "2 роки після отримання"],
+                [
+                  "Витрати",
+                  "Якщо претензія обґрунтована, пересилку, ремонт або заміну оплачуємо ми"
+                ]
               ]
             }
+          ]
+        },
+        {
+          "title": "Індивідуальні замовлення",
+          "blocks": [
+            "Можемо зробити виріб за вашими мірками чи побажаннями. Напишіть на 1dntbrand@gmail.com, що вам потрібно, і ми узгодимо деталі, ціну та строк. Починаємо роботу після узгодження й оплати.",
+            "Право повернути виріб протягом 14 днів на індивідуальні замовлення не поширюється. Якщо такий виріб має дефект або відрізняється від узгодженого, претензію можна подати як завжди."
           ]
         }
       ],
@@ -816,6 +1236,89 @@
       ]
     ],
     "safetyTitle": "Інформація про безпеку",
-    "safetyMore": "Уся інформація про безпеку"
+    "safetyMore": "Уся інформація про безпеку",
+    "returnsPolicy": {
+      "title": "Повний текст умов",
+      "sections": [
+        {
+          "title": "1. Повернення товару",
+          "blocks": [
+            "Покупець має право відмовитися від придбаного стандартного товару протягом 14 календарних днів з моменту його отримання без пояснення причини.",
+            "Для оформлення повернення покупцеві необхідно повідомити 1DNT електронною поштою: 1dntbrand@gmail.com.",
+            "Для зручності та оперативного опрацювання повернення радимо заповнити офіційну форму повернення 1DNT і надіслати її на вказану електронну адресу.",
+            {
+              "download": {
+                "label": "Завантажити форму повернення (PDF)",
+                "href": "/forms/1dnt-return-form.pdf"
+              }
+            },
+            "Після повідомлення про відмову від покупки покупець має надіслати виріб назад не пізніше ніж через 14 календарних днів.",
+            "Витрати на зворотне відправлення виробів оплачує покупець.",
+            "Покупець несе відповідальність за зменшення вартості виробу внаслідок його використання понад необхідне для перевірки його характеристик, властивостей і функціональності."
+          ]
+        },
+        {
+          "title": "2. Повернення коштів",
+          "blocks": [
+            "Повернення коштів здійснюється без невиправданої затримки, не пізніше ніж через 14 календарних днів з моменту отримання заяви покупця про відмову від покупки.",
+            "1DNT залишає за собою право призупинити повернення коштів до моменту отримання поверненого виробу або надання покупцем підтвердження його фактичного зворотного відправлення, залежно від того, яка з цих подій настане раніше.",
+            "У разі відмови від договору щодо всього замовлення покупцеві повертається повна вартість придбаних виробів, а також вартість первинної доставки.",
+            "Витрати на зворотне відправлення виробів оплачує покупець.",
+            "Повернення коштів здійснюється тим самим способом оплати, який використовувався під час оформлення замовлення, якщо інше не узгоджено з покупцем."
+          ]
+        },
+        {
+          "title": "3. Рекламації",
+          "blocks": [
+            "У разі виявлення дефекту або невідповідності виробу умовам договору покупець має право подати рекламацію.",
+            "Для оформлення рекламації необхідно звернутися на електронну пошту 1DNT: 1dntbrand@gmail.com, вказавши номер замовлення та описавши проблему.",
+            "За потреби покупець може додати фотографії або відеоматеріали, що демонструють виявлений дефект або невідповідність виробу.",
+            "Строк надання відповіді на рекламацію становить 14 календарних днів з моменту її отримання.",
+            "У разі невідповідності виробу умовам договору покупець має право вимагати ремонту, заміни виробу, пропорційного зменшення його вартості або відмовитися від договору у випадках, передбачених чинним законодавством.",
+            "Відповідальність продавця поширюється на невідповідності виробу умовам договору, виявлені протягом двох років з моменту передачі виробу покупцеві, відповідно до чинного законодавства.",
+            "Витрати, пов’язані з обґрунтованою рекламацією, зокрема необхідне транспортування, ремонт або заміну виробу, несе продавець."
+          ]
+        },
+        {
+          "title": "4. Індивідуальні замовлення",
+          "blocks": [
+            "Індивідуальним замовленням вважається замовлення, що передбачає виготовлення виробу за індивідуальною специфікацією покупця або його адаптацію під персональні потреби.",
+            "Для оформлення індивідуального замовлення покупцеві необхідно зв’язатися з 1DNT електронною поштою: 1dntbrand@gmail.com і описати свої побажання.",
+            "Характеристики виробу, вартість і строки виготовлення узгоджуються індивідуально.",
+            "Виготовлення починається після остаточного узгодження всіх деталей замовлення та отримання оплати.",
+            "Вартість індивідуального виробу може відрізнятися від вартості стандартного виробу, представленого на сайті.",
+            "Право на відмову від покупки протягом 14 календарних днів не поширюється на вироби, виготовлені за індивідуальною специфікацією покупця або адаптовані під його персональні потреби.",
+            "При цьому покупець зберігає законне право на рекламацію в разі дефекту або невідповідності виробу узгодженим умовам замовлення."
+          ]
+        },
+        {
+          "title": "5. Строки виготовлення та доставки",
+          "blocks": [
+            "Усі вироби 1DNT виготовляються вручну після оформлення замовлення.",
+            {
+              "list": [
+                "Строк виготовлення — 1–3 робочі дні з моменту підтвердження та оплати замовлення.",
+                "Строк доставки — 3–7 робочих днів з моменту передачі замовлення перевізнику.",
+                "Загальний орієнтовний строк виготовлення та доставки — 4–10 робочих днів."
+              ]
+            },
+            "Строки виготовлення індивідуальних замовлень узгоджуються окремо.",
+            "Строки доставки можуть змінюватися залежно від перевізника."
+          ]
+        },
+        {
+          "title": "6. Контакти та адреса для повернення",
+          "blocks": [
+            {
+              "rows": [["Пошта", "1dntbrand@gmail.com"]]
+            },
+            "Адреса для зворотного відправлення виробів:",
+            {
+              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

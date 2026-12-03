@@ -161,9 +161,7 @@ button:disabled {
   padding: var(--section-space) var(--content-gutter);
 }
 .eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  font-size: 14px;
   color: var(--muted);
 }
 .btn {
@@ -2136,6 +2134,42 @@ dialog::backdrop {
   color: var(--muted);
   font-style: italic;
 }
+/* The full returns policy, folded under the short version. */
+.service-policy {
+  margin-top: var(--space-5);
+  border-block: 1px solid var(--line);
+}
+.service-policy > .disclosure-summary {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  font-size: 15px;
+  font-weight: 500;
+}
+.service-policy > .disclosure-summary::after {
+  content: "+";
+  flex-shrink: 0;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+.service-policy > .disclosure-summary[aria-expanded="true"]::after {
+  content: "−";
+}
+.service-policy .service-section {
+  padding-bottom: var(--space-4);
+}
+/* Room under the open heading, so its focus ring clears the first section. */
+.service-policy .service-section:first-child {
+  margin-top: var(--space-3);
+}
+.service-policy h4 {
+  font-size: 14px;
+  font-weight: 500;
+}
 
 /* Cart contents and shared order summary. */
 .cart-panel[open] {
@@ -2322,6 +2356,15 @@ dialog::backdrop {
 .cart-set[data-collapsed] .cart-set-piece:not(:last-child) {
   max-height: 36px;
   margin-bottom: -4px;
+}
+/* A folded card shows its name only: a photo cut to a sliver read as a
+   rendering fault, not as a card underneath. The name keeps its place,
+   in line with the name on the card in front. */
+.cart-set-piece .cart-photo {
+  transition: opacity var(--motion-base) var(--ease-out);
+}
+.cart-set[data-collapsed] .cart-set-piece:not(:last-child) .cart-photo {
+  opacity: 0;
 }
 .cart-set[data-collapsed] .cart-set-piece + .cart-set-piece {
   box-shadow: 0 -6px 12px -10px rgb(37 38 34 / 0.35);

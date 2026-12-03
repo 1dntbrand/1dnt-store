@@ -12,7 +12,7 @@ import {
 import { flushSync } from "react-dom";
 import { useStorefront } from "../storefront-context";
 import { CloseButton } from "./close-button";
-import { playDialogExit } from "../lib/exit-motion";
+import { cancelDialogExit, playDialogExit } from "../lib/exit-motion";
 import { captureReturnFocus, returnFocus } from "../lib/focus-return";
 import type { GalleryPhoto } from "./media-gallery";
 import { carouselSlides, nearSlide, useCarousel } from "../lib/use-carousel";
@@ -113,7 +113,7 @@ export function Lightbox({
     if (!element || !open) return;
     const previousOverflow = document.body.style.overflow;
     const previousFocus = captureReturnFocus();
-    element.getAnimations().forEach((animation) => animation.cancel());
+    cancelDialogExit(element);
     if (!element.open) element.showModal();
     // As in every dialog: start on the lightbox itself, so a tap shows no
     // ring on the close button; Tab and the arrow keys work from here.
@@ -130,7 +130,7 @@ export function Lightbox({
       const finish = () => {
         setZoom(null);
         element.close();
-        element.getAnimations().forEach((animation) => animation.cancel());
+        cancelDialogExit(element);
         returnFocus(previousFocus, element);
       };
       const running = playDialogExit(element);
