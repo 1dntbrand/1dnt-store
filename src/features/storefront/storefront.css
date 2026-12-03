@@ -2879,6 +2879,39 @@ dialog::backdrop {
   border-radius: var(--control-radius);
   font-size: 13px;
 }
+/* Accepting the store terms, just above the order button. */
+.checkout-consent {
+  margin-bottom: var(--space-2);
+  font-size: 14px;
+}
+.checkout-consent-check {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+}
+.checkout-consent-check input {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--olive);
+}
+.checkout-consent-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  margin: calc(-1 * var(--space-1)) 0 0 28px;
+}
+.checkout-consent-links .text-button {
+  min-height: 0;
+  padding-block: 6px;
+  color: var(--muted);
+}
+.checkout-consent .field-error {
+  margin-left: 28px;
+}
 .checkout-submit {
   margin-top: var(--space-5);
 }

@@ -194,6 +194,50 @@
       ],
       [
         {
+          "title": "General",
+          "blocks": [
+            "These terms apply to purchases on 1dnt.eu. By placing an order you accept them.",
+            {
+              "rows": [
+                ["Brand", "1DNT (ONE IDENTITY)"],
+                ["Name", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                [
+                  "Registered address",
+                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
+                ],
+                ["NIP", "5213641211"],
+                ["KRS", null],
+                ["Email", "1dntbrand@gmail.com"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "How to order",
+          "blocks": [
+            {
+              "steps": [
+                "Choose your pieces and add them to the bag.",
+                "Enter your name, email and phone and choose an InPost point.",
+                "Accept the store terms and press “Order and pay”.",
+                "Pay on the Stripe payment page."
+              ]
+            },
+            "The sales contract is concluded once the payment is confirmed and we have sent the order confirmation to your email. The confirmation lists the order, price, delivery and these terms.",
+            "To order you need a browser with JavaScript turned on and a working email address. No account is needed."
+          ]
+        },
+        {
+          "title": "Prices and payment",
+          "blocks": [
+            "Prices are in PLN and include 23% VAT. Delivery is charged separately: {shippingPrice} per order. You see the total before paying.",
+            {
+              "list": ["Payment cards", "BLIK", "Przelewy24"]
+            },
+            "Payments are handled by Stripe. We never receive your card details."
+          ]
+        },
+        {
           "title": "Sets and discounts",
           "blocks": [
             {
@@ -202,6 +246,38 @@
                 "Leash + collar + harness: 10% off",
                 "Any colours and sizes can be combined."
               ]
+            }
+          ]
+        },
+        {
+          "title": "Making and delivery",
+          "blocks": [
+            "We make each piece by hand after payment, within 1–3 working days. InPost then delivers the order to your chosen point in Poland within 3–7 working days."
+          ]
+        },
+        {
+          "title": "Withdrawal and complaints",
+          "blocks": [
+            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. We are liable for defects and lack of conformity for 2 years. Returns, complaints and custom orders are described under Returns & complaints."
+          ]
+        },
+        {
+          "title": "Disputes",
+          "blocks": [
+            "If we cannot agree, you can turn free of charge to your district or municipal consumer ombudsman (rzecznik konsumentów) or the regional Trade Inspection (Inspekcja Handlowa). This is optional and does not affect your right to go to court.",
+            "The contract is governed by Polish law. This does not take away the protection given by the mandatory laws of your EU country of residence."
+          ]
+        },
+        {
+          "title": "Personal data",
+          "blocks": ["How we handle your data is described under Privacy."]
+        },
+        {
+          "title": "Changes to these terms",
+          "blocks": [
+            "An order is governed by the terms in force when it was placed.",
+            {
+              "rows": [["In force from", null]]
             }
           ]
         }
@@ -218,6 +294,73 @@
                 ["Email", "1dntbrand@gmail.com"]
               ]
             }
+          ]
+        },
+        {
+          "title": "What data we use and why",
+          "blocks": [
+            {
+              "list": [
+                "Orders: first and last name, email, phone, InPost point and the order itself. Needed to perform the contract: make and send the order and contact you (Art. 6(1)(b) GDPR).",
+                "Sales records are kept because tax and accounting rules require it (Art. 6(1)(c) GDPR).",
+                "Restock alerts: email, product and language. Used only to tell you when the variant is back, with your consent (Art. 6(1)(a) GDPR).",
+                "Protecting the form from abuse: your IP address is used briefly to limit how often requests can be sent (Art. 6(1)(f) GDPR)."
+              ]
+            },
+            "Without the order details we cannot take the order. We make no automated decisions and do not use your data for advertising."
+          ]
+        },
+        {
+          "title": "Who receives the data",
+          "blocks": [
+            {
+              "rows": [
+                ["Stripe", "Payments. Card details are handled by Stripe only"],
+                ["InPost", "Delivery to your chosen point"],
+                ["Google", "The order and request sheet the seller works with"],
+                ["Neon", "Order database"],
+                ["Vercel", "Website hosting"],
+                ["Upstash", "Rate limiting for the form"],
+                [
+                  "Telegram",
+                  "Order notice to the seller: number, items and pickup point, no contact details"
+                ]
+              ]
+            },
+            "Some of these companies are outside the European Economic Area. In that case data is transferred under European Commission decisions or standard contractual clauses."
+          ]
+        },
+        {
+          "title": "How long we keep it",
+          "blocks": [
+            {
+              "rows": [
+                [
+                  "Orders",
+                  "While the contract and complaint period last, then as long as tax rules require"
+                ],
+                [
+                  "Restock alerts",
+                  "Until the alert is sent or you withdraw consent"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Your rights",
+          "blocks": [
+            {
+              "list": [
+                "access your data and get a copy",
+                "have it corrected",
+                "have it erased or its use restricted",
+                "move it to another service",
+                "object to its use",
+                "withdraw consent at any time"
+              ]
+            },
+            "To use these rights, email 1dntbrand@gmail.com. You can also complain to the President of the Personal Data Protection Office (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
           ]
         }
       ],
@@ -540,6 +683,53 @@
       ],
       [
         {
+          "title": "Общие положения",
+          "blocks": [
+            "Эти условия действуют для покупок на сайте 1dnt.eu. Оформляя заказ, вы их принимаете.",
+            {
+              "rows": [
+                ["Бренд", "1DNT (ONE IDENTITY)"],
+                [
+                  "Название",
+                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
+                ],
+                [
+                  "Юридический адрес",
+                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
+                ],
+                ["NIP", "5213641211"],
+                ["KRS", null],
+                ["Почта", "1dntbrand@gmail.com"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Как оформить заказ",
+          "blocks": [
+            {
+              "steps": [
+                "Выберите изделия и добавьте их в корзину.",
+                "Укажите имя, почту и телефон и выберите пункт InPost.",
+                "Примите условия магазина и нажмите «Заказать и оплатить».",
+                "Оплатите заказ на странице платёжного сервиса Stripe."
+              ]
+            },
+            "Договор купли-продажи заключается, когда оплата подтверждена и мы отправили подтверждение заказа на вашу почту. В подтверждении будут состав заказа, цена, доставка и эти условия.",
+            "Для заказа нужен браузер с включённым JavaScript и действующий адрес почты. Регистрироваться не нужно."
+          ]
+        },
+        {
+          "title": "Цены и оплата",
+          "blocks": [
+            "Цены указаны в PLN и включают 23% НДС. Доставка оплачивается отдельно: {shippingPrice} за заказ. Итоговая сумма видна до оплаты.",
+            {
+              "list": ["Банковские карты", "BLIK", "Przelewy24"]
+            },
+            "Платёж обрабатывает Stripe. Данные карты мы не получаем."
+          ]
+        },
+        {
           "title": "Комплекты и скидки",
           "blocks": [
             {
@@ -548,6 +738,40 @@
                 "Поводок + ошейник + шлейка: −10%",
                 "Цвета и размеры можно сочетать любые."
               ]
+            }
+          ]
+        },
+        {
+          "title": "Изготовление и доставка",
+          "blocks": [
+            "Изделия делаем вручную после оплаты, за 1–3 рабочих дня. Затем InPost доставляет заказ в выбранный пункт по Польше за 3–7 рабочих дней."
+          ]
+        },
+        {
+          "title": "Отказ от покупки и рекламации",
+          "blocks": [
+            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. За дефекты и несоответствие договору мы отвечаем 2 года. Порядок возврата, рекламаций и условия индивидуальных заказов описаны в разделе «Возвраты и претензии»."
+          ]
+        },
+        {
+          "title": "Решение споров",
+          "blocks": [
+            "Если договориться не получится, вы можете бесплатно обратиться к районному или городскому уполномоченному по правам потребителей (rzecznik konsumentów) или в воеводскую Торговую инспекцию (Inspekcja Handlowa). Это не обязательно и не лишает вас права обратиться в суд.",
+            "К договору применяется польское право. Это не лишает вас защиты, которую дают обязательные нормы страны вашего проживания в ЕС."
+          ]
+        },
+        {
+          "title": "Персональные данные",
+          "blocks": [
+            "Как мы обрабатываем данные, описано в разделе «Конфиденциальность»."
+          ]
+        },
+        {
+          "title": "Изменения условий",
+          "blocks": [
+            "К заказу применяются условия, которые действовали, когда вы его оформили.",
+            {
+              "rows": [["Действуют с", null]]
             }
           ]
         }
@@ -567,6 +791,79 @@
                 ["Почта", "1dntbrand@gmail.com"]
               ]
             }
+          ]
+        },
+        {
+          "title": "Какие данные и зачем",
+          "blocks": [
+            {
+              "list": [
+                "Заказ: имя, фамилия, почта, телефон, пункт InPost и состав заказа. Нужны, чтобы выполнить договор: изготовить и отправить заказ и связаться с вами (ст. 6(1)(b) RODO).",
+                "Документы о продаже храним, потому что этого требуют налоговые и бухгалтерские правила (ст. 6(1)(c) RODO).",
+                "Уведомление о поступлении: почта, изделие и язык. Используем только чтобы написать, когда вариант появится, с вашего согласия (ст. 6(1)(a) RODO).",
+                "Защита формы от злоупотреблений: IP-адрес ненадолго используется для ограничения частоты запросов (ст. 6(1)(f) RODO)."
+              ]
+            },
+            "Без данных для заказа оформить его нельзя. Мы не принимаем автоматизированных решений и не используем данные для рекламы."
+          ]
+        },
+        {
+          "title": "Кому передаём данные",
+          "blocks": [
+            {
+              "rows": [
+                [
+                  "Stripe",
+                  "Приём оплаты. Данные карты обрабатывает только Stripe"
+                ],
+                ["InPost", "Доставка в выбранный пункт"],
+                [
+                  "Google",
+                  "Таблица заказов и заявок, с которой работает продавец"
+                ],
+                ["Neon", "База данных заказов"],
+                ["Vercel", "Хостинг сайта"],
+                ["Upstash", "Ограничение частоты запросов формы"],
+                [
+                  "Telegram",
+                  "Уведомление продавцу о заказе: номер, состав и пункт выдачи, без контактных данных"
+                ]
+              ]
+            },
+            "Часть этих компаний находится за пределами Европейской экономической зоны. Тогда данные передаются на основании решений Европейской комиссии или стандартных договорных условий."
+          ]
+        },
+        {
+          "title": "Сколько храним",
+          "blocks": [
+            {
+              "rows": [
+                [
+                  "Заказ",
+                  "Пока выполняется договор и идёт срок рекламаций, затем столько, сколько требуют налоговые правила"
+                ],
+                [
+                  "Уведомление о поступлении",
+                  "До отправки уведомления или отзыва согласия"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ваши права",
+          "blocks": [
+            {
+              "list": [
+                "получить доступ к своим данным и их копию",
+                "исправить их",
+                "потребовать удаления или ограничения обработки",
+                "перенести данные к другому сервису",
+                "возразить против обработки",
+                "в любой момент отозвать согласие"
+              ]
+            },
+            "Чтобы воспользоваться правами, напишите на 1dntbrand@gmail.com. Вы также можете подать жалобу Председателю Управления по защите персональных данных (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
           ]
         }
       ],
@@ -886,6 +1183,50 @@
       ],
       [
         {
+          "title": "Postanowienia ogólne",
+          "blocks": [
+            "Regulamin dotyczy zakupów w sklepie 1dnt.eu. Składając zamówienie, akceptujesz go.",
+            {
+              "rows": [
+                ["Marka", "1DNT (ONE IDENTITY)"],
+                ["Nazwa", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                [
+                  "Adres rejestrowy",
+                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
+                ],
+                ["NIP", "5213641211"],
+                ["KRS", null],
+                ["E-mail", "1dntbrand@gmail.com"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Jak złożyć zamówienie",
+          "blocks": [
+            {
+              "steps": [
+                "Wybierz produkty i dodaj je do koszyka.",
+                "Podaj imię, e-mail i telefon oraz wybierz punkt InPost.",
+                "Zaakceptuj regulamin i naciśnij „Zamawiam i płacę”.",
+                "Zapłać na stronie operatora płatności Stripe."
+              ]
+            },
+            "Umowa sprzedaży zostaje zawarta, gdy płatność zostanie potwierdzona, a my wyślemy potwierdzenie zamówienia na Twój e-mail. Potwierdzenie zawiera zamówienie, cenę, dostawę i ten regulamin.",
+            "Do złożenia zamówienia potrzebna jest przeglądarka z włączonym JavaScript i działający adres e-mail. Rejestracja nie jest wymagana."
+          ]
+        },
+        {
+          "title": "Ceny i płatności",
+          "blocks": [
+            "Ceny podane są w PLN i zawierają 23% VAT. Dostawa jest płatna osobno: {shippingPrice} za zamówienie. Łączną kwotę widzisz przed płatnością.",
+            {
+              "list": ["Karty płatnicze", "BLIK", "Przelewy24"]
+            },
+            "Płatności obsługuje Stripe. Nie otrzymujemy danych Twojej karty."
+          ]
+        },
+        {
           "title": "Zestawy i rabaty",
           "blocks": [
             {
@@ -894,6 +1235,38 @@
                 "Smycz + obroża + szelki: −10%",
                 "Kolory i rozmiary można dowolnie łączyć."
               ]
+            }
+          ]
+        },
+        {
+          "title": "Wykonanie i dostawa",
+          "blocks": [
+            "Produkty wykonujemy ręcznie po płatności, w ciągu 1–3 dni roboczych. Następnie InPost dostarcza zamówienie do wybranego punktu w Polsce w ciągu 3–7 dni roboczych."
+          ]
+        },
+        {
+          "title": "Odstąpienie od umowy i reklamacje",
+          "blocks": [
+            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania produktu, bez podania przyczyny. Odpowiadamy za wady i niezgodność z umową przez 2 lata. Zasady zwrotów, reklamacji i zamówień indywidualnych opisuje sekcja Zwroty i reklamacje."
+          ]
+        },
+        {
+          "title": "Rozwiązywanie sporów",
+          "blocks": [
+            "Jeśli nie dojdziemy do porozumienia, możesz bezpłatnie zwrócić się do powiatowego lub miejskiego rzecznika konsumentów albo do wojewódzkiego inspektoratu Inspekcji Handlowej. Jest to dobrowolne i nie ogranicza prawa do drogi sądowej.",
+            "Do umowy stosuje się prawo polskie. Nie pozbawia to ochrony, jaką dają bezwzględnie obowiązujące przepisy kraju Twojego zamieszkania w UE."
+          ]
+        },
+        {
+          "title": "Dane osobowe",
+          "blocks": ["Zasady przetwarzania danych opisuje sekcja Prywatność."]
+        },
+        {
+          "title": "Zmiany regulaminu",
+          "blocks": [
+            "Do zamówienia stosuje się regulamin obowiązujący w chwili jego złożenia.",
+            {
+              "rows": [["Obowiązuje od", null]]
             }
           ]
         }
@@ -910,6 +1283,79 @@
                 ["E-mail", "1dntbrand@gmail.com"]
               ]
             }
+          ]
+        },
+        {
+          "title": "Jakie dane i w jakim celu",
+          "blocks": [
+            {
+              "list": [
+                "Zamówienie: imię, nazwisko, e-mail, telefon, punkt InPost i skład zamówienia. Potrzebne do wykonania umowy: wykonania i wysłania zamówienia oraz kontaktu z Tobą (art. 6 ust. 1 lit. b RODO).",
+                "Dokumenty sprzedaży przechowujemy, bo wymagają tego przepisy podatkowe i rachunkowe (art. 6 ust. 1 lit. c RODO).",
+                "Powiadomienie o dostępności: e-mail, produkt i język. Używamy ich tylko, by napisać, gdy wariant wróci, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO).",
+                "Ochrona formularza przed nadużyciami: adres IP jest krótko używany do ograniczenia liczby zapytań (art. 6 ust. 1 lit. f RODO)."
+              ]
+            },
+            "Bez danych do zamówienia nie możemy go przyjąć. Nie podejmujemy zautomatyzowanych decyzji i nie używamy danych do reklamy."
+          ]
+        },
+        {
+          "title": "Komu przekazujemy dane",
+          "blocks": [
+            {
+              "rows": [
+                [
+                  "Stripe",
+                  "Obsługa płatności. Dane karty przetwarza wyłącznie Stripe"
+                ],
+                ["InPost", "Dostawa do wybranego punktu"],
+                [
+                  "Google",
+                  "Arkusz zamówień i zgłoszeń, z którym pracuje sprzedawca"
+                ],
+                ["Neon", "Baza danych zamówień"],
+                ["Vercel", "Hosting strony"],
+                ["Upstash", "Ograniczanie liczby zapytań formularza"],
+                [
+                  "Telegram",
+                  "Powiadomienie sprzedawcy o zamówieniu: numer, skład i punkt odbioru, bez danych kontaktowych"
+                ]
+              ]
+            },
+            "Część tych firm działa poza Europejskim Obszarem Gospodarczym. Wtedy dane są przekazywane na podstawie decyzji Komisji Europejskiej lub standardowych klauzul umownych."
+          ]
+        },
+        {
+          "title": "Jak długo przechowujemy dane",
+          "blocks": [
+            {
+              "rows": [
+                [
+                  "Zamówienie",
+                  "Przez czas wykonania umowy i okres reklamacji, a następnie tak długo, jak wymagają przepisy podatkowe"
+                ],
+                [
+                  "Powiadomienie o dostępności",
+                  "Do wysłania powiadomienia lub wycofania zgody"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Twoje prawa",
+          "blocks": [
+            {
+              "list": [
+                "dostęp do danych i otrzymanie ich kopii",
+                "sprostowanie danych",
+                "usunięcie lub ograniczenie przetwarzania",
+                "przeniesienie danych",
+                "sprzeciw wobec przetwarzania",
+                "wycofanie zgody w dowolnym momencie"
+              ]
+            },
+            "Aby skorzystać z tych praw, napisz na 1dntbrand@gmail.com. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa)."
           ]
         }
       ],
@@ -1229,6 +1675,50 @@
       ],
       [
         {
+          "title": "Загальні положення",
+          "blocks": [
+            "Ці умови діють для покупок на сайті 1dnt.eu. Оформлюючи замовлення, ви їх приймаєте.",
+            {
+              "rows": [
+                ["Бренд", "1DNT (ONE IDENTITY)"],
+                ["Назва", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                [
+                  "Юридична адреса",
+                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
+                ],
+                ["NIP", "5213641211"],
+                ["KRS", null],
+                ["Пошта", "1dntbrand@gmail.com"]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Як оформити замовлення",
+          "blocks": [
+            {
+              "steps": [
+                "Виберіть вироби й додайте їх до кошика.",
+                "Вкажіть ім’я, пошту й телефон і виберіть пункт InPost.",
+                "Прийміть умови магазину й натисніть «Замовити й оплатити».",
+                "Оплатіть замовлення на сторінці платіжного сервісу Stripe."
+              ]
+            },
+            "Договір купівлі-продажу укладається, коли оплату підтверджено і ми надіслали підтвердження замовлення на вашу пошту. У підтвердженні будуть склад замовлення, ціна, доставка й ці умови.",
+            "Для замовлення потрібен браузер з увімкненим JavaScript і дійсна адреса пошти. Реєстрація не потрібна."
+          ]
+        },
+        {
+          "title": "Ціни та оплата",
+          "blocks": [
+            "Ціни вказано в PLN, вони включають 23% ПДВ. Доставка оплачується окремо: {shippingPrice} за замовлення. Загальну суму видно до оплати.",
+            {
+              "list": ["Банківські картки", "BLIK", "Przelewy24"]
+            },
+            "Платіж обробляє Stripe. Дані картки ми не отримуємо."
+          ]
+        },
+        {
           "title": "Комплекти та знижки",
           "blocks": [
             {
@@ -1237,6 +1727,40 @@
                 "Повідок + нашийник + шлея: −10%",
                 "Кольори й розміри можна поєднувати будь-які."
               ]
+            }
+          ]
+        },
+        {
+          "title": "Виготовлення та доставка",
+          "blocks": [
+            "Вироби робимо вручну після оплати, за 1–3 робочі дні. Потім InPost доставляє замовлення до вибраного пункту в Польщі за 3–7 робочих днів."
+          ]
+        },
+        {
+          "title": "Відмова від покупки та рекламації",
+          "blocks": [
+            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. За дефекти й невідповідність договору ми відповідаємо 2 роки. Порядок повернення, рекламацій та умови індивідуальних замовлень описано в розділі «Повернення та претензії»."
+          ]
+        },
+        {
+          "title": "Вирішення спорів",
+          "blocks": [
+            "Якщо домовитися не вдасться, ви можете безкоштовно звернутися до районного чи міського уповноваженого з прав споживачів (rzecznik konsumentów) або до воєводської Торговельної інспекції (Inspekcja Handlowa). Це не обов’язково й не позбавляє права звернутися до суду.",
+            "До договору застосовується польське право. Це не позбавляє вас захисту, який дають обов’язкові норми країни вашого проживання в ЄС."
+          ]
+        },
+        {
+          "title": "Персональні дані",
+          "blocks": [
+            "Як ми обробляємо дані, описано в розділі «Конфіденційність»."
+          ]
+        },
+        {
+          "title": "Зміни умов",
+          "blocks": [
+            "До замовлення застосовуються умови, що діяли, коли ви його оформили.",
+            {
+              "rows": [["Діють з", null]]
             }
           ]
         }
@@ -1253,6 +1777,76 @@
                 ["Пошта", "1dntbrand@gmail.com"]
               ]
             }
+          ]
+        },
+        {
+          "title": "Які дані та навіщо",
+          "blocks": [
+            {
+              "list": [
+                "Замовлення: ім’я, прізвище, пошта, телефон, пункт InPost і склад замовлення. Потрібні, щоб виконати договір: виготовити й надіслати замовлення та зв’язатися з вами (ст. 6(1)(b) GDPR).",
+                "Документи про продаж зберігаємо, бо цього вимагають податкові й бухгалтерські правила (ст. 6(1)(c) GDPR).",
+                "Сповіщення про надходження: пошта, виріб і мова. Використовуємо лише, щоб написати, коли варіант з’явиться, за вашою згодою (ст. 6(1)(a) GDPR).",
+                "Захист форми від зловживань: IP-адреса ненадовго використовується для обмеження частоти запитів (ст. 6(1)(f) GDPR)."
+              ]
+            },
+            "Без даних для замовлення оформити його не можна. Ми не ухвалюємо автоматизованих рішень і не використовуємо дані для реклами."
+          ]
+        },
+        {
+          "title": "Кому передаємо дані",
+          "blocks": [
+            {
+              "rows": [
+                ["Stripe", "Прийом оплати. Дані картки обробляє лише Stripe"],
+                ["InPost", "Доставка до вибраного пункту"],
+                [
+                  "Google",
+                  "Таблиця замовлень і заявок, з якою працює продавець"
+                ],
+                ["Neon", "База даних замовлень"],
+                ["Vercel", "Хостинг сайту"],
+                ["Upstash", "Обмеження частоти запитів форми"],
+                [
+                  "Telegram",
+                  "Сповіщення продавцю про замовлення: номер, склад і пункт видачі, без контактних даних"
+                ]
+              ]
+            },
+            "Частина цих компаній працює за межами Європейської економічної зони. Тоді дані передаються на підставі рішень Європейської комісії або стандартних договірних умов."
+          ]
+        },
+        {
+          "title": "Скільки зберігаємо",
+          "blocks": [
+            {
+              "rows": [
+                [
+                  "Замовлення",
+                  "Поки виконується договір і триває строк рекламацій, далі стільки, скільки вимагають податкові правила"
+                ],
+                [
+                  "Сповіщення про надходження",
+                  "До надсилання сповіщення або відкликання згоди"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Ваші права",
+          "blocks": [
+            {
+              "list": [
+                "отримати доступ до своїх даних і їх копію",
+                "виправити їх",
+                "вимагати видалення або обмеження обробки",
+                "перенести дані до іншого сервісу",
+                "заперечити проти обробки",
+                "будь-коли відкликати згоду"
+              ]
+            },
+            "Щоб скористатися правами, напишіть на 1dntbrand@gmail.com. Ви також можете подати скаргу Голові Управління із захисту персональних даних Польщі (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
           ]
         }
       ],
