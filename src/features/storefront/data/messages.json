@@ -1062,10 +1062,34 @@
     "uk": "Тестові пункти: справжня карта з'явиться після налаштування токена InPost."
   },
   "continuePayment": {
-    "en": "Continue to payment",
-    "pl": "Przejdź do płatności",
-    "ru": "Перейти к оплате",
-    "uk": "Перейти до оплати"
+    "en": "Order and pay",
+    "pl": "Zamawiam i płacę",
+    "ru": "Заказать и оплатить",
+    "uk": "Замовити й оплатити"
+  },
+  "termsConsent": {
+    "en": "I accept the store terms",
+    "pl": "Akceptuję regulamin sklepu",
+    "ru": "Принимаю условия магазина",
+    "uk": "Приймаю умови магазину"
+  },
+  "termsLink": {
+    "en": "Read the store terms",
+    "pl": "Przeczytaj regulamin",
+    "ru": "Читать условия магазина",
+    "uk": "Читати умови магазину"
+  },
+  "privacyLink": {
+    "en": "How we use your data",
+    "pl": "Jak przetwarzamy dane",
+    "ru": "Как мы обрабатываем данные",
+    "uk": "Як ми обробляємо дані"
+  },
+  "termsRequired": {
+    "en": "Accept the store terms to place the order.",
+    "pl": "Aby złożyć zamówienie, zaakceptuj regulamin.",
+    "ru": "Чтобы оформить заказ, примите условия магазина.",
+    "uk": "Щоб оформити замовлення, прийміть умови магазину."
   },
   "checkoutPreviewNotice": {
     "en": "Store preview. Orders and payments are not submitted.",

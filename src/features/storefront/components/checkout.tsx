@@ -71,6 +71,9 @@ export function Checkout() {
     () => new Set(),
   );
   const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
+  // Polish consumer law: the store terms are accepted before the order.
+  const [accepted, setAccepted] = useState(false);
+  const consent = useRef<HTMLInputElement>(null);
   const leave = (name: ContactField) => {
     if (values[name].trim())
       setTouched((current) => new Set(current).add(name));
@@ -105,6 +108,10 @@ export function Checkout() {
     }
     if (!pickupPoint) {
       pickup.current?.focus();
+      return;
+    }
+    if (!accepted) {
+      consent.current?.focus();
       return;
     }
   }
@@ -274,6 +281,46 @@ export function Checkout() {
               />
             </section>
             <div className="checkout-submit">
+              <div className="checkout-consent">
+                <label className="checkout-consent-check">
+                  <input
+                    ref={consent}
+                    type="checkbox"
+                    name="terms"
+                    checked={accepted}
+                    onChange={(event) => setAccepted(event.target.checked)}
+                    aria-invalid={submitted && !accepted}
+                    aria-describedby={`${id}-terms-error`}
+                  />
+                  <span>{t("termsConsent")}</span>
+                </label>
+                {/* Both open over the checkout and close back to it. */}
+                <p className="checkout-consent-links">
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => openService("terms", "checkoutPanel")}
+                  >
+                    {t("termsLink")}
+                  </button>
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => openService("privacy", "checkoutPanel")}
+                  >
+                    {t("privacyLink")}
+                  </button>
+                </p>
+                <span
+                  id={`${id}-terms-error`}
+                  className="field-error"
+                  aria-live="polite"
+                >
+                  {submitted && !accepted && (
+                    <span className="state-in">{t("termsRequired")}</span>
+                  )}
+                </span>
+              </div>
               <button className="btn" type="submit">
                 <span>{t("continuePayment")}</span>
                 <span className="checkout-payment-total">{money(total)}</span>
