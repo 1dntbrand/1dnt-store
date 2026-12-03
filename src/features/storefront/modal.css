@@ -363,6 +363,15 @@ dialog:focus-visible {
   width: 15px;
   height: 15px;
 }
+/* The returns link reads as part of the line; its tap area grows without
+   making the line taller. */
+.checkout-trust .text-button {
+  min-height: 0;
+  padding-block: 11px;
+  margin-block: -11px;
+  color: inherit;
+  font-size: inherit;
+}
 
 /* Empty bag: show the way back into the collection. */
 .cart-empty {

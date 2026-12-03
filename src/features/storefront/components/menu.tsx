@@ -52,11 +52,11 @@ export function Menu() {
         </a>
       </nav>
       <div className="panel-signature">
-        {"YOUR DOG."}
+        {t("heroDog")}
         <br />
-        {"YOUR STYLE."}
+        {t("heroStyle")}
         <br />
-        {"ONE IDENTITY."}
+        {t("heroIdentity")}
       </div>
     </Dialog>
   );

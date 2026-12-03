@@ -18,10 +18,10 @@
     "uk": "Бренд засновано у 2026 році."
   },
   "philosophyHandmade": {
-    "en": "Each piece is made by hand, with care for form, colour and every detail. What matters to us is not only how an accessory looks, but how it becomes part of your life together.",
-    "pl": "Każdy produkt tworzymy ręcznie, z dbałością o formę, kolor i każdy detal. Liczy się dla nas nie tylko to, jak akcesorium wygląda, ale też jak staje się częścią Waszego wspólnego życia.",
-    "ru": "Каждое изделие мы создаём вручную, уделяя внимание форме, цвету и каждой детали. Для нас важно не только то, как выглядит аксессуар, но и то, как он становится частью вашей жизни вместе.",
-    "uk": "Кожен виріб ми створюємо вручну, приділяючи увагу формі, кольору та кожній деталі. Для нас важливо не лише те, як виглядає аксесуар, а й те, як він стає частиною вашого спільного життя."
+    "en": "We make every piece by hand. What matters to us is not only how an accessory looks, but how it serves you both every day.",
+    "pl": "Każdy produkt robimy ręcznie. Liczy się dla nas nie tylko to, jak akcesorium wygląda, ale też to, jak sprawdza się u Was na co dzień.",
+    "ru": "Каждое изделие мы делаем вручную. Нам важно не только то, как аксессуар выглядит, но и то, как он служит вам обоим каждый день.",
+    "uk": "Кожен виріб ми робимо вручну. Для нас важливо не лише те, як аксесуар виглядає, а й те, як він служить вам обом щодня."
   },
   "menuTitle": {
     "en": "Explore",
@@ -312,16 +312,16 @@
     "uk": "Використовуйте те саме друге кріплення та надягніть петлю через плече."
   },
   "leashHandsFreeNote": {
-    "en": "150 cm is the circumference of the body loop, not the distance from you to your dog.",
-    "pl": "150 cm to obwód pętli wokół ciała, a nie odległość od Ciebie do psa.",
-    "ru": "150 см — это обхват петли вокруг тела, а не расстояние от вас до собаки.",
-    "uk": "150 см — це обхват петлі навколо тіла, а не відстань від вас до собаки."
+    "en": "150 cm is the circumference of the body loop, not the distance from you to your dog.",
+    "pl": "150 cm to obwód pętli wokół ciała, a nie odległość od Ciebie do psa.",
+    "ru": "150 см — это обхват петли вокруг тела, а не расстояние от вас до собаки.",
+    "uk": "150 см — це обхват петлі навколо тіла, а не відстань від вас до собаки."
   },
   "leashStrapWidth": {
-    "en": "Strap width: 19 mm.",
-    "pl": "Szerokość paska: 19 mm.",
-    "ru": "Ширина ленты: 19 мм.",
-    "uk": "Ширина стрічки: 19 мм."
+    "en": "Strap width: 19 mm.",
+    "pl": "Szerokość paska: 19 mm.",
+    "ru": "Ширина ленты: 19 мм.",
+    "uk": "Ширина стрічки: 19 мм."
   },
   "leashModesHeading": {
     "en": "Three ways to walk",
@@ -354,10 +354,10 @@
     "uk": "Догляд"
   },
   "baseDescription": {
-    "en": "Base is a collection of collars, leashes and harnesses made from original BioThane®, created for your everyday life together. Clean forms and considered colour combinations highlight character and style, while waterproof webbing and easy care make the accessories comfortable and practical. We make each piece by hand, with attention to colour, form and detail.",
-    "pl": "Base to kolekcja obroży, smyczy i szelek z oryginalnego BioThane®, stworzona z myślą o Waszej wspólnej codzienności. Proste formy i przemyślane połączenia kolorów podkreślają charakter i styl, a wodoodporna taśma i łatwa pielęgnacja sprawiają, że akcesoria są wygodne i praktyczne. Każdy produkt tworzymy ręcznie, z dbałością o kolor, formę i detale.",
-    "ru": "Base — коллекция ошейников, поводков и шлеек из оригинального BioThane®, созданная для вашей повседневной жизни вместе. Лаконичные формы и продуманные цветовые сочетания подчёркивают характер и стиль, а водонепроницаемая лента и простой уход делают аксессуары удобными и практичными. Каждое изделие мы создаём вручную, уделяя внимание цвету, форме и деталям.",
-    "uk": "Base — колекція нашийників, повідців і шлей з оригінального BioThane®, створена для вашого повсякденного життя разом. Лаконічні форми та продумані поєднання кольорів підкреслюють характер і стиль, а водонепроникна стрічка та простий догляд роблять аксесуари зручними й практичними. Кожен виріб ми створюємо вручну, приділяючи увагу кольору, формі та деталям."
+    "en": "Base is a range of collars, leashes and harnesses in original BioThane® for every day: clean shapes, waterproof webbing and easy care.",
+    "pl": "Base to obroże, smycze i szelki z oryginalnego BioThane® na co dzień: proste formy, wodoodporna taśma i łatwa pielęgnacja.",
+    "ru": "Base — ошейники, поводки и шлейки из оригинального BioThane® на каждый день: лаконичная форма, водонепроницаемая лента и простой уход.",
+    "uk": "Base — нашийники, повідці та шлеї з оригінального BioThane® на кожен день: лаконічна форма, водонепроникна стрічка і простий догляд."
   },
   "baseWebbing": {
     "en": "Webbing: 100% original BioThane®.",
@@ -390,10 +390,10 @@
     "uk": "100% веганський матеріал"
   },
   "baseLeashAdjustable": {
-    "en": "2.5 m model: adjustable length and hands-free use",
-    "pl": "Model 2,5 m: regulowana długość i tryb hands-free",
-    "ru": "Модель 2,5 м: регулируемая длина и использование со свободными руками",
-    "uk": "Модель 2,5 м: регульована довжина та використання з вільними руками"
+    "en": "2.5 m model: adjustable length and hands-free use",
+    "pl": "Model 2,5 m: regulowana długość i tryb hands-free",
+    "ru": "Модель 2,5 м: регулируемая длина и использование со свободными руками",
+    "uk": "Модель 2,5 м: регульована довжина та використання з вільними руками"
   },
   "baseCare": {
     "en": "Clean the webbing with warm water and mild soap, then rinse with clean water. After washing, wipe the item with a soft cloth, paying particular attention to the hardware, and allow it to dry before storing.",
@@ -504,10 +504,10 @@
     "uk": "Onyx Black / Burnt Orange"
   },
   "footerSignature": {
-    "en": "YOUR DOG. YOUR STYLE. ONE IDENTITY.",
-    "pl": "TWÓJ PIES. TWÓJ STYL. ONE IDENTITY.",
-    "ru": "ТВОЯ СОБАКА. ТВОЙ СТИЛЬ. ONE IDENTITY.",
-    "uk": "ТВІЙ СОБАКА. ТВІЙ СТИЛЬ. ONE IDENTITY."
+    "en": "Your dog. Your style. One identity.",
+    "pl": "Twój pies. Twój styl. One identity.",
+    "ru": "Твоя собака. Твой стиль. One identity.",
+    "uk": "Твій собака. Твій стиль. One identity."
   },
   "fidlockFeature": {
     "en": "FIDLOCK magnetic-mechanical fastening",
@@ -534,10 +534,10 @@
     "uk": "Обхват шиї, обхват грудей і нижній ремінь регулюються; ремінь на спині фіксований."
   },
   "faqCareCategory": {
-    "en": "BioThane® — care",
-    "pl": "BioThane® — pielęgnacja",
-    "ru": "BioThane® — уход",
-    "uk": "BioThane® — догляд"
+    "en": "Care",
+    "pl": "Pielęgnacja",
+    "ru": "Уход",
+    "uk": "Догляд"
   },
   "faqCleanQuestion": {
     "en": "How can I clean my accessory?",
@@ -660,10 +660,10 @@
     "uk": "Скільки часу займає доставка?"
   },
   "faqDeliveryTimeA": {
-    "en": "The delivery time depends on the pickup point and the dispatch date. We confirm the production time separately when you order.",
-    "pl": "Czas dostawy zależy od punktu odbioru i daty nadania. Termin wykonania ustalamy osobno przy zamówieniu.",
-    "ru": "Срок доставки зависит от пункта и даты отправки. Срок изготовления уточняем отдельно при заказе.",
-    "uk": "Строк доставки залежить від пункту і дати відправлення. Строк виготовлення уточнюємо окремо під час замовлення."
+    "en": "Each piece is made by hand within 1–3 working days of payment, then InPost delivers it in 3–7 working days. In total it usually takes 4–10 working days.",
+    "pl": "Każdy produkt wykonujemy ręcznie w ciągu 1–3 dni roboczych od płatności, a InPost dostarcza go w 3–7 dni roboczych. Łącznie trwa to zwykle 4–10 dni roboczych.",
+    "ru": "Каждое изделие делаем вручную за 1–3 рабочих дня после оплаты, затем InPost доставляет его за 3–7 рабочих дней. Всего обычно 4–10 рабочих дней.",
+    "uk": "Кожен виріб робимо вручну за 1–3 робочі дні після оплати, потім InPost доставляє його за 3–7 робочих днів. Загалом зазвичай 4–10 робочих днів."
   },
   "faqPayTitle": {
     "en": "Payment",
@@ -870,10 +870,10 @@
     "uk": "Запитання та відповіді"
   },
   "previewStatus": {
-    "en": "COLLECTION PREVIEW",
-    "pl": "PODGLĄD KOLEKCJI",
-    "ru": "ПРЕДВАРИТЕЛЬНЫЙ ПРОСМОТР КОЛЛЕКЦИИ",
-    "uk": "ПОПЕРЕДНІЙ ПЕРЕГЛЯД КОЛЕКЦІЇ"
+    "en": "Collection preview",
+    "pl": "Podgląd kolekcji",
+    "ru": "Предварительный просмотр коллекции",
+    "uk": "Попередній перегляд колекції"
   },
   "priceFrom": {
     "en": "From",
@@ -1104,10 +1104,10 @@
     "uk": "Максимум для одного варіанта — 99 штук. Змініть кількість у кошику перед додаванням комплекту."
   },
   "elegantLeashLength": {
-    "en": "Total length: 1.5 m, including the handle. Handle diameter: 14 cm.",
-    "pl": "Długość całkowita: 1,5 m, razem z rączką. Średnica rączki: 14 cm.",
-    "ru": "Общая длина: 1,5 м, включая ручку. Диаметр ручки: 14 см.",
-    "uk": "Загальна довжина: 1,5 м, включно з ручкою. Діаметр ручки: 14 см."
+    "en": "Total length: 1.5 m, including the handle. Handle diameter: 14 cm.",
+    "pl": "Długość całkowita: 1,5 m, razem z rączką. Średnica rączki: 14 cm.",
+    "ru": "Общая длина: 1,5 м, включая ручку. Диаметр ручки: 14 см.",
+    "uk": "Загальна довжина: 1,5 м, включно з ручкою. Діаметр ручки: 14 см."
   },
   "elegantLeashGuideCaption": {
     "en": "The length includes the handle. Ø — diameter of the wooden handle.",
@@ -1260,10 +1260,10 @@
     "uk": "Колекція Elegant BioThane®"
   },
   "elegantFullDescription": {
-    "en": "Elegant is a collection of collars, leashes and harnesses for those who value elegance in everyday style. Clean shapes, deep tones and distinctive hardware complement your look — on a city walk, over coffee with friends or on an evening out with your dog. Thoughtful details combine aesthetics with functionality, keeping things convenient for you and comfortable for your dog. We make each piece by hand, with attention to form, the combination of materials and detail.",
-    "pl": "Elegant to kolekcja obroży, smyczy i szelek dla osób, które cenią elegancję w codziennym stylu. Proste formy, głębokie odcienie i wyraziste okucia dopełniają Twój strój — podczas spaceru po mieście, kawy z przyjaciółmi czy wieczornego wyjścia z psem. Przemyślane detale łączą estetykę z funkcjonalnością, zapewniając wygodę Tobie i komfort Twojemu psu. Każdy produkt wykonujemy ręcznie, z dbałością o formę, połączenie materiałów i detale.",
-    "ru": "Elegant — коллекция ошейников, поводков и шлеек для тех, кто ценит элегантность в повседневном стиле. Лаконичные формы, глубокие оттенки и выразительная фурнитура дополняют ваш образ — на прогулке по городу, за кофе с друзьями или во время вечернего выхода вместе с собакой. Продуманные детали сочетают эстетику с функциональностью, сохраняя удобство для вас и комфорт для питомца. Каждое изделие мы создаём вручную, уделяя внимание форме, сочетанию материалов и деталям.",
-    "uk": "Elegant — колекція нашийників, повідців і шлей для тих, хто цінує елегантність у повсякденному стилі. Лаконічні форми, глибокі відтінки та виразна фурнітура доповнюють ваш образ — на прогулянці містом, за кавою з друзями чи під час вечірнього виходу із собакою. Продумані деталі поєднують естетику з функціональністю, зберігаючи зручність для вас і комфорт для улюбленця. Кожен виріб ми створюємо вручну, приділяючи увагу формі, поєднанню матеріалів і деталям."
+    "en": "Elegant is a range of collars, leashes and harnesses in deep tones with distinctive hardware. Made for city walks, coffee with friends and evenings out with your dog.",
+    "pl": "Elegant to obroże, smycze i szelki w głębokich odcieniach z wyrazistymi okuciami. Na spacery po mieście, kawę z przyjaciółmi i wieczorne wyjścia z psem.",
+    "ru": "Elegant — ошейники, поводки и шлейки в глубоких оттенках с выразительной фурнитурой. Для городских прогулок, кофе с друзьями и вечерних выходов вместе с собакой.",
+    "uk": "Elegant — нашийники, повідці та шлеї в глибоких відтінках із виразною фурнітурою. Для прогулянок містом, кави з друзями та вечірніх виходів із собакою."
   },
   "elegantHardwareColour": {
     "en": "Colour: antique brass.",
@@ -1308,10 +1308,10 @@
     "uk": "Як це працює?"
   },
   "deliveryInpost": {
-    "en": "InPost pickup point",
-    "pl": "Punkt odbioru InPost",
-    "ru": "Пункт InPost",
-    "uk": "Пункт InPost"
+    "en": "InPost delivery",
+    "pl": "Dostawa InPost",
+    "ru": "Доставка InPost",
+    "uk": "Доставка InPost"
   },
   "vatIncluded": {
     "en": "Prices include 23% VAT.",

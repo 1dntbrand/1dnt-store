@@ -15,6 +15,20 @@ function exitTransform(element: HTMLElement) {
 }
 
 /**
+ * The fade on each dialog's ::backdrop. element.getAnimations() leaves
+ * pseudo-elements out, so cancelling "all" of a dialog's animations missed
+ * it: held at opacity 0, the next opening showed no dimmed backdrop.
+ */
+const backdropFades = new WeakMap<HTMLDialogElement, Animation>();
+
+/** Stops a dialog's exit, the backdrop's fade included. */
+export function cancelDialogExit(dialog: HTMLDialogElement) {
+  backdropFades.get(dialog)?.cancel();
+  backdropFades.delete(dialog);
+  dialog.getAnimations().forEach((animation) => animation.cancel());
+}
+
+/**
  * Plays a short exit on a dialog (and its backdrop) before it closes.
  * Resolves immediately when the shopper prefers reduced motion.
  */
@@ -22,10 +36,13 @@ export function playDialogExit(dialog: HTMLDialogElement): Animation | null {
   if (prefersReducedMotion()) return null;
   const options = { duration: EXIT_MS, easing: EXIT_EASE, fill: "forwards" };
   try {
-    dialog.animate([{ opacity: 0 }], {
-      ...options,
-      pseudoElement: "::backdrop",
-    } as KeyframeAnimationOptions);
+    backdropFades.set(
+      dialog,
+      dialog.animate([{ opacity: 0 }], {
+        ...options,
+        pseudoElement: "::backdrop",
+      } as KeyframeAnimationOptions),
+    );
   } catch {
     /* Older browsers cannot animate ::backdrop; the panel still fades. */
   }
