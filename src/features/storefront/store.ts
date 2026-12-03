@@ -14,7 +14,7 @@ import messages from "./data/messages.json";
 import serviceData from "./data/services.json";
 import { languages, type Language } from "./lib/catalog";
 import { readLanguageCookie, rememberLanguage } from "./lib/language";
-import { variantColourLabel } from "./lib/product-options";
+import { variantChoiceSummary } from "./lib/product-options";
 import type { ServiceText } from "./lib/service-text";
 import {
   defaultBundleExtras,
@@ -91,7 +91,7 @@ const languageHelpers = Object.fromEntries(
         metres,
         centimetres: (value: string) => `${value} ${t("centimetreUnit")}`,
         choiceSummary: (colour: string, size: string) =>
-          `${variantColourLabel(colour, t)} · ${size.includes(".") ? metres(size) : size}`,
+          variantChoiceSummary(colour, size, t, language),
       },
     ];
   }),
