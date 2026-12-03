@@ -220,7 +220,7 @@
                 "Choose your pieces and add them to the bag.",
                 "Enter your name, email and phone and choose an InPost point.",
                 "Accept the store terms and press “Order and pay”.",
-                "Pay on the Stripe payment page."
+                "Pay on the payment provider’s secure page."
               ]
             },
             "The sales contract is concluded once the payment is confirmed and we have sent the order confirmation to your email. The confirmation lists the order, price, delivery and these terms.",
@@ -234,7 +234,7 @@
             {
               "list": ["Payment cards", "BLIK", "Przelewy24"]
             },
-            "Payments are handled by Stripe. We never receive your card details."
+            "Payments are handled by an external payment provider. We never receive your card details."
           ]
         },
         {
@@ -315,19 +315,19 @@
           "blocks": [
             {
               "rows": [
-                ["Stripe", "Payments. Card details are handled by Stripe only"],
-                ["InPost", "Delivery to your chosen point"],
-                ["Google", "The order and request sheet the seller works with"],
-                ["Neon", "Order database"],
-                ["Vercel", "Website hosting"],
-                ["Upstash", "Rate limiting for the form"],
                 [
-                  "Telegram",
-                  "Order notice to the seller: number, items and pickup point, no contact details"
+                  "Payment provider",
+                  "Takes the payment. Card details go only to the payment provider"
+                ],
+                ["InPost", "Delivery to your chosen point"],
+                [
+                  "IT service providers",
+                  "Website hosting, order storage and the tools the seller uses to handle orders"
                 ]
               ]
             },
-            "Some of these companies are outside the European Economic Area. In that case data is transferred under European Commission decisions or standard contractual clauses."
+            "Each receives only the data it needs for its task. Email us if you would like the names of these companies.",
+            "Some of these providers are outside the European Economic Area. In that case data is transferred under European Commission decisions or standard contractual clauses."
           ]
         },
         {
@@ -376,7 +376,6 @@
           "blocks": [
             {
               "rows": [
-                ["Name", "lang"],
                 [
                   "Purpose",
                   "Remembers the language you chose, or your browser’s language on your first visit"
@@ -712,7 +711,7 @@
                 "Выберите изделия и добавьте их в корзину.",
                 "Укажите имя, почту и телефон и выберите пункт InPost.",
                 "Примите условия магазина и нажмите «Заказать и оплатить».",
-                "Оплатите заказ на странице платёжного сервиса Stripe."
+                "Оплатите заказ на защищённой странице платёжного оператора."
               ]
             },
             "Договор купли-продажи заключается, когда оплата подтверждена и мы отправили подтверждение заказа на вашу почту. В подтверждении будут состав заказа, цена, доставка и эти условия.",
@@ -726,7 +725,7 @@
             {
               "list": ["Банковские карты", "BLIK", "Przelewy24"]
             },
-            "Платёж обрабатывает Stripe. Данные карты мы не получаем."
+            "Платёж обрабатывает внешний платёжный оператор. Данные карты мы не получаем."
           ]
         },
         {
@@ -813,24 +812,18 @@
             {
               "rows": [
                 [
-                  "Stripe",
-                  "Приём оплаты. Данные карты обрабатывает только Stripe"
+                  "Платёжный оператор",
+                  "Приём оплаты. Данные карты получает только он"
                 ],
                 ["InPost", "Доставка в выбранный пункт"],
                 [
-                  "Google",
-                  "Таблица заказов и заявок, с которой работает продавец"
-                ],
-                ["Neon", "База данных заказов"],
-                ["Vercel", "Хостинг сайта"],
-                ["Upstash", "Ограничение частоты запросов формы"],
-                [
-                  "Telegram",
-                  "Уведомление продавцу о заказе: номер, состав и пункт выдачи, без контактных данных"
+                  "IT-подрядчики",
+                  "Хостинг сайта, хранение заказов и инструменты, с которыми продавец обрабатывает заказы"
                 ]
               ]
             },
-            "Часть этих компаний находится за пределами Европейской экономической зоны. Тогда данные передаются на основании решений Европейской комиссии или стандартных договорных условий."
+            "Каждый получает только те данные, которые нужны для его задачи. Названия компаний сообщим по запросу на почту.",
+            "Часть подрядчиков находится за пределами Европейской экономической зоны. Тогда данные передаются на основании решений Европейской комиссии или стандартных договорных условий."
           ]
         },
         {
@@ -879,7 +872,6 @@
           "blocks": [
             {
               "rows": [
-                ["Название", "lang"],
                 [
                   "Зачем",
                   "Запоминает выбранный язык или язык браузера при первом визите"
@@ -1209,7 +1201,7 @@
                 "Wybierz produkty i dodaj je do koszyka.",
                 "Podaj imię, e-mail i telefon oraz wybierz punkt InPost.",
                 "Zaakceptuj regulamin i naciśnij „Zamawiam i płacę”.",
-                "Zapłać na stronie operatora płatności Stripe."
+                "Zapłać na bezpiecznej stronie operatora płatności."
               ]
             },
             "Umowa sprzedaży zostaje zawarta, gdy płatność zostanie potwierdzona, a my wyślemy potwierdzenie zamówienia na Twój e-mail. Potwierdzenie zawiera zamówienie, cenę, dostawę i ten regulamin.",
@@ -1223,7 +1215,7 @@
             {
               "list": ["Karty płatnicze", "BLIK", "Przelewy24"]
             },
-            "Płatności obsługuje Stripe. Nie otrzymujemy danych Twojej karty."
+            "Płatności obsługuje zewnętrzny operator płatności. Nie otrzymujemy danych Twojej karty."
           ]
         },
         {
@@ -1305,24 +1297,18 @@
             {
               "rows": [
                 [
-                  "Stripe",
-                  "Obsługa płatności. Dane karty przetwarza wyłącznie Stripe"
+                  "Operator płatności",
+                  "Obsługa płatności. Dane karty trafiają wyłącznie do niego"
                 ],
                 ["InPost", "Dostawa do wybranego punktu"],
                 [
-                  "Google",
-                  "Arkusz zamówień i zgłoszeń, z którym pracuje sprzedawca"
-                ],
-                ["Neon", "Baza danych zamówień"],
-                ["Vercel", "Hosting strony"],
-                ["Upstash", "Ograniczanie liczby zapytań formularza"],
-                [
-                  "Telegram",
-                  "Powiadomienie sprzedawcy o zamówieniu: numer, skład i punkt odbioru, bez danych kontaktowych"
+                  "Dostawcy usług IT",
+                  "Hosting strony, przechowywanie zamówień i narzędzia, w których sprzedawca obsługuje zamówienia"
                 ]
               ]
             },
-            "Część tych firm działa poza Europejskim Obszarem Gospodarczym. Wtedy dane są przekazywane na podstawie decyzji Komisji Europejskiej lub standardowych klauzul umownych."
+            "Każdy otrzymuje tylko dane potrzebne do swojego zadania. Nazwy tych firm podamy na prośbę wysłaną e-mailem.",
+            "Część dostawców działa poza Europejskim Obszarem Gospodarczym. Wtedy dane są przekazywane na podstawie decyzji Komisji Europejskiej lub standardowych klauzul umownych."
           ]
         },
         {
@@ -1371,7 +1357,6 @@
           "blocks": [
             {
               "rows": [
-                ["Nazwa", "lang"],
                 [
                   "Cel",
                   "Zapamiętuje wybrany język lub język przeglądarki przy pierwszej wizycie"
@@ -1701,7 +1686,7 @@
                 "Виберіть вироби й додайте їх до кошика.",
                 "Вкажіть ім’я, пошту й телефон і виберіть пункт InPost.",
                 "Прийміть умови магазину й натисніть «Замовити й оплатити».",
-                "Оплатіть замовлення на сторінці платіжного сервісу Stripe."
+                "Оплатіть замовлення на захищеній сторінці платіжного оператора."
               ]
             },
             "Договір купівлі-продажу укладається, коли оплату підтверджено і ми надіслали підтвердження замовлення на вашу пошту. У підтвердженні будуть склад замовлення, ціна, доставка й ці умови.",
@@ -1715,7 +1700,7 @@
             {
               "list": ["Банківські картки", "BLIK", "Przelewy24"]
             },
-            "Платіж обробляє Stripe. Дані картки ми не отримуємо."
+            "Платіж обробляє зовнішній платіжний оператор. Дані картки ми не отримуємо."
           ]
         },
         {
@@ -1798,22 +1783,19 @@
           "blocks": [
             {
               "rows": [
-                ["Stripe", "Прийом оплати. Дані картки обробляє лише Stripe"],
+                [
+                  "Платіжний оператор",
+                  "Прийом оплати. Дані картки отримує лише він"
+                ],
                 ["InPost", "Доставка до вибраного пункту"],
                 [
-                  "Google",
-                  "Таблиця замовлень і заявок, з якою працює продавець"
-                ],
-                ["Neon", "База даних замовлень"],
-                ["Vercel", "Хостинг сайту"],
-                ["Upstash", "Обмеження частоти запитів форми"],
-                [
-                  "Telegram",
-                  "Сповіщення продавцю про замовлення: номер, склад і пункт видачі, без контактних даних"
+                  "IT-підрядники",
+                  "Хостинг сайту, зберігання замовлень та інструменти, у яких продавець обробляє замовлення"
                 ]
               ]
             },
-            "Частина цих компаній працює за межами Європейської економічної зони. Тоді дані передаються на підставі рішень Європейської комісії або стандартних договірних умов."
+            "Кожен отримує лише ті дані, які потрібні для його завдання. Назви компаній повідомимо на запит поштою.",
+            "Частина підрядників працює за межами Європейської економічної зони. Тоді дані передаються на підставі рішень Європейської комісії або стандартних договірних умов."
           ]
         },
         {
@@ -1862,7 +1844,6 @@
           "blocks": [
             {
               "rows": [
-                ["Назва", "lang"],
                 [
                   "Навіщо",
                   "Запам’ятовує вибрану мову або мову браузера під час першого візиту"
