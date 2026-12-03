@@ -33,6 +33,12 @@ export const parseCheckoutInput = (input: unknown) => {
     language: z.enum(["pl", "en", "ru", "uk"]),
     items: z.unknown(),
     pickupPointId: z.string().trim().min(1).max(99),
+    // Polish consumer law: the terms are accepted before the order. The
+    // snapshot records which version and when.
+    termsAccepted: z.literal(true),
+    // The attempt this one replaces after the shopper changed the cart or
+    // contacts; its unpaid Stripe session is closed (exercise 11).
+    replacesAttemptId: z.uuid().optional(),
   });
 
   const parsedResult = checkoutSchema.safeParse(input);
@@ -42,7 +48,7 @@ export const parseCheckoutInput = (input: unknown) => {
 
     return {
       ok: false as const,
-      code: "invalid_input",
+      code: "invalid_input" as const,
       ...(field ? { field } : {}),
     };
   }

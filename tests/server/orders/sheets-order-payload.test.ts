@@ -22,6 +22,7 @@ function paidOrder(overrides: Partial<StoredOrder> = {}): StoredOrder {
     // The customer checked out in Polish; the sheet must still be Russian.
     language: "pl",
     pickupPointId: "WAW-DEMO",
+    termsAccepted: true,
     items: [
       {
         collection: "base",
@@ -56,6 +57,7 @@ function paidOrder(overrides: Partial<StoredOrder> = {}): StoredOrder {
     paymentStatus: "paid",
     amountRefunded: 0,
     stripeSessionId: "cs_test_demo",
+    stripePaymentIntentId: "pi_test_demo",
     paidAt: new Date("2026-11-18T12:05:00Z"),
     createdAt: new Date("2026-11-18T12:00:00Z"),
     updatedAt: new Date("2026-11-18T12:05:00Z"),
@@ -72,6 +74,7 @@ test("builds the sheet row in Russian with one item per line", () => {
   assert.equal(payload.customerName, "Anna Nowak");
   assert.equal(payload.phone, "+48500600700");
   assert.equal(payload.email, "ann@example.com");
+  assert.equal(payload.languageLabel, "Польский");
   assert.equal(payload.pickupPointLabel, "WAW-DEMO · Adres testowy");
 
   const lines = payload.itemsLabel.split("\n");

@@ -334,10 +334,10 @@ function normalizeRestockDates() {
 // ---------------------------------------------------------------------------
 // Orders sheet «Заказы»
 // ---------------------------------------------------------------------------
-// Columns A–H are written by the site: № заказа, Дата оплаты, Что изготовить,
-// Покупатель, Телефон, Эл. почта, Пункт InPost, Оплата.
-// Column I «Статус заказа» is set to «Новый» once, on creation.
-// Columns I «Статус заказа» and J «Трек-номер» belong to Nadya after that and
+// Columns A–I are written by the site: № заказа, Дата оплаты, Что изготовить,
+// Покупатель, Телефон, Эл. почта, Язык, Пункт InPost, Оплата.
+// Column J «Статус заказа» is set to «Новый» once, on creation.
+// Columns J «Статус заказа» and K «Трек-номер» belong to Nadya after that and
 // are never overwritten. The server sends the current order state every time,
 // so a repeated call is safe.
 
@@ -353,6 +353,7 @@ function handleOrderUpsert(payload) {
     "customerName",
     "phone",
     "email",
+    "languageLabel",
     "pickupPointLabel",
     "paymentLabel",
   ];
@@ -371,7 +372,7 @@ function handleOrderUpsert(payload) {
   }
 }
 
-// Text cells C–H in sheet order. Written as stringValue so a value such as
+// Text cells C–I in sheet order. Written as stringValue so a value such as
 // "=1+1" or a phone number with a leading zero stays literal text.
 function buildOrderDetails(payload) {
   return [
@@ -379,6 +380,7 @@ function buildOrderDetails(payload) {
     payload.customerName,
     payload.phone,
     payload.email,
+    payload.languageLabel,
     payload.pickupPointLabel,
     payload.paymentLabel,
   ].map(textCell);
@@ -430,7 +432,7 @@ function saveOrderRow(payload) {
     // Nadya owns «Статус заказа» after creation and «Трек-номер» always.
     if (isNew) {
       requests.push(
-        buildCellsUpdate(sheetId, rowIndex, 8, [textCell("Новый")]),
+        buildCellsUpdate(sheetId, rowIndex, 9, [textCell("Новый")]),
       );
     }
 

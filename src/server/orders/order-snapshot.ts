@@ -1,4 +1,5 @@
 import { CartItem, itemPrice } from "@/domain/commerce/catalog";
+import { TERMS_VERSION } from "@/domain/commerce/terms";
 import { type parseCheckoutInput } from "./checkout-input";
 
 import messages from "@/features/storefront/data/messages.json";
@@ -61,6 +62,11 @@ export type OrderSnapshot = {
     discount: number;
     shipping: number;
     total: number;
+  };
+  /** The store terms the shopper accepted with this order. */
+  terms: {
+    version: string;
+    acceptedAt: string;
   };
 };
 
@@ -144,6 +150,7 @@ export const buildOrderSnapshot = (
       shipping: checkout.pricing.shipping,
       total: checkout.pricing.grandTotal,
     },
+    terms: { version: TERMS_VERSION, acceptedAt: input.createdAt },
     attemptId: input.checkout.attemptId,
     currency: "PLN",
     shippingAmount: checkout.pricing.shipping,

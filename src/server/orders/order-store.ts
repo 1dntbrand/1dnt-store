@@ -69,6 +69,8 @@ export type StoredOrder = {
   paymentStatus: PaymentStatus;
   amountRefunded: number;
   stripeSessionId: string | null;
+  // Set when the payment is confirmed; refunds find the order by it.
+  stripePaymentIntentId: string | null;
   paidAt: Date | null;
   createdAt: Date;
   updatedAt: Date;
@@ -87,6 +89,7 @@ type OrderRow = {
   payment_status: PaymentStatus;
   amount_refunded: number;
   stripe_session_id: string | null;
+  stripe_payment_intent_id: string | null;
   paid_at: Date | null;
   created_at: Date;
   updated_at: Date;
@@ -100,6 +103,7 @@ const toStoredOrder = (row: OrderRow): StoredOrder => ({
   paymentStatus: row.payment_status,
   amountRefunded: row.amount_refunded,
   stripeSessionId: row.stripe_session_id,
+  stripePaymentIntentId: row.stripe_payment_intent_id,
   paidAt: row.paid_at,
   createdAt: row.created_at,
   updatedAt: row.updated_at,
@@ -120,6 +124,18 @@ export const getOrderById = async (
   return row ? toStoredOrder(row) : null;
 };
 
+// Refund events identify the payment, not the session (migration 003).
+export const getOrderByPaymentIntentId = async (
+  paymentIntentId: string,
+): Promise<StoredOrder | null> => {
+  const result = await getPool().query<OrderRow>(
+    "SELECT * FROM orders WHERE stripe_payment_intent_id = $1",
+    [paymentIntentId],
+  );
+  const row = result.rows[0];
+  return row ? toStoredOrder(row) : null;
+};
+
 export const getOrderByAttemptId = async (
   attemptId: string,
 ): Promise<StoredOrder | null> => {
@@ -129,6 +145,29 @@ export const getOrderByAttemptId = async (
   );
   const row = result.rows[0];
   return row ? toStoredOrder(row) : null;
+};
+
+export type AttemptLookup =
+  | { status: "none" }
+  // The same attemptId was used for a different request.
+  | { status: "conflict" }
+  | { status: "found"; order: StoredOrder };
+
+// A repeated checkout reads its order back only with the same request, so
+// one attemptId cannot reveal or reuse another shopper's order.
+export const findAttempt = async (
+  attemptId: string,
+  requestFingerprint: string,
+): Promise<AttemptLookup> => {
+  const result = await getPool().query<OrderRow>(
+    "SELECT * FROM orders WHERE attempt_id = $1",
+    [attemptId],
+  );
+  const row = result.rows[0];
+  if (!row) return { status: "none" };
+  if (row.request_fingerprint !== requestFingerprint)
+    return { status: "conflict" };
+  return { status: "found", order: toStoredOrder(row) };
 };
 
 // ---------------------------------------------------------------------------
@@ -229,6 +268,8 @@ export type MarkOrderPaidInput = {
   eventType: string;
   orderId: string;
   sessionId: string;
+  // checkout.session.completed carries it as session.payment_intent.
+  paymentIntentId: string;
   amountTotal: number;
   paidAt: Date;
 };
@@ -311,10 +352,10 @@ export const markOrderPaid = async (
       `
          UPDATE orders
          SET payment_status = 'paid', paid_at = $2, stripe_session_id = $3,
-            updated_at = now()
+            stripe_payment_intent_id = $4, updated_at = now()
         WHERE order_id = $1
         `,
-      [input.orderId, input.paidAt, input.sessionId],
+      [input.orderId, input.paidAt, input.sessionId, input.paymentIntentId],
     );
 
     await enqueueTelegram(client, input.orderId);

@@ -3,6 +3,7 @@ import { test } from "node:test";
 import { parseCheckoutInput } from "../../../src/server/orders/checkout-input";
 import { buildOrderSnapshot } from "../../../src/server/orders/order-snapshot";
 import { SHIPPING_PRICE } from "../../../src/domain/commerce/shipping";
+import { TERMS_VERSION } from "../../../src/domain/commerce/terms";
 
 const collar = {
   collection: "base",
@@ -37,6 +38,7 @@ function orderInput(items: unknown = [collar, leash]) {
     },
     language: "pl",
     pickupPointId: "WAW-DEMO",
+    termsAccepted: true,
     items,
     successUrl: "https://example.com/client-supplied",
     total: 1,
@@ -63,6 +65,10 @@ test("builds a deterministic snapshot with fixed prices, titles and initial stat
   assert.equal(snapshot.orderId, input.orderId);
   assert.equal(snapshot.attemptId, input.checkout.attemptId);
   assert.equal(snapshot.createdAt, input.createdAt);
+  assert.deepEqual(snapshot.terms, {
+    version: TERMS_VERSION,
+    acceptedAt: input.createdAt,
+  });
   assert.equal(snapshot.language, "pl");
   assert.equal(snapshot.contact.firstName, "Anna");
   assert.deepEqual(snapshot.pickupPoint, input.pickupPoint);

@@ -52,7 +52,9 @@ export function getStripe(): Stripe {
   if (!client) {
     const key = process.env.STRIPE_SECRET_KEY;
     if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
-    client = new Stripe(key);
+    // The shopper waits on these calls. The default is 80 s per try; with
+    // the SDK's two retries a stuck request would hold checkout for minutes.
+    client = new Stripe(key, { timeout: 20_000, maxNetworkRetries: 2 });
   }
   return client;
 }
@@ -189,5 +191,82 @@ export async function createCheckoutSession(
     }
 
     return { ok: false, code: "stripe_rejected" };
+  }
+}
+
+/** What checkout needs to know about an existing session. */
+export type CheckoutSessionState = {
+  id: string;
+  url: string | null;
+  status: (typeof knownStatuses)[number];
+};
+
+const knownStatuses = ["open", "complete", "expired"] as const;
+
+const sessionState = (
+  session: Stripe.Checkout.Session,
+): CheckoutSessionState => {
+  const status = knownStatuses.find((known) => known === session.status);
+  if (status) return { id: session.id, url: session.url, status };
+  // A status this code does not know must not read as "no session": that
+  // could open a second payment.
+  throw new Error(`Unexpected Checkout Session status: ${session.status}`);
+};
+
+/** Reads a session by id; null when Stripe does not know it. Other errors
+ * reject, so the caller can tell "no session" from "Stripe unreachable". */
+export async function retrieveCheckoutSession(
+  sessionId: string,
+): Promise<CheckoutSessionState | null> {
+  try {
+    return sessionState(
+      await getStripe().checkout.sessions.retrieve(sessionId),
+    );
+  } catch (error) {
+    if (
+      error instanceof Stripe.errors.StripeInvalidRequestError &&
+      error.code === "resource_missing"
+    )
+      return null;
+    throw error;
+  }
+}
+
+/**
+ * Finds the session opened for an order whose id was never stored, e.g. the
+ * response was lost. Stripe cannot search sessions by metadata, so this lists
+ * the sessions created while the order could still open one and matches
+ * client_reference_id. Rejects when Stripe cannot be reached.
+ */
+export async function findCheckoutSession(
+  order: StoredOrder,
+): Promise<CheckoutSessionState | null> {
+  const created = Math.floor(order.createdAt.getTime() / 1000);
+  const sessions = getStripe().checkout.sessions.list({
+    created: { gte: created - 60, lte: created + SESSION_TTL_SECONDS },
+    limit: 100,
+  });
+  for await (const session of sessions) {
+    if (session.client_reference_id === order.orderId)
+      return sessionState(session);
+  }
+  return null;
+}
+
+/**
+ * Closes an open session so it can no longer be paid, and returns its final
+ * state. Stripe expires only open sessions: one already completed stays
+ * complete, and the caller must not treat its order as abandoned.
+ * Rejects when Stripe cannot be reached.
+ */
+export async function expireCheckoutSession(
+  sessionId: string,
+): Promise<CheckoutSessionState | null> {
+  try {
+    return sessionState(await getStripe().checkout.sessions.expire(sessionId));
+  } catch (error) {
+    if (error instanceof Stripe.errors.StripeInvalidRequestError)
+      return retrieveCheckoutSession(sessionId);
+    throw error;
   }
 }
