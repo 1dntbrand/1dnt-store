@@ -2,7 +2,10 @@ import { CartItem, itemPrice } from "@/domain/commerce/catalog";
 import { type parseCheckoutInput } from "./checkout-input";
 
 import messages from "@/features/storefront/data/messages.json";
-import { productTitleKey } from "@/features/storefront/lib/product-options";
+import {
+  productTitleKey,
+  variantChoiceSummary,
+} from "@/features/storefront/lib/product-options";
 
 type ParsedCheckout = Extract<
   ReturnType<typeof parseCheckoutInput>,
@@ -11,6 +14,8 @@ type ParsedCheckout = Extract<
 
 type OrderLine = {
   title: string;
+  /** Colour and size in the shopper's language, as the bag shows them. */
+  variant: string;
   unitPrice: number;
   discount: number;
   lineTotal: number;
@@ -64,6 +69,31 @@ const dictionary: Record<
   Partial<Record<ParsedCheckout["language"], string>>
 > = messages;
 
+const translate = (key: string, language: string) =>
+  dictionary[key]?.[language as ParsedCheckout["language"]] ??
+  dictionary[key]?.en ??
+  key;
+
+/**
+ * How one price group of a line reads on the payment page: the variant, and
+ * for units bought in a set, the set discount, as in the bag.
+ */
+export const priceGroupDescription = (
+  line: OrderLine,
+  group: OrderLine["priceGroups"][number],
+  language: string,
+): string => {
+  if (group.unitAmount >= line.unitPrice) return line.variant;
+  const rate = Math.round(
+    ((line.unitPrice - group.unitAmount) / line.unitPrice) * 100,
+  );
+  const inSet = translate("orderLineInSet", language).replace(
+    "{rate}",
+    String(rate),
+  );
+  return `${line.variant} · ${inSet}`;
+};
+
 export const buildOrderSnapshot = (
   input: BuildOrderSnapshotInput,
 ): OrderSnapshot => {
@@ -74,13 +104,18 @@ export const buildOrderSnapshot = (
     const discount = checkout.pricing.discounts[item.id] ?? 0;
     const lineTotal = unitPrice * item.qty - discount;
 
-    const key = productTitleKey(item);
-    const title =
-      dictionary[key]?.[checkout.language] ?? dictionary[key]?.en ?? key;
+    const title = translate(productTitleKey(item), checkout.language);
+    const variant = variantChoiceSummary(
+      item.colour,
+      item.size,
+      (key) => translate(key, checkout.language),
+      checkout.language,
+    );
 
     return {
       ...item,
       title,
+      variant,
       unitPrice,
       discount,
       lineTotal,

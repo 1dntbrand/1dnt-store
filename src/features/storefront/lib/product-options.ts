@@ -83,6 +83,23 @@ export function variantColourLabel(colour: string, t: (key: string) => string) {
   return elegantColours[colour as ElegantColour]?.label ?? t(colour);
 }
 
+/**
+ * The colour and size a shopper chose, as the bag shows them: "Onyx Black ·
+ * 1,5 m", "Military Olive · S". Shared with the order snapshot, so the
+ * payment page reads the same as the bag.
+ */
+export function variantChoiceSummary(
+  colour: string,
+  size: string,
+  t: (key: string) => string,
+  language: string,
+) {
+  const length = size.includes(".")
+    ? `${size.replace(".", language === "en" ? "." : ",")} ${t("mUnit")}`
+    : size;
+  return `${variantColourLabel(colour, t)} · ${length}`;
+}
+
 export function variantSizeOptions({
   collection,
   kind,

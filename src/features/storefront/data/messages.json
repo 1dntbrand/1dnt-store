@@ -1511,6 +1511,12 @@
     "ru": "Комплект · {count} шт. · −{rate}%",
     "uk": "Комплект · {count} шт. · −{rate}%"
   },
+  "orderLineInSet": {
+    "en": "in a set · −{rate}%",
+    "pl": "w zestawie · −{rate}%",
+    "ru": "в комплекте · −{rate}%",
+    "uk": "у комплекті · −{rate}%"
+  },
   "addSetShort": {
     "en": "Add set",
     "pl": "Dodaj zestaw",
