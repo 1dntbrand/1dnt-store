@@ -1,108 +1,128 @@
-/* Coming-soon page: the storefront hero, a first look at the collection and
-   the storefront footer. Colours, type, hero and footer come from
-   storefront.css; only what this page adds is here. */
-.coming-soon-header {
+/* Coming-soon page: one screen on any device. The brand mark, the brand
+   line and the photo, sized by the viewport's width and height so nothing
+   needs scrolling. Colours and the brand mark come from storefront.css. */
+.coming-soon {
+  /* Headline size follows whichever of width or height is tighter. */
+  --cs-headline: clamp(34px, min(6.4vw, 10.5vh), 112px);
+  --cs-pad: clamp(20px, min(4.5vw, 6vh), 72px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--brand-warm);
+}
+.coming-soon-copy {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  height: var(--header-height);
-  padding-inline: var(--content-gutter);
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--cs-pad);
+  padding: var(--cs-pad);
+  padding-inline-start: max(
+    var(--cs-pad),
+    calc((100vw - var(--content-width)) / 2)
+  );
 }
-/* The storefront shrinks the serif line for Cyrillic; this page is English. */
-.coming-soon .hero-copy h1 em {
-  font-size: inherit;
-  letter-spacing: inherit;
+.coming-soon-copy .brand {
+  justify-self: start;
+  align-self: flex-start;
 }
-.coming-soon .hero-copy h1 {
-  margin-bottom: var(--space-5);
+.coming-soon h1 {
+  display: flex;
+  flex-direction: column;
+  font-size: var(--cs-headline);
+  letter-spacing: -0.055em;
+  line-height: 1.02;
+}
+.coming-soon h1 em {
+  font-family: Georgia, serif;
+  /* Optical match: the serif italic reads larger than the sans. */
+  font-size: 0.92em;
+  letter-spacing: -0.04em;
 }
 .coming-soon-news {
-  margin-bottom: var(--space-2);
-  color: var(--ink);
-  font-size: clamp(20px, 1.9vw, 26px);
-  letter-spacing: -0.02em;
-  line-height: 1.25;
-}
-.coming-soon-lead {
-  max-width: 40ch;
-  margin-bottom: var(--space-6);
-  color: var(--muted);
-  font-size: 16px;
-}
-.coming-soon-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4) var(--space-5);
+  gap: var(--space-2) var(--space-5);
+  margin-top: clamp(16px, 4vh, 40px);
 }
-.coming-soon-actions .btn svg {
-  width: 20px;
-  height: 20px;
-  flex: none;
+.coming-soon-news p {
+  color: var(--ink);
+  font-size: clamp(17px, min(1.6vw, 2.6vh), 24px);
+  letter-spacing: -0.02em;
 }
-.coming-soon-email {
+.coming-soon-follow {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
+  color: var(--muted);
   font-size: 14px;
   text-decoration: underline;
   text-decoration-color: var(--control-line);
   text-underline-offset: 4px;
+  transition:
+    color var(--control-transition),
+    text-decoration-color var(--control-transition);
 }
-
-/* The first collection: the storefront's category covers, not links. */
-.coming-soon-pieces {
-  padding: var(--section-space) var(--content-gutter);
-  background: var(--brand-base);
+.coming-soon-follow svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
 }
-.coming-soon-pieces h2 {
-  margin-bottom: var(--space-5);
-  font-size: clamp(26px, 3vw, 40px);
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-}
-.coming-soon-pieces ul {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-5);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.coming-soon-pieces img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--media-radius);
+.coming-soon-photo {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
   background: var(--surface);
 }
-.coming-soon-pieces p {
-  padding-top: var(--space-3);
-  color: var(--ink);
-  font-size: 20px;
-  letter-spacing: -0.02em;
+.coming-soon-photo img {
+  object-fit: cover;
+  object-position: center 35%;
 }
 
 @media (hover: hover) {
-  .coming-soon-email:hover {
+  .coming-soon-follow:hover {
     color: var(--olive);
     text-decoration-color: currentColor;
   }
 }
 
-/* Narrow screens: storefront.css already stacks the hero. */
-@media (max-width: 540px) {
-  .coming-soon-lead {
-    font-size: 15px;
+/* Portrait screens: words on top, the photo takes the rest of the screen. */
+@media (max-aspect-ratio: 4/5) {
+  .coming-soon {
+    --cs-headline: clamp(34px, min(11.5vw, 6.2vh), 96px);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(140px, 1fr);
   }
-  .coming-soon-pieces ul {
-    gap: var(--space-2);
+  .coming-soon-copy {
+    justify-content: flex-start;
+    gap: clamp(20px, 5vh, 56px);
   }
-  .coming-soon-pieces p {
-    padding-top: var(--space-2);
-    font-size: 14px;
+  .coming-soon-photo img {
+    object-position: center 30%;
+  }
+}
+
+/* The one moment of motion: the brand line arrives a line at a time. */
+@media (prefers-reduced-motion: no-preference) {
+  .coming-soon h1 > *,
+  .coming-soon-news {
+    animation: coming-soon-rise 700ms var(--ease-out) both;
+  }
+  .coming-soon h1 > :nth-child(2) {
+    animation-delay: 120ms;
+  }
+  .coming-soon h1 > :nth-child(3) {
+    animation-delay: 240ms;
+  }
+  .coming-soon-news {
+    animation-delay: 520ms;
+  }
+}
+@keyframes coming-soon-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
   }
 }
