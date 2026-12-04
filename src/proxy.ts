@@ -1,0 +1,30 @@
+import { NextResponse, type NextRequest } from "next/server";
+
+/**
+ * Until the store opens, Production shows only the coming-soon page.
+ * Development and Preview (dev.1dnt.eu) keep the full store.
+ * To open the store: set STORE_OPEN=true for Production in Vercel, redeploy.
+ */
+export function proxy(request: NextRequest) {
+  const isClosed =
+    process.env.VERCEL_ENV === "production" &&
+    process.env.STORE_OPEN !== "true";
+  if (!isClosed) return NextResponse.next();
+
+  // No orders or forms while closed.
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      { error: "The store is not open yet." },
+      { status: 503 },
+    );
+  }
+  // Every page address shows the placeholder; the URL stays the same.
+  return NextResponse.rewrite(new URL("/coming-soon", request.url));
+}
+
+export const config = {
+  // Skip build files, images and the placeholder itself.
+  matcher: [
+    "/((?!_next/static|_next/image|assets/|coming-soon|icon\\.png|apple-icon\\.png|opengraph-image|favicon\\.ico).*)",
+  ],
+};
