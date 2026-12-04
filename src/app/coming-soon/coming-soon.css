@@ -1,0 +1,108 @@
+/* Coming-soon page: the storefront hero, a first look at the collection and
+   the storefront footer. Colours, type, hero and footer come from
+   storefront.css; only what this page adds is here. */
+.coming-soon-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: var(--header-height);
+  padding-inline: var(--content-gutter);
+  border-bottom: 1px solid var(--line);
+}
+/* The storefront shrinks the serif line for Cyrillic; this page is English. */
+.coming-soon .hero-copy h1 em {
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+.coming-soon .hero-copy h1 {
+  margin-bottom: var(--space-5);
+}
+.coming-soon-news {
+  margin-bottom: var(--space-2);
+  color: var(--ink);
+  font-size: clamp(20px, 1.9vw, 26px);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.coming-soon-lead {
+  max-width: 40ch;
+  margin-bottom: var(--space-6);
+  color: var(--muted);
+  font-size: 16px;
+}
+.coming-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+.coming-soon-actions .btn svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.coming-soon-email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-decoration-color: var(--control-line);
+  text-underline-offset: 4px;
+}
+
+/* The first collection: the storefront's category covers, not links. */
+.coming-soon-pieces {
+  padding: var(--section-space) var(--content-gutter);
+  background: var(--brand-base);
+}
+.coming-soon-pieces h2 {
+  margin-bottom: var(--space-5);
+  font-size: clamp(26px, 3vw, 40px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.coming-soon-pieces ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.coming-soon-pieces img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--media-radius);
+  background: var(--surface);
+}
+.coming-soon-pieces p {
+  padding-top: var(--space-3);
+  color: var(--ink);
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+@media (hover: hover) {
+  .coming-soon-email:hover {
+    color: var(--olive);
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Narrow screens: storefront.css already stacks the hero. */
+@media (max-width: 540px) {
+  .coming-soon-lead {
+    font-size: 15px;
+  }
+  .coming-soon-pieces ul {
+    gap: var(--space-2);
+  }
+  .coming-soon-pieces p {
+    padding-top: var(--space-2);
+    font-size: 14px;
+  }
+}
