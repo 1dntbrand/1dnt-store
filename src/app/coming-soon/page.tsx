@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
+import { InstagramIcon } from "@/features/storefront/components/instagram-icon";
 import { brandLinks } from "@/features/storefront/data/brand";
 import { blurProps } from "@/features/storefront/lib/image-placeholder";
 import "./coming-soon.css";
@@ -31,23 +32,29 @@ export default function ComingSoonPage() {
           </span>
         </span>
 
-        <h1>
-          Opening <br />
-          soon
-        </h1>
-
-        <div className="coming-soon-foot">
-          <p>Your dog. Your style. One identity.</p>
-          {brandLinks.instagram && (
-            <a
-              href={brandLinks.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Follow us on Instagram
-            </a>
-          )}
+        <div className="coming-soon-message">
+          <h1>
+            Opening <br />
+            soon
+          </h1>
+          {/* Lines break between sentences, never inside one. */}
+          <p>
+            <span>Your dog.</span> <span>Your style.</span>{" "}
+            <span>One identity.</span>
+          </p>
         </div>
+
+        {brandLinks.instagram && (
+          <a
+            className="coming-soon-instagram"
+            href={brandLinks.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <InstagramIcon />
+            Follow us on Instagram
+          </a>
+        )}
       </div>
 
       <div className="coming-soon-photo">
