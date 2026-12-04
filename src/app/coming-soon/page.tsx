@@ -1,6 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
-import { InstagramIcon } from "@/features/storefront/components/instagram-icon";
 import { brandLinks } from "@/features/storefront/data/brand";
 import { blurProps } from "@/features/storefront/lib/image-placeholder";
 import "./coming-soon.css";
@@ -8,6 +7,11 @@ import "./coming-soon.css";
 // Shown on 1dnt.eu until the store opens (see src/proxy.ts).
 export const metadata: Metadata = {
   title: "ONE IDENTITY — Opening soon",
+};
+
+// The browser bar matches the page's olive.
+export const viewport: Viewport = {
+  themeColor: "#62684f",
 };
 
 const heroPhoto = "/assets/tyubik-hero.jpg";
@@ -27,26 +31,22 @@ export default function ComingSoonPage() {
           </span>
         </span>
 
-        <div className="coming-soon-message">
-          <h1>
-            <span>Your dog.</span>
-            <span>Your style.</span>
-            <em>One identity.</em>
-          </h1>
-          <div className="coming-soon-news">
-            <p>The online store opens soon.</p>
-            {brandLinks.instagram && (
-              <a
-                className="coming-soon-follow"
-                href={brandLinks.instagram}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <InstagramIcon />
-                Follow on Instagram
-              </a>
-            )}
-          </div>
+        <h1>
+          Opening <br />
+          soon
+        </h1>
+
+        <div className="coming-soon-foot">
+          <p>Your dog. Your style. One identity.</p>
+          {brandLinks.instagram && (
+            <a
+              href={brandLinks.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Follow us on Instagram
+            </a>
+          )}
         </div>
       </div>
 
