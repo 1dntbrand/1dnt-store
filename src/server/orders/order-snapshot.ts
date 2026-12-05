@@ -28,6 +28,8 @@ type BuildOrderSnapshotInput = {
   pickupPoint: {
     id: string;
     country: "PL";
+    // InPost point type, e.g. "parcel_locker" or "pop".
+    type: string;
     address: string;
   };
   orderId: string;
@@ -55,6 +57,8 @@ export type OrderSnapshot = {
   pickupPoint: {
     id: string;
     country: "PL";
+    // InPost point type, e.g. "parcel_locker" or "pop".
+    type: string;
     address: string;
   };
   pricing: {

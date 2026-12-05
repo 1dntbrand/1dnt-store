@@ -44,7 +44,12 @@ function paidOrder(overrides: Partial<StoredOrder> = {}): StoredOrder {
 
   const snapshot = buildOrderSnapshot({
     checkout: parsed.value,
-    pickupPoint: { id: "WAW-DEMO", country: "PL", address: "Adres testowy" },
+    pickupPoint: {
+      id: "WAW-DEMO",
+      country: "PL",
+      type: "parcel_locker",
+      address: "Adres testowy",
+    },
     orderId: "ord_demo_001",
     createdAt: "2026-11-18T12:00:00Z",
   });
