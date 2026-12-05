@@ -62,7 +62,12 @@ function storedOrder(
   assert.ok(parsed.ok);
   const snapshot = buildOrderSnapshot({
     checkout: parsed.value,
-    pickupPoint: { id: "WAW-DEMO", country: "PL", address: "Adres testowy" },
+    pickupPoint: {
+      id: "WAW-DEMO",
+      country: "PL",
+      type: "parcel_locker",
+      address: "Adres testowy",
+    },
     orderId,
     createdAt,
   });

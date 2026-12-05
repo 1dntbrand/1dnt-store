@@ -50,6 +50,7 @@ function orderInput(items: unknown = [collar, leash]) {
     pickupPoint: {
       id: "WAW-DEMO",
       country: "PL" as const,
+      type: "parcel_locker",
       address: "Adres testowy",
     },
     orderId: "ord_demo_001",
