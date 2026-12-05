@@ -69,7 +69,15 @@ test("returns the field path for invalid checkout fields and contacts", () => {
       "contact.firstName",
     ],
     [
+      { ...checkout, contact: { ...checkout.contact, lastName: " N " } },
+      "contact.lastName",
+    ],
+    [
       { ...checkout, contact: { ...checkout.contact, email: "no-at-sign" } },
+      "contact.email",
+    ],
+    [
+      { ...checkout, contact: { ...checkout.contact, email: "a@b.c" } },
       "contact.email",
     ],
   ] as const;
@@ -164,4 +172,13 @@ test("preserves the cart failure code", () => {
     }),
     { ok: false, code: "out_of_stock" },
   );
+});
+
+test("accepts a long email the checkout form accepts", () => {
+  const email = `${"a".repeat(200)}@example.pl`;
+  const result = parseCheckoutInput({
+    ...checkout,
+    contact: { ...checkout.contact, email },
+  });
+  assert.equal(result.ok && result.value.contact.email, email);
 });

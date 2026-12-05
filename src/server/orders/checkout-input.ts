@@ -1,3 +1,4 @@
+import { isContactEmail, isContactName } from "@/domain/commerce/contact";
 import {
   parseContactPhone,
   phoneInputMaxLength,
@@ -7,9 +8,10 @@ import { z } from "zod";
 
 export const parseCheckoutInput = (input: unknown) => {
   const contractSchema = z.object({
-    firstName: z.string().trim().min(2).max(99),
-    lastName: z.string().trim().min(2).max(99),
-    email: z.string().trim().min(2).max(99).pipe(z.email()),
+    // The checkout form checks the same rules (src/domain/commerce/contact.ts).
+    firstName: z.string().trim().refine(isContactName),
+    lastName: z.string().trim().refine(isContactName),
+    email: z.string().trim().refine(isContactEmail),
     phone: z
       .string()
       .trim()

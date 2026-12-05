@@ -219,7 +219,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       setLanguage(language) {
         if (!languages.includes(language as Language)) return;
         set({ language, ...languageHelpers[language as Language] });
-        saveCartAndLanguage(get());
+        saveCartAndLanguage(get(), { cartChanged: false });
         rememberLanguage(language as Language);
       },
       setField: updateField,

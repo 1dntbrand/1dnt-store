@@ -1,5 +1,6 @@
 import Stripe from "stripe";
 import {
+  pickupNotice,
   priceGroupDescription,
   type OrderSnapshot,
 } from "../orders/order-snapshot";
@@ -93,6 +94,17 @@ export function buildLineItems(snapshot: OrderSnapshot): LineItem[] {
   });
 }
 
+// Stripe's limit for custom_text messages.
+const CUSTOM_TEXT_MAX = 1200;
+
+/** InPost's own names; orders stored before the point type was kept have
+ * none and read as plain "InPost". */
+export function shippingName(pointType: string | undefined): string {
+  if (pointType?.startsWith("parcel_locker")) return "InPost Paczkomat";
+  if (pointType === "pop") return "InPost PaczkoPunkt";
+  return "InPost";
+}
+
 /** Everything Stripe needs for this order; no network. */
 export function buildCheckoutParams(
   order: StoredOrder,
@@ -129,10 +141,15 @@ export function buildCheckoutParams(
               amount: order.snapshot.shippingAmount,
               currency: "pln",
             },
-            display_name: "InPost Paczkomat",
+            display_name: shippingName(order.snapshot.pickupPoint.type),
           },
         },
       ],
+      custom_text: {
+        submit: {
+          message: pickupNotice(order.snapshot).slice(0, CUSTOM_TEXT_MAX),
+        },
+      },
       client_reference_id: order.orderId,
       metadata: { orderId: order.orderId },
       payment_intent_data: { metadata: { orderId: order.orderId } },

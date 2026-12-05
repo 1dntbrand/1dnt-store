@@ -104,6 +104,16 @@ export const priceGroupDescription = (
   return `${line.variant} · ${inSet}`;
 };
 
+/**
+ * The chosen pickup point as the payment page shows it above the pay button:
+ * Stripe has no field for it, and the shopper should see where the parcel
+ * goes before paying.
+ */
+export const pickupNotice = (snapshot: OrderSnapshot): string =>
+  translate("stripePickupNotice", snapshot.language)
+    .replace("{point}", snapshot.pickupPoint.id)
+    .replace("{address}", snapshot.pickupPoint.address);
+
 export const buildOrderSnapshot = (
   input: BuildOrderSnapshotInput,
 ): OrderSnapshot => {

@@ -1097,6 +1097,90 @@
     "ru": "Предварительный просмотр магазина. Заказы и платежи пока не отправляются.",
     "uk": "Попередній перегляд магазину. Замовлення та платежі поки не надсилаються."
   },
+  "checkoutSending": {
+    "en": "Opening payment…",
+    "pl": "Otwieramy płatność…",
+    "ru": "Открываем оплату…",
+    "uk": "Відкриваємо оплату…"
+  },
+  "checkoutRetry": {
+    "en": "Try again",
+    "pl": "Spróbuj ponownie",
+    "ru": "Повторить",
+    "uk": "Повторити"
+  },
+  "checkoutTemporaryError": {
+    "en": "The connection failed for a moment. Try again: you will not be charged twice.",
+    "pl": "Połączenie na chwilę się przerwało. Spróbuj ponownie: nie zapłacisz dwa razy.",
+    "ru": "Связь ненадолго прервалась. Попробуйте ещё раз: дважды оплатить не получится.",
+    "uk": "Зв’язок ненадовго перервався. Спробуйте ще раз: двічі оплатити не вийде."
+  },
+  "checkoutRateLimited": {
+    "en": "Too many attempts. Wait a minute and try again.",
+    "pl": "Zbyt wiele prób. Odczekaj minutę i spróbuj ponownie.",
+    "ru": "Слишком много попыток. Подождите минуту и попробуйте снова.",
+    "uk": "Забагато спроб. Зачекайте хвилину й спробуйте знову."
+  },
+  "checkoutError": {
+    "en": "We could not open the payment. Write to us and we will help you finish the order.",
+    "pl": "Nie udało się otworzyć płatności. Napisz do nas, a pomożemy dokończyć zamówienie.",
+    "ru": "Не удалось открыть оплату. Напишите нам, и мы поможем завершить заказ.",
+    "uk": "Не вдалося відкрити оплату. Напишіть нам, і ми допоможемо завершити замовлення."
+  },
+  "checkoutFixCart": {
+    "en": "Availability has changed since this page opened. Reload the page: your bag will show what to fix, and your details stay in place.",
+    "pl": "Dostępność zmieniła się od otwarcia strony. Odśwież stronę: koszyk pokaże, co poprawić, a Twoje dane zostaną.",
+    "ru": "Наличие изменилось, пока страница была открыта. Обновите страницу: корзина покажет, что поправить, а введённые данные сохранятся.",
+    "uk": "Наявність змінилася, поки сторінка була відкрита. Оновіть сторінку: кошик покаже, що виправити, а введені дані збережуться."
+  },
+  "checkoutPickupUnsupported": {
+    "en": "This pickup point cannot accept parcels now. Choose another one.",
+    "pl": "Ten punkt nie przyjmuje teraz paczek. Wybierz inny.",
+    "ru": "Этот пункт сейчас не принимает посылки. Выберите другой.",
+    "uk": "Цей пункт зараз не приймає посилки. Оберіть інший."
+  },
+  "checkoutTotalChanged": {
+    "en": "The total has changed to {total}. Continue to payment?",
+    "pl": "Suma zmieniła się na {total}. Przejść do płatności?",
+    "ru": "Итог изменился: {total}. Перейти к оплате?",
+    "uk": "Підсумок змінився: {total}. Перейти до оплати?"
+  },
+  "checkoutTotalConfirm": {
+    "en": "Pay {total}",
+    "pl": "Zapłać {total}",
+    "ru": "Оплатить {total}",
+    "uk": "Оплатити {total}"
+  },
+  "checkoutCancelled": {
+    "en": "Payment cancelled. Your bag is saved: you can return to checkout.",
+    "pl": "Płatność anulowana. Koszyk został zapisany: możesz wrócić do zamówienia.",
+    "ru": "Оплата отменена. Корзина сохранена: можно вернуться к оформлению.",
+    "uk": "Оплату скасовано. Кошик збережено: можна повернутися до оформлення."
+  },
+  "checkoutCheckField": {
+    "en": "Please check the highlighted field and try again.",
+    "pl": "Sprawdź zaznaczone pole i spróbuj ponownie.",
+    "ru": "Проверьте выделенное поле и попробуйте снова.",
+    "uk": "Перевірте виділене поле й спробуйте знову."
+  },
+  "checkoutReload": {
+    "en": "Reload the page",
+    "pl": "Odśwież stronę",
+    "ru": "Обновить страницу",
+    "uk": "Оновити сторінку"
+  },
+  "checkoutContact": {
+    "en": "Contact us",
+    "pl": "Napisz do nas",
+    "ru": "Написать нам",
+    "uk": "Написати нам"
+  },
+  "stripePickupNotice": {
+    "en": "Delivery to InPost point {point}: {address}.",
+    "pl": "Dostawa do punktu InPost {point}: {address}.",
+    "ru": "Доставка в пункт InPost {point}: {address}.",
+    "uk": "Доставка до пункту InPost {point}: {address}."
+  },
   "requiredField": {
     "en": "Please fill in this field.",
     "pl": "Uzupełnij to pole.",
@@ -1108,6 +1192,12 @@
     "pl": "Wpisz prawidłowy adres e-mail.",
     "ru": "Проверьте адрес электронной почты.",
     "uk": "Перевірте адресу електронної пошти."
+  },
+  "validName": {
+    "en": "Enter at least 2 letters.",
+    "pl": "Wpisz co najmniej 2 litery.",
+    "ru": "Введите не меньше 2 букв.",
+    "uk": "Введіть щонайменше 2 літери."
   },
   "validPhone": {
     "en": "Enter a valid phone number for the selected country.",
