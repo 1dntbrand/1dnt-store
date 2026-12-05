@@ -70,6 +70,19 @@ export interface Snapshot {
 }
 
 const STORAGE_KEY = "one-identity-store-v1";
+// A bag left alone for a day starts empty on the next visit; the language
+// stays. Counted from the last change to the bag.
+export const CART_LIFETIME_MS = 24 * 60 * 60 * 1000;
+
+/** Whether a bag last changed at savedAt (ms) is still kept at now. Bags
+ * saved before the time was stored count as old. */
+export function isCartFresh(savedAt: unknown, now: number): boolean {
+  return (
+    typeof savedAt === "number" &&
+    savedAt <= now &&
+    now - savedAt < CART_LIFETIME_MS
+  );
+}
 const SELECTION_KEY = "one-identity-selection-v1";
 const baseCollarColours = variantColours("base", "collar");
 const baseLeashColours = variantColours("base", "leash");
@@ -242,13 +255,18 @@ export function readSnapshot(fallbackLanguage = "en"): Snapshot {
     fields,
     categories,
     bundleExtras,
-    cart: migrateCart(saved?.cart ?? read("one-identity-cart-v1")),
+    cart: isCartFresh(saved?.cartSavedAt, Date.now())
+      ? migrateCart(saved?.cart)
+      : [],
   };
 
   const hasLegacySelection =
     saved?.fields || saved?.categories || saved?.bundleExtras;
   if ((hasLegacySelection || legacyKeys.length) && saveSelection(snapshot)) {
-    if (!hasLegacySelection || saveCartAndLanguage(snapshot)) {
+    if (
+      !hasLegacySelection ||
+      saveCartAndLanguage(snapshot, { cartChanged: false })
+    ) {
       try {
         for (const key of legacyKeys) localStorage.removeItem(key);
       } catch {
@@ -275,12 +293,24 @@ export function saveSelection({
   }
 }
 
-export function saveCartAndLanguage({
-  language,
-  cart,
-}: Pick<Snapshot, "language" | "cart">) {
+/**
+ * Saves the bag and the language. Only a change to the bag restarts its day:
+ * switching the language keeps the time the bag last changed.
+ */
+export function saveCartAndLanguage(
+  { language, cart }: Pick<Snapshot, "language" | "cart">,
+  { cartChanged = true }: { cartChanged?: boolean } = {},
+) {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ language, cart }));
+    let cartSavedAt = Date.now();
+    if (!cartChanged) {
+      const previous: unknown = read(STORAGE_KEY)?.cartSavedAt;
+      if (typeof previous === "number") cartSavedAt = previous;
+    }
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ language, cart, cartSavedAt }),
+    );
     return true;
   } catch {
     return false;

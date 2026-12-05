@@ -15,6 +15,7 @@ import {
   buildLineItems,
   checkoutIdempotencyKey,
   createCheckoutSession,
+  shippingName,
   type CheckoutParams,
   type SessionCreator,
 } from "../../../src/server/integrations/stripe";
@@ -264,6 +265,30 @@ test("free shipping is still one InPost option, with amount 0", () => {
   const option = paramsOf(order).shipping_options?.[0];
   assert.equal(option?.shipping_rate_data?.fixed_amount?.amount, 0);
   assert.equal(option?.shipping_rate_data?.display_name, "InPost Paczkomat");
+});
+
+test("the shipping name follows the InPost point type", () => {
+  assert.equal(shippingName("parcel_locker"), "InPost Paczkomat");
+  assert.equal(shippingName("parcel_locker_superpop"), "InPost Paczkomat");
+  assert.equal(shippingName("pop"), "InPost PaczkoPunkt");
+  assert.equal(shippingName(undefined), "InPost");
+  assert.equal(shippingName("unknown"), "InPost");
+});
+
+// custom_text.submit is "" when cleared, an object when set.
+const submitMessage = (params: CheckoutParams) => {
+  const submit = params.custom_text?.submit;
+  return submit ? submit.message : "";
+};
+
+test("the payment page shows the chosen point in the shopper's language", () => {
+  const order = storedOrder([leash]);
+  const message = submitMessage(paramsOf(order));
+  const { id, address } = order.snapshot.pickupPoint;
+  assert.ok(message.includes(id) && message.includes(address), message);
+
+  order.snapshot = { ...order.snapshot, language: "ru" };
+  assert.match(submitMessage(paramsOf(order)), /^Доставка/);
 });
 
 test("the session is a hosted payment tied to the order", () => {
