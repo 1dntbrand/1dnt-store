@@ -2628,11 +2628,14 @@ dialog::backdrop {
 .checkout-form {
   grid-area: 1 / 1;
   min-width: 0;
+  /* The contact fields pair up by the room the form has, not the screen. */
+  container: checkout-form / inline-size;
 }
+/* Rows sit close: each field already keeps a line for its error below. */
 .contact-fields {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
+  gap: var(--space-1) var(--space-4);
   margin-top: var(--space-4);
 }
 .contact-fields label {
@@ -2659,8 +2662,9 @@ dialog::backdrop {
 .contact-fields input[aria-invalid="true"] {
   border-color: var(--error);
 }
-/* Name and surname share a row; email and phone take the full width, so
-   no field sits alone beside an empty half. */
+/* Name and surname share a row. Email and phone share the next one when
+   the phone number still has room beside its country; otherwise each takes
+   the full width. Either way no field sits alone beside an empty half. */
 .contact-wide {
   grid-column: 1 / -1;
 }
@@ -2668,6 +2672,12 @@ dialog::backdrop {
   display: grid;
   grid-column: 1 / -1;
   gap: var(--space-1);
+}
+@container checkout-form (min-width: 500px) {
+  .contact-wide,
+  .checkout-phone {
+    grid-column: auto;
+  }
 }
 
 .checkout-phone-control {
@@ -2730,14 +2740,15 @@ dialog::backdrop {
   font-size: 12px;
   line-height: 1.5;
 }
+/* The error line above already gives the divider room on its upper side. */
 .delivery-section {
-  margin-top: var(--space-5);
-  padding-top: var(--space-5);
+  margin-top: var(--space-3);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
 .delivery-section > p {
   font-size: 14px;
-  margin-top: var(--space-3);
+  margin-top: var(--space-1);
 }
 .pickup-button {
   --inpost-yellow: #ffcc05;
@@ -2755,7 +2766,7 @@ dialog::backdrop {
   color: var(--inpost-ink);
   font-size: 13px;
   text-align: start;
-  margin-top: var(--space-4);
+  margin-top: var(--space-3);
   transition:
     border-color var(--control-transition),
     background-color var(--control-transition);
@@ -2913,7 +2924,7 @@ dialog::backdrop {
   margin-left: 28px;
 }
 .checkout-submit {
-  margin-top: var(--space-5);
+  margin-top: var(--space-4);
 }
 .checkout-submit .btn {
   width: 100%;
@@ -2971,10 +2982,82 @@ dialog::backdrop {
   max-height: 300px;
   overflow-y: auto;
 }
-/* Desktop: the order list uses the height the screen has. */
+/*
+ * Wide screens: the whole checkout fits the window, the button included.
+ * The title row stays put and only the body scrolls, as a fallback for a
+ * short window or a long message under the button. Of everything here only
+ * the list of pieces gives way: it scrolls inside the summary.
+ */
 @media (min-width: 801px) {
-  .checkout-order-content .cart-list {
-    max-height: max(300px, calc(100dvh - 560px));
+  .checkout-panel {
+    max-height: calc(100dvh - 32px);
+  }
+  .checkout-panel[open] {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .checkout-panel > .panel-top {
+    position: static;
+    flex: none;
+  }
+  .panel-top .checkout-steps {
+    flex: 1;
+    justify-content: flex-end;
+    align-self: center;
+    padding: 0;
+    border: 0;
+  }
+  .checkout-layout {
+    /* auto, not 0%: see .modal-body. */
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    padding-block: var(--space-5);
+    scroll-padding-block: var(--space-4);
+  }
+  .checkout-summary .cart-list {
+    max-height: max(140px, calc(100dvh - 500px));
+  }
+}
+/* Short laptop windows: the same layout, a tighter frame, so the button
+   still shows without scrolling down to it. */
+@media (min-width: 801px) and (max-height: 800px) {
+  .checkout-panel {
+    max-height: calc(100dvh - 24px);
+  }
+  .checkout-panel > .panel-top {
+    min-height: 56px;
+    padding-block: var(--space-2);
+  }
+  .checkout-layout {
+    padding-block: var(--space-4) var(--space-3);
+  }
+  .checkout-layout .contact-fields {
+    margin-top: var(--space-3);
+  }
+  .checkout-layout .checkout-consent {
+    margin-bottom: var(--space-1);
+  }
+  .checkout-layout .checkout-trust {
+    margin-top: var(--space-2);
+  }
+  .checkout-summary .cart-list {
+    max-height: max(140px, calc(100dvh - 460px));
+  }
+}
+/* A mouse does not need a finger-sized row for the checkbox. */
+@media (min-width: 801px) and (max-height: 800px) and (pointer: fine) {
+  .checkout-consent-check {
+    min-height: 36px;
+  }
+}
+/* Landscape phones: nearly the whole height for the form. */
+@media (min-width: 801px) and (max-height: 520px) {
+  .checkout-panel {
+    max-height: calc(100dvh - 16px);
   }
 }
 .checkout-order-content > .text-button {
@@ -3278,7 +3361,10 @@ dialog::backdrop {
     border-radius: 0;
   }
   .contact-fields {
-    gap: var(--space-3);
+    column-gap: var(--space-3);
+  }
+  .checkout-layout {
+    padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
   }
   .pickup-button {
     gap: var(--space-3);

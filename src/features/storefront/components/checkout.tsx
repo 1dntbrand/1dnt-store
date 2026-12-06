@@ -8,6 +8,7 @@ import {
   useState,
   useSyncExternalStore,
   type FormEvent,
+  type KeyboardEvent,
 } from "react";
 import { useStorefront } from "../storefront-context";
 import { Dialog } from "./dialog";
@@ -117,38 +118,65 @@ export function Checkout() {
       return;
     }
   }
+  // Enter in a contact field goes on to the next one, as the "Next" key on a
+  // phone keyboard promises, instead of submitting a half-filled form and
+  // marking every field still ahead as missing. From the phone it goes on to
+  // the pickup point while none is chosen; after that Enter submits.
+  function moveOnEnter(event: KeyboardEvent<HTMLFormElement>) {
+    if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    const name = (event.target as HTMLElement).getAttribute("name");
+    const index = contactFields.findIndex((field) => field.name === name);
+    if (index === -1) return;
+    const next = contactFields[index + 1];
+    if (next) {
+      event.preventDefault();
+      form.current
+        ?.querySelector<HTMLInputElement>(`[name="${next.name}"]`)
+        ?.focus();
+    } else if (!pickupPoint) {
+      event.preventDefault();
+      pickup.current?.focus();
+    }
+  }
+  const steps = (
+    <ol className="checkout-steps" aria-label={t("checkoutSteps")}>
+      <li data-state="done">
+        <button type="button" onClick={() => openDialog("cartPanel")}>
+          <span className="checkout-step-mark" aria-hidden="true">
+            <CheckIcon />
+          </span>
+          {t("stepBag")}
+        </button>
+      </li>
+      <li data-state="current" aria-current="step">
+        <span className="checkout-step-mark" aria-hidden="true">
+          2
+        </span>
+        {t("stepDetails")}
+      </li>
+      <li data-state="next">
+        <span className="checkout-step-mark" aria-hidden="true">
+          3
+        </span>
+        {t("stepPayment")}
+      </li>
+    </ol>
+  );
   return (
     <Dialog
       id="checkoutPanel"
       className="checkout-panel"
       labelledBy="checkoutTitle"
     >
+      {/* Wide screens: the steps share the title row, so the whole form fits
+          without scrolling. Phones: they get their own row, which scrolls
+          away and leaves only the title pinned. */}
       <div className="panel-top">
         <h2 id="checkoutTitle">{t("checkoutTitle")}</h2>
+        {!compact && steps}
         <CloseButton label={t("guideClose")} onClick={closeDialog} />
       </div>
-      <ol className="checkout-steps" aria-label={t("checkoutSteps")}>
-        <li data-state="done">
-          <button type="button" onClick={() => openDialog("cartPanel")}>
-            <span className="checkout-step-mark" aria-hidden="true">
-              <CheckIcon />
-            </span>
-            {t("stepBag")}
-          </button>
-        </li>
-        <li data-state="current" aria-current="step">
-          <span className="checkout-step-mark" aria-hidden="true">
-            2
-          </span>
-          {t("stepDetails")}
-        </li>
-        <li data-state="next">
-          <span className="checkout-step-mark" aria-hidden="true">
-            3
-          </span>
-          {t("stepPayment")}
-        </li>
-      </ol>
+      {compact && steps}
       {cartCount === 0 ? (
         <div className="cart-empty">
           <p>{t("cartEmpty")}</p>
@@ -197,6 +225,7 @@ export function Checkout() {
             className="checkout-form"
             noValidate
             onSubmit={submit}
+            onKeyDown={moveOnEnter}
           >
             <section aria-labelledby="contactTitle">
               <h3 id="contactTitle">{t("contactDetails")}</h3>
@@ -210,6 +239,7 @@ export function Checkout() {
                       country={phoneCountry}
                       value={values.phone}
                       invalid={showError("phone")}
+                      enterKeyHint={pickupPoint ? "go" : "next"}
                       onLeave={() => leave("phone")}
                       onCountryChange={setPhoneCountry}
                       onChange={(value) =>
@@ -230,6 +260,7 @@ export function Checkout() {
                         name={field.name}
                         type={field.type}
                         autoComplete={field.autocomplete}
+                        enterKeyHint="next"
                         maxLength={field.name === "email" ? 254 : 100}
                         required
                         value={values[field.name]}

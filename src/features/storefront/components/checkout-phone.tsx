@@ -9,7 +9,7 @@ import {
   getCountryCallingCode,
   type CountryCode,
 } from "libphonenumber-js/max";
-import { useMemo, type ClipboardEvent } from "react";
+import { useMemo, type ClipboardEvent, type InputHTMLAttributes } from "react";
 import { useStorefront } from "../storefront-context";
 
 const countries = getCountries();
@@ -34,6 +34,7 @@ export function CheckoutPhone({
   country,
   value,
   invalid,
+  enterKeyHint,
   onCountryChange,
   onChange,
   onLeave,
@@ -42,6 +43,8 @@ export function CheckoutPhone({
   country: CountryCode;
   value: string;
   invalid: boolean;
+  /** What the Enter key of a phone keyboard says: the form decides. */
+  enterKeyHint?: InputHTMLAttributes<HTMLInputElement>["enterKeyHint"];
   onCountryChange: (country: CountryCode) => void;
   onChange: (value: string) => void;
   /** Called when the field loses focus, after formatting. */
@@ -106,6 +109,7 @@ export function CheckoutPhone({
           type="tel"
           name="phone"
           autoComplete="tel-national"
+          enterKeyHint={enterKeyHint}
           maxLength={phoneInputMaxLength}
           required
           value={value}
