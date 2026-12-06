@@ -1,7 +1,8 @@
 import Stripe from "stripe";
+import { variantPhoto } from "@/features/storefront/data/product-photos";
 import {
   pickupNotice,
-  priceGroupDescription,
+  setDiscountLabel,
   type OrderSnapshot,
 } from "../orders/order-snapshot";
 import type { StoredOrder } from "../orders/order-store";
@@ -18,8 +19,16 @@ type LineItem = Stripe.Checkout.SessionCreateParams.LineItem;
 
 export type ReturnUrls = { success: string; cancel: string };
 
+/** The set discount, shown on the payment page as one line. */
+export type CheckoutDiscount = { amount: number; label: string };
+
 export type BuildCheckoutResult =
-  | { ok: true; params: CheckoutParams }
+  | {
+      ok: true;
+      // Without `discounts`: the coupon is created at send time.
+      params: CheckoutParams;
+      discount: CheckoutDiscount | null;
+    }
   // The lines and shipping do not add up to the stored total.
   | { ok: false; code: "amount_mismatch" }
   // Too late to open a session with this order's expires_at.
@@ -33,11 +42,15 @@ export type CreateSessionResult =
   // Stripe refused the request; retrying the same request will not help.
   | { ok: false; code: "stripe_rejected" };
 
-/** The one Stripe call this module makes; tests pass a fake. */
+/** The Stripe calls checkout makes; tests pass fakes. */
 export type SessionCreator = (
   params: CheckoutParams,
   options: { idempotencyKey: string },
 ) => Promise<{ id: string; url: string | null }>;
+export type CouponCreator = (
+  params: Stripe.CouponCreateParams,
+  options: { idempotencyKey: string },
+) => Promise<{ id: string }>;
 
 /** A session lives one hour from order creation (not from the call). */
 export const SESSION_TTL_SECONDS = 60 * 60;
@@ -62,6 +75,19 @@ export function getStripe(): Stripe {
 
 const stripeCreate: SessionCreator = (params, options) =>
   getStripe().checkout.sessions.create(params, options);
+const stripeCreateCoupon: CouponCreator = (params, options) =>
+  getStripe().coupons.create(params, options);
+
+/**
+ * Where Stripe fetches product photos from. It loads them itself, so the
+ * origin must be public https: PUBLIC_ASSETS_URL (dev.1dnt.eu is behind
+ * Vercel's login, localhost is not reachable), else APP_URL (Production).
+ * null: no photos, the lines still read fine.
+ */
+export function assetsOrigin(): string | null {
+  const origin = process.env.PUBLIC_ASSETS_URL || process.env.APP_URL;
+  return origin?.startsWith("https://") ? origin : null;
+}
 
 /** Return links built on the server from APP_URL, never from the request. */
 export function returnUrls(order: StoredOrder): ReturnUrls {
@@ -74,24 +100,50 @@ export function returnUrls(order: StoredOrder): ReturnUrls {
   };
 }
 
-/** Stripe line items with the final (discounted) unit prices. */
-export function buildLineItems(snapshot: OrderSnapshot): LineItem[] {
-  return snapshot.items.flatMap((item) => {
-    return item.priceGroups.map((group) => {
-      return {
-        price_data: {
-          currency: "pln",
-          unit_amount: group.unitAmount,
-          product_data: {
-            name: item.title,
-            // Colour, size and the set discount, as in the bag.
-            description: priceGroupDescription(item, group, snapshot.language),
-          },
+/**
+ * Stripe line items as the bag shows them: one line per product at its full
+ * price, with its photo, colour and size. The set discount is one separate
+ * line (setDiscount), not a lower price on each line.
+ */
+export function buildLineItems(
+  snapshot: OrderSnapshot,
+  imageOrigin: string | null = null,
+): LineItem[] {
+  return snapshot.items.map((item) => {
+    const photo = imageOrigin ? variantPhoto(item) : undefined;
+    return {
+      price_data: {
+        currency: "pln",
+        unit_amount: item.unitPrice,
+        product_data: {
+          name: item.title,
+          description: item.variant,
+          ...(photo && imageOrigin
+            ? { images: [new URL(photo, imageOrigin).toString()] }
+            : {}),
         },
-        quantity: group.qty,
-      };
-    });
+      },
+      quantity: item.qty,
+    };
   });
+}
+
+/**
+ * The set discount of the whole order: full prices minus what each unit
+ * really costs (its price group). Exact in grosze, so full lines minus this
+ * amount equal the discounted lines.
+ */
+export function setDiscountAmount(snapshot: OrderSnapshot): number {
+  return snapshot.items.reduce(
+    (sum, item) =>
+      sum +
+      item.unitPrice * item.qty -
+      item.priceGroups.reduce(
+        (paid, group) => paid + group.unitAmount * group.qty,
+        0,
+      ),
+    0,
+  );
 }
 
 // Stripe's limit for custom_text messages.
@@ -110,15 +162,22 @@ export function buildCheckoutParams(
   order: StoredOrder,
   urls: ReturnUrls,
   now: Date = new Date(),
+  imageOrigin: string | null = null,
 ): BuildCheckoutResult {
-  const linesItems = buildLineItems(order.snapshot);
+  const linesItems = buildLineItems(order.snapshot, imageOrigin);
   const goodsAmount = linesItems.reduce(
     (sum, line) =>
       sum + (line.price_data?.unit_amount ?? 0) * (line.quantity ?? 0),
     0,
   );
-  const total = goodsAmount + order.snapshot.shippingAmount;
-  if (order.amountTotal !== total || total !== order.snapshot.total) {
+  const discountAmount = setDiscountAmount(order.snapshot);
+  const total = goodsAmount - discountAmount + order.snapshot.shippingAmount;
+  if (
+    discountAmount < 0 ||
+    discountAmount >= goodsAmount ||
+    order.amountTotal !== total ||
+    total !== order.snapshot.total
+  ) {
     return { ok: false, code: "amount_mismatch" };
   }
   const expiresAt =
@@ -162,7 +221,36 @@ export function buildCheckoutParams(
       cancel_url: urls.cancel,
       expires_at: expiresAt,
     },
+    discount:
+      discountAmount > 0
+        ? { amount: discountAmount, label: setDiscountLabel(order.snapshot) }
+        : null,
   };
+}
+
+/** The discount line as a one-off Stripe coupon for exactly this order. */
+export function couponParams(
+  order: StoredOrder,
+  discount: CheckoutDiscount,
+  expiresAt: number,
+): Stripe.CouponCreateParams {
+  return {
+    amount_off: discount.amount,
+    currency: "pln",
+    duration: "once",
+    // Stripe shows the name as the discount line; 40 characters at most.
+    name: discount.label.slice(0, 40),
+    max_redemptions: 1,
+    // Useless after the session: it cannot be applied to anything else.
+    redeem_by: expiresAt + SESSION_TTL_SECONDS,
+    metadata: { orderId: order.orderId },
+  };
+}
+
+/** One coupon per order: a retry gets the same coupon, so the session
+ * request stays the same too. */
+export function couponIdempotencyKey(order: StoredOrder): string {
+  return `checkout-coupon-${order.orderId}`;
 }
 
 /** The same order always gets the same key, so a retry cannot open a
@@ -174,20 +262,36 @@ export function checkoutIdempotencyKey(order: StoredOrder): string {
 /** Opens a Stripe Checkout Session for a stored order. */
 export async function createCheckoutSession(
   order: StoredOrder,
-  deps: { create?: SessionCreator; urls?: ReturnUrls; now?: Date } = {},
+  deps: {
+    create?: SessionCreator;
+    createCoupon?: CouponCreator;
+    urls?: ReturnUrls;
+    now?: Date;
+    imageOrigin?: string | null;
+  } = {},
 ): Promise<CreateSessionResult> {
   const built = buildCheckoutParams(
     order,
     deps.urls ?? returnUrls(order),
     deps.now,
+    deps.imageOrigin === undefined ? assetsOrigin() : deps.imageOrigin,
   );
   if (!built.ok) {
     return { ok: false, code: built.code };
   }
 
   const create = deps.create ?? stripeCreate;
+  const createCoupon = deps.createCoupon ?? stripeCreateCoupon;
   try {
-    const session = await create(built.params, {
+    let params = built.params;
+    if (built.discount) {
+      const coupon = await createCoupon(
+        couponParams(order, built.discount, built.params.expires_at ?? 0),
+        { idempotencyKey: couponIdempotencyKey(order) },
+      );
+      params = { ...params, discounts: [{ coupon: coupon.id }] };
+    }
+    const session = await create(params, {
       idempotencyKey: checkoutIdempotencyKey(order),
     });
     if (!session.url) {

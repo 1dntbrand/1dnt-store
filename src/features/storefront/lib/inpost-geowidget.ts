@@ -51,12 +51,11 @@ export const pickupMode: "widget" | "demo" | "unavailable" = token
     ? "unavailable"
     : "demo";
 
-// The sandbox host pairs with a token from sandbox-manager.paczkomaty.pl.
-// Its file names are assumed to match production: confirm on the first run
-// with a sandbox token.
-const widgetHost = isProduction
-  ? "https://geowidget.inpost.pl"
-  : "https://sandbox-easy-geowidget-sdk.easypack24.net";
+// The production widget everywhere: its token allows 1dnt.eu and *.1dnt.eu
+// (InPost Manager), so dev.1dnt.eu shows the real map too. The points are
+// real and the server checks them in InPost's production API. Localhost is
+// not on the token's list: Development gets no token and uses demo points.
+const widgetHost = "https://geowidget.inpost.pl";
 
 export const demoPickupPoints: readonly PickupPoint[] = [
   {

@@ -85,26 +85,6 @@ const translate = (key: string, language: string) =>
   key;
 
 /**
- * How one price group of a line reads on the payment page: the variant, and
- * for units bought in a set, the set discount, as in the bag.
- */
-export const priceGroupDescription = (
-  line: OrderLine,
-  group: OrderLine["priceGroups"][number],
-  language: string,
-): string => {
-  if (group.unitAmount >= line.unitPrice) return line.variant;
-  const rate = Math.round(
-    ((line.unitPrice - group.unitAmount) / line.unitPrice) * 100,
-  );
-  const inSet = translate("orderLineInSet", language).replace(
-    "{rate}",
-    String(rate),
-  );
-  return `${line.variant} · ${inSet}`;
-};
-
-/**
  * The chosen pickup point as the payment page shows it above the pay button:
  * Stripe has no field for it, and the shopper should see where the parcel
  * goes before paying.
@@ -113,6 +93,11 @@ export const pickupNotice = (snapshot: OrderSnapshot): string =>
   translate("stripePickupNotice", snapshot.language)
     .replace("{point}", snapshot.pickupPoint.id)
     .replace("{address}", snapshot.pickupPoint.address);
+
+/** "Set discounts" in the shopper's language: the bag's own label, so the
+ * payment page names the discount the way the bag does. */
+export const setDiscountLabel = (snapshot: OrderSnapshot): string =>
+  translate("setDiscounts", snapshot.language);
 
 export const buildOrderSnapshot = (
   input: BuildOrderSnapshotInput,

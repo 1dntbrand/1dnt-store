@@ -12,7 +12,11 @@ import {
 import {
   SESSION_TTL_SECONDS,
   buildCheckoutParams,
+  assetsOrigin,
   buildLineItems,
+  couponIdempotencyKey,
+  setDiscountAmount,
+  type CouponCreator,
   checkoutIdempotencyKey,
   createCheckoutSession,
   shippingName,
@@ -159,7 +163,7 @@ test("the result link carries the order, a 30-day expiry and its token", () => {
 
 // --- Line items ----------------------------------------------------------
 
-test("a collar and two leashes: one leash discounted, one at full price", () => {
+test("one line per product at its full price, as the bag lists it", () => {
   const order = storedOrder([collar, { ...leash, qty: 2 }]);
   const lines = buildLineItems(order.snapshot);
 
@@ -167,37 +171,30 @@ test("a collar and two leashes: one leash discounted, one at full price", () => 
     {
       name: "Obroża Base BioThane®",
       currency: "pln",
-      unitAmount: 14_250,
-      quantity: 1,
-    },
-    {
-      name: "Smycz Base BioThane®",
-      currency: "pln",
-      unitAmount: 12_350,
+      unitAmount: 15_000,
       quantity: 1,
     },
     {
       name: "Smycz Base BioThane®",
       currency: "pln",
       unitAmount: 13_000,
-      quantity: 1,
+      quantity: 2,
     },
   ]);
-  assert.equal(linesTotal(lines), 39_600);
+  assert.equal(linesTotal(lines), 41_000);
 });
 
-test("units with the same price stay together in one line", () => {
-  const order = storedOrder([collar, { ...leash, qty: 4 }]);
-  const leashLines = lineSummary(buildLineItems(order.snapshot)).filter(
-    (line) => line.name === "Smycz Base BioThane®",
-  );
-
-  assert.deepEqual(
-    leashLines.map(({ unitAmount, quantity }) => [unitAmount, quantity]),
-    [
-      [12_350, 1],
-      [13_000, 3],
-    ],
+test("the set discount is one amount: full prices minus what units cost", () => {
+  // Collar + leash make a set (−5% on both); the second leash is full price.
+  const order = storedOrder([collar, { ...leash, qty: 2 }]);
+  assert.equal(setDiscountAmount(order.snapshot), 750 + 650);
+  assert.equal(setDiscountAmount(storedOrder([leash]).snapshot), 0);
+  // Lines minus the discount plus shipping is the stored total.
+  assert.equal(
+    linesTotal(buildLineItems(order.snapshot)) -
+      setDiscountAmount(order.snapshot) +
+      order.snapshot.shippingAmount,
+    order.amountTotal,
   );
 });
 
@@ -209,29 +206,57 @@ test("names come from the snapshot in the shopper's language", () => {
   );
 });
 
-test("each line names its colour, size and set discount, as the bag does", () => {
+test("each line names its colour and size, as the bag does", () => {
   const descriptions = (items: unknown[], language = "pl") =>
     buildLineItems(storedOrder(items, { language }).snapshot).map(
       (line) => line.price_data?.product_data?.description,
     );
 
   assert.deepEqual(descriptions([collar, { ...leash, qty: 2 }]), [
-    "Military Olive · S · w zestawie · −5%",
-    "Onyx Black · 1,5 m · w zestawie · −5%",
+    "Military Olive · S",
     "Onyx Black · 1,5 m",
   ]);
-  assert.deepEqual(
-    descriptions(
-      [collar, leash, { ...collar, kind: "harness", colour: "black" }],
-      "en",
-    ),
-    [
-      "Military Olive · S · in a set · −10%",
-      "Onyx Black · 1.5 m · in a set · −10%",
-      "Onyx Black · S · in a set · −10%",
-    ],
-  );
   assert.deepEqual(descriptions([leash], "ru"), ["Onyx Black · 1,5 м"]);
+});
+
+test("each line shows the product photo from a public https origin", () => {
+  // The black 1.5 m leash has no photo yet: its line simply has none.
+  const order = storedOrder([collar, { ...leash, size: "2.5" }, leash]);
+  const images = (origin: string | null) =>
+    buildLineItems(order.snapshot, origin).map(
+      (line) => line.price_data?.product_data?.images,
+    );
+
+  const [collarPhoto, longLeashPhoto, noPhoto] = images("https://1dnt.eu");
+  for (const list of [collarPhoto, longLeashPhoto]) {
+    assert.equal(list?.length, 1);
+    assert.match(
+      list?.[0] ?? "",
+      /^https:\/\/1dnt\.eu\/assets\/products\/\w+\.webp$/,
+    );
+  }
+  assert.equal(noPhoto, undefined);
+  // No origin: no photos at all.
+  assert.deepEqual(images(null), [undefined, undefined, undefined]);
+});
+
+test("photos come only from a public https origin", (t) => {
+  const restore = { ...process.env };
+  t.after(() => {
+    process.env = restore;
+  });
+  for (const [assets, app, expected] of [
+    ["https://1dnt.eu", "https://dev.1dnt.eu", "https://1dnt.eu"],
+    [undefined, "https://1dnt.eu", "https://1dnt.eu"],
+    [undefined, "http://localhost:3000", null],
+    ["", undefined, null],
+  ] as const) {
+    if (assets === undefined) delete process.env.PUBLIC_ASSETS_URL;
+    else process.env.PUBLIC_ASSETS_URL = assets;
+    if (app === undefined) delete process.env.APP_URL;
+    else process.env.APP_URL = app;
+    assert.equal(assetsOrigin(), expected, `${assets} / ${app}`);
+  }
 });
 
 // --- Checkout params -----------------------------------------------------
@@ -401,6 +426,113 @@ test("createCheckoutSession sends the params under the order's key", async () =>
   assert.equal(stripe.calls.length, 1);
   assert.deepEqual(stripe.calls[0].params, paramsOf(order));
   assert.equal(stripe.calls[0].idempotencyKey, checkoutIdempotencyKey(order));
+});
+
+function fakeCoupons(reply: () => Promise<{ id: string }>) {
+  const calls: { params: unknown; idempotencyKey: string }[] = [];
+  const createCoupon: CouponCreator = async (params, { idempotencyKey }) => {
+    calls.push({ params, idempotencyKey });
+    return reply();
+  };
+  return { createCoupon, calls };
+}
+
+test("a set gets one discount line: a one-off coupon on the session", async () => {
+  const order = storedOrder([collar, { ...leash, qty: 2 }], { language: "ru" });
+  const stripe = fakeCreator(async () => ({
+    id: "cs_test_1",
+    url: "https://checkout.stripe.com/c/pay/cs_test_1",
+  }));
+  const coupons = fakeCoupons(async () => ({ id: "coupon_1" }));
+
+  const result = await createCheckoutSession(order, {
+    create: stripe.create,
+    createCoupon: coupons.createCoupon,
+    urls,
+    now: minutesAfterCreation(1),
+    imageOrigin: null,
+  });
+
+  assert.equal(result.ok, true);
+  const expiresAt = createdAtSeconds + SESSION_TTL_SECONDS;
+  assert.deepEqual(coupons.calls, [
+    {
+      params: {
+        amount_off: 1_400,
+        currency: "pln",
+        duration: "once",
+        name: "Скидки на комплекты",
+        max_redemptions: 1,
+        redeem_by: expiresAt + SESSION_TTL_SECONDS,
+        metadata: { orderId: "ord_1" },
+      },
+      idempotencyKey: couponIdempotencyKey(order),
+    },
+  ]);
+  assert.deepEqual(stripe.calls[0].params.discounts, [{ coupon: "coupon_1" }]);
+  assert.deepEqual(
+    { ...stripe.calls[0].params, discounts: undefined },
+    { ...paramsOf(order), discounts: undefined },
+  );
+});
+
+test("a retry asks for the same coupon under the same key", async () => {
+  const order = storedOrder([collar, leash]);
+  const coupons = fakeCoupons(async () => ({ id: "coupon_1" }));
+  for (const minutes of [1, 20]) {
+    await createCheckoutSession(order, {
+      create: fakeCreator(async () => ({ id: "cs_1", url: "https://x" }))
+        .create,
+      createCoupon: coupons.createCoupon,
+      urls,
+      now: minutesAfterCreation(minutes),
+      imageOrigin: null,
+    });
+  }
+  assert.equal(coupons.calls.length, 2);
+  assert.deepEqual(coupons.calls[0], coupons.calls[1]);
+  assert.notEqual(couponIdempotencyKey(order), checkoutIdempotencyKey(order));
+});
+
+test("an order without a set discount makes no coupon", async () => {
+  const coupons = fakeCoupons(async () => ({ id: "coupon_1" }));
+  const stripe = fakeCreator(async () => ({ id: "cs_1", url: "https://x" }));
+  await createCheckoutSession(storedOrder([leash]), {
+    create: stripe.create,
+    createCoupon: coupons.createCoupon,
+    urls,
+    now: minutesAfterCreation(1),
+    imageOrigin: null,
+  });
+  assert.equal(coupons.calls.length, 0);
+  assert.equal(stripe.calls[0].params.discounts, undefined);
+});
+
+test("a coupon failure is a Stripe failure, and no session is opened", async (t) => {
+  quietErrors(t);
+  for (const [error, code] of [
+    [
+      new Stripe.errors.StripeConnectionError({ message: "down" }),
+      "stripe_unavailable",
+    ],
+    [
+      new Stripe.errors.StripeInvalidRequestError({ message: "bad" }),
+      "stripe_rejected",
+    ],
+  ] as const) {
+    const stripe = fakeCreator(async () => ({ id: "cs_1", url: "https://x" }));
+    const result = await createCheckoutSession(storedOrder([collar, leash]), {
+      create: stripe.create,
+      createCoupon: fakeCoupons(async () => {
+        throw error;
+      }).createCoupon,
+      urls,
+      now: minutesAfterCreation(1),
+      imageOrigin: null,
+    });
+    assert.deepEqual(result, { ok: false, code });
+    assert.equal(stripe.calls.length, 0);
+  }
 });
 
 test("a late retry is refused before calling Stripe", async () => {
