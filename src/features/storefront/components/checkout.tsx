@@ -71,6 +71,28 @@ export function Checkout() {
   const [touched, setTouched] = useState<ReadonlySet<ContactField>>(
     () => new Set(),
   );
+  // Left: closed, or replaced by a dialog that does not lead back here. The
+  // terms, privacy and returns pages open over the checkout and return to
+  // it, so the form stays as it was.
+  const left = useStorefront(
+    (state) =>
+      state.activeDialog !== "checkoutPanel" &&
+      !(
+        state.activeDialog === "serviceDialog" &&
+        state.serviceReturn === "checkoutPanel"
+      ),
+  );
+  // Coming back starts without the old errors: what was typed stays, and a
+  // field is checked again once the shopper leaves it or submits. Cleared on
+  // the way in, not out, so the closing sheet does not change as it fades.
+  const [wasLeft, setWasLeft] = useState(left);
+  if (left !== wasLeft) {
+    setWasLeft(left);
+    if (!left) {
+      setSubmitted(false);
+      setTouched(new Set());
+    }
+  }
   const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
   // Polish consumer law: the store terms are accepted before the order.
   const [accepted, setAccepted] = useState(false);
