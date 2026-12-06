@@ -2,8 +2,10 @@ name: Quality
 
 on:
   pull_request:
+  # dev is where changes are pushed and tested first (dev.1dnt.eu); main
+  # gets them only after that.
   push:
-    branches: [main]
+    branches: [main, dev]
 
 permissions:
   contents: read
