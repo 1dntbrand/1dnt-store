@@ -1091,12 +1091,6 @@
     "ru": "Чтобы оформить заказ, примите условия магазина.",
     "uk": "Щоб оформити замовлення, прийміть умови магазину."
   },
-  "checkoutPreviewNotice": {
-    "en": "Store preview. Orders and payments are not submitted.",
-    "pl": "Podgląd sklepu. Zamówienia i płatności nie są wysyłane.",
-    "ru": "Предварительный просмотр магазина. Заказы и платежи пока не отправляются.",
-    "uk": "Попередній перегляд магазину. Замовлення та платежі поки не надсилаються."
-  },
   "checkoutSending": {
     "en": "Opening payment…",
     "pl": "Otwieramy płatność…",

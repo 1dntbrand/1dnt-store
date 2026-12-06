@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { StorefrontProvider, useStorefront } from "./storefront-context";
 import type { Language } from "./lib/catalog";
 import { Header } from "./components/header";
@@ -54,17 +54,49 @@ function CheckoutLoading() {
   );
 }
 
-function DeferredCheckout() {
+/**
+ * Stripe's cancel link returns to /?checkout=cancelled. The bag is restored
+ * from storage; this reopens the checkout over it and cleans the address.
+ */
+function useCheckoutReturn(): boolean {
+  const openDialog = useStorefront((state) => state.openDialog);
+  const [returned, setReturned] = useState(false);
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("checkout") !== "cancelled") return;
+    // Replace, not push: Back must not return to the cancel address and
+    // reopen the checkout again.
+    url.searchParams.delete("checkout");
+    window.history.replaceState(window.history.state, "", url);
+    // After this render's effects: the provider's first hash sync
+    // (storefront-context.tsx) closes every dialog, and it runs after the
+    // effects of its children, so opening right here would be undone.
+    queueMicrotask(() => {
+      setReturned(true);
+      openDialog("checkoutPanel");
+    });
+  }, [openDialog]);
+  return returned;
+}
+
+function DeferredCheckout({
+  returnedFromPayment,
+}: {
+  returnedFromPayment: boolean;
+}) {
   const isOpen = useStorefront(
     (state) => state.activeDialog === "checkoutPanel",
   );
   const [hasOpened, setHasOpened] = useState(false);
   if (isOpen && !hasOpened) setHasOpened(true);
-  return hasOpened ? <Checkout /> : null;
+  return hasOpened ? (
+    <Checkout returnedFromPayment={returnedFromPayment} />
+  ) : null;
 }
 
 function StorefrontContent() {
   const { t } = useStorefront((state) => ({ t: state.t }));
+  const returnedFromPayment = useCheckoutReturn();
   return (
     <>
       <a className="skip-link" href="#main">
@@ -80,7 +112,7 @@ function StorefrontContent() {
       <Footer />
       <Menu />
       <Cart />
-      <DeferredCheckout />
+      <DeferredCheckout returnedFromPayment={returnedFromPayment} />
       <CollarGuide />
       <HarnessGuide />
       <LeashGuide />

@@ -1,69 +1,81 @@
 "use client";
-import { CheckIcon } from "./icons";
 import { parseContactPhone } from "@/domain/commerce/phone";
 import type { CountryCode } from "libphonenumber-js/max";
 import {
+  useEffect,
   useId,
   useRef,
   useState,
-  useSyncExternalStore,
   type FormEvent,
   type KeyboardEvent,
 } from "react";
 import { useStorefront } from "../storefront-context";
 import { Dialog } from "./dialog";
 import { CloseButton } from "./close-button";
-import { phoneLayoutQuery } from "../lib/motion";
-import { OrderItems, OrderTotals } from "./cart";
-import { CheckoutPhone } from "./checkout-phone";
 import { type PickupPoint } from "../lib/inpost-geowidget";
 import { InpostPickup } from "./inpost-pickup";
+import { readFormDraft, saveFormDraft } from "../lib/checkout-form-draft";
+import type { CheckoutDraft } from "../lib/checkout-attempt";
+import { isLanguage } from "../lib/language";
+import {
+  contactFields,
+  emptyContactValues,
+  isContactFieldInvalid,
+  type ContactField,
+  type ContactValues,
+} from "../lib/checkout-contact";
+import {
+  useCheckoutRequest,
+  type CheckoutFocusTarget,
+} from "../lib/use-checkout-request";
+import { useCompactLayout } from "../lib/use-compact-layout";
+import { CheckoutContactFields } from "./checkout-contact-fields";
+import { CheckoutStatusArea } from "./checkout-status";
+import { CheckoutSummary } from "./checkout-summary";
+import { CheckoutSteps } from "./checkout-steps";
 
-const compactQuery = phoneLayoutQuery;
-function subscribeToLayout(listener: () => void) {
-  const query = window.matchMedia(compactQuery);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
-}
-const compactSnapshot = () => window.matchMedia(compactQuery).matches;
-const serverSnapshot = () => false;
-
-type ContactField = "firstName" | "lastName" | "email" | "phone";
-const contactFields: {
-  name: ContactField;
-  type: string;
-  autocomplete: string;
-}[] = [
-  { name: "firstName", type: "text", autocomplete: "given-name" },
-  { name: "lastName", type: "text", autocomplete: "family-name" },
-  { name: "email", type: "email", autocomplete: "email" },
-  { name: "phone", type: "tel", autocomplete: "tel" },
-];
-
-export function Checkout() {
-  const { t, openDialog, closeDialog, openService, cartCount, money, total } =
-    useStorefront((state) => ({
-      t: state.t,
-      openDialog: state.openDialog,
-      closeDialog: state.closeDialog,
-      openService: state.openService,
-      cartCount: state.cartCount,
-      money: state.money,
-      total: state.pricing.grandTotal,
-    }));
-  const [values, setValues] = useState<Record<ContactField, string>>({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-  });
-  const compact = useSyncExternalStore(
-    subscribeToLayout,
-    compactSnapshot,
-    serverSnapshot,
+export function Checkout({
+  returnedFromPayment = false,
+}: {
+  /** The shopper came back from Stripe with "cancel": say the bag is kept. */
+  returnedFromPayment?: boolean;
+}) {
+  const {
+    t,
+    closeDialog,
+    openService,
+    cartCount,
+    money,
+    total,
+    cart,
+    language,
+  } = useStorefront((state) => ({
+    t: state.t,
+    closeDialog: state.closeDialog,
+    openService: state.openService,
+    cartCount: state.cartCount,
+    money: state.money,
+    total: state.pricing.grandTotal,
+    cart: state.cart,
+    language: state.language,
+  }));
+  const compact = useCompactLayout();
+  // What the shopper typed before Stripe's cancel link reloaded the page
+  // (lib/checkout-form-draft.ts). Read once, when the checkout first opens.
+  const [restored] = useState(() =>
+    typeof window === "undefined" ? null : readFormDraft(sessionStorage),
   );
-  const [phoneCountry, setPhoneCountry] = useState<CountryCode>("PL");
-  const [reviewOpen, setReviewOpen] = useState(false);
+  const [values, setValues] = useState<ContactValues>(
+    () => restored?.values ?? emptyContactValues,
+  );
+  const [phoneCountry, setPhoneCountry] = useState<CountryCode>(
+    () => (restored?.phoneCountry as CountryCode | undefined) ?? "PL",
+  );
+  const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(
+    () => restored?.pickupPoint ?? null,
+  );
+  // Polish consumer law: the store terms are accepted before the order.
+  const [accepted, setAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   // Show a field's error once the shopper has left it, not while typing.
   // Passing through an empty field (or closing the checkout from it) is
@@ -93,52 +105,60 @@ export function Checkout() {
       setTouched(new Set());
     }
   }
-  const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(null);
-  // Polish consumer law: the store terms are accepted before the order.
-  const [accepted, setAccepted] = useState(false);
+  // Every change is kept for this tab, so a return from Stripe keeps it.
+  useEffect(() => {
+    saveFormDraft(sessionStorage, { values, phoneCountry, pickupPoint });
+  }, [values, phoneCountry, pickupPoint]);
+
+  const form = useRef<HTMLFormElement>(null);
+  const pickup = useRef<HTMLButtonElement>(null);
   const consent = useRef<HTMLInputElement>(null);
+  const id = useId();
+  const phone = parseContactPhone(values.phone, phoneCountry);
+
+  const invalid = (name: ContactField) =>
+    isContactFieldInvalid(name, values, phone, phoneCountry);
+  const errorShown = (name: ContactField) =>
+    (submitted || touched.has(name)) && invalid(name);
   const leave = (name: ContactField) => {
     if (values[name].trim())
       setTouched((current) => new Set(current).add(name));
   };
-  const showError = (name: ContactField) =>
-    (submitted || touched.has(name)) && invalid(name);
-  const form = useRef<HTMLFormElement>(null);
-  const pickup = useRef<HTMLButtonElement>(null);
-  const id = useId();
-  const phone = parseContactPhone(values.phone, phoneCountry);
-
-  function invalid(name: ContactField) {
-    const value = values[name].trim();
-    if (!value) return true;
-    if (name === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-    if (name === "phone") return phone?.country !== phoneCountry;
-    return false;
+  function focus(target: CheckoutFocusTarget) {
+    if (target === "pickup") pickup.current?.focus();
+    else if (target === "terms") consent.current?.focus();
+    else
+      form.current
+        ?.querySelector<HTMLInputElement>(`[name="${target}"]`)
+        ?.focus();
   }
-  // TODO(12) Замени тестовый сценарий вызовом POST /api/checkout после 08 и 11.
-  // Вход — корзина, контакты с нормализованным phone.number, pickupPointId, язык,
-  // attemptId и termsAccepted: true (сервер без него не создаст заказ).
-  // Выход — переход в Stripe либо понятная ошибка с возможностью повтора.
-  // Проверь двойной клик, смену итоговой суммы и отмену с сохранением корзины.
-  // Коды already_paid, attempt_closed и replacesAttemptId — в описании задания 12.
+
+  // What the form would send now. Before submit the phone may still be
+  // incomplete: the raw text keeps two different numbers apart in the key.
+  const draftNow = (): CheckoutDraft => ({
+    items: cart,
+    contact: { ...values, phone: phone?.number ?? values.phone },
+    pickupPointId: pickupPoint?.id ?? "",
+    language: isLanguage(language) ? language : "en",
+  });
+  const { shownStatus, sendCheckout } = useCheckoutRequest({
+    draftNow,
+    canSend: Boolean(phone && pickupPoint),
+    shownTotal: total,
+    returnedFromPayment,
+    focus,
+  });
+
   function submit(event: FormEvent) {
     event.preventDefault();
     setSubmitted(true);
     const firstInvalid = contactFields.find((field) => invalid(field.name));
-    if (firstInvalid) {
-      form.current
-        ?.querySelector<HTMLInputElement>(`[name="${firstInvalid.name}"]`)
-        ?.focus();
-      return;
-    }
-    if (!pickupPoint) {
-      pickup.current?.focus();
-      return;
-    }
-    if (!accepted) {
-      consent.current?.focus();
-      return;
-    }
+    if (firstInvalid) return focus(firstInvalid.name);
+    if (!pickupPoint) return focus("pickup");
+    if (!accepted) return focus("terms");
+    // Not awaited: submit only starts the request, sendCheckout shows the
+    // outcome itself.
+    void sendCheckout();
   }
   // Enter in a contact field goes on to the next one, as the "Next" key on a
   // phone keyboard promises, instead of submitting a half-filled form and
@@ -152,38 +172,14 @@ export function Checkout() {
     const next = contactFields[index + 1];
     if (next) {
       event.preventDefault();
-      form.current
-        ?.querySelector<HTMLInputElement>(`[name="${next.name}"]`)
-        ?.focus();
+      focus(next.name);
     } else if (!pickupPoint) {
       event.preventDefault();
-      pickup.current?.focus();
+      focus("pickup");
     }
   }
-  const steps = (
-    <ol className="checkout-steps" aria-label={t("checkoutSteps")}>
-      <li data-state="done">
-        <button type="button" onClick={() => openDialog("cartPanel")}>
-          <span className="checkout-step-mark" aria-hidden="true">
-            <CheckIcon />
-          </span>
-          {t("stepBag")}
-        </button>
-      </li>
-      <li data-state="current" aria-current="step">
-        <span className="checkout-step-mark" aria-hidden="true">
-          2
-        </span>
-        {t("stepDetails")}
-      </li>
-      <li data-state="next">
-        <span className="checkout-step-mark" aria-hidden="true">
-          3
-        </span>
-        {t("stepPayment")}
-      </li>
-    </ol>
-  );
+
+  const sending = shownStatus.kind === "sending";
   return (
     <Dialog
       id="checkoutPanel"
@@ -195,10 +191,10 @@ export function Checkout() {
           away and leaves only the title pinned. */}
       <div className="panel-top">
         <h2 id="checkoutTitle">{t("checkoutTitle")}</h2>
-        {!compact && steps}
+        {!compact && <CheckoutSteps />}
         <CloseButton label={t("guideClose")} onClick={closeDialog} />
       </div>
-      {compact && steps}
+      {compact && <CheckoutSteps />}
       {cartCount === 0 ? (
         <div className="cart-empty">
           <p>{t("cartEmpty")}</p>
@@ -208,40 +204,7 @@ export function Checkout() {
         </div>
       ) : (
         <div className="checkout-layout">
-          <aside className="checkout-summary" aria-label={t("orderSummary")}>
-            {compact ? (
-              <button
-                type="button"
-                className="mobile-order-toggle"
-                aria-expanded={reviewOpen}
-                aria-controls={`${id}-review`}
-                onClick={() => setReviewOpen((value) => !value)}
-              >
-                <span>
-                  {t("orderSummary")} ({cartCount})
-                </span>
-                <strong>{money(total)}</strong>
-                <span className="disclosure-chevron" aria-hidden="true" />
-              </button>
-            ) : (
-              <h3>{t("orderSummary")}</h3>
-            )}
-            <div
-              id={`${id}-review`}
-              hidden={compact && !reviewOpen}
-              className="checkout-order-content"
-            >
-              <OrderItems />
-              <OrderTotals />
-              <button
-                type="button"
-                className="text-button"
-                onClick={() => openDialog("cartPanel")}
-              >
-                {t("editOrder")}
-              </button>
-            </div>
-          </aside>
+          <CheckoutSummary compact={compact} />
           <form
             ref={form}
             className="checkout-form"
@@ -249,79 +212,18 @@ export function Checkout() {
             onSubmit={submit}
             onKeyDown={moveOnEnter}
           >
-            <section aria-labelledby="contactTitle">
-              <h3 id="contactTitle">{t("contactDetails")}</h3>
-              <p className="field-hint">{t("guestCheckout")}</p>
-              <div className="contact-fields">
-                {contactFields.map((field) =>
-                  field.name === "phone" ? (
-                    <CheckoutPhone
-                      key={field.name}
-                      id={`${id}-phone`}
-                      country={phoneCountry}
-                      value={values.phone}
-                      invalid={showError("phone")}
-                      enterKeyHint={pickupPoint ? "go" : "next"}
-                      onLeave={() => leave("phone")}
-                      onCountryChange={setPhoneCountry}
-                      onChange={(value) =>
-                        setValues((current) => ({ ...current, phone: value }))
-                      }
-                    />
-                  ) : (
-                    <label
-                      key={field.name}
-                      htmlFor={`${id}-${field.name}`}
-                      className={
-                        field.name === "email" ? "contact-wide" : undefined
-                      }
-                    >
-                      {t(field.name)}
-                      <input
-                        id={`${id}-${field.name}`}
-                        name={field.name}
-                        type={field.type}
-                        autoComplete={field.autocomplete}
-                        enterKeyHint="next"
-                        maxLength={field.name === "email" ? 254 : 100}
-                        required
-                        value={values[field.name]}
-                        aria-invalid={showError(field.name)}
-                        onBlur={() => leave(field.name)}
-                        aria-describedby={
-                          showError(field.name)
-                            ? `${id}-${field.name}-error`
-                            : undefined
-                        }
-                        onChange={(event) =>
-                          setValues((current) => ({
-                            ...current,
-                            [field.name]: event.target.value,
-                          }))
-                        }
-                      />
-                      {/* The line is always there, so an error never pushes
-                          the rest of the form down. */}
-                      <span
-                        id={`${id}-${field.name}-error`}
-                        className="field-error"
-                        aria-live="polite"
-                      >
-                        {showError(field.name) && (
-                          <span className="state-in">
-                            {t(
-                              field.name === "email" && values.email.trim()
-                                ? "validEmail"
-                                : "requiredField",
-                            )}
-                          </span>
-                        )}
-                      </span>
-                    </label>
-                  ),
-                )}
-              </div>
-            </section>
+            <CheckoutContactFields
+              id={id}
+              values={values}
+              onValueChange={(name, value) =>
+                setValues((current) => ({ ...current, [name]: value }))
+              }
+              phoneCountry={phoneCountry}
+              onPhoneCountryChange={setPhoneCountry}
+              errorShown={errorShown}
+              onLeave={leave}
+              pointChosen={pickupPoint !== null}
+            />
             <section
               className="delivery-section"
               aria-labelledby="deliveryTitle"
@@ -376,10 +278,24 @@ export function Checkout() {
                   )}
                 </span>
               </div>
-              <button className="btn" type="submit">
-                <span>{t("continuePayment")}</span>
+              {/* aria-disabled, not disabled: a disabled button would drop
+                  keyboard focus in the middle of the request. */}
+              <button
+                className="btn"
+                type="submit"
+                aria-disabled={sending}
+                aria-busy={sending}
+              >
+                <span>
+                  {t(sending ? "checkoutSending" : "continuePayment")}
+                </span>
                 <span className="checkout-payment-total">{money(total)}</span>
               </button>
+              {/* Retry goes through the form, so its checks run again. */}
+              <CheckoutStatusArea
+                status={shownStatus}
+                onRetry={() => form.current?.requestSubmit()}
+              />
               <p className="checkout-trust">
                 <span>
                   <svg
@@ -404,7 +320,6 @@ export function Checkout() {
                   {t("productReturnPolicy")}
                 </button>
               </p>
-              <p className="field-hint">{t("checkoutPreviewNotice")}</p>
             </div>
           </form>
         </div>
