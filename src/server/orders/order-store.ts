@@ -147,6 +147,27 @@ export const getOrderByAttemptId = async (
   return row ? toStoredOrder(row) : null;
 };
 
+/**
+ * Orders still waiting for payment that were created before olderThan:
+ * their session has expired by now, so reconciliation asks Stripe how each
+ * one ended (exercise 13). Oldest first, a bounded batch per run.
+ */
+export const listStalePendingOrders = async (
+  olderThan: Date,
+  limit = 50,
+): Promise<StoredOrder[]> => {
+  const result = await getPool().query<OrderRow>(
+    `
+    SELECT * FROM orders
+    WHERE payment_status = 'pending' AND created_at < $1
+    ORDER BY created_at
+    LIMIT $2
+    `,
+    [olderThan, limit],
+  );
+  return result.rows.map(toStoredOrder);
+};
+
 export type AttemptLookup =
   | { status: "none" }
   // The same attemptId was used for a different request.

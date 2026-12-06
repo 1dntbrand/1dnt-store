@@ -249,25 +249,117 @@ export async function retrieveCheckoutSession(
   }
 }
 
-/**
- * Finds the session opened for an order whose id was never stored, e.g. the
- * response was lost. Stripe cannot search sessions by metadata, so this lists
- * the sessions created while the order could still open one and matches
- * client_reference_id. Rejects when Stripe cannot be reached.
- */
-export async function findCheckoutSession(
+// Stripe cannot search sessions by metadata, so this lists the sessions
+// created while the order could still open one and matches
+// client_reference_id. Rejects when Stripe cannot be reached.
+async function sessionOfOrder(
   order: StoredOrder,
-): Promise<CheckoutSessionState | null> {
+): Promise<Stripe.Checkout.Session | null> {
   const created = Math.floor(order.createdAt.getTime() / 1000);
   const sessions = getStripe().checkout.sessions.list({
     created: { gte: created - 60, lte: created + SESSION_TTL_SECONDS },
     limit: 100,
   });
   for await (const session of sessions) {
-    if (session.client_reference_id === order.orderId)
-      return sessionState(session);
+    if (session.client_reference_id === order.orderId) return session;
   }
   return null;
+}
+
+/**
+ * Finds the session opened for an order whose id was never stored, e.g. the
+ * response was lost. Rejects when Stripe cannot be reached.
+ */
+export async function findCheckoutSession(
+  order: StoredOrder,
+): Promise<CheckoutSessionState | null> {
+  const session = await sessionOfOrder(order);
+  return session ? sessionState(session) : null;
+}
+
+// ---------------------------------------------------------------------------
+// Payment confirmation (exercise 13): webhook, reconciliation, result page
+// ---------------------------------------------------------------------------
+
+/** What payment confirmation reads from a session. */
+export type PaymentSession = {
+  id: string;
+  /** client_reference_id, or metadata.orderId; null for a foreign session. */
+  orderId: string | null;
+  status: (typeof knownStatuses)[number];
+  paymentStatus: (typeof knownPaymentStatuses)[number];
+  /** In grosze. */
+  amountTotal: number | null;
+  currency: string | null;
+  paymentIntentId: string | null;
+};
+
+const knownPaymentStatuses = ["paid", "unpaid", "no_payment_required"] as const;
+
+/** Reads the fields confirmation needs; an unknown status throws, so it is
+ * never taken for "not paid". */
+export function toPaymentSession(
+  session: Stripe.Checkout.Session,
+): PaymentSession {
+  const status = knownStatuses.find((known) => known === session.status);
+  const paymentStatus = knownPaymentStatuses.find(
+    (known) => known === session.payment_status,
+  );
+  if (!status || !paymentStatus) {
+    throw new Error(
+      `Unexpected Checkout Session state: ${session.status}/${session.payment_status}`,
+    );
+  }
+  const intent = session.payment_intent;
+  return {
+    id: session.id,
+    orderId: session.client_reference_id ?? session.metadata?.orderId ?? null,
+    status,
+    paymentStatus,
+    amountTotal: session.amount_total,
+    currency: session.currency,
+    paymentIntentId: typeof intent === "string" ? intent : (intent?.id ?? null),
+  };
+}
+
+/** A session by id for confirmation; null when Stripe does not know it. */
+export async function readPaymentSession(
+  sessionId: string,
+): Promise<PaymentSession | null> {
+  try {
+    return toPaymentSession(
+      await getStripe().checkout.sessions.retrieve(sessionId),
+    );
+  } catch (error) {
+    if (
+      error instanceof Stripe.errors.StripeInvalidRequestError &&
+      error.code === "resource_missing"
+    )
+      return null;
+    throw error;
+  }
+}
+
+/** The session of an order whose session id was never stored. */
+export async function findPaymentSession(
+  order: StoredOrder,
+): Promise<PaymentSession | null> {
+  const session = await sessionOfOrder(order);
+  return session ? toPaymentSession(session) : null;
+}
+
+/**
+ * Checks Stripe's signature over the exact request body and returns the
+ * event. Throws on a wrong signature, a stale timestamp or a missing secret.
+ * https://docs.stripe.com/webhooks#verify-official-libraries
+ */
+export function constructWebhookEvent(
+  rawBody: string,
+  signature: string,
+): Stripe.Event {
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!secret) throw new Error("STRIPE_WEBHOOK_SECRET is not set");
+  return getStripe().webhooks.constructEvent(rawBody, signature, secret);
 }
 
 /**

@@ -16,6 +16,7 @@ import {
   checkoutIdempotencyKey,
   createCheckoutSession,
   shippingName,
+  toPaymentSession,
   type CheckoutParams,
   type SessionCreator,
 } from "../../../src/server/integrations/stripe";
@@ -504,4 +505,54 @@ test("a session without a URL is not a success", async (t) => {
     now: minutesAfterCreation(1),
   });
   assert.equal(result.ok, false);
+});
+
+// --- Payment session (exercise 13) -----------------------------------------
+
+const stripeSession = (overrides: Record<string, unknown> = {}) =>
+  ({
+    id: "cs_test_1",
+    client_reference_id: "ord_1",
+    metadata: { orderId: "ord_1" },
+    status: "complete",
+    payment_status: "paid",
+    amount_total: 28_299,
+    currency: "pln",
+    payment_intent: "pi_1",
+    ...overrides,
+  }) as unknown as Stripe.Checkout.Session;
+
+test("a session reads as what confirmation checks", () => {
+  assert.deepEqual(toPaymentSession(stripeSession()), {
+    id: "cs_test_1",
+    orderId: "ord_1",
+    status: "complete",
+    paymentStatus: "paid",
+    amountTotal: 28_299,
+    currency: "pln",
+    paymentIntentId: "pi_1",
+  });
+});
+
+test("the order id falls back to metadata; an expanded intent gives its id", () => {
+  const read = toPaymentSession(
+    stripeSession({
+      client_reference_id: null,
+      payment_intent: { id: "pi_2" },
+    }),
+  );
+  assert.equal(read.orderId, "ord_1");
+  assert.equal(read.paymentIntentId, "pi_2");
+  assert.equal(
+    toPaymentSession(stripeSession({ client_reference_id: null, metadata: {} }))
+      .orderId,
+    null,
+  );
+});
+
+test("an unknown session or payment status throws instead of reading as unpaid", () => {
+  assert.throws(() => toPaymentSession(stripeSession({ status: "new" })));
+  assert.throws(() =>
+    toPaymentSession(stripeSession({ payment_status: "pending" })),
+  );
 });
