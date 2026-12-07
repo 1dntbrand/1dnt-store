@@ -6,11 +6,14 @@ import type { CheckoutStatus } from "../lib/use-checkout-request";
 export function CheckoutStatusArea({
   status,
   onRetry,
+  onConfirmTotal,
 }: {
   /** The status as shown (useCheckoutRequest's shownStatus). */
   status: CheckoutStatus;
   /** Sends the form again through its checks. */
   onRetry: () => void;
+  /** Goes on to the payment at the changed total. */
+  onConfirmTotal: (url: string) => void;
 }) {
   const { t, money, openService } = useStorefront((state) => ({
     t: state.t,
@@ -64,7 +67,7 @@ export function CheckoutStatusArea({
           <button
             type="button"
             className="btn"
-            onClick={() => window.location.assign(status.url)}
+            onClick={() => onConfirmTotal(status.url)}
           >
             {t("checkoutTotalConfirm", { total: money(status.total) })}
           </button>

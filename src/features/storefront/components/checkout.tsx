@@ -33,6 +33,8 @@ import { CheckoutContactFields } from "./checkout-contact-fields";
 import { CheckoutStatusArea } from "./checkout-status";
 import { CheckoutSummary } from "./checkout-summary";
 import { CheckoutSteps } from "./checkout-steps";
+import { SwapLabel } from "./swap-label";
+import { scrollBehavior } from "../lib/motion";
 
 export function Checkout({
   returnedFromPayment = false,
@@ -113,6 +115,7 @@ export function Checkout({
   const form = useRef<HTMLFormElement>(null);
   const pickup = useRef<HTMLButtonElement>(null);
   const consent = useRef<HTMLInputElement>(null);
+  const submitButton = useRef<HTMLButtonElement>(null);
   const id = useId();
   const phone = parseContactPhone(values.phone, phoneCountry);
 
@@ -141,7 +144,7 @@ export function Checkout({
     pickupPointId: pickupPoint?.id ?? "",
     language: isLanguage(language) ? language : "en",
   });
-  const { shownStatus, sendCheckout } = useCheckoutRequest({
+  const { shownStatus, sendCheckout, confirmTotal } = useCheckoutRequest({
     draftNow,
     canSend: Boolean(phone && pickupPoint),
     shownTotal: total,
@@ -149,13 +152,27 @@ export function Checkout({
     focus,
   });
 
+  // From the moment the order is sent until the browser leaves for the
+  // payment (or an answer comes back), the form rests: what was sent is
+  // what gets paid.
+  const sending = shownStatus.kind === "sending";
+  const busy = sending || shownStatus.kind === "leaving";
+
   function submit(event: FormEvent) {
     event.preventDefault();
+    if (busy) return;
     setSubmitted(true);
     const firstInvalid = contactFields.find((field) => invalid(field.name));
     if (firstInvalid) return focus(firstInvalid.name);
     if (!pickupPoint) return focus("pickup");
     if (!accepted) return focus("terms");
+    // The button carries the progress: focus goes to it, so a phone closes
+    // its keyboard and the shopper sees the button working.
+    const button = submitButton.current;
+    if (button && document.activeElement !== button) {
+      button.focus({ preventScroll: true });
+      button.scrollIntoView({ block: "nearest", behavior: scrollBehavior() });
+    }
     // Not awaited: submit only starts the request, sendCheckout shows the
     // outcome itself.
     void sendCheckout();
@@ -179,7 +196,6 @@ export function Checkout({
     }
   }
 
-  const sending = shownStatus.kind === "sending";
   return (
     <Dialog
       id="checkoutPanel"
@@ -208,6 +224,7 @@ export function Checkout({
           <form
             ref={form}
             className="checkout-form"
+            data-busy={busy || undefined}
             noValidate
             onSubmit={submit}
             onKeyDown={moveOnEnter}
@@ -215,11 +232,14 @@ export function Checkout({
             <CheckoutContactFields
               id={id}
               values={values}
-              onValueChange={(name, value) =>
-                setValues((current) => ({ ...current, [name]: value }))
-              }
+              onValueChange={(name, value) => {
+                if (!busy)
+                  setValues((current) => ({ ...current, [name]: value }));
+              }}
               phoneCountry={phoneCountry}
-              onPhoneCountryChange={setPhoneCountry}
+              onPhoneCountryChange={(country) => {
+                if (!busy) setPhoneCountry(country);
+              }}
               errorShown={errorShown}
               onLeave={leave}
               pointChosen={pickupPoint !== null}
@@ -232,7 +252,9 @@ export function Checkout({
               <p>{t("pickupDescription")}</p>
               <InpostPickup
                 value={pickupPoint}
-                onChange={setPickupPoint}
+                onChange={(point) => {
+                  if (!busy) setPickupPoint(point);
+                }}
                 buttonRef={pickup}
                 missing={submitted && !pickupPoint}
               />
@@ -245,7 +267,9 @@ export function Checkout({
                     type="checkbox"
                     name="terms"
                     checked={accepted}
-                    onChange={(event) => setAccepted(event.target.checked)}
+                    onChange={(event) => {
+                      if (!busy) setAccepted(event.target.checked);
+                    }}
                     aria-invalid={submitted && !accepted}
                     aria-describedby={`${id}-terms-error`}
                   />
@@ -281,20 +305,42 @@ export function Checkout({
               {/* aria-disabled, not disabled: a disabled button would drop
                   keyboard focus in the middle of the request. */}
               <button
+                ref={submitButton}
                 className="btn"
                 type="submit"
-                aria-disabled={sending}
-                aria-busy={sending}
+                aria-disabled={busy || undefined}
+                aria-busy={busy || undefined}
               >
-                <span>
-                  {t(sending ? "checkoutSending" : "continuePayment")}
-                </span>
-                <span className="checkout-payment-total">{money(total)}</span>
+                {/* Two steps the shopper can tell apart: the order is being
+                    checked, then the payment page is opening. A step takes
+                    the whole button (the total is in the summary), so even
+                    a long one fits a narrow phone on one line and the
+                    button never changes its size. */}
+                <SwapLabel
+                  shown={busy ? (sending ? 1 : 2) : 0}
+                  options={[
+                    <>
+                      <span>{t("continuePayment")}</span>
+                      <span className="checkout-payment-total">
+                        {money(total)}
+                      </span>
+                    </>,
+                    <>
+                      <span className="spinner" aria-hidden="true" />
+                      {t("checkoutSending")}
+                    </>,
+                    <>
+                      <span className="spinner" aria-hidden="true" />
+                      {t("checkoutLeaving")}
+                    </>,
+                  ]}
+                />
               </button>
               {/* Retry goes through the form, so its checks run again. */}
               <CheckoutStatusArea
                 status={shownStatus}
                 onRetry={() => form.current?.requestSubmit()}
+                onConfirmTotal={confirmTotal}
               />
               <p className="checkout-trust">
                 <span>

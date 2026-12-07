@@ -1092,6 +1092,12 @@
     "uk": "Щоб оформити замовлення, прийміть умови магазину."
   },
   "checkoutSending": {
+    "en": "Preparing payment…",
+    "pl": "Przygotowujemy płatność…",
+    "ru": "Готовим оплату…",
+    "uk": "Готуємо оплату…"
+  },
+  "checkoutLeaving": {
     "en": "Opening payment…",
     "pl": "Otwieramy płatność…",
     "ru": "Открываем оплату…",

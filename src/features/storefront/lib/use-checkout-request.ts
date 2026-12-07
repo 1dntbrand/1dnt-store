@@ -21,7 +21,11 @@ export type CheckoutMessage =
 /** Where the trip to payment stands; the form renders each state. */
 export type CheckoutStatus =
   | { kind: "idle" }
+  // The server is checking the order and preparing the payment.
   | { kind: "sending" }
+  // The payment is ready and the browser is on its way to it: nothing on
+  // this page can change the order any more.
+  | { kind: "leaving" }
   // A message under the button. retry repeats the same attempt. Each message
   // brings its own way out: checkoutFixCart offers a reload (availability
   // changed with a new release), checkoutError a way to contact Nadya.
@@ -34,6 +38,10 @@ export type CheckoutStatus =
     }
   // The server confirmed another total: the shopper agrees before Stripe.
   | { kind: "confirmTotal"; url: string; total: number; key: string };
+
+// A redirect that has not left the page by now never will: the shopper
+// pressed Stop or the network dropped. Stripe opens well within it.
+const LEAVE_TIMEOUT_MS = 20_000;
 
 /** A control the request can send the shopper back to. */
 export type CheckoutFocusTarget = CheckoutField | "pickup";
@@ -68,20 +76,46 @@ export function useCheckoutRequest({
       : { kind: "idle" },
   );
   // A ref, not state: a second click in the same moment must see it at once,
-  // before React re-renders.
+  // before React re-renders. It stays set while the page leaves for the
+  // payment, so a click during the redirect sends nothing.
   const sending = useRef(false);
+  const leaving = useRef(false);
+  const leaveTimer = useRef<number | undefined>(undefined);
+
+  // Only refs and the state setter: safe to call from a timer or a listener.
+  const [free] = useState(() => () => {
+    window.clearTimeout(leaveTimer.current);
+    leaving.current = false;
+    sending.current = false;
+    setStatus({ kind: "idle" });
+  });
 
   // Back from Stripe may restore this page from the browser's memory with
-  // the button still "sending": free it.
+  // the button still "leaving": free it.
   useEffect(() => {
     function onPageShow(event: PageTransitionEvent) {
-      if (!event.persisted) return;
-      sending.current = false;
-      setStatus({ kind: "idle" });
+      if (event.persisted) free();
     }
     window.addEventListener("pageshow", onPageShow);
-    return () => window.removeEventListener("pageshow", onPageShow);
-  }, []);
+    return () => {
+      window.removeEventListener("pageshow", onPageShow);
+      window.clearTimeout(leaveTimer.current);
+    };
+  }, [free]);
+
+  /**
+   * Opens the payment (or the result page) in this tab. The form stays
+   * locked until the browser is gone; if the browser never leaves (the
+   * shopper pressed Stop, the network dropped), the button comes back.
+   */
+  function leaveFor(url: string) {
+    leaving.current = true;
+    sending.current = true;
+    setStatus({ kind: "leaving" });
+    window.clearTimeout(leaveTimer.current);
+    leaveTimer.current = window.setTimeout(free, LEAVE_TIMEOUT_MS);
+    window.location.assign(url);
+  }
 
   // An answer is shown only for the data it was given for: after the shopper
   // changes the bag, contacts or point, an old "pay 300 zł" or "check your
@@ -153,9 +187,9 @@ export function useCheckoutRequest({
       switch (action.type) {
         case "pay":
         case "result":
-          // The status stays "sending" while the page leaves; Back from
-          // Stripe frees the button (the pageshow handler above).
-          window.location.assign(action.url);
+          // Locked while the page leaves; Back from Stripe frees the button
+          // (the pageshow handler above).
+          leaveFor(action.url);
           return;
         case "confirm_total":
           setStatus({
@@ -197,9 +231,16 @@ export function useCheckoutRequest({
           return;
       }
     } finally {
-      sending.current = false;
+      // Leaving keeps the lock: the redirect is still on its way.
+      if (!leaving.current) sending.current = false;
     }
   }
 
-  return { shownStatus, sendCheckout };
+  /** The shopper agreed to the changed total: on to the payment. */
+  function confirmTotal(url: string) {
+    if (sending.current) return;
+    leaveFor(url);
+  }
+
+  return { shownStatus, sendCheckout, confirmTotal };
 }

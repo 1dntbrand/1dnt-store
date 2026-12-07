@@ -192,10 +192,13 @@ export function InpostPickup({
               {status !== "ready" && (
                 <div className="pickup-status" role="status">
                   {status === "loading" ? (
-                    <p>{t("pickupLoading")}</p>
+                    <p className="pickup-loading">
+                      <span className="spinner" aria-hidden="true" />
+                      {t("pickupLoading")}
+                    </p>
                   ) : (
                     <>
-                      <p>{t("pickupLoadError")}</p>
+                      <p className="state-in">{t("pickupLoadError")}</p>
                       <button className="btn" type="button" onClick={retry}>
                         {t("pickupRetry")}
                       </button>

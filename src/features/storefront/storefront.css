@@ -2849,6 +2849,12 @@ dialog::backdrop {
   justify-items: start;
   padding: var(--space-4) var(--panel-gutter);
 }
+.pickup-loading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+}
 .pickup-demo-list {
   display: grid;
   gap: var(--space-3);
@@ -2935,6 +2941,31 @@ dialog::backdrop {
   flex-shrink: 0;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+.checkout-submit .swap-label {
+  width: 100%;
+}
+.checkout-submit .swap-label > span {
+  justify-content: flex-start;
+}
+.checkout-submit .swap-label > span:first-child {
+  justify-content: space-between;
+}
+/* A button that is working: it stays as it is under the pointer, and the
+   pointer says "wait". */
+.btn[aria-busy="true"] {
+  cursor: progress;
+}
+/* While the order goes to payment the filled form rests: it fades a step
+   back and takes no taps, and only the button speaks. */
+.checkout-form > section,
+.checkout-consent {
+  transition: opacity var(--control-transition);
+}
+.checkout-form[data-busy] > section,
+.checkout-form[data-busy] .checkout-consent {
+  opacity: 0.5;
+  pointer-events: none;
 }
 .checkout-summary {
   grid-area: 1 / 2;
@@ -3442,7 +3473,7 @@ dialog::backdrop {
   :is(.collection-switch a, .bundle-part-heading, .fit-result):hover {
     border-color: var(--olive);
   }
-  .btn:hover:not(:disabled) {
+  .btn:hover:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--olive);
     border-color: var(--olive);
   }
@@ -3493,7 +3524,7 @@ dialog::backdrop {
   ):active {
     border-color: var(--olive);
   }
-  .btn:active:not(:disabled) {
+  .btn:active:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--olive);
     border-color: var(--olive);
   }
