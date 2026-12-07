@@ -12,6 +12,7 @@ import {
   paidCartCleanup,
 } from "../lib/paid-cart";
 import { SwapLabel } from "./swap-label";
+import { CheckIcon } from "./icons";
 import "./checkout-result.css";
 
 /** The signed link's query, sent back as is when checking again. */
@@ -96,96 +97,162 @@ export function CheckoutResultView({
     heading.current?.focus();
   }, [shownStatus]);
 
+  const autoChecking =
+    result.status === "pending" && tries < RECHECK_SECONDS.length;
+
   return (
-    <main className="result-page">
+    <div className="result-page">
       <header className="result-top">
-        <Link href="/" className="result-brand">
-          ONE IDENTITY
+        <Link href="/" className="result-brand" aria-label="ONE IDENTITY">
+          <span className="mark" aria-hidden="true">
+            <span>1D</span>
+            <span>NT</span>
+          </span>
+          <span className="result-brand-name" aria-hidden="true">
+            ONE IDENTITY
+          </span>
         </Link>
       </header>
-      <section className="result-card" aria-live="polite">
-        {result.status === "not_found" ? (
+      <main className="result-card" aria-live="polite">
+        <StatusMark status={result.status} spinning={autoChecking} />
+        {result.status !== "not_found" && (
+          <p className="result-order">
+            {t("resultOrderNumber", { order: result.orderId })} ·{" "}
+            {money(result.total)}
+          </p>
+        )}
+        {result.status === "not_found" && (
           <>
             <h1 ref={heading} tabIndex={-1}>
               {t("resultNotFoundTitle")}
             </h1>
-            <p>{t("resultNotFoundText")}</p>
+            <p className="result-text">{t("resultNotFoundText")}</p>
           </>
-        ) : (
+        )}
+        {result.status === "pending" && (
           <>
-            <p className="result-order">
-              {t("resultOrderNumber", { order: result.orderId })} ·{" "}
-              {money(result.total)}
-            </p>
-            {result.status === "pending" && (
-              <>
-                {/* The spinner says the page is still asking by itself; it
-                    goes once the automatic checks are over and the button
-                    takes their place. */}
-                <h1 ref={heading} tabIndex={-1} className="result-pending">
-                  {tries < RECHECK_SECONDS.length && (
-                    <span className="spinner" aria-hidden="true" />
-                  )}
-                  {t("resultPendingTitle")}
-                </h1>
-                <p>{t("resultPendingText")}</p>
-                {tries >= RECHECK_SECONDS.length && (
-                  <button
-                    type="button"
-                    className="btn result-check"
-                    aria-disabled={checking || undefined}
-                    aria-busy={checking || undefined}
-                    onClick={() => void checkAgain()}
-                  >
-                    <SwapLabel
-                      shown={checking ? 1 : 0}
-                      options={[
-                        t("resultCheckAgain"),
-                        <>
-                          <span className="spinner" aria-hidden="true" />
-                          {t("resultChecking")}
-                        </>,
-                      ]}
-                    />
-                  </button>
-                )}
-              </>
-            )}
-            {result.status === "paid" && (
-              <>
-                <h1 ref={heading} tabIndex={-1}>
-                  {t("resultPaidTitle")}
-                </h1>
-                <ul className="result-next">
-                  <li>{t("resultNextReceipt")}</li>
-                  <li>{t("resultNextConfirmation")}</li>
-                  <li>{t("resultNextMaking")}</li>
-                </ul>
-                {checkBag && (
-                  <p className="field-hint" role="status">
-                    {t("resultCheckBag")}
-                  </p>
-                )}
-              </>
-            )}
-            {result.status === "failed" && (
-              <>
-                <h1 ref={heading} tabIndex={-1}>
-                  {t("resultFailedTitle")}
-                </h1>
-                <p>{t("resultFailedText")}</p>
-              </>
+            <h1 ref={heading} tabIndex={-1}>
+              {t("resultPendingTitle")}
+            </h1>
+            <p className="result-text">{t("resultPendingText")}</p>
+            {!autoChecking && (
+              <button
+                type="button"
+                className="btn result-action result-check"
+                aria-disabled={checking || undefined}
+                aria-busy={checking || undefined}
+                onClick={() => void checkAgain()}
+              >
+                <SwapLabel
+                  shown={checking ? 1 : 0}
+                  options={[
+                    t("resultCheckAgain"),
+                    <>
+                      <span className="spinner" aria-hidden="true" />
+                      {t("resultChecking")}
+                    </>,
+                  ]}
+                />
+              </button>
             )}
           </>
         )}
-        <p className="result-help">{t("resultHelp")}</p>
-        <Link className="btn result-back" href="/">
+        {result.status === "paid" && (
+          <>
+            {/* Two lines in the hero's voice: plain thanks, then the news in
+                the olive serif accent. */}
+            <h1 ref={heading} tabIndex={-1} className="result-paid-title">
+              <span>{t("resultPaidThanks")}</span>{" "}
+              <em>{t("resultPaidAccent")}</em>
+            </h1>
+            <ol className="result-steps">
+              <li data-now="">
+                <span className="result-when">{t("resultWhenNow")}</span>
+                <span>{t("resultNextReceipt")}</span>
+              </li>
+              <li>
+                <span className="result-when">{t("resultWhenDay")}</span>
+                <span>{t("resultNextConfirmation")}</span>
+              </li>
+              <li>
+                <span className="result-when">{t("resultWhenMaking")}</span>
+                <span>{t("resultNextMaking")}</span>
+              </li>
+            </ol>
+            {checkBag && (
+              <p className="field-hint result-text" role="status">
+                {t("resultCheckBag")}
+              </p>
+            )}
+          </>
+        )}
+        {result.status === "failed" && (
+          <>
+            <h1 ref={heading} tabIndex={-1}>
+              {t("resultFailedTitle")}
+            </h1>
+            <p className="result-text">{t("resultFailedText")}</p>
+          </>
+        )}
+        {/* Beside the "check again" button the way back steps aside. */}
+        <Link
+          className="btn result-action result-back"
+          href="/"
+          data-quiet={
+            result.status === "pending" && !autoChecking ? "" : undefined
+          }
+        >
           {t("resultBackToShop")}
         </Link>
-      </section>
-    </main>
+        <p className="result-help">{t("resultHelp")}</p>
+      </main>
+    </div>
   );
 }
+
+/** The round mark above the title: the state at a glance. */
+function StatusMark({
+  status,
+  spinning,
+}: {
+  status: OrderResult["status"];
+  spinning: boolean;
+}) {
+  return (
+    <span className="result-mark" data-status={status} aria-hidden="true">
+      {status === "paid" && <CheckIcon className="result-mark-icon" />}
+      {status === "pending" &&
+        (spinning ? (
+          <span className="spinner" />
+        ) : (
+          <svg {...markIcon} className="result-mark-icon">
+            <circle cx="12" cy="12" r="7.5" />
+            <path d="M12 8v4.2l2.8 1.8" />
+          </svg>
+        ))}
+      {status === "failed" && (
+        <svg {...markIcon} className="result-mark-icon">
+          <path d="M7.5 7.5l9 9M16.5 7.5l-9 9" />
+        </svg>
+      )}
+      {status === "not_found" && (
+        <svg {...markIcon} className="result-mark-icon">
+          <path d="M9.5 9.2a2.6 2.6 0 0 1 5 1c0 1.8-2.5 2.2-2.5 3.8" />
+          <path d="M12 17.2v.1" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+const markIcon = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.6,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
 
 function isResult(value: unknown): value is OrderResult {
   if (typeof value !== "object" || value === null || !("status" in value))

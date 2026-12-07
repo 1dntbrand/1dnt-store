@@ -1685,29 +1685,53 @@
     "ru": "Проверяем…",
     "uk": "Перевіряємо…"
   },
-  "resultPaidTitle": {
-    "en": "Thank you! Your order is paid",
-    "pl": "Dziękujemy! Zamówienie opłacone",
-    "ru": "Спасибо! Заказ оплачен",
-    "uk": "Дякуємо! Замовлення оплачено"
+  "resultPaidThanks": {
+    "en": "Thank you!",
+    "pl": "Dziękujemy!",
+    "ru": "Спасибо!",
+    "uk": "Дякуємо!"
+  },
+  "resultPaidAccent": {
+    "en": "Your order is paid.",
+    "pl": "Zamówienie opłacone.",
+    "ru": "Заказ оплачен.",
+    "uk": "Замовлення оплачено."
+  },
+  "resultWhenNow": {
+    "en": "Now",
+    "pl": "Teraz",
+    "ru": "Сейчас",
+    "uk": "Зараз"
+  },
+  "resultWhenDay": {
+    "en": "Within one business day",
+    "pl": "W ciągu dnia roboczego",
+    "ru": "В течение рабочего дня",
+    "uk": "Протягом робочого дня"
+  },
+  "resultWhenMaking": {
+    "en": "In 1–3 business days",
+    "pl": "W ciągu 1–3 dni roboczych",
+    "ru": "За 1–3 рабочих дня",
+    "uk": "За 1–3 робочі дні"
   },
   "resultNextReceipt": {
-    "en": "The payment receipt from Stripe comes to your email right away.",
-    "pl": "Potwierdzenie płatności od Stripe przyjdzie na e-mail od razu.",
-    "ru": "Квитанция об оплате от Stripe сразу придёт на почту.",
-    "uk": "Квитанція про оплату від Stripe одразу прийде на пошту."
+    "en": "Stripe emails your payment receipt",
+    "pl": "Stripe wyśle potwierdzenie płatności na e‑mail",
+    "ru": "Квитанция об оплате от Stripe придёт на почту",
+    "uk": "Квитанція про оплату від Stripe прийде на пошту"
   },
   "resultNextConfirmation": {
-    "en": "We will email the order confirmation within one business day.",
-    "pl": "Potwierdzenie zamówienia wyślemy e-mailem w ciągu jednego dnia roboczego.",
-    "ru": "Подтверждение заказа пришлём на почту в течение рабочего дня.",
-    "uk": "Підтвердження замовлення надішлемо на пошту протягом робочого дня."
+    "en": "We email your order confirmation",
+    "pl": "Wyślemy e‑mailem potwierdzenie zamówienia",
+    "ru": "Пришлём на почту подтверждение заказа",
+    "uk": "Надішлемо на пошту підтвердження замовлення"
   },
   "resultNextMaking": {
-    "en": "We make your order in 1–3 business days and email the tracking number when it ships.",
-    "pl": "Wykonujemy zamówienie w 1–3 dni robocze, a numer przesyłki wyślemy e-mailem po nadaniu.",
-    "ru": "Изготовим заказ за 1–3 рабочих дня и пришлём номер отслеживания, когда отправим.",
-    "uk": "Виготовимо замовлення за 1–3 робочі дні й надішлемо номер відстеження, коли відправимо."
+    "en": "We make your order and email the tracking number",
+    "pl": "Wykonamy zamówienie i wyślemy numer przesyłki",
+    "ru": "Изготовим заказ и пришлём номер отслеживания",
+    "uk": "Виготовимо замовлення й надішлемо номер відстеження"
   },
   "resultCheckBag": {
     "en": "Your bag changed in another tab while you were paying. Please check it before your next order.",

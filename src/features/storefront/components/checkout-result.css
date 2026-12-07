@@ -1,85 +1,268 @@
-/* Result page after Stripe: one calm card on the paper background, the
-   brand name above it. Fits a phone without scrolling in every state. */
+/* Result page after Stripe: the site's header bar, then one centred column
+   in the middle of the screen. On a phone every state fits without
+   scrolling, down to an iPhone SE with Safari's bars showing. */
 .result-page {
   min-height: 100vh;
   min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: var(--space-5) var(--space-4) var(--space-6);
+  display: grid;
+  grid-template-rows: auto 1fr;
   background: var(--paper);
   color: var(--ink);
 }
 .result-top {
-  width: min(100%, 560px);
-  padding-block: var(--space-3) var(--space-6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 72px;
+  border-bottom: 1px solid var(--line);
 }
 .result-brand {
-  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.result-brand-name {
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.18em;
-  color: inherit;
-  text-decoration: none;
+  letter-spacing: 0.13em;
 }
 .result-card {
-  width: min(100%, 560px);
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 520px);
+  padding: var(--space-6) 20px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  align-items: center;
+  text-align: center;
 }
 .result-card h1 {
-  margin: 0;
-  font-size: clamp(26px, 6vw, 34px);
-  line-height: 1.15;
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin-bottom: var(--space-4);
 }
 .result-card h1:focus {
   outline: none;
 }
-.result-card p {
-  margin: 0;
-  line-height: 1.5;
+/* "Thank you!" plain, the news under it in the olive serif, as on the
+   home page. */
+.result-paid-title > :is(span, em) {
+  display: block;
 }
-.result-order {
-  font-size: 14px;
-  opacity: 0.7;
+.result-paid-title em {
+  margin-top: var(--space-1);
+  color: var(--olive);
+  font-family: Georgia, serif;
+  font-style: italic;
+  letter-spacing: -0.02em;
 }
-.result-next {
-  margin: 0;
-  padding-left: 1.2em;
+
+/* The round mark: olive and filled once paid, quiet outlines otherwise. */
+.result-mark {
   display: grid;
-  gap: var(--space-2);
-  line-height: 1.5;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-5);
+  border: 1px solid var(--control-line);
+  border-radius: 50%;
+  color: var(--muted);
 }
-.result-help {
+.result-mark[data-status="paid"] {
+  border-color: var(--olive);
+  background: var(--olive);
+  color: var(--paper);
+}
+.result-mark[data-status="failed"] {
+  border-color: var(--error-line);
+  background: var(--error-tint);
+  color: var(--error);
+}
+.result-mark-icon {
+  width: 26px;
+  height: 26px;
+}
+.result-mark[data-status="paid"] .result-mark-icon {
+  stroke-width: 2;
+}
+.result-mark .spinner {
+  width: 22px;
+  height: 22px;
+  color: var(--olive);
+}
+
+.result-order {
+  margin-bottom: var(--space-3);
   font-size: 14px;
-  opacity: 0.7;
 }
-.result-back {
-  align-self: flex-start;
+.result-text,
+.result-help {
+  text-wrap: balance;
+}
+.result-text {
+  max-width: 440px;
+  margin-bottom: var(--space-5);
+}
+
+/* What happens next: when on the left in small type, what beside it,
+   joined by a thin line from "now" to the parcel. */
+.result-steps {
+  width: min(100%, 400px);
+  margin: var(--space-2) 0 var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  list-style: none;
+  border-radius: var(--media-radius);
+  background: var(--surface);
+  text-align: left;
+}
+.result-steps li {
+  position: relative;
+  display: grid;
+  gap: 2px;
+  padding: 0 0 var(--space-4) 26px;
+  line-height: 1.4;
+}
+.result-steps li:last-child {
+  padding-bottom: 0;
+}
+.result-steps li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid var(--olive);
+  border-radius: 50%;
+  background: var(--surface);
+}
+.result-steps li[data-now]::before {
+  background: var(--olive);
+}
+.result-steps li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 18px;
+  bottom: 3px;
+  width: 1px;
+  background: var(--control-line);
+}
+.result-when {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.result-action {
+  width: min(100%, 320px);
   text-decoration: none;
 }
-/* While the page keeps asking by itself, a small spinner beside the title
-   shows it is alive. */
-.result-pending {
-  display: flex;
-  align-items: center;
-  gap: 0.4em;
+.result-check + .result-back {
+  margin-top: var(--space-3);
 }
-.result-pending .spinner {
-  flex: none;
-  width: 0.6em;
-  height: 0.6em;
-  border-width: 2px;
-}
-.result-check {
-  align-self: flex-start;
+.btn.result-back[data-quiet] {
+  background: transparent;
+  color: var(--ink);
 }
 .btn.result-check[aria-busy="true"] {
   cursor: progress;
 }
-@media (max-width: 480px) {
-  .result-back,
-  .result-check {
-    align-self: stretch;
+.result-help {
+  max-width: 360px;
+  margin-top: var(--space-4);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Phones: a tighter rhythm so the whole result fits on one screen. */
+@media (max-width: 600px) {
+  .result-top {
+    height: 56px;
+  }
+  .result-card {
+    padding-block: var(--space-4);
+  }
+  .result-card h1 {
+    font-size: 28px;
+    margin-bottom: var(--space-3);
+  }
+  .result-mark {
+    width: 44px;
+    height: 44px;
+    margin-bottom: var(--space-3);
+  }
+  .result-mark-icon {
+    width: 22px;
+    height: 22px;
+  }
+  .result-order {
+    margin-bottom: var(--space-2);
+  }
+  .result-text {
+    margin-bottom: var(--space-4);
+  }
+  .result-steps {
+    margin: var(--space-1) 0 var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    font-size: 14px;
+  }
+  .result-steps li {
+    padding-bottom: 10px;
+    line-height: 1.35;
+  }
+  .result-steps li::before {
+    top: 4px;
+  }
+  .result-when {
+    font-size: 12px;
+  }
+  .result-action {
+    width: 100%;
+  }
+  .result-help {
+    margin-top: var(--space-3);
+  }
+}
+/* Short screens (an SE with the browser bars): the mark and the title
+   give way first. */
+@media (max-width: 600px) and (max-height: 620px) {
+  .result-top {
+    height: 48px;
+  }
+  .result-card {
+    padding-block: var(--space-3);
+  }
+  .result-mark {
+    width: 34px;
+    height: 34px;
+    margin-bottom: var(--space-2);
+  }
+  .result-mark-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .result-mark .spinner {
+    width: 16px;
+    height: 16px;
+  }
+  .result-card h1 {
+    font-size: 24px;
+  }
+  .result-paid-title em {
+    margin-top: 0;
+  }
+  .result-steps li {
+    padding-bottom: var(--space-2);
+  }
+  .result-help {
+    margin-top: var(--space-2);
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .result-card > * {
+    animation: state-in var(--motion-slow) var(--ease-out) both;
   }
 }
