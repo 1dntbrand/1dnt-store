@@ -37,8 +37,11 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
+  // In-page links glide (scroll-behavior: smooth in storefront.css); this
+  // attribute lets Next.js switch that off while it places a new page, so
+  // a route change lands at the top at once instead of gliding elsewhere.
   return (
-    <html lang={await requestLanguage()}>
+    <html lang={await requestLanguage()} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );
