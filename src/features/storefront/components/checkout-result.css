@@ -1,0 +1,85 @@
+/* Result page after Stripe: one calm card on the paper background, the
+   brand name above it. Fits a phone without scrolling in every state. */
+.result-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+  background: var(--paper);
+  color: var(--ink);
+}
+.result-top {
+  width: min(100%, 560px);
+  padding-block: var(--space-3) var(--space-6);
+}
+.result-brand {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: inherit;
+  text-decoration: none;
+}
+.result-card {
+  width: min(100%, 560px);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.result-card h1 {
+  margin: 0;
+  font-size: clamp(26px, 6vw, 34px);
+  line-height: 1.15;
+}
+.result-card h1:focus {
+  outline: none;
+}
+.result-card p {
+  margin: 0;
+  line-height: 1.5;
+}
+.result-order {
+  font-size: 14px;
+  opacity: 0.7;
+}
+.result-next {
+  margin: 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: var(--space-2);
+  line-height: 1.5;
+}
+.result-help {
+  font-size: 14px;
+  opacity: 0.7;
+}
+.result-back {
+  align-self: flex-start;
+  text-decoration: none;
+}
+/* While the page keeps asking by itself, a small spinner beside the title
+   shows it is alive. */
+.result-pending {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.result-pending .spinner {
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-width: 2px;
+}
+.result-check {
+  align-self: flex-start;
+}
+.btn.result-check[aria-busy="true"] {
+  cursor: progress;
+}
+@media (max-width: 480px) {
+  .result-back,
+  .result-check {
+    align-self: stretch;
+  }
+}

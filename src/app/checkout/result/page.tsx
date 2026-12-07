@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { StorefrontProvider } from "@/features/storefront/storefront-context";
+import { CheckoutResultView } from "@/features/storefront/components/checkout-result";
+import { requestLanguage } from "@/features/storefront/lib/request-language";
+import { getOrderResult } from "@/server/orders/get-order-result";
+
+// Stripe returns here after payment with a signed link (exercise 10). The
+// page reads the order per request and never gets indexed.
+export const instant = false;
+
+export const metadata: Metadata = {
+  title: "ONE IDENTITY",
+  robots: { index: false, follow: false },
+};
+
+const one = (value: string | string[] | undefined) =>
+  typeof value === "string" ? value : "";
+
+export default async function CheckoutResultPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const query = await searchParams;
+  const link = {
+    order: one(query.order),
+    expires: one(query.expires),
+    token: one(query.token),
+  };
+  const [result, language] = await Promise.all([
+    getOrderResult(link),
+    requestLanguage(),
+  ]);
+  return (
+    <StorefrontProvider initialLanguage={language}>
+      <CheckoutResultView initial={result} link={link} />
+    </StorefrontProvider>
+  );
+}

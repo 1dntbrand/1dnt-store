@@ -1,7 +1,7 @@
 // Signed links to an order's result page. The token is not stored: it is
 // recomputed from the order, so a retried checkout gets the same link, and
 // the result page checks it without a database lookup of tokens.
-import { createHmac } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 /** How long a result link works, counted from order creation. */
 export const RESULT_LINK_TTL_SECONDS = 30 * 24 * 60 * 60;
 
@@ -48,4 +48,22 @@ export function resultLink(
   url.searchParams.set("token", token);
 
   return url.href;
+}
+
+/**
+ * Whether a result link is ours and still valid: the token must be the
+ * HMAC of this order and expiry, and the expiry must not have passed.
+ * Compared in constant time, so the answer time does not leak the token.
+ */
+export function verifyResultToken(
+  orderId: string,
+  expiresAt: number,
+  token: string,
+  now: Date = new Date(),
+  secret: string = resultTokenSecret(),
+): boolean {
+  if (Math.floor(now.getTime() / 1000) > expiresAt) return false;
+  const expected = Buffer.from(signResultToken(orderId, expiresAt, secret));
+  const given = Buffer.from(token);
+  return given.length === expected.length && timingSafeEqual(given, expected);
 }

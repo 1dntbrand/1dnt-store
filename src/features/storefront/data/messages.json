@@ -1654,5 +1654,101 @@
     "pl": "Ukryj szczegóły",
     "ru": "Скрыть детали",
     "uk": "Сховати деталі"
+  },
+  "resultOrderNumber": {
+    "en": "Order {order}",
+    "pl": "Zamówienie {order}",
+    "ru": "Заказ {order}",
+    "uk": "Замовлення {order}"
+  },
+  "resultPendingTitle": {
+    "en": "Checking your payment",
+    "pl": "Sprawdzamy płatność",
+    "ru": "Проверяем оплату",
+    "uk": "Перевіряємо оплату"
+  },
+  "resultPendingText": {
+    "en": "This usually takes a few seconds; a bank transfer can take a few minutes. The page updates by itself. You can close it: the order will not be lost, and the confirmation will come by email.",
+    "pl": "Zwykle trwa to kilka sekund, przelew bankowy — kilka minut. Strona odświeży się sama. Możesz ją zamknąć: zamówienie nie przepadnie, a potwierdzenie przyjdzie e-mailem.",
+    "ru": "Обычно это занимает несколько секунд, банковский перевод — несколько минут. Страница обновится сама. Её можно закрыть: заказ не потеряется, а подтверждение придёт на почту.",
+    "uk": "Зазвичай це триває кілька секунд, банківський переказ — кілька хвилин. Сторінка оновиться сама. Її можна закрити: замовлення не загубиться, а підтвердження прийде на пошту."
+  },
+  "resultCheckAgain": {
+    "en": "Check again",
+    "pl": "Sprawdź ponownie",
+    "ru": "Проверить ещё раз",
+    "uk": "Перевірити ще раз"
+  },
+  "resultChecking": {
+    "en": "Checking…",
+    "pl": "Sprawdzamy…",
+    "ru": "Проверяем…",
+    "uk": "Перевіряємо…"
+  },
+  "resultPaidTitle": {
+    "en": "Thank you! Your order is paid",
+    "pl": "Dziękujemy! Zamówienie opłacone",
+    "ru": "Спасибо! Заказ оплачен",
+    "uk": "Дякуємо! Замовлення оплачено"
+  },
+  "resultNextReceipt": {
+    "en": "The payment receipt from Stripe comes to your email right away.",
+    "pl": "Potwierdzenie płatności od Stripe przyjdzie na e-mail od razu.",
+    "ru": "Квитанция об оплате от Stripe сразу придёт на почту.",
+    "uk": "Квитанція про оплату від Stripe одразу прийде на пошту."
+  },
+  "resultNextConfirmation": {
+    "en": "We will email the order confirmation within one business day.",
+    "pl": "Potwierdzenie zamówienia wyślemy e-mailem w ciągu jednego dnia roboczego.",
+    "ru": "Подтверждение заказа пришлём на почту в течение рабочего дня.",
+    "uk": "Підтвердження замовлення надішлемо на пошту протягом робочого дня."
+  },
+  "resultNextMaking": {
+    "en": "We make your order in 1–3 business days and email the tracking number when it ships.",
+    "pl": "Wykonujemy zamówienie w 1–3 dni robocze, a numer przesyłki wyślemy e-mailem po nadaniu.",
+    "ru": "Изготовим заказ за 1–3 рабочих дня и пришлём номер отслеживания, когда отправим.",
+    "uk": "Виготовимо замовлення за 1–3 робочі дні й надішлемо номер відстеження, коли відправимо."
+  },
+  "resultCheckBag": {
+    "en": "Your bag changed in another tab while you were paying. Please check it before your next order.",
+    "pl": "Koszyk zmienił się w innej karcie podczas płatności. Sprawdź go przed kolejnym zamówieniem.",
+    "ru": "Пока вы платили, корзина изменилась в другой вкладке. Проверьте её перед следующим заказом.",
+    "uk": "Поки ви платили, кошик змінився в іншій вкладці. Перевірте його перед наступним замовленням."
+  },
+  "resultFailedTitle": {
+    "en": "The payment did not go through",
+    "pl": "Płatność nie powiodła się",
+    "ru": "Оплата не прошла",
+    "uk": "Оплата не пройшла"
+  },
+  "resultFailedText": {
+    "en": "No money was taken. Your bag is saved: you can check out again from the shop.",
+    "pl": "Pieniądze nie zostały pobrane. Koszyk jest zapisany: możesz ponownie złożyć zamówienie w sklepie.",
+    "ru": "Деньги не списаны. Корзина сохранена: оформить заказ можно ещё раз в магазине.",
+    "uk": "Гроші не списано. Кошик збережено: оформити замовлення можна ще раз у магазині."
+  },
+  "resultNotFoundTitle": {
+    "en": "This link does not work",
+    "pl": "Ten link nie działa",
+    "ru": "Ссылка не работает",
+    "uk": "Посилання не працює"
+  },
+  "resultNotFoundText": {
+    "en": "It may have expired or been copied incompletely. If you paid, the confirmation will come by email.",
+    "pl": "Mógł wygasnąć lub został skopiowany niecały. Jeśli zapłaciłeś, potwierdzenie przyjdzie e-mailem.",
+    "ru": "Возможно, у неё истёк срок или она скопирована не полностью. Если вы оплатили заказ, подтверждение придёт на почту.",
+    "uk": "Можливо, у нього минув строк або його скопійовано не повністю. Якщо ви оплатили замовлення, підтвердження прийде на пошту."
+  },
+  "resultHelp": {
+    "en": "Questions about the order? Write to us from the “Contact” section in the shop.",
+    "pl": "Pytania o zamówienie? Napisz do nas z sekcji „Kontakt” w sklepie.",
+    "ru": "Вопросы по заказу? Напишите нам через раздел «Контакты» в магазине.",
+    "uk": "Питання щодо замовлення? Напишіть нам через розділ «Контакти» в магазині."
+  },
+  "resultBackToShop": {
+    "en": "Back to the shop",
+    "pl": "Wróć do sklepu",
+    "ru": "Вернуться в магазин",
+    "uk": "Повернутися до магазину"
   }
 }
