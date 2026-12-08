@@ -26,6 +26,7 @@ import {
   type CreateSessionResult,
 } from "../integrations/stripe";
 import { variantKey } from "@/domain/commerce/catalog";
+import { errorSummary } from "../http/error-summary";
 
 // One checkout attempt, from the browser's request to an open Stripe
 // Checkout page. The order is stored before Stripe is called, and every
@@ -306,9 +307,9 @@ async function closeReplacedAttempt(
 
     await deps.closeOrder(replaced.orderId);
   } catch (error) {
-    console.error(
-      `Error closing replaced attempt with ID ${replacesAttemptId}:`,
-      error,
-    );
+    console.error("Replaced attempt not closed", {
+      attemptId: replacesAttemptId,
+      ...errorSummary(error),
+    });
   }
 }

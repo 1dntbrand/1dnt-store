@@ -1,5 +1,6 @@
 import pg from "pg";
 import { databaseUrl } from "@/server/database";
+import { errorSummary } from "@/server/http/error-summary";
 import type { OrderSnapshot } from "./order-snapshot";
 
 // ---------------------------------------------------------------------------
@@ -17,7 +18,7 @@ const getPool = (): pg.Pool => {
       max: 5,
     });
     pool.on("error", (error) => {
-      console.error("Postgres pool error", error);
+      console.error("Postgres pool error", errorSummary(error));
     });
   }
   return pool;
@@ -147,10 +148,16 @@ export const getOrderByAttemptId = async (
   return row ? toStoredOrder(row) : null;
 };
 
+/** Reconciliation looks this far back; older pending orders are left. */
+export const RECONCILE_WINDOW_DAYS = 14;
+
 /**
  * Orders still waiting for payment that were created before olderThan:
  * their session has expired by now, so reconciliation asks Stripe how each
- * one ended (exercise 13). Oldest first, a bounded batch per run.
+ * one ended. Newest first, within RECONCILE_WINDOW_DAYS, a bounded batch
+ * per run. An order that stays pending for good (a refused payment, already
+ * signalled; a bank transfer that never arrives) would otherwise be among
+ * the oldest forever and push a freshly lost webhook out of the batch.
  */
 export const listStalePendingOrders = async (
   olderThan: Date,
@@ -159,11 +166,13 @@ export const listStalePendingOrders = async (
   const result = await getPool().query<OrderRow>(
     `
     SELECT * FROM orders
-    WHERE payment_status = 'pending' AND created_at < $1
-    ORDER BY created_at
+    WHERE payment_status = 'pending'
+      AND created_at < $1
+      AND created_at > $1::timestamptz - make_interval(days => $3::int)
+    ORDER BY created_at DESC
     LIMIT $2
     `,
-    [olderThan, limit],
+    [olderThan, limit, RECONCILE_WINDOW_DAYS],
   );
   return result.rows.map(toStoredOrder);
 };

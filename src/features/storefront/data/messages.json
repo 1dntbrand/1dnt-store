@@ -1774,5 +1774,47 @@
     "pl": "Wróć do sklepu",
     "ru": "Вернуться в магазин",
     "uk": "Повернутися до магазину"
+  },
+  "resultPendingTextManual": {
+    "en": "This usually takes a few seconds; a bank transfer can take a few minutes. Press “Check again”. You can close the page: the order will not be lost, and the confirmation will come by email.",
+    "pl": "Zwykle trwa to kilka sekund, przelew bankowy — kilka minut. Naciśnij „Sprawdź ponownie”. Możesz zamknąć stronę: zamówienie nie przepadnie, a potwierdzenie przyjdzie e-mailem.",
+    "ru": "Обычно это занимает несколько секунд, банковский перевод — несколько минут. Нажмите «Проверить ещё раз». Страницу можно закрыть: заказ не потеряется, а подтверждение придёт на почту.",
+    "uk": "Зазвичай це триває кілька секунд, банківський переказ — кілька хвилин. Натисніть «Перевірити ще раз». Сторінку можна закрити: замовлення не загубиться, а підтвердження прийде на пошту."
+  },
+  "errorPageTitle": {
+    "en": "Something went wrong",
+    "pl": "Coś poszło nie tak",
+    "ru": "Что-то пошло не так",
+    "uk": "Щось пішло не так"
+  },
+  "errorPageText": {
+    "en": "The page did not load. Try again in a moment: your bag is saved.",
+    "pl": "Strona się nie załadowała. Spróbuj ponownie za chwilę: koszyk jest zapisany.",
+    "ru": "Страница не загрузилась. Попробуйте ещё раз через минуту: корзина сохранена.",
+    "uk": "Сторінка не завантажилася. Спробуйте ще раз за хвилину: кошик збережено."
+  },
+  "errorPageRetry": {
+    "en": "Try again",
+    "pl": "Spróbuj ponownie",
+    "ru": "Попробовать ещё раз",
+    "uk": "Спробувати ще раз"
+  },
+  "resultErrorText": {
+    "en": "We could not check the payment right now. If you paid, the order is safe: the confirmation will come by email. Try again in a moment.",
+    "pl": "Nie udało się teraz sprawdzić płatności. Jeśli zapłaciłeś, zamówienie jest bezpieczne: potwierdzenie przyjdzie e-mailem. Spróbuj ponownie za chwilę.",
+    "ru": "Сейчас не получилось проверить оплату. Если вы оплатили, заказ не потеряется: подтверждение придёт на почту. Попробуйте ещё раз через минуту.",
+    "uk": "Зараз не вдалося перевірити оплату. Якщо ви оплатили, замовлення не загубиться: підтвердження прийде на пошту. Спробуйте ще раз за хвилину."
+  },
+  "notFoundPageTitle": {
+    "en": "Page not found",
+    "pl": "Nie ma takiej strony",
+    "ru": "Такой страницы нет",
+    "uk": "Такої сторінки немає"
+  },
+  "notFoundPageText": {
+    "en": "The link may be outdated or mistyped.",
+    "pl": "Link może być nieaktualny albo zawierać literówkę.",
+    "ru": "Возможно, ссылка устарела или в ней опечатка.",
+    "uk": "Можливо, посилання застаріло або в ньому помилка."
   }
 }

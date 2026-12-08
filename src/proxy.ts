@@ -1,15 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { staysOpenWhenClosed } from "@/server/store-switch";
 
 /**
  * Until the store opens, Production shows only the coming-soon page.
  * Development and Preview (dev.1dnt.eu) keep the full store.
  * To open the store: set STORE_OPEN=true for Production in Vercel, redeploy.
+ * Closing never blocks what finishes a paid order (store-switch.ts).
  */
 export function proxy(request: NextRequest) {
   const isClosed =
     process.env.VERCEL_ENV === "production" &&
     process.env.STORE_OPEN !== "true";
-  if (!isClosed) return NextResponse.next();
+  if (!isClosed || staysOpenWhenClosed(request.nextUrl.pathname))
+    return NextResponse.next();
 
   // No orders or forms while closed.
   if (request.nextUrl.pathname.startsWith("/api/")) {

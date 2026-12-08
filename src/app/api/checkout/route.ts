@@ -1,3 +1,4 @@
+import { errorSummary } from "@/server/http/error-summary";
 import { readJsonBody } from "@/server/http/read-json-body";
 import { checkCheckoutRateLimit } from "@/server/integrations/rate-limit";
 import {
@@ -96,7 +97,8 @@ export async function POST(request: Request) {
       status: result.ok ? 200 : statusFor(result.code),
     });
   } catch (error) {
-    console.error("Checkout failed unexpectedly", error);
+    // The class and code only: a Postgres message can quote the order row.
+    console.error("Checkout failed unexpectedly", errorSummary(error));
     return Response.json(
       { ok: false, code: "internal_error" },
       { status: 500 },

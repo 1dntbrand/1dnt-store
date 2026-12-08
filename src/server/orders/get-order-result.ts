@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import type { OrderResult } from "@/domain/commerce/order-result";
 import type { PaymentSession } from "../integrations/stripe";
 import { readPaymentSession } from "../integrations/stripe";
@@ -8,6 +9,7 @@ import {
   type PaymentEvent,
 } from "./confirm-payment";
 import { getOrderById, type StoredOrder } from "./order-store";
+import { alertPaymentRejected, reportsRejection } from "./payment-alerts";
 import { verifyResultToken } from "./result-token";
 
 // What the result page may show about an order: enough for the shopper to
@@ -38,7 +40,20 @@ export type ResultDeps = {
 export const resultDeps: ResultDeps = {
   readOrder: getOrderById,
   readSession: readPaymentSession,
-  confirm: (event) => applyPaymentEvent(event),
+  confirm: async (event) => {
+    const result = await applyPaymentEvent(event);
+    // A refused payment reaches the developer's chat after the page.
+    if (
+      !result.ok &&
+      "orderId" in event &&
+      reportsRejection(result.code, "return")
+    ) {
+      const { orderId } = event;
+      const { code } = result;
+      after(() => alertPaymentRejected(orderId, code, "return"));
+    }
+    return result;
+  },
   now: () => new Date(),
 };
 

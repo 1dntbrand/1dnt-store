@@ -1,9 +1,23 @@
 import type { NextConfig } from "next";
 
+// Sent with every response. The site is never shown inside someone else's
+// frame (a framed checkout could trick a click), the browser does not guess
+// content types, and other sites see only our origin, never a full URL
+// (the result page link carries a signed token). The InPost map we embed
+// is not affected: these rules are about who embeds us.
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+];
+
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
 };
 
 export default nextConfig;

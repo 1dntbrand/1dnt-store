@@ -12,6 +12,11 @@ import {
   type MarkOrderPaidResult,
   type StoredOrder,
 } from "./order-store";
+import {
+  alertPaymentRejected,
+  reportsRejection,
+  type PaymentRejection,
+} from "./payment-alerts";
 
 // Payment confirmation. Stripe tells how a Checkout Session ended (webhook),
 // or reconciliation asks it later; both turn the session into one of our
@@ -109,6 +114,9 @@ export type ReconcileDeps = ConfirmDeps & {
   /** The session of an order without a stored id; rejects when unreachable. */
   findSession: (order: StoredOrder) => Promise<PaymentSession | null>;
   now: () => Date;
+  /** A payment Stripe reports as made that the store refused; never
+   * rejects. Optional: tests leave it out when they do not check it. */
+  onRejected?: (orderId: string, code: PaymentRejection) => Promise<void>;
 };
 
 export const reconcileDeps: ReconcileDeps = {
@@ -117,6 +125,8 @@ export const reconcileDeps: ReconcileDeps = {
   readSession: readPaymentSession,
   findSession: findPaymentSession,
   now: () => new Date(),
+  onRejected: (orderId, code) =>
+    alertPaymentRejected(orderId, code, "reconcile"),
 };
 
 export type ReconcileReport = {
@@ -273,6 +283,9 @@ export async function reconcilePendingOrders(
       const event = paymentEventFromSession(eventType, session, meta);
       const result = await applyPaymentEvent(event, deps);
       count(result.ok ? result.outcome : result.code);
+      if (!result.ok && reportsRejection(result.code, "reconcile")) {
+        await deps.onRejected?.(order.orderId, result.code);
+      }
     } catch {
       report.failures += 1;
       // The order id only: no contacts and no raw errors in the logs.

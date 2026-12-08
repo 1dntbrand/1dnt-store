@@ -134,7 +134,13 @@ export function CheckoutResultView({
             <h1 ref={heading} tabIndex={-1}>
               {t("resultPendingTitle")}
             </h1>
-            <p className="result-text">{t("resultPendingText")}</p>
+            {/* Once the automatic checks are over the page no longer
+                updates by itself: the text sends the shopper to the button. */}
+            <p className="result-text">
+              {t(
+                autoChecking ? "resultPendingText" : "resultPendingTextManual",
+              )}
+            </p>
             {!autoChecking && (
               <button
                 type="button"

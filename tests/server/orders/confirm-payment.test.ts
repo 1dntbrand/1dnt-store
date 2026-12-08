@@ -420,3 +420,45 @@ test("a store refusal during reconciliation is reported by its code", async () =
   const report = await reconcilePendingOrders(world.deps);
   assert.deepEqual(report.outcomes, { amount_mismatch: 1 });
 });
+
+test("a refused payment found by reconciliation reaches the developer once per order", async () => {
+  const world = reconcileWorld(
+    [order("ord_1", "cs_test_1")],
+    { read: { cs_test_1: session() } },
+    { markResult: { ok: false, code: "amount_mismatch" } },
+  );
+  const signals: { orderId: string; code: string }[] = [];
+  world.deps.onRejected = async (orderId, code) => {
+    signals.push({ orderId, code });
+  };
+  await reconcilePendingOrders(world.deps);
+  assert.deepEqual(signals, [{ orderId: "ord_1", code: "amount_mismatch" }]);
+});
+
+test("a currency refusal is not signalled by every reconciliation run", async () => {
+  const world = reconcileWorld([order("ord_1", "cs_test_1")], {
+    read: { cs_test_1: session({ currency: "eur" }) },
+  });
+  const signals: string[] = [];
+  world.deps.onRejected = async (_orderId, code) => {
+    signals.push(code);
+  };
+  const report = await reconcilePendingOrders(world.deps);
+  assert.deepEqual(report.outcomes, { currency_mismatch: 1 });
+  assert.deepEqual(signals, []);
+});
+
+test("a confirmed or closed order sends no signal", async () => {
+  const world = reconcileWorld(
+    [order("ord_1", "cs_test_1"), order("ord_2", "cs_gone")],
+    {
+      read: { cs_test_1: session(), cs_gone: null },
+    },
+  );
+  let signals = 0;
+  world.deps.onRejected = async () => {
+    signals += 1;
+  };
+  await reconcilePendingOrders(world.deps);
+  assert.equal(signals, 0);
+});

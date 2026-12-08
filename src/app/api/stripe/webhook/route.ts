@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import type Stripe from "stripe";
 import {
   constructWebhookEvent,
@@ -8,6 +9,7 @@ import {
   isHandledEventType,
   paymentEventFromSession,
 } from "@/server/orders/confirm-payment";
+import { alertPaymentRejected } from "@/server/orders/payment-alerts";
 
 const json = (status: number, body: object) => Response.json(body, { status });
 
@@ -55,6 +57,11 @@ export async function POST(request: Request) {
         code: result.code,
         eventId: event.id,
       });
+      // Stripe gets its 200 at once (a retry would be refused the same
+      // way); the developer hears about the payment right after.
+      const { code } = result;
+      const orderId = session.orderId ?? "unknown";
+      after(() => alertPaymentRejected(orderId, code, "webhook"));
     }
 
     return json(200, { received: true });
