@@ -8,6 +8,7 @@ test("finishing a paid order keeps working while the store is closed", () => {
     "/checkout/result",
     "/api/checkout/result",
     "/api/tasks/notifications",
+    "/api/telegram/webhook",
   ]) {
     assert.equal(staysOpenWhenClosed(path), true, path);
   }
@@ -24,6 +25,7 @@ test("new orders, forms and the shop itself close", () => {
     "/api/stripe/webhook/extra",
     "/api/tasks",
     "/api/stripe",
+    "/api/telegram",
   ]) {
     assert.equal(staysOpenWhenClosed(path), false, path);
   }
