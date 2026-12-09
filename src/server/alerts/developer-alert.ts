@@ -1,0 +1,67 @@
+import { escapeHtml } from "../integrations/telegram";
+
+// One look for every signal to the developer's chat: what broke, where
+// (one bot serves dev and prod), when, the facts as labelled fields, then
+// what happened and what to do in plain words. Telegram's HTML mode; the
+// shopper's contacts and raw error messages never go in.
+
+export type DeveloperAlert = {
+  severity: "error" | "warning";
+  title: string;
+  /** Label and value; the value is already HTML (use code() for ids). */
+  fields: [label: string, value: string][];
+  /** What happened, in plain words. */
+  what: string;
+  /** The next step for the developer. */
+  todo: string;
+  at: Date;
+};
+
+/** An id or a code in a monospace span: easy to copy from the chat. */
+export const code = (text: string): string =>
+  `<code>${escapeHtml(text)}</code>`;
+
+/** Where the signal comes from: the bot is the same on dev and prod. */
+export function environmentLabel(
+  env: Record<string, string | undefined> = process.env,
+): string {
+  switch (env.VERCEL_ENV) {
+    case "production":
+      return "🚀 prod · 1dnt.eu";
+    case "preview":
+      return `🧪 ${env.VERCEL_GIT_COMMIT_REF || "preview"}`;
+    default:
+      return "💻 локально";
+  }
+}
+
+/** "9 дек., 19:22", Warsaw time: the shop's and Nadya's clock. */
+export function warsawTime(at: Date): string {
+  return new Intl.DateTimeFormat("ru-RU", {
+    timeZone: "Europe/Warsaw",
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(at);
+}
+
+/** The signal text; no I/O. */
+export function developerAlert(
+  alert: DeveloperAlert,
+  env: Record<string, string | undefined> = process.env,
+): string {
+  const icon = alert.severity === "error" ? "🔴" : "🟠";
+  return [
+    `${icon} <b>${escapeHtml(alert.title)}</b>`,
+    `<i>${escapeHtml(`${environmentLabel(env)} · ${warsawTime(alert.at)}`)}</i>`,
+    "",
+    ...alert.fields.map(([label, value]) => `${escapeHtml(label)}: ${value}`),
+    "",
+    "<b>Что случилось</b>",
+    escapeHtml(alert.what),
+    "",
+    "<b>Что делать</b>",
+    `<blockquote>${escapeHtml(alert.todo)}</blockquote>`,
+  ].join("\n");
+}

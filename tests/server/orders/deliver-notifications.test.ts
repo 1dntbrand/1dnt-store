@@ -443,6 +443,16 @@ test("an exception while sending is a retry, not a crash", async (t) => {
   assert.equal(job.lastError, "exception");
 });
 
+test("an unexpected error records its class, never its message", async (t) => {
+  const w = fakeWorld(t);
+  w.paidOrder("ord_1", ["telegram"]);
+  w.deps.sheetUrl = () => {
+    throw new TypeError("cannot read anna@example.com");
+  };
+  await deliverDueJobs(w.deps);
+  assert.equal(w.job("ord_1", "telegram").lastError, "exception:TypeError");
+});
+
 test("a missing setting is recorded by name, and the job waits for it", async (t) => {
   const w = fakeWorld(t);
   w.paidOrder("ord_1", ["telegram"]);

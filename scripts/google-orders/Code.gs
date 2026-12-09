@@ -60,6 +60,8 @@ function doPost(e) {
       return handleRestockCreate(command.payload);
     case "order.upsert":
       return handleOrderUpsert(command.payload);
+    case "order.locate":
+      return handleOrderLocate(command.payload);
     default:
       return jsonResponse({ ok: false, code: "unsupported_action" });
   }
@@ -367,6 +369,27 @@ function handleOrderUpsert(payload) {
 
   try {
     return jsonResponse(saveOrderRow(payload));
+  } catch {
+    return jsonResponse({ ok: false, code: "storage_error" });
+  }
+}
+
+// Where an order's row is now, for the Telegram button that opens the sheet
+// on it. Read at the moment of the tap: Nadya may sort or delete rows, so a
+// row number written into the message would go stale. Reads only.
+function handleOrderLocate(payload) {
+  if (!hasRequiredText(payload, ["orderId"])) {
+    return jsonResponse({ ok: false, code: "invalid_payload" });
+  }
+
+  try {
+    const sheet = getOrdersSheet();
+    const row = findOrderRow(sheet, payload.orderId);
+    return jsonResponse(
+      row === null
+        ? { ok: true, status: "missing" }
+        : { ok: true, status: "found", row, sheetId: sheet.getSheetId() },
+    );
   } catch {
     return jsonResponse({ ok: false, code: "storage_error" });
   }

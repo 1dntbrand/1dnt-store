@@ -11,6 +11,7 @@ const alwaysOpen = [
   "/api/checkout/result",
   "/checkout/result",
   "/api/telegram/webhook",
+  "/api/orders/sheet",
 ] as const;
 
 const alwaysOpenPrefixes = ["/api/tasks/"] as const;

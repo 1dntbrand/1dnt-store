@@ -248,6 +248,29 @@ test("reports a busy lock without writing", () => {
   assert.equal(book.batches.length, 0);
 });
 
+test("locates an order's current row without writing", () => {
+  const book = createOrdersBook();
+  book.submit({ ...order, orderId: "ord_a" });
+  book.submit({ ...order, orderId: "ord_b" });
+  const writes = book.batches.length;
+
+  assert.deepEqual(book.submit({ orderId: "ord_b" }, "order.locate"), {
+    ok: true,
+    status: "found",
+    row: 3,
+    sheetId: 0,
+  });
+  assert.deepEqual(book.submit({ orderId: "ord_c" }, "order.locate"), {
+    ok: true,
+    status: "missing",
+  });
+  assert.deepEqual(book.submit({}, "order.locate"), {
+    ok: false,
+    code: "invalid_payload",
+  });
+  assert.equal(book.batches.length, writes);
+});
+
 test("still rejects unknown actions", () => {
   const book = createOrdersBook();
 

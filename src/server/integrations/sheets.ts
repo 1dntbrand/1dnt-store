@@ -16,7 +16,7 @@ type RestockWritePayload = {
   variantKey: string;
 };
 
-type SheetsAction = "restock.create" | "order.upsert";
+type SheetsAction = "restock.create" | "order.upsert" | "order.locate";
 
 type SignedSheetsRequest = {
   issuedAt: number;
@@ -230,4 +230,26 @@ export const writeOrderRow = async (
   return status
     ? { ok: true as const, status }
     : { ok: false as const, code: "storage_error" as const };
+};
+
+/** Where an order's row is in «Заказы» right now. */
+export type OrderRowPlace = { row: number; sheetId: number };
+
+/**
+ * Asks the book where the order's row is now; null when it is not there or
+ * the book does not answer. Someone is waiting on a tapped button, so the
+ * wait is short: without the row the sheet still opens, just not on it.
+ */
+export const locateOrderRow = async (
+  orderId: string,
+): Promise<OrderRowPlace | null> => {
+  const result = await postToSheets("order.locate", () => ({ orderId }), 8_000);
+  if (typeof result !== "object" || result === null) return null;
+  const { ok, status, row, sheetId } = result as Record<string, unknown>;
+  return ok === true &&
+    status === "found" &&
+    Number.isInteger(row) &&
+    Number.isInteger(sheetId)
+    ? { row: row as number, sheetId: sheetId as number }
+    : null;
 };

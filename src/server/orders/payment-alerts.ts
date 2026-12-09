@@ -4,6 +4,7 @@ import {
   sendTelegramMessage,
   type SendResult,
 } from "../integrations/telegram";
+import { code, developerAlert } from "../alerts/developer-alert";
 import type { ApplyResult } from "./confirm-payment";
 
 // A payment Stripe reports as made that our store refused to confirm: the
@@ -16,12 +17,27 @@ export type PaymentRejection = Extract<ApplyResult, { ok: false }>["code"];
 /** Where the refused confirmation came from. */
 export type ConfirmationSource = "webhook" | "return" | "reconcile";
 
-const reasons: Record<PaymentRejection, string> = {
-  amount_mismatch: "сумма оплаты не совпала с суммой заказа",
-  currency_mismatch: "валюта оплаты не PLN",
-  session_mismatch: "оплачена не та сессия Stripe, что записана у заказа",
-  unexpected_state: "оплата пришла для заказа, который уже закрыт",
-  order_not_found: "заказа с таким номером нет в базе",
+const reasons: Record<PaymentRejection, { what: string; todo: string }> = {
+  amount_mismatch: {
+    what: "Сумма оплаты не совпала с суммой заказа. Деньги могли быть списаны, а заказ не подтверждён.",
+    todo: "Найди платёж в Stripe по номеру заказа и сверь сумму. Если списано не то, верни платёж и напиши покупателю.",
+  },
+  currency_mismatch: {
+    what: "Оплата пришла не в PLN. Так быть не должно: сессии создаются только в злотых.",
+    todo: "Найди сессию в Stripe по номеру заказа, верни платёж и разберись, откуда другая валюта.",
+  },
+  session_mismatch: {
+    what: "Оплачена не та сессия Stripe, что записана у заказа: скорее всего, покупатель оплатил старую вкладку.",
+    todo: "Проверь в Stripe, нет ли двойной оплаты по этому заказу, и верни лишний платёж.",
+  },
+  unexpected_state: {
+    what: "Деньги пришли за заказ, который уже закрыт (истёк или отклонён).",
+    todo: "Найди платёж в Stripe: верни его или оформи заказ вручную и напиши покупателю.",
+  },
+  order_not_found: {
+    what: "Пришла оплата, а заказа с таким номером в базе нет.",
+    todo: "Найди платёж в Stripe и разберись: чужой платёж, удалённый заказ или другая база.",
+  },
 };
 
 const sources: Record<ConfirmationSource, string> = {
@@ -49,15 +65,21 @@ export function reportsRejection(
 /** The signal text; no I/O. */
 export function paymentRejectedAlert(
   orderId: string,
-  code: PaymentRejection,
+  rejection: PaymentRejection,
   source: ConfirmationSource,
+  at: Date = new Date(),
 ): string {
-  return [
-    `🚨 <b>Оплата требует проверки: заказ ${escapeHtml(orderId)}</b>`,
-    `Причина: ${reasons[code]} (${code}).`,
-    `Откуда: ${sources[source]}.`,
-    "Деньги могли быть списаны, а заказ не подтверждён. Найди платёж в Stripe по номеру заказа.",
-  ].join("\n");
+  return developerAlert({
+    severity: "error",
+    title: "Оплата требует проверки",
+    fields: [
+      ["Заказ", code(orderId)],
+      ["Откуда", escapeHtml(sources[source])],
+      ["Код", code(rejection)],
+    ],
+    ...reasons[rejection],
+    at,
+  });
 }
 
 /** Sends the signal; never throws, a failed signal is only logged. */

@@ -8,7 +8,9 @@ import {
   type SendResult,
   type TelegramMessage,
 } from "../integrations/telegram";
+import { code, developerAlert } from "../alerts/developer-alert";
 import { errorSummary } from "../http/error-summary";
+import { sheetLinkUrl } from "./sheet-link";
 import { SettingError } from "../setting-error";
 import { writeOrderRow } from "../integrations/sheets";
 import {
@@ -78,7 +80,8 @@ export type DeliverDeps = {
   writeSheetRow: (order: StoredOrder) => Promise<SheetWrite>;
   /** The developer's chat. */
   alertDeveloper: (text: string) => Promise<SendResult>;
-  sheetUrl: () => string;
+  /** The order's button link: opens the sheet on its row. */
+  sheetUrl: (orderId: string) => string;
   now: () => Date;
 };
 
@@ -93,7 +96,11 @@ export const deliverDeps: DeliverDeps = {
   sendOrderMessage: (message) => sendTelegramMessage(message, ordersChat()),
   writeSheetRow: writeOrderRow,
   alertDeveloper: (text) => sendTelegramMessage(text, alertsChat()),
-  sheetUrl: ordersSheetUrl,
+  sheetUrl: (orderId) => {
+    // The sheet itself must be set: the link ends up there.
+    ordersSheetUrl();
+    return sheetLinkUrl(orderId);
+  },
   now: () => new Date(),
 };
 
@@ -116,9 +123,81 @@ export function retryDelayMs(
   return Math.max(backoff, (retryAfterSeconds ?? 0) * 1000);
 }
 
-/** The signal for a failed job: the order id and the task, no contacts. */
-export function failedJobAlert(job: ClaimedJob, error: string): string {
-  return `⚠️ Задача <b>${escapeHtml(job.taskType)}</b> заказа <b>${escapeHtml(job.orderId)}</b> не выполнена после ${job.attempts} попыток: ${escapeHtml(error)}`;
+const taskNames: Record<ClaimedJob["taskType"], string> = {
+  telegram: "сообщение Наде в Telegram",
+  sheets_sync: "строка в книге заказов",
+};
+
+/** What a recorded failure code means and what the developer does next. */
+export function describeJobFailure(error: string): {
+  what: string;
+  todo: string;
+} {
+  const [source, reason, detail] = error.split(":");
+  if (source === "config") {
+    return {
+      what: `Не задана или неверна настройка ${reason}.`,
+      todo: `Добавь ${reason} в Vercel для этого окружения и пересобери его. Задача сама не повторится: верни её, перепоставив заказ, или выполни вручную.`,
+    };
+  }
+  if (source === "telegram" && reason === "rejected") {
+    return {
+      what:
+        detail === "403"
+          ? "Telegram отказал (403): бот заблокирован или удалён из чата."
+          : `Telegram отклонил сообщение (${detail}): неверный чат или текст.`,
+      todo: "Проверь, что бот есть в чате TELEGRAM_CHAT_ID и не заблокирован. Перешли заказ Наде вручную.",
+    };
+  }
+  if (source === "telegram") {
+    return {
+      what: `Telegram был недоступен все попытки, почти сутки (${reason}).`,
+      todo: "Перешли заказ Наде вручную: номер, состав и пункт есть в книге.",
+    };
+  }
+  if (source === "sheets") {
+    return {
+      what: "Книга Google не принимала запись все попытки, почти сутки.",
+      todo: "Проверь скрипт книги (развёртывание, доступ, квоты) и допиши строку заказа вручную.",
+    };
+  }
+  if (source === "order_not_found") {
+    return {
+      what: "Задача есть, а заказа в базе нет. Так быть не должно.",
+      todo: "Разберись в базе: найди задачу по номеру заказа в таблице jobs.",
+    };
+  }
+  return {
+    what: reason
+      ? `Неожиданная ошибка ${reason}${detail ? ` (${detail})` : ""} в коде или в ответе сервиса.`
+      : "Неожиданная ошибка в коде или в ответе сервиса.",
+    todo: "Найди в логах Vercel строку «Job delivery failed» с этим заказом: там класс ошибки. На Hobby логи хранятся час.",
+  };
+}
+
+/** The signal for a failed job: the order, the task, the reason and the
+ * next step; no contacts, no error text. */
+export function failedJobAlert(
+  job: ClaimedJob,
+  error: string,
+  at: Date = new Date(),
+): string {
+  const attempts =
+    job.attempts >= MAX_ATTEMPTS
+      ? `${job.attempts} из ${MAX_ATTEMPTS}`
+      : `${job.attempts} из ${MAX_ATTEMPTS}, повтор не поможет`;
+  return developerAlert({
+    severity: "error",
+    title: "Задача не выполнена",
+    fields: [
+      ["Заказ", code(job.orderId)],
+      ["Не сделано", escapeHtml(taskNames[job.taskType] ?? job.taskType)],
+      ["Попытки", attempts],
+      ["Код", code(error)],
+    ],
+    ...describeJobFailure(error),
+    at,
+  });
 }
 
 /**
@@ -147,7 +226,10 @@ async function attemptDelivery(
       case "telegram": {
         // The message is built from the snapshot taken at checkout. The
         // link is read here, not above: the sheet job does not need it.
-        const message = orderMessage(order.snapshot, deps.sheetUrl());
+        const message = orderMessage(
+          order.snapshot,
+          deps.sheetUrl(order.orderId),
+        );
         const sent = await deps.sendOrderMessage(message);
         if (sent.ok) {
           return { ok: true, resultId: String(sent.messageId) };
@@ -182,10 +264,30 @@ async function attemptDelivery(
     // temporary. A missing setting is recorded by name ("config:<NAME>"),
     // so the job says what to set; any other message is not kept: pg and
     // fetch errors can carry data and tokens.
-    const code =
-      error instanceof SettingError ? `config:${error.setting}` : "exception";
-    return { ok: false, error: code, retry: true };
+    if (error instanceof SettingError) {
+      return { ok: false, error: `config:${error.setting}`, retry: true };
+    }
+    // The class and machine code only, as everywhere in the logs.
+    const summary = errorSummary(error);
+    console.error("Job delivery failed", {
+      jobId: job.jobId,
+      orderId: job.orderId,
+      taskType: job.taskType,
+      error: summary,
+    });
+    return { ok: false, error: exceptionCode(summary), retry: true };
   }
+}
+
+/** "exception", or with the error's class and code: "exception:TypeError",
+ * "exception:DatabaseError:57P01". A plain Error adds nothing. */
+function exceptionCode(summary: { name: string; code?: string }): string {
+  const parts = ["exception"];
+  if (summary.name !== "Error" && /^\w{1,40}$/.test(summary.name)) {
+    parts.push(summary.name);
+  }
+  if (summary.code) parts.push(summary.code);
+  return parts.join(":");
 }
 
 /**
@@ -226,7 +328,7 @@ export async function deliverJob(
     if (!fail) {
       return "superseded";
     } else {
-      await alertSafely(deps, failedJobAlert(job, result.error));
+      await alertSafely(deps, failedJobAlert(job, result.error, deps.now()));
       return "failed";
     }
   } else {
