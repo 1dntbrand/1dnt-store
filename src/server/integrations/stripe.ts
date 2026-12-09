@@ -483,3 +483,65 @@ export async function expireCheckoutSession(
     throw error;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Refunds (exercise 17): Nadya refunds in the Stripe Dashboard
+// ---------------------------------------------------------------------------
+
+/**
+ * The refund events the webhook endpoint subscribes to: charge.refunded
+ * when a refund is made (full or partial), refund.updated when one changes
+ * status (pending → succeeded, or failed later).
+ */
+export const refundEventTypes = ["charge.refunded", "refund.updated"] as const;
+
+export function isRefundEventType(
+  type: string,
+): type is (typeof refundEventTypes)[number] {
+  return (refundEventTypes as readonly string[]).includes(type);
+}
+
+/**
+ * A refund event as the store needs it. It names the payment, not the
+ * order: metadata of the Checkout Session is not copied to charges and
+ * refunds, so the order is found by its stored PaymentIntent id.
+ */
+export type RefundEvent = {
+  eventId: string;
+  eventType: string;
+  /** null for a payment made without a PaymentIntent: not ours. */
+  paymentIntentId: string | null;
+};
+
+/** charge.refunded carries a Charge, refund.updated a Refund; both name
+ * their PaymentIntent. */
+export function toRefundEvent(event: Stripe.Event): RefundEvent {
+  const object = event.data.object as Stripe.Charge | Stripe.Refund;
+  const intent = object.payment_intent;
+  return {
+    eventId: event.id,
+    eventType: event.type,
+    paymentIntentId: typeof intent === "string" ? intent : (intent?.id ?? null),
+  };
+}
+
+/**
+ * The payment's confirmed refunds now, in grosze: the sum of its refunds
+ * with status succeeded. Pending, failed and canceled refunds do not count.
+ * Read fresh on every event, so the order the events arrive in does not
+ * matter. Rejects when Stripe cannot be reached.
+ * https://docs.stripe.com/api/refunds/list
+ */
+export async function readConfirmedRefunds(
+  paymentIntentId: string,
+): Promise<number> {
+  let total = 0;
+  // Auto-pagination: a payment rarely has more than one page of refunds.
+  for await (const refund of getStripe().refunds.list({
+    payment_intent: paymentIntentId,
+    limit: 100,
+  })) {
+    if (refund.status === "succeeded") total += refund.amount;
+  }
+  return total;
+}

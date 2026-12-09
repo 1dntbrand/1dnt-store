@@ -2,7 +2,9 @@ import { after } from "next/server";
 import type Stripe from "stripe";
 import {
   constructWebhookEvent,
+  isRefundEventType,
   toPaymentSession,
+  toRefundEvent,
 } from "@/server/integrations/stripe";
 import {
   applyPaymentEvent,
@@ -11,6 +13,7 @@ import {
 } from "@/server/orders/confirm-payment";
 import { deliverOrderJobsSafely } from "@/server/orders/deliver-notifications";
 import { alertPaymentRejected } from "@/server/orders/payment-alerts";
+import { syncRefundEvent } from "@/server/orders/sync-refunds";
 
 const json = (status: number, body: object) => Response.json(body, { status });
 
@@ -25,6 +28,34 @@ export async function POST(request: Request) {
     event = constructWebhookEvent(body, signature);
   } catch {
     return json(400, { ok: false });
+  }
+
+  // A refund Nadya made in the Dashboard (exercise 17). The endpoint must
+  // subscribe to charge.refunded and refund.updated.
+  if (isRefundEventType(event.type)) {
+    try {
+      const result = await syncRefundEvent(toRefundEvent(event));
+      if (result.ok && result.outcome === "updated") {
+        // The sheet's «Оплата» column right after Stripe's 200, not at the
+        // next scheduled run.
+        const { orderId } = result;
+        after(() => deliverOrderJobsSafely(orderId));
+      } else if (!result.ok) {
+        // Already kept in stripe_events; a retry would end the same way.
+        console.error("Refund event not applied", {
+          eventId: event.id,
+          code: result.code,
+        });
+      }
+      return json(200, { received: true });
+    } catch {
+      // Stripe or Postgres failed: nothing was recorded, Stripe retries.
+      console.error("Refund event not stored", {
+        eventId: event.id,
+        eventType: event.type,
+      });
+      return json(500, { ok: false });
+    }
   }
 
   if (!isHandledEventType(event.type)) {

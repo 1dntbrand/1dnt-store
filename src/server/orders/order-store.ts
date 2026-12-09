@@ -397,6 +397,119 @@ export const markOrderPaid = async (
 };
 
 // ---------------------------------------------------------------------------
+// Refunds (exercise 17, used by sync-refunds.ts)
+// ---------------------------------------------------------------------------
+
+/** What a refund leaves of the payment; "paid" when every refund failed. */
+export type RefundedStatus = "paid" | "partially_refunded" | "refunded";
+
+export type RecordRefundInput = {
+  eventId: string;
+  eventType: string;
+  orderId: string;
+  /** Stripe's total of confirmed refunds, assigned as is. */
+  amountRefunded: number;
+  paymentStatus: RefundedStatus;
+};
+
+export type RecordRefundResult =
+  | {
+      ok: true;
+      // updated: the order changed and the sheet will be rewritten.
+      // unchanged: another event already brought it to this state.
+      outcome: "updated" | "unchanged" | "duplicate_event";
+      orderId: string;
+    }
+  // The order is not paid (pending, expired, failed): a person looks.
+  | { ok: false; code: "unexpected_state"; orderId: string };
+
+/**
+ * Records a confirmed refund in one transaction: the event once in
+ * stripe_events, the order's refund total assigned (Stripe's total, never
+ * added to, so a duplicate or a late event changes nothing) with its
+ * status, and the sheet row re-requested so «Оплата» shows it. Nadya's
+ * fulfilment status and tracking live only in the sheet, so they stay.
+ * The order is locked first: two events for one order are applied one
+ * after the other.
+ */
+export const recordRefund = async (
+  input: RecordRefundInput,
+): Promise<RecordRefundResult> => {
+  return await withTransaction(async (client): Promise<RecordRefundResult> => {
+    const recordOutcome = (outcome: string) =>
+      client.query(
+        "UPDATE stripe_events SET outcome = $2 WHERE event_id = $1",
+        [input.eventId, outcome],
+      );
+    const selected = await client.query<OrderRow>(
+      "SELECT * FROM orders WHERE order_id = $1 FOR UPDATE",
+      [input.orderId],
+    );
+    const row = selected.rows[0];
+    // It was just found by its payment: a missing row is a failure.
+    if (!row) throw new Error("Refunded order not found");
+
+    const eventInsert = await client.query(
+      `
+      INSERT INTO stripe_events (event_id, order_id, event_type, outcome)
+      VALUES ($1, $2, $3, 'processing')
+      ON CONFLICT (event_id) DO NOTHING
+      `,
+      [input.eventId, input.orderId, input.eventType],
+    );
+    if (eventInsert.rowCount === 0) {
+      return { ok: true, outcome: "duplicate_event", orderId: input.orderId };
+    }
+
+    if (
+      !["paid", "partially_refunded", "refunded"].includes(row.payment_status)
+    ) {
+      await recordOutcome("unexpected_state");
+      return { ok: false, code: "unexpected_state", orderId: input.orderId };
+    }
+
+    // charge.refunded and refund.updated for one refund read the same total.
+    if (
+      row.amount_refunded === input.amountRefunded &&
+      row.payment_status === input.paymentStatus
+    ) {
+      await recordOutcome("unchanged");
+      return { ok: true, outcome: "unchanged", orderId: input.orderId };
+    }
+
+    await client.query(
+      `
+      UPDATE orders
+      SET amount_refunded = $2, payment_status = $3, updated_at = now()
+      WHERE order_id = $1
+      `,
+      [input.orderId, input.amountRefunded, input.paymentStatus],
+    );
+    await requestSheetsSync(client, input.orderId);
+    await recordOutcome("updated");
+    return { ok: true, outcome: "updated", orderId: input.orderId };
+  });
+};
+
+/**
+ * A refund event for a payment we have no order for: kept in stripe_events
+ * with no order, for a person to look at. A repeat of it changes nothing.
+ */
+export const recordUnmatchedRefund = async (input: {
+  eventId: string;
+  eventType: string;
+}): Promise<void> => {
+  await getPool().query(
+    `
+    INSERT INTO stripe_events (event_id, order_id, event_type, outcome)
+    VALUES ($1, NULL, $2, 'order_not_found')
+    ON CONFLICT (event_id) DO NOTHING
+    `,
+    [input.eventId, input.eventType],
+  );
+};
+
+// ---------------------------------------------------------------------------
 // Jobs (outbox). Always called inside the transaction that changes the order.
 // ---------------------------------------------------------------------------
 
