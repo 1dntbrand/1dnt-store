@@ -94,9 +94,8 @@ export function orderMessage(
   return {
     text: `🧾 <b>Новый заказ ${escapeHtml(order.orderId)}</b> — ${zloty(order.total)}
 ${order.items.map((item) => `• ${escapeHtml(item.title)} · ${escapeHtml(item.variant)} × ${item.qty}`).join("\n")}
-📦 InPost ${escapeHtml(order.pickupPoint.id)}: ${escapeHtml(order.pickupPoint.address)}
-Контакты покупателя — в таблице заказов.`,
-    button: { text: "Открыть таблицу заказов", url: sheetUrl },
+📦 InPost ${escapeHtml(order.pickupPoint.id)}: ${escapeHtml(order.pickupPoint.address)}`,
+    button: { text: "Контакты покупателя в таблице заказов", url: sheetUrl },
   };
 }
 

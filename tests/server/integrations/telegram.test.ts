@@ -67,7 +67,10 @@ test("the message names the order, the total, every line and the point", () => {
 
 test("a button opens the sheet; the message carries no contacts", () => {
   const { text, button } = orderMessage(order(), sheet);
-  assert.deepEqual(button, { text: "Открыть таблицу заказов", url: sheet });
+  assert.deepEqual(button, {
+    text: "Контакты покупателя в таблице заказов",
+    url: sheet,
+  });
   assert.ok(!text.includes("href="), text);
   for (const secret of ["Anna", "Nowak", "anna@example.com", "+48512345678"]) {
     assert.ok(!text.includes(secret), secret);
