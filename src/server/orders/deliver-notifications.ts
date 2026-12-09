@@ -6,6 +6,7 @@ import {
   ordersSheetUrl,
   sendTelegramMessage,
   type SendResult,
+  type TelegramMessage,
 } from "../integrations/telegram";
 import { errorSummary } from "../http/error-summary";
 import { SettingError } from "../setting-error";
@@ -73,7 +74,7 @@ export type DeliverDeps = {
   ) => Promise<boolean>;
   fail: (job: ClaimedJob, error: string) => Promise<boolean>;
   /** Nadya's chat. */
-  sendOrderMessage: (text: string) => Promise<SendResult>;
+  sendOrderMessage: (message: TelegramMessage) => Promise<SendResult>;
   writeSheetRow: (order: StoredOrder) => Promise<SheetWrite>;
   /** The developer's chat. */
   alertDeveloper: (text: string) => Promise<SendResult>;
@@ -89,7 +90,7 @@ export const deliverDeps: DeliverDeps = {
   markSent: markJobSent,
   reschedule: rescheduleJob,
   fail: failJob,
-  sendOrderMessage: (text) => sendTelegramMessage(text, ordersChat()),
+  sendOrderMessage: (message) => sendTelegramMessage(message, ordersChat()),
   writeSheetRow: writeOrderRow,
   alertDeveloper: (text) => sendTelegramMessage(text, alertsChat()),
   sheetUrl: ordersSheetUrl,
@@ -146,8 +147,8 @@ async function attemptDelivery(
       case "telegram": {
         // The message is built from the snapshot taken at checkout. The
         // link is read here, not above: the sheet job does not need it.
-        const text = orderMessage(order.snapshot, deps.sheetUrl());
-        const sent = await deps.sendOrderMessage(text);
+        const message = orderMessage(order.snapshot, deps.sheetUrl());
+        const sent = await deps.sendOrderMessage(message);
         if (sent.ok) {
           return { ok: true, resultId: String(sent.messageId) };
         }

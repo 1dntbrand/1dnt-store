@@ -631,7 +631,8 @@ export const claimDueJobs = async (
 // mid-delivery (a refund while the sheet was answering) bumps generation:
 // the stale outcome is refused (false) and the newer state is delivered.
 
-/** Done: sent, with Telegram's message id; the hold is released. */
+/** Done: sent, with Telegram's message id; the hold and the error of an
+ * earlier attempt are cleared. */
 export const markJobSent = async (
   job: ClaimedJob,
   resultId: string | null,
@@ -640,7 +641,7 @@ export const markJobSent = async (
     `
     UPDATE jobs
     SET status = 'sent', result_id = $3, locked_until = NULL,
-        updated_at = now()
+        last_error = NULL, updated_at = now()
     WHERE job_id = $1 AND generation = $2 AND status = 'pending'
     `,
     [job.jobId, job.generation, resultId],

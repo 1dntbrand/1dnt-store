@@ -54,7 +54,7 @@ test("money reads the Polish way", () => {
 });
 
 test("the message names the order, the total, every line and the point", () => {
-  const text = orderMessage(order(), sheet);
+  const { text } = orderMessage(order(), sheet);
   assert.ok(text.includes("ord_demo_001"), text);
   assert.ok(text.includes("282,99 zł"), text);
   assert.ok(
@@ -65,9 +65,10 @@ test("the message names the order, the total, every line and the point", () => {
   assert.ok(text.includes("WAW-DEMO") && text.includes("Adres testowy 1"));
 });
 
-test("the message links to the sheet and carries no contacts", () => {
-  const text = orderMessage(order(), sheet);
-  assert.ok(text.includes(`href="${escapeHtml(sheet)}"`), text);
+test("a button opens the sheet; the message carries no contacts", () => {
+  const { text, button } = orderMessage(order(), sheet);
+  assert.deepEqual(button, { text: "Открыть таблицу заказов", url: sheet });
+  assert.ok(!text.includes("href="), text);
   for (const secret of ["Anna", "Nowak", "anna@example.com", "+48512345678"]) {
     assert.ok(!text.includes(secret), secret);
   }
@@ -78,7 +79,7 @@ test("<, > and & are escaped for Telegram's HTML mode; _ stays as is", () => {
     escapeHtml(`a < b & c > d "e" f_g`),
     "a &lt; b &amp; c &gt; d &quot;e&quot; f_g",
   );
-  const text = orderMessage(
+  const { text } = orderMessage(
     order({
       orderId: "ord_a_b",
       items: [{ title: "Smycz <XL> & co", variant: "Black_1", qty: 1 }],
@@ -92,7 +93,7 @@ test("<, > and & are escaped for Telegram's HTML mode; _ stays as is", () => {
   // No raw markup is left from the data: only our own tags.
   const tags = text.match(/<\/?[a-z]+[^>]*>/g) ?? [];
   assert.ok(
-    tags.every((tag) => /^<\/?(b|a)( |>)/.test(tag)),
+    tags.every((tag) => /^<\/?b>/.test(tag)),
     tags.join(" "),
   );
 });
@@ -130,6 +131,32 @@ test("the request: one POST with the chat, HTML mode and a timeout", async (t) =
   assert.equal(body.parse_mode, "HTML");
   assert.ok(init.signal instanceof AbortSignal);
   assert.ok(SEND_TIMEOUT_MS <= 15_000);
+});
+
+test("a button goes under the message as one URL button", async (t) => {
+  const send = fakeFetch(t, () =>
+    Response.json({ ok: true, result: { message_id: 1 } }),
+  );
+  await sendTelegramMessage(
+    { text: "hi", button: { text: "Open", url: sheet } },
+    chat,
+    send,
+  );
+  const [, init] = send.mock.calls[0].arguments as [string, RequestInit];
+  const body = JSON.parse(String(init.body));
+  assert.equal(body.text, "hi");
+  assert.deepEqual(body.reply_markup, {
+    inline_keyboard: [[{ text: "Open", url: sheet }]],
+  });
+});
+
+test("a plain text message has no buttons", async (t) => {
+  const send = fakeFetch(t, () =>
+    Response.json({ ok: true, result: { message_id: 1 } }),
+  );
+  await sendTelegramMessage("hi", chat, send);
+  const [, init] = send.mock.calls[0].arguments as [string, RequestInit];
+  assert.equal("reply_markup" in JSON.parse(String(init.body)), false);
 });
 
 test("ok: false is never a delivery", async (t) => {
@@ -230,7 +257,7 @@ test("a network error or a timeout is retried, never thrown", async (t) => {
 
 test("logs never carry the token or the message text", async (t) => {
   const errors = quiet(t);
-  const text = orderMessage(order(), sheet);
+  const { text } = orderMessage(order(), sheet);
   for (const reply of [
     () =>
       Response.json(

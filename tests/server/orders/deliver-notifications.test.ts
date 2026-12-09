@@ -152,8 +152,8 @@ function fakeWorld(t: TestContext) {
       });
       return true;
     },
-    async sendOrderMessage(text) {
-      telegram.push(text);
+    async sendOrderMessage(message) {
+      telegram.push(message.text);
       inFlight += 1;
       maxInFlight = Math.max(maxInFlight, inFlight);
       try {

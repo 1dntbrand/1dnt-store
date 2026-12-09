@@ -77,20 +77,39 @@ export function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
-/** The message about a paid order, in Russian for Nadya; no I/O. */
-export function orderMessage(order: OrderSnapshot, sheetUrl: string): string {
-  return `🧾 <b>Новый заказ ${escapeHtml(order.orderId)}</b> — ${zloty(order.total)}
+/** A message and, below it, an optional button that opens a link. */
+export type TelegramMessage = {
+  text: string;
+  button?: { text: string; url: string };
+};
+
+/**
+ * The message about a paid order, in Russian for Nadya; no I/O. The
+ * contacts stay in the private sheet: a button under the message opens it.
+ */
+export function orderMessage(
+  order: OrderSnapshot,
+  sheetUrl: string,
+): TelegramMessage {
+  return {
+    text: `🧾 <b>Новый заказ ${escapeHtml(order.orderId)}</b> — ${zloty(order.total)}
 ${order.items.map((item) => `• ${escapeHtml(item.title)} · ${escapeHtml(item.variant)} × ${item.qty}`).join("\n")}
 📦 InPost ${escapeHtml(order.pickupPoint.id)}: ${escapeHtml(order.pickupPoint.address)}
-<a href="${escapeHtml(sheetUrl)}">Контакты покупателя — в таблице</a>`;
+Контакты покупателя — в таблице заказов.`,
+    button: { text: "Открыть таблицу заказов", url: sheetUrl },
+  };
 }
 
 /** Sends one message; never throws, the result says whether to retry. */
 export async function sendTelegramMessage(
-  text: string,
+  message: string | TelegramMessage,
   chat: TelegramChat,
   send: typeof fetch = fetch,
 ): Promise<SendResult> {
+  const { text, button } =
+    typeof message === "string"
+      ? { text: message, button: undefined }
+      : message;
   let response: Response;
   try {
     response = await send(`${TELEGRAM_API}/bot${chat.token}/sendMessage`, {
@@ -101,6 +120,10 @@ export async function sendTelegramMessage(
         text,
         parse_mode: "HTML",
         link_preview_options: { is_disabled: true },
+        // A URL button: one tap opens the link, no tiny text to hit.
+        ...(button && {
+          reply_markup: { inline_keyboard: [[button]] },
+        }),
       }),
       // Without a limit a stuck request would hold the job until Vercel
       // stops the function.
