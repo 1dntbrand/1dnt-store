@@ -221,9 +221,11 @@ export const writeOrderRow = async (
   const result = await postToSheets(
     "order.upsert",
     () => buildOrderSheetPayload(order),
-    // Runs in the background. Apps Script answers in 3–15 s and sometimes
-    // slower; a timeout only means a retry, the write itself is idempotent.
-    30_000,
+    // Runs in the background. A warm Apps Script answers in 3–5 s; after an
+    // idle spell it wakes up for over 30 s and still writes the row (seen on
+    // dev), so the wait is generous. A timeout only means a retry, the write
+    // itself is idempotent; the job's hold (3 min) covers the wait.
+    60_000,
   );
   const status = successStatus(result, ["created", "updated"] as const);
 
