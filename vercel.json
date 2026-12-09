@@ -1,4 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"]
+  "regions": ["fra1"],
+  "schedules": {
+    "notifications": {
+      "schedule": "0 * * * *",
+      "path": "/api/tasks/notifications",
+      "requestMethod": "GET"
+    }
+  }
 }

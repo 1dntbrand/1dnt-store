@@ -9,6 +9,7 @@ import {
   isHandledEventType,
   paymentEventFromSession,
 } from "@/server/orders/confirm-payment";
+import { deliverOrderJobsSafely } from "@/server/orders/deliver-notifications";
 import { alertPaymentRejected } from "@/server/orders/payment-alerts";
 
 const json = (status: number, body: object) => Response.json(body, { status });
@@ -50,6 +51,19 @@ export async function POST(request: Request) {
 
   try {
     const result = await applyPaymentEvent(paymentEvent);
+
+    // Just turned paid: Telegram and the sheet go right after Stripe's 200.
+    // Only on "paid": already_paid means another path (the result page)
+    // confirmed it and queued the delivery itself. Whatever after() does
+    // not finish, the schedule delivers.
+    if (
+      result.ok &&
+      result.outcome === "paid" &&
+      paymentEvent.kind === "paid"
+    ) {
+      const { orderId } = paymentEvent;
+      after(() => deliverOrderJobsSafely(orderId));
+    }
 
     if (!result.ok) {
       console.error("Payment event rejected", {

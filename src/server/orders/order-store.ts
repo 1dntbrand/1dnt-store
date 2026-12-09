@@ -439,3 +439,161 @@ const requestSheetsSync = async (
     [orderId],
   );
 };
+
+// ---------------------------------------------------------------------------
+// Job delivery (used by the jobs worker in deliver-notifications.ts)
+// ---------------------------------------------------------------------------
+
+/** A job one worker holds until `lockedUntil`. */
+export type ClaimedJob = {
+  // bigint column: pg returns int8 as a string so no precision is lost.
+  jobId: string;
+  orderId: string;
+  taskType: TaskType;
+  // Already counts this claim: a worker that dies mid-delivery has used
+  // its attempt too.
+  attempts: number;
+  // The re-arm the worker took; a newer one must not be marked sent.
+  generation: number;
+};
+
+export type ClaimInput = {
+  now: Date;
+  lockedUntil: Date;
+  limit: number;
+  // Only this order's jobs: the webhook delivers its own order at once.
+  orderId?: string;
+};
+
+type ClaimedJobRow = {
+  job_id: string;
+  order_id: string;
+  task_type: TaskType;
+  attempts: number;
+  generation: number;
+};
+
+/**
+ * Claims due jobs in one statement that both picks and marks them: pending,
+ * due by `now`, held by nobody (or the hold ran out), only `orderId`'s when
+ * given, the longest waiting first. Each claim counts an attempt.
+ *
+ * FOR UPDATE SKIP LOCKED makes two workers running at once take different
+ * jobs: a row another worker is claiming is skipped, not waited for, and a
+ * separate SELECT then UPDATE would let both take the same row. Time comes
+ * from the worker (`now`), not the database, so tests share one clock.
+ */
+export const claimDueJobs = async (
+  input: ClaimInput,
+): Promise<ClaimedJob[]> => {
+  const result = await getPool().query<ClaimedJobRow>(
+    `
+    UPDATE jobs
+    SET locked_until = $2, attempts = attempts + 1, updated_at = now()
+    WHERE job_id IN (
+      SELECT job_id FROM jobs
+      WHERE status = 'pending'
+        AND next_attempt_at <= $1
+        AND (locked_until IS NULL OR locked_until < $1)
+        AND ($4::text IS NULL OR order_id = $4)
+      ORDER BY next_attempt_at
+      LIMIT $3
+      FOR UPDATE SKIP LOCKED
+    )
+    RETURNING job_id, order_id, task_type, attempts, generation
+    `,
+    [input.now, input.lockedUntil, input.limit, input.orderId ?? null],
+  );
+  return result.rows.map((row) => ({
+    jobId: row.job_id,
+    orderId: row.order_id,
+    taskType: row.task_type,
+    attempts: row.attempts,
+    generation: row.generation,
+  }));
+};
+
+// The records below apply only while the job is still pending at the
+// generation the worker claimed. A requestSheetsSync that re-armed the job
+// mid-delivery (a refund while the sheet was answering) bumps generation:
+// the stale outcome is refused (false) and the newer state is delivered.
+
+/** Done: sent, with Telegram's message id; the hold is released. */
+export const markJobSent = async (
+  job: ClaimedJob,
+  resultId: string | null,
+): Promise<boolean> => {
+  const result = await getPool().query(
+    `
+    UPDATE jobs
+    SET status = 'sent', result_id = $3, locked_until = NULL,
+        updated_at = now()
+    WHERE job_id = $1 AND generation = $2 AND status = 'pending'
+    `,
+    [job.jobId, job.generation, resultId],
+  );
+  return result.rowCount === 1;
+};
+
+/** Try again later: stays pending, released for the run after the pause. */
+export const rescheduleJob = async (
+  job: ClaimedJob,
+  input: { error: string; nextAttemptAt: Date },
+): Promise<boolean> => {
+  const result = await getPool().query(
+    `
+    UPDATE jobs
+    SET last_error = $3, next_attempt_at = $4, locked_until = NULL,
+        updated_at = now()
+    WHERE job_id = $1 AND generation = $2 AND status = 'pending'
+    `,
+    [job.jobId, job.generation, input.error, input.nextAttemptAt],
+  );
+  return result.rowCount === 1;
+};
+
+/**
+ * Given up: failed with the reason. Only a new requestSheetsSync brings a
+ * failed job back (it sets pending and a new generation).
+ */
+export const failJob = async (
+  job: ClaimedJob,
+  error: string,
+): Promise<boolean> => {
+  const result = await getPool().query(
+    `
+    UPDATE jobs
+    SET status = 'failed', last_error = $3, locked_until = NULL,
+        updated_at = now()
+    WHERE job_id = $1 AND generation = $2 AND status = 'pending'
+    `,
+    [job.jobId, job.generation, error],
+  );
+  return result.rowCount === 1;
+};
+
+/**
+ * Removes the contact from unpaid (expired, failed) orders created before
+ * `olderThan`; the rest of the snapshot stays. Paid orders are never
+ * touched. `snapshot ? 'contact'` skips orders already cleaned, so a
+ * repeated run changes nothing and the count is of real removals.
+ *
+ * After this an old unpaid order has no snapshot.contact. Nothing reads the
+ * contact of an expired or failed order: Stripe gets it only when the
+ * session is created, the sheet only for paid orders.
+ */
+export const forgetUnpaidContacts = async (
+  olderThan: Date,
+): Promise<number> => {
+  const result = await getPool().query(
+    `
+    UPDATE orders
+    SET snapshot = snapshot - 'contact', updated_at = now()
+    WHERE payment_status IN ('expired', 'failed')
+      AND created_at < $1
+      AND snapshot ? 'contact'
+    `,
+    [olderThan],
+  );
+  return result.rowCount ?? 0;
+};

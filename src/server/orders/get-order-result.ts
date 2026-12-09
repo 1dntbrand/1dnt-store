@@ -8,6 +8,7 @@ import {
   type ApplyResult,
   type PaymentEvent,
 } from "./confirm-payment";
+import { deliverOrderJobsSafely } from "./deliver-notifications";
 import { getOrderById, type StoredOrder } from "./order-store";
 import { alertPaymentRejected, reportsRejection } from "./payment-alerts";
 import { verifyResultToken } from "./result-token";
@@ -42,6 +43,12 @@ export const resultDeps: ResultDeps = {
   readSession: readPaymentSession,
   confirm: async (event) => {
     const result = await applyPaymentEvent(event);
+    // The page may confirm before the webhook, which then gets
+    // already_paid and queues nothing: deliver from here, after the page.
+    if (result.ok && result.outcome === "paid" && event.kind === "paid") {
+      const { orderId } = event;
+      after(() => deliverOrderJobsSafely(orderId));
+    }
     // A refused payment reaches the developer's chat after the page.
     if (
       !result.ok &&
