@@ -239,13 +239,18 @@ export type OrderRowPlace = { row: number; sheetId: number };
 
 /**
  * Asks the book where the order's row is now; null when it is not there or
- * the book does not answer. Someone is waiting on a tapped button, so the
- * wait is short: without the row the sheet still opens, just not on it.
+ * the book does not answer. Someone is waiting on a tapped button: a warm
+ * Apps Script answers in about 3 s, a waking one took over 8 s on dev, so
+ * the wait is 15 s; past it the sheet still opens, just not on the row.
  */
 export const locateOrderRow = async (
   orderId: string,
 ): Promise<OrderRowPlace | null> => {
-  const result = await postToSheets("order.locate", () => ({ orderId }), 8_000);
+  const result = await postToSheets(
+    "order.locate",
+    () => ({ orderId }),
+    15_000,
+  );
   if (typeof result !== "object" || result === null) return null;
   const { ok, status, row, sheetId } = result as Record<string, unknown>;
   return ok === true &&
