@@ -1,4 +1,5 @@
 import type { OrderSnapshot } from "../orders/order-snapshot";
+import { SettingError } from "../setting-error";
 
 // Telegram messages to Nadya about paid orders (exercise 15), sent and
 // retried by the jobs worker (exercise 16). Two separate steps: the text is
@@ -42,9 +43,8 @@ export function zloty(grosze: number): string {
 function chatFrom(tokenName: string, chatName: string): TelegramChat {
   const token = process.env[tokenName];
   const chatId = process.env[chatName];
-  if (!token || !chatId) {
-    throw new Error(`${tokenName} or ${chatName} is not set`);
-  }
+  if (!token) throw new SettingError(tokenName);
+  if (!chatId) throw new SettingError(chatName);
   return { token, chatId };
 }
 
@@ -59,7 +59,12 @@ export const alertsChat = (): TelegramChat =>
 /** The private sheet with the contacts, linked from every message. */
 export function ordersSheetUrl(): string {
   const url = process.env.ORDERS_SHEET_URL;
-  if (!url) throw new Error("ORDERS_SHEET_URL is not set");
+  if (!url) throw new SettingError("ORDERS_SHEET_URL");
+  // The whole link from the browser: a bare spreadsheet id would make a
+  // link Telegram cannot open.
+  if (!url.startsWith("https://")) {
+    throw new SettingError("ORDERS_SHEET_URL", "is not a valid URL");
+  }
   return url;
 }
 

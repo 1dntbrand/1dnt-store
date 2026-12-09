@@ -8,6 +8,7 @@ import {
   type SendResult,
 } from "../integrations/telegram";
 import { errorSummary } from "../http/error-summary";
+import { SettingError } from "../setting-error";
 import { writeOrderRow } from "../integrations/sheets";
 import {
   claimDueJobs,
@@ -175,11 +176,14 @@ async function attemptDelivery(
       default:
         return { ok: false, error: "unknown_task_type", retry: false };
     }
-  } catch {
+  } catch (error) {
     // A missing variable, a dropped connection, a broken answer: all
-    // temporary. The message is not kept: pg and fetch errors can carry
-    // data and tokens.
-    return { ok: false, error: "exception", retry: true };
+    // temporary. A missing setting is recorded by name ("config:<NAME>"),
+    // so the job says what to set; any other message is not kept: pg and
+    // fetch errors can carry data and tokens.
+    const code =
+      error instanceof SettingError ? `config:${error.setting}` : "exception";
+    return { ok: false, error: code, retry: true };
   }
 }
 

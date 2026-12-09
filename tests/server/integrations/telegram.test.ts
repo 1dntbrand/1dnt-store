@@ -4,6 +4,8 @@ import {
   SEND_TIMEOUT_MS,
   TELEGRAM_API,
   escapeHtml,
+  ordersChat,
+  ordersSheetUrl,
   orderMessage,
   sendTelegramMessage,
   zloty,
@@ -247,4 +249,40 @@ test("logs never carry the token or the message text", async (t) => {
   assert.ok(!logged.includes(chat.token), logged);
   assert.ok(!logged.includes("ord_demo_001"), logged);
   assert.ok(!logged.includes("Ошейник"), logged);
+});
+
+// --- Settings ---------------------------------------------------------------
+
+test("a missing or unusable setting is named, without its value", (t) => {
+  const saved = { ...process.env };
+  t.after(() => {
+    for (const key of [
+      "ORDERS_SHEET_URL",
+      "TELEGRAM_BOT_TOKEN",
+      "TELEGRAM_CHAT_ID",
+    ]) {
+      if (saved[key] === undefined) delete process.env[key];
+      else process.env[key] = saved[key];
+    }
+  });
+
+  delete process.env.ORDERS_SHEET_URL;
+  assert.throws(ordersSheetUrl, { setting: "ORDERS_SHEET_URL" });
+  // A bare spreadsheet id is not a link Telegram can open.
+  process.env.ORDERS_SHEET_URL = "1QAAkHVwFqGNwCmgH5LQ_I7TtIPy1ejIp963jHWl-qPY";
+  assert.throws(ordersSheetUrl, {
+    setting: "ORDERS_SHEET_URL",
+    message: "ORDERS_SHEET_URL is not a valid URL",
+  });
+  process.env.ORDERS_SHEET_URL = sheet;
+  assert.equal(ordersSheetUrl(), sheet);
+
+  process.env.TELEGRAM_BOT_TOKEN = chat.token;
+  delete process.env.TELEGRAM_CHAT_ID;
+  assert.throws(ordersChat, {
+    setting: "TELEGRAM_CHAT_ID",
+    message: "TELEGRAM_CHAT_ID is not set",
+  });
+  delete process.env.TELEGRAM_BOT_TOKEN;
+  assert.throws(ordersChat, { setting: "TELEGRAM_BOT_TOKEN" });
 });

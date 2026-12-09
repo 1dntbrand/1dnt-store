@@ -22,6 +22,7 @@ import type {
   TaskType,
 } from "../../../src/server/orders/order-store";
 import type { OrderSnapshot } from "../../../src/server/orders/order-snapshot";
+import { SettingError } from "../../../src/server/setting-error";
 
 const start = new Date("2026-12-08T10:00:00.000Z");
 const later = (ms: number) => new Date(start.getTime() + ms);
@@ -440,6 +441,19 @@ test("an exception while sending is a retry, not a crash", async (t) => {
   const job = w.job("ord_1", "telegram");
   assert.equal(job.status, "pending");
   assert.equal(job.lastError, "exception");
+});
+
+test("a missing setting is recorded by name, and the job waits for it", async (t) => {
+  const w = fakeWorld(t);
+  w.paidOrder("ord_1", ["telegram"]);
+  w.deps.sheetUrl = () => {
+    throw new SettingError("ORDERS_SHEET_URL");
+  };
+
+  assert.deepEqual((await deliverDueJobs(w.deps)).outcomes, { retry: 1 });
+  const job = w.job("ord_1", "telegram");
+  assert.equal(job.status, "pending");
+  assert.equal(job.lastError, "config:ORDERS_SHEET_URL");
 });
 
 test("an order that is not there fails its job", async (t) => {
