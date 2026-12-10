@@ -1,46 +1,28 @@
+import { products } from "./products";
 import { shippingFor } from "./shipping";
 
-const baseColours = [
-  "black",
-  "khaki",
-  "orange",
-  "khaki-orange",
-  "black-orange",
-] as const;
 export type ProductKind = "collar" | "leash" | "harness";
-export const collarPrices: Record<string, number> = {
-  S: 15000,
-  M: 17000,
-  L: 19000,
-};
-export const harnessPrices: Record<string, number> = {
-  S: 23000,
-  M: 25000,
-  L: 31000,
-};
-export const leashPrices: Record<string, number> = {
-  "1.5": 13000,
-  "2.5": 19000,
-};
-export const prices = {
-  collar: collarPrices,
-  harness: harnessPrices,
-  leash: leashPrices,
-};
 export const collections = ["base", "elegant"] as const;
 export type Collection = (typeof collections)[number];
 
-const collarColours = ["black", "khaki", "orange"] as const;
-export const elegantColourIds = ["dark-brown", "coyote-brown"] as const;
+/** Size → price in grosze, in the order of src/domain/commerce/products.ts. */
+const sizePrices = (collection: Collection, kind: ProductKind) =>
+  Object.fromEntries(
+    Object.entries(products[collection][kind].sizes).map(([size, entry]) => [
+      size,
+      entry.price,
+    ]),
+  ) as Readonly<Record<string, number>>;
 
-const collectionPrices = {
-  base: prices,
-  elegant: {
-    collar: { S: 15000, M: 17000, L: 19000 },
-    leash: { "1.5": 13000 },
-    harness: { S: 23000, M: 25000, L: 31000 },
-  },
-} satisfies Record<Collection, Record<ProductKind, Record<string, number>>>;
+// Base prices, used by the catalogue overview ("from …").
+export const collarPrices = sizePrices("base", "collar");
+export const harnessPrices = sizePrices("base", "harness");
+export const leashPrices = sizePrices("base", "leash");
+
+export type ElegantColourId = keyof typeof products.elegant.collar.colours;
+export const elegantColourIds = Object.keys(
+  products.elegant.collar.colours,
+) as ElegantColourId[];
 
 export interface ProductVariant {
   collection: Collection;
@@ -58,15 +40,14 @@ export function variantColours(
   collection: Collection,
   kind: ProductKind,
 ): readonly string[] {
-  if (collection === "elegant") return elegantColourIds;
-  return kind === "collar" ? collarColours : baseColours;
+  return Object.keys(products[collection][kind].colours);
 }
 
 export function variantPrices(
   collection: Collection,
   kind: ProductKind,
 ): Readonly<Record<string, number>> {
-  return collectionPrices[collection][kind];
+  return sizePrices(collection, kind);
 }
 
 export function isProductVariant(value: unknown): value is ProductVariant {

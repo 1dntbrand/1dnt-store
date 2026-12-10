@@ -1,19 +1,32 @@
-import { variantKey, type ProductVariant } from "./catalog";
+import type { ProductVariant } from "./catalog";
+import { products } from "./products";
 
-// Quantities maintained in code. Omitted variants are made to order.
-// Each key is collection/product/colour/size (or leash length in metres).
-const stock: Readonly<Record<string, number>> = {
-  "elegant/collar/coyote-brown/S": 0,
-  "elegant/collar/coyote-brown/M": 0,
-  "elegant/collar/coyote-brown/L": 0,
-  "elegant/leash/coyote-brown/1.5": 0,
-  "elegant/harness/coyote-brown/S": 0,
-  "elegant/harness/coyote-brown/M": 0,
-  "elegant/harness/coyote-brown/L": 0,
-};
+// What can be bought is set in src/domain/commerce/products.ts: a product,
+// a colour, a size or a single "colour/size" can be marked sold out there.
+// Everything else is made to order, up to the cart's line limit.
 
 export const cartLineLimit = 99;
 
+/** Whether this exact variant can be bought now. */
+export function variantInStock({
+  collection,
+  kind,
+  colour,
+  size,
+}: ProductVariant): boolean {
+  const product = products[collection][kind];
+  const colours: Readonly<Record<string, boolean>> = product.colours;
+  const sizes: Readonly<Record<string, { inStock: boolean }>> = product.sizes;
+  const soldOut: readonly string[] = product.soldOut;
+  return (
+    product.inStock &&
+    colours[colour] === true &&
+    sizes[size]?.inStock === true &&
+    !soldOut.includes(`${colour}/${size}`)
+  );
+}
+
+/** How many of this variant one cart line may hold: 0 when sold out. */
 export function variantLimit(variant: ProductVariant) {
-  return Math.min(stock[variantKey(variant)] ?? cartLineLimit, cartLineLimit);
+  return variantInStock(variant) ? cartLineLimit : 0;
 }

@@ -26,8 +26,8 @@ CI runs all of these on every push. Use Node 26 locally, in CI and on Vercel.
 
 | What to change | Where |
 | --- | --- |
-| Prices, sizes, colours, set discounts | `src/domain/commerce/catalog.ts` |
-| Stock (sold-out variants) | `src/domain/commerce/availability.ts` |
+| Prices, colours, sizes, what is in stock (`inStock: true/false`) | `src/domain/commerce/products.ts` — the instructions are at the top of the file |
+| Set discounts | `src/domain/commerce/catalog.ts` |
 | Delivery price | `src/domain/commerce/shipping.ts` |
 | Store texts in all four languages | `src/features/storefront/data/messages.json` |
 | Customer care, terms, privacy, seller details | `src/features/storefront/data/services.json` |
@@ -42,7 +42,7 @@ Store pages live in `src/app/[lang]/` (`/pl`, `/en`, `/ru`, `/uk`); the payment 
 ## Rules that keep the store working
 
 - Money is integer grosze everywhere (`15000` = 150,00 zł). The server recomputes every price, discount and total from `src/domain/commerce`; it never trusts amounts from the browser.
-- Keep catalogue rules, prices, discounts and availability in `src/domain/commerce`; reuse them in the storefront and in server code. That folder stays free of Next.js, React and server imports (ESLint enforces it).
+- Product data (prices, colours, sizes, stock) lives only in `src/domain/commerce/products.ts`; rules (discounts, cart, availability checks) in the rest of `src/domain/commerce`. Reuse them in the storefront and in server code. That folder stays free of Next.js, React and server imports (ESLint enforces it).
 - Keep payment, delivery and storage adapters on the server. The storefront calls them only through HTTP routes in `src/app/api/` (ESLint enforces it).
 - Every text exists in all four languages (`en`, `pl`, `ru`, `uk`); tests check that `services.json` has the same structure in each.
 - When the terms text in `services.json` changes, change `TERMS_VERSION` too: each order stores the version the shopper accepted.

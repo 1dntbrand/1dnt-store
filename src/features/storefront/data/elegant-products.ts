@@ -1,11 +1,11 @@
-import type { ProductKind, elegantColourIds } from "@/domain/commerce/catalog";
+import type { ElegantColourId, ProductKind } from "@/domain/commerce/catalog";
 
 export const elegantColours = {
   "dark-brown": { label: "Dark Brown", swatch: "#43291e" },
   "coyote-brown": { label: "Coyote Brown", swatch: "#8a795d" },
 } as const satisfies Record<ElegantColour, { label: string; swatch: string }>;
 
-export type ElegantColour = (typeof elegantColourIds)[number];
+export type ElegantColour = ElegantColourId;
 
 type ElegantProductConfig = {
   kind: ProductKind;
