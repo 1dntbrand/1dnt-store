@@ -1,100 +1,12 @@
-/* Shared storefront foundations. Component layouts are grouped below. */
-:root {
-  --ink: #252622;
-  --paper: #f6f5f1;
-  --surface: #efeee8;
-  --line: #d5d4cd;
-  --muted: #56594d;
-  --olive: #62684f;
-  --brand-warm: #f7f4ed;
-  --brand-base: #eeeddf;
-  --brand-elegant: #efebe4;
-  --brand-faq: #dce2cb;
-  --error: #9c392b;
-  /* Out-of-stock surfaces: the error hue, softened onto paper. */
-  --error-tint: #f2e7e2;
-  --error-line: #d8b4ad;
-  --control-line: #adb09f;
-  --control-radius: 4px;
-  /* One height for every field and button, so a field and the button
-     beside it always line up. */
-  --control-height: 52px;
-  /* Motion (mirrored in lib/motion.ts): fast for small state changes,
-     base for things that appear or move, slow for panels and sheets;
-     exits are quicker than entrances. */
-  --motion-fast: 150ms;
-  --motion-base: 240ms;
-  --motion-slow: 320ms;
-  --motion-exit: 180ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  /* A drawn line speeds up and settles, the way a pen stroke does. */
-  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
-  --control-transition: var(--motion-fast) ease-out;
-  --panel-transition: var(--motion-base) var(--ease-out);
-  --media-radius: 6px;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --section-space: clamp(40px, 5vw, 64px);
-  --page-gutter: clamp(20px, 4.5vw, 72px);
-  --content-width: 1320px;
-  --content-gutter: max(
-    var(--page-gutter),
-    calc((100% - var(--content-width)) / 2)
-  );
-  --header-height: 80px;
-}
-html {
-  scrollbar-gutter: stable;
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-height) + var(--space-4));
-}
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 15px;
-  line-height: 1.55;
-}
-button,
-input,
-select,
-textarea {
-  color: inherit;
-  font: inherit;
-}
-button {
-  cursor: pointer;
-}
-a {
-  color: inherit;
-  text-decoration: none;
-}
-button,
-a,
-input,
-select {
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
+/* The store's components, sections and dialogs (cascade layer
+   "components", see src/app/globals.css). Tokens are in tokens.css,
+   element defaults in base.css. */
 button:focus-visible,
 a:focus-visible,
 select:focus-visible,
 input:focus-visible {
   outline: 2px solid var(--olive);
   outline-offset: 4px;
-}
-/* Brand details: selected text and the text cursor take the olive. */
-::selection {
-  background: rgb(98 104 79 / 0.24);
-}
-input,
-textarea {
-  caret-color: var(--olive);
 }
 /* A text field shows focus on its own edge, not with a second ring. */
 input:is(
@@ -112,49 +24,9 @@ input:is(
 :is(#collection, #elegant, #philosophy, #faq) {
   scroll-margin-top: calc(-1 * var(--space-4));
 }
-h1,
-h2,
-h3,
-h4,
-h5,
-p,
-figure,
-blockquote {
-  margin: 0;
-}
-h1,
-h2,
-h3,
-h4,
-h5 {
-  font-weight: 400;
-  line-height: 1.15;
-}
-h2 {
-  font-size: clamp(30px, 3.2vw, 44px);
-  letter-spacing: -0.035em;
-}
-p {
-  color: var(--muted);
-}
-s {
-  color: var(--muted);
-}
-fieldset {
-  min-width: 0;
-  border: 0;
-  padding: 0;
-  margin: 0;
-}
-img {
-  display: block;
-}
 button:disabled {
   cursor: default;
   opacity: 0.5;
-}
-[hidden] {
-  display: none !important;
 }
 .sr-only {
   position: absolute;
@@ -307,6 +179,7 @@ button:disabled {
   justify-self: center;
   align-items: center;
   gap: var(--space-3);
+  min-height: 44px;
 }
 .brand-name {
   font-size: 12px;
@@ -468,8 +341,11 @@ html:lang(uk) .hero-copy h1 em {
   margin-top: var(--space-2);
   font-size: 14px;
 }
+/* Positioned from the start, so the indicator's first measurement is
+   already right. */
 .catalog-filters,
 .elegant-tabs {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   gap: 0 var(--space-5);
@@ -478,6 +354,7 @@ html:lang(uk) .hero-copy h1 em {
 }
 .catalog-filters a,
 .elegant-tabs button {
+  position: relative;
   min-height: 44px;
   flex-shrink: 0;
   border: 0;
@@ -502,10 +379,12 @@ html:lang(uk) .hero-copy h1 em {
     color: var(--ink);
   }
 }
-/* Positioned from the start, so the first measurement is already right. */
-.catalog-filters,
-.elegant-tabs {
-  position: relative;
+/* A wider tap area than the words, without moving them. */
+.catalog-filters a::before,
+.elegant-tabs button::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10px;
 }
 .catalog-filters[data-indicator]::after,
 .elegant-tabs[data-indicator]::after {
@@ -1408,9 +1287,6 @@ html:lang(uk) .hero-copy h1 em {
 .bundle-stock-note {
   margin-top: var(--space-3);
 }
-.cart-item-body .cart-stock-message {
-  color: var(--error);
-}
 
 /* Complete sets share the same variant controls and price source. */
 .bundle-builder {
@@ -1456,9 +1332,9 @@ html:lang(uk) .hero-copy h1 em {
   font-size: 14px;
 }
 .bundle-extra input {
-  flex: 0 0 20px;
-  width: 20px;
-  height: 20px;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
   margin: 0;
   accent-color: var(--olive);
 }
@@ -1890,18 +1766,6 @@ dialog {
 dialog::backdrop {
   background: #1c241c75;
 }
-.panel-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--panel-gutter);
-  border-bottom: 1px solid var(--line);
-}
-.panel-top h2 {
-  font-size: clamp(20px, 3.4vw, 24px);
-  letter-spacing: -0.025em;
-}
 .site-panel {
   width: min(100%, 520px);
   height: 100dvh;
@@ -1954,18 +1818,6 @@ dialog::backdrop {
   font-size: 14px;
   line-height: 1.7;
   color: var(--muted);
-}
-.size-guide {
-  width: min(920px, calc(100% - 40px));
-  max-height: calc(100dvh - 48px);
-  padding-bottom: var(--space-4);
-  border-radius: var(--media-radius);
-}
-.size-guide .panel-top {
-  position: sticky;
-  top: 0;
-  background: var(--paper);
-  z-index: 1;
 }
 .fit-finder {
   position: relative;
@@ -2097,25 +1949,6 @@ dialog::backdrop {
 .size-table-tall :is(th, td)[data-current],
 .size-guide tbody tr[aria-current="true"] {
   background: #e7eddf;
-}
-.measure-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 12px;
-  font-size: 13px;
-}
-.service-dialog {
-  width: min(720px, calc(100% - 40px));
-  max-height: calc(100dvh - 48px);
-  padding: var(--panel-gutter);
-  border-radius: var(--media-radius);
-}
-.service-draft {
-  background: var(--surface);
-  padding: 16px;
-  font-size: 13px;
-  margin-block: 24px;
 }
 /* Customer-care copy: one section per topic, details as label/value rows. */
 .service-section {
@@ -2629,12 +2462,13 @@ dialog::backdrop {
     min-width: 220px;
   }
 }
+/* Empty bag (and empty checkout): show the way back into the collection. */
 .cart-empty {
   display: flex;
   flex: 1;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   padding: var(--space-6) var(--panel-gutter);
 }
 /* A line-drawn dog above the empty bag's message, in the brand olive. */
@@ -2656,7 +2490,48 @@ dialog::backdrop {
 }
 .cart-empty p {
   margin-block: var(--space-3) var(--space-5);
-  max-width: 300px;
+  max-width: 34ch;
+}
+.cart-empty .cart-empty-label {
+  margin: var(--space-2) 0 var(--space-3);
+  color: var(--muted);
+  font-size: 13px;
+}
+.cart-empty-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  width: 100%;
+}
+.cart-empty-pick {
+  display: grid;
+  gap: var(--space-2);
+  font-size: 14px;
+}
+.cart-empty-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: var(--media-radius);
+  background: var(--surface);
+}
+.cart-empty-photo img {
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+@media (hover: hover) {
+  .cart-empty-pick:hover .cart-empty-photo img {
+    transform: scale(1.035);
+  }
+}
+.cart-empty .cart-empty-offer {
+  margin: var(--space-5) 0 var(--space-4);
+  color: var(--muted);
+  font-size: 13px;
+}
+.cart-empty .btn {
+  width: 100%;
 }
 
 .checkout-panel {
@@ -3179,9 +3054,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 800px) {
-  :root {
-    --header-height: 68px;
-  }
   .site-header {
     gap: var(--space-2);
   }
@@ -3223,8 +3095,6 @@ dialog::backdrop {
   }
   .product-gallery {
     position: static;
-  }
-  .product-gallery {
     width: min(100%, calc(520px * var(--frame)));
   }
   .media-dots {
@@ -3431,9 +3301,6 @@ dialog::backdrop {
   }
   .checkout-submit .btn {
     padding-inline: var(--space-4);
-  }
-  .size-guide {
-    width: calc(100% - 24px);
   }
   .size-guide table {
     font-size: 12px;

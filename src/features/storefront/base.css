@@ -1,0 +1,96 @@
+/* Element defaults: tag selectors only (plus [hidden]). Anything with a
+   class or a state (:focus-visible, :disabled) belongs in storefront.css,
+   so nothing here outweighs a component's own rule. */
+* {
+  box-sizing: border-box;
+}
+/* Mobile Safari: keep text size on rotation. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+/* No grey tap flash (controls have their own press state) and no
+   double-tap zoom on controls. */
+a,
+button,
+summary,
+label,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* Brand details: selected text and the text cursor take the olive. */
+::selection {
+  background: rgb(98 104 79 / 0.24);
+}
+input,
+textarea {
+  caret-color: var(--olive);
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+p,
+figure,
+blockquote {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-weight: 400;
+  line-height: 1.15;
+}
+h2 {
+  font-size: clamp(30px, 3.2vw, 44px);
+  letter-spacing: -0.035em;
+}
+p {
+  color: var(--muted);
+}
+s {
+  color: var(--muted);
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+img {
+  display: block;
+}
+[hidden] {
+  display: none !important;
+}

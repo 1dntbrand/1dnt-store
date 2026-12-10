@@ -1,317 +1,323 @@
 /* Result page after Stripe: the site's header bar, then one centred column
    in the middle of the screen. On a phone every state fits without
    scrolling, down to an iPhone SE with Safari's bars showing. */
-.result-page {
-  min-height: 100vh;
-  min-height: 100dvh;
-  display: grid;
-  grid-template-rows: auto 1fr;
-  background: var(--paper);
-  color: var(--ink);
-}
-.result-top {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 72px;
-  border-bottom: 1px solid var(--line);
-}
-.result-brand {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.result-brand-name {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-}
-.result-card {
-  align-self: center;
-  justify-self: center;
-  width: min(100%, 520px);
-  padding: var(--space-6) 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-.result-card h1 {
-  font-size: clamp(30px, 4vw, 44px);
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  text-wrap: balance;
-  margin-bottom: var(--space-4);
-}
-.result-card h1:focus {
-  outline: none;
-}
-/* "Thank you!", and the news on a line of its own. */
-.result-paid-title > span {
-  display: block;
-}
-
-/* The round mark: olive and filled once paid, quiet outlines otherwise. */
-.result-mark {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin-bottom: var(--space-5);
-  border: 1px solid var(--control-line);
-  border-radius: 50%;
-  color: var(--muted);
-}
-.result-mark[data-status="paid"] {
-  border-color: var(--olive);
-  background: var(--olive);
-  color: var(--paper);
-}
-.result-mark[data-status="failed"] {
-  border-color: var(--error-line);
-  background: var(--error-tint);
-  color: var(--error);
-}
-.result-mark-icon {
-  width: 26px;
-  height: 26px;
-}
-.result-mark[data-status="paid"] .result-mark-icon {
-  stroke-width: 2;
-}
-.result-mark .spinner {
-  width: 22px;
-  height: 22px;
-  color: var(--olive);
-}
-
-.result-order {
-  margin-bottom: var(--space-3);
-  font-size: 14px;
-}
-.result-text,
-.result-help {
-  text-wrap: balance;
-}
-.result-text {
-  max-width: 440px;
-  margin-bottom: var(--space-5);
-}
-
-/* What happens next: when on the left in small type, what beside it,
-   joined by a thin line from "now" to the parcel. */
-.result-steps {
-  width: min(100%, 400px);
-  margin: var(--space-2) 0 var(--space-5);
-  padding: var(--space-4) var(--space-5);
-  list-style: none;
-  border-radius: var(--media-radius);
-  background: var(--surface);
-  text-align: left;
-}
-.result-steps li {
-  position: relative;
-  display: grid;
-  gap: 2px;
-  padding: 0 0 var(--space-4) 26px;
-  line-height: 1.4;
-}
-.result-steps li:last-child {
-  padding-bottom: 0;
-}
-.result-steps li::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 5px;
-  width: 9px;
-  height: 9px;
-  border: 1px solid var(--olive);
-  border-radius: 50%;
-  background: var(--surface);
-}
-.result-steps li[data-now]::before {
-  background: var(--olive);
-}
-.result-steps li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 18px;
-  bottom: 3px;
-  width: 1px;
-  background: var(--control-line);
-}
-.result-when {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.result-action {
-  width: min(100%, 320px);
-  text-decoration: none;
-}
-.result-check + .result-back {
-  margin-top: var(--space-3);
-}
-.btn.result-back[data-quiet] {
-  background: transparent;
-  color: var(--ink);
-}
-.btn.result-check[aria-busy="true"] {
-  cursor: progress;
-}
-.result-help {
-  max-width: 360px;
-  margin-top: var(--space-4);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-/* Phones: a tighter rhythm so the whole result fits on one screen. */
-@media (max-width: 600px) {
+/* Cascade layer "pages" (src/app/globals.css): these rules win over the
+   store's components, as a page's own styles should. The order is repeated
+   here so it holds even if this file happens to load first. */
+@layer tokens, base, components, pages;
+@layer pages {
+  .result-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--paper);
+    color: var(--ink);
+  }
   .result-top {
-    height: 56px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .result-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .result-brand-name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
   }
   .result-card {
-    padding-block: var(--space-4);
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 520px);
+    padding: var(--space-6) 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
   .result-card h1 {
-    font-size: 28px;
-    margin-bottom: var(--space-3);
-  }
-  .result-mark {
-    width: 44px;
-    height: 44px;
-    margin-bottom: var(--space-3);
-  }
-  .result-mark-icon {
-    width: 22px;
-    height: 22px;
-  }
-  .result-order {
-    margin-bottom: var(--space-2);
-  }
-  .result-text {
+    font-size: clamp(30px, 4vw, 44px);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    text-wrap: balance;
     margin-bottom: var(--space-4);
   }
-  .result-steps {
-    margin: var(--space-1) 0 var(--space-4);
-    padding: var(--space-3) var(--space-4);
-    font-size: 14px;
+  .result-card h1:focus {
+    outline: none;
   }
-  .result-steps li {
-    padding-bottom: 10px;
-    line-height: 1.35;
+  /* "Thank you!", and the news on a line of its own. */
+  .result-paid-title > span {
+    display: block;
   }
-  .result-steps li::before {
-    top: 4px;
-  }
-  .result-when {
-    font-size: 12px;
-  }
-  .result-action {
-    width: 100%;
-  }
-  .result-help {
-    margin-top: var(--space-3);
-  }
-}
-/* Short screens (an SE with the browser bars): the mark and the title
-   give way first. */
-@media (max-width: 600px) and (max-height: 620px) {
-  .result-top {
-    height: 48px;
-  }
-  .result-card {
-    padding-block: var(--space-3);
-  }
+
+  /* The round mark: olive and filled once paid, quiet outlines otherwise. */
   .result-mark {
-    width: 34px;
-    height: 34px;
-    margin-bottom: var(--space-2);
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--space-5);
+    border: 1px solid var(--control-line);
+    border-radius: 50%;
+    color: var(--muted);
+  }
+  .result-mark[data-status="paid"] {
+    border-color: var(--olive);
+    background: var(--olive);
+    color: var(--paper);
+  }
+  .result-mark[data-status="failed"] {
+    border-color: var(--error-line);
+    background: var(--error-tint);
+    color: var(--error);
   }
   .result-mark-icon {
-    width: 18px;
-    height: 18px;
+    width: 26px;
+    height: 26px;
+  }
+  .result-mark[data-status="paid"] .result-mark-icon {
+    stroke-width: 2;
   }
   .result-mark .spinner {
-    width: 16px;
-    height: 16px;
+    width: 22px;
+    height: 22px;
+    color: var(--olive);
   }
-  .result-card h1 {
-    font-size: 24px;
+
+  .result-order {
+    margin-bottom: var(--space-3);
+    font-size: 14px;
+  }
+  .result-text,
+  .result-help {
+    text-wrap: balance;
+  }
+  .result-text {
+    max-width: 440px;
+    margin-bottom: var(--space-5);
+  }
+
+  /* What happens next: when on the left in small type, what beside it,
+   joined by a thin line from "now" to the parcel. */
+  .result-steps {
+    width: min(100%, 400px);
+    margin: var(--space-2) 0 var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    list-style: none;
+    border-radius: var(--media-radius);
+    background: var(--surface);
+    text-align: left;
   }
   .result-steps li {
-    padding-bottom: var(--space-2);
+    position: relative;
+    display: grid;
+    gap: 2px;
+    padding: 0 0 var(--space-4) 26px;
+    line-height: 1.4;
+  }
+  .result-steps li:last-child {
+    padding-bottom: 0;
+  }
+  .result-steps li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 5px;
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--olive);
+    border-radius: 50%;
+    background: var(--surface);
+  }
+  .result-steps li[data-now]::before {
+    background: var(--olive);
+  }
+  .result-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 18px;
+    bottom: 3px;
+    width: 1px;
+    background: var(--control-line);
+  }
+  .result-when {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .result-action {
+    width: min(100%, 320px);
+    text-decoration: none;
+  }
+  .result-check + .result-back {
+    margin-top: var(--space-3);
+  }
+  .btn.result-back[data-quiet] {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn.result-check[aria-busy="true"] {
+    cursor: progress;
   }
   .result-help {
-    margin-top: var(--space-2);
-    font-size: 12px;
+    max-width: 360px;
+    margin-top: var(--space-4);
+    font-size: 13px;
+    line-height: 1.45;
   }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .result-card > * {
-    animation: state-in var(--motion-slow) var(--ease-out) both;
-  }
-}
 
-/* Paid, in order: the circle fills, the check is drawn into it, then the
+  /* Phones: a tighter rhythm so the whole result fits on one screen. */
+  @media (max-width: 600px) {
+    .result-top {
+      height: 56px;
+    }
+    .result-card {
+      padding-block: var(--space-4);
+    }
+    .result-card h1 {
+      font-size: 28px;
+      margin-bottom: var(--space-3);
+    }
+    .result-mark {
+      width: 44px;
+      height: 44px;
+      margin-bottom: var(--space-3);
+    }
+    .result-mark-icon {
+      width: 22px;
+      height: 22px;
+    }
+    .result-order {
+      margin-bottom: var(--space-2);
+    }
+    .result-text {
+      margin-bottom: var(--space-4);
+    }
+    .result-steps {
+      margin: var(--space-1) 0 var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      font-size: 14px;
+    }
+    .result-steps li {
+      padding-bottom: 10px;
+      line-height: 1.35;
+    }
+    .result-steps li::before {
+      top: 4px;
+    }
+    .result-when {
+      font-size: 12px;
+    }
+    .result-action {
+      width: 100%;
+    }
+    .result-help {
+      margin-top: var(--space-3);
+    }
+  }
+  /* Short screens (an SE with the browser bars): the mark and the title
+   give way first. */
+  @media (max-width: 600px) and (max-height: 620px) {
+    .result-top {
+      height: 48px;
+    }
+    .result-card {
+      padding-block: var(--space-3);
+    }
+    .result-mark {
+      width: 34px;
+      height: 34px;
+      margin-bottom: var(--space-2);
+    }
+    .result-mark-icon {
+      width: 18px;
+      height: 18px;
+    }
+    .result-mark .spinner {
+      width: 16px;
+      height: 16px;
+    }
+    .result-card h1 {
+      font-size: 24px;
+    }
+    .result-steps li {
+      padding-bottom: var(--space-2);
+    }
+    .result-help {
+      margin-top: var(--space-2);
+      font-size: 12px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .result-card > * {
+      animation: state-in var(--motion-slow) var(--ease-out) both;
+    }
+  }
+
+  /* Paid, in order: the circle fills, the check is drawn into it, then the
    steps follow one by one and "now" breathes a few times, then rests.
    It plays when the page opens paid and when a pending payment turns paid;
    the heading and the text arrive with the rest of the card (above) and
    never wait. */
-@media (prefers-reduced-motion: no-preference) {
-  .result-mark[data-status="paid"] {
-    animation: result-mark-fill var(--motion-slow) var(--ease-out) both;
+  @media (prefers-reduced-motion: no-preference) {
+    .result-mark[data-status="paid"] {
+      animation: result-mark-fill var(--motion-slow) var(--ease-out) both;
+    }
+    .result-mark[data-status="paid"] .check-stroke {
+      stroke-dasharray: 1;
+      animation: check-draw var(--motion-slow) var(--ease-draw) 160ms both;
+    }
+    .result-steps {
+      animation: state-in var(--motion-base) var(--ease-out) 280ms both;
+    }
+    .result-steps li:nth-child(2) {
+      animation: state-in var(--motion-base) var(--ease-out) 360ms both;
+    }
+    .result-steps li:nth-child(3) {
+      animation: state-in var(--motion-base) var(--ease-out) 440ms both;
+    }
+    .result-steps li[data-now]::before {
+      animation: result-now 1.6s ease-out 800ms 3;
+    }
   }
-  .result-mark[data-status="paid"] .check-stroke {
-    stroke-dasharray: 1;
-    animation: check-draw var(--motion-slow) var(--ease-draw) 160ms both;
+  @keyframes result-mark-fill {
+    from {
+      opacity: 0;
+      border-color: var(--control-line);
+      background-color: transparent;
+      transform: scale(0.9);
+    }
   }
-  .result-steps {
-    animation: state-in var(--motion-base) var(--ease-out) 280ms both;
+  @keyframes result-now {
+    from {
+      box-shadow: 0 0 0 0 rgb(98 104 79 / 0.45);
+    }
+    to {
+      box-shadow: 0 0 0 7px rgb(98 104 79 / 0);
+    }
   }
-  .result-steps li:nth-child(2) {
-    animation: state-in var(--motion-base) var(--ease-out) 360ms both;
-  }
-  .result-steps li:nth-child(3) {
-    animation: state-in var(--motion-base) var(--ease-out) 440ms both;
-  }
-  .result-steps li[data-now]::before {
-    animation: result-now 1.6s ease-out 800ms 3;
-  }
-}
-@keyframes result-mark-fill {
-  from {
-    opacity: 0;
-    border-color: var(--control-line);
-    background-color: transparent;
-    transform: scale(0.9);
-  }
-}
-@keyframes result-now {
-  from {
-    box-shadow: 0 0 0 0 rgb(98 104 79 / 0.45);
-  }
-  to {
-    box-shadow: 0 0 0 7px rgb(98 104 79 / 0);
-  }
-}
 
-/* Not found: once the page has settled, the question mark tilts the way a
+  /* Not found: once the page has settled, the question mark tilts the way a
    puzzled dog tilts its head, holds, and comes back. Once, never again. */
-@media (prefers-reduced-motion: no-preference) {
-  .result-mark[data-icon="question"] {
-    transform-origin: 50% 90%;
-    animation:
-      state-in var(--motion-slow) var(--ease-out) both,
-      result-head-tilt 1.4s ease-in-out 700ms;
+  @media (prefers-reduced-motion: no-preference) {
+    .result-mark[data-icon="question"] {
+      transform-origin: 50% 90%;
+      animation:
+        state-in var(--motion-slow) var(--ease-out) both,
+        result-head-tilt 1.4s ease-in-out 700ms;
+    }
   }
-}
-@keyframes result-head-tilt {
-  25%,
-  65% {
-    rotate: -14deg;
+  @keyframes result-head-tilt {
+    25%,
+    65% {
+      rotate: -14deg;
+    }
   }
 }

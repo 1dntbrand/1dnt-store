@@ -5,7 +5,6 @@ import { StatusPage } from "@/features/storefront/components/status-page";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
 import { statusText } from "@/features/storefront/lib/status-text";
 import "./globals.css";
-import "@/features/storefront/storefront.css";
 
 export const metadata: Metadata = privatePageMetadata();
 

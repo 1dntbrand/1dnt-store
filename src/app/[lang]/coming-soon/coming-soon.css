@@ -2,138 +2,144 @@
    tight like the 1DNT mark, with the brand line under it, on the brand olive
    beside the photo. Sized by the viewport's width and height so nothing
    needs scrolling. */
-.coming-soon {
-  /* Sizes follow whichever of width or height is tighter. */
-  --cs-headline: clamp(48px, min(8.8vw, 16vh), 184px);
-  --cs-slogan: clamp(19px, min(2.25vw, 4vh), 38px);
-  --cs-pad: clamp(20px, min(4vw, 6vh), 64px);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  min-height: 100vh;
-  min-height: 100dvh;
-  background: var(--olive);
-  color: var(--paper);
-}
-.coming-soon-copy {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--cs-pad);
-  padding: var(--cs-pad);
-}
-.coming-soon .mark {
-  border-color: rgb(246 245 241 / 40%);
-}
-.coming-soon-message {
-  display: flex;
-  flex-direction: column;
-  gap: calc(var(--cs-slogan) * 1.1);
-}
-.coming-soon h1 {
-  font-size: var(--cs-headline);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.86;
-}
-.coming-soon-message p {
-  color: inherit;
-  font-size: var(--cs-slogan);
-  letter-spacing: -0.025em;
-  line-height: 1.2;
-}
-.coming-soon-message p span {
-  white-space: nowrap;
-}
+/* Cascade layer "pages" (src/app/globals.css): these rules win over the
+   store's components, as a page's own styles should. The order is repeated
+   here so it holds even if this file happens to load first. */
+@layer tokens, base, components, pages;
+@layer pages {
+  .coming-soon {
+    /* Sizes follow whichever of width or height is tighter. */
+    --cs-headline: clamp(48px, min(8.8vw, 16vh), 184px);
+    --cs-slogan: clamp(19px, min(2.25vw, 4vh), 38px);
+    --cs-pad: clamp(20px, min(4vw, 6vh), 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--olive);
+    color: var(--paper);
+  }
+  .coming-soon-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--cs-pad);
+    padding: var(--cs-pad);
+  }
+  .coming-soon .mark {
+    border-color: rgb(246 245 241 / 40%);
+  }
+  .coming-soon-message {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--cs-slogan) * 1.1);
+  }
+  .coming-soon h1 {
+    font-size: var(--cs-headline);
+    font-weight: 700;
+    letter-spacing: -0.06em;
+    line-height: 0.86;
+  }
+  .coming-soon-message p {
+    color: inherit;
+    font-size: var(--cs-slogan);
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  .coming-soon-message p span {
+    white-space: nowrap;
+  }
 
-/* Instagram, drawn like the store's buttons: the outline fills with paper
+  /* Instagram, drawn like the store's buttons: the outline fills with paper
    when pointed at or pressed, and the camera turns towards the shopper. */
-.coming-soon-instagram {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: var(--control-height);
-  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
-  border: 1px solid rgb(246 245 241 / 45%);
-  border-radius: var(--control-radius);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-  transition:
-    background-color var(--control-transition),
-    border-color var(--control-transition),
-    color var(--control-transition);
-}
-.coming-soon-instagram svg {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  transition: transform var(--motion-base) var(--ease-out);
-}
-.coming-soon-instagram:is(:focus-visible, :active) {
-  border-color: var(--paper);
-  background-color: var(--paper);
-  color: var(--olive);
-}
-.coming-soon-instagram:focus-visible {
-  outline-color: var(--paper);
-}
-.coming-soon-instagram:is(:focus-visible, :active) svg {
-  transform: rotate(-12deg) scale(1.08);
-}
-
-.coming-soon-photo {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-}
-.coming-soon-photo img {
-  object-fit: cover;
-  object-position: center 35%;
-}
-
-@media (hover: hover) {
-  .coming-soon-instagram:hover {
+  .coming-soon-instagram {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: var(--control-height);
+    padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
+    border: 1px solid rgb(246 245 241 / 45%);
+    border-radius: var(--control-radius);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    transition:
+      background-color var(--control-transition),
+      border-color var(--control-transition),
+      color var(--control-transition);
+  }
+  .coming-soon-instagram svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+  .coming-soon-instagram:is(:focus-visible, :active) {
     border-color: var(--paper);
     background-color: var(--paper);
     color: var(--olive);
   }
-  .coming-soon-instagram:hover svg {
+  .coming-soon-instagram:focus-visible {
+    outline-color: var(--paper);
+  }
+  .coming-soon-instagram:is(:focus-visible, :active) svg {
     transform: rotate(-12deg) scale(1.08);
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .coming-soon-instagram svg {
-    transition: none;
-  }
-}
-@media (forced-colors: active) {
-  .coming-soon-instagram {
-    border-color: LinkText;
-  }
-}
 
-/* Portrait screens: words on top, the photo takes the rest of the screen. */
-@media (max-aspect-ratio: 4/5) {
-  .coming-soon {
-    --cs-headline: clamp(48px, min(19vw, 10vh), 168px);
-    --cs-slogan: clamp(18px, min(5.4vw, 3vh), 30px);
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(140px, 1fr);
-  }
-  .coming-soon-copy {
-    justify-content: flex-start;
-    gap: clamp(18px, 3.6vh, 48px);
-  }
-  /* The store header hides the name on phones; here there is room for it. */
-  .coming-soon .brand-name {
-    display: inline;
-  }
-  .coming-soon .brand .mark {
-    border-right: 1px solid rgb(246 245 241 / 40%);
-    padding-right: 14px;
+  .coming-soon-photo {
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
   }
   .coming-soon-photo img {
-    object-position: center 30%;
+    object-fit: cover;
+    object-position: center 35%;
+  }
+
+  @media (hover: hover) {
+    .coming-soon-instagram:hover {
+      border-color: var(--paper);
+      background-color: var(--paper);
+      color: var(--olive);
+    }
+    .coming-soon-instagram:hover svg {
+      transform: rotate(-12deg) scale(1.08);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .coming-soon-instagram svg {
+      transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .coming-soon-instagram {
+      border-color: LinkText;
+    }
+  }
+
+  /* Portrait screens: words on top, the photo takes the rest of the screen. */
+  @media (max-aspect-ratio: 4/5) {
+    .coming-soon {
+      --cs-headline: clamp(48px, min(19vw, 10vh), 168px);
+      --cs-slogan: clamp(18px, min(5.4vw, 3vh), 30px);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(140px, 1fr);
+    }
+    .coming-soon-copy {
+      justify-content: flex-start;
+      gap: clamp(18px, 3.6vh, 48px);
+    }
+    /* The store header hides the name on phones; here there is room for it. */
+    .coming-soon .brand-name {
+      display: inline;
+    }
+    .coming-soon .brand .mark {
+      border-right: 1px solid rgb(246 245 241 / 40%);
+      padding-right: 14px;
+    }
+    .coming-soon-photo img {
+      object-position: center 30%;
+    }
   }
 }

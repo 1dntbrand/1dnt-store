@@ -1,0 +1,56 @@
+/* The store's design tokens: colours, sizes, spacing and motion. Every
+   other stylesheet reads these; none of them sets a value of its own. */
+:root {
+  --ink: #252622;
+  --paper: #f6f5f1;
+  --surface: #efeee8;
+  --line: #d5d4cd;
+  --muted: #56594d;
+  --olive: #62684f;
+  --brand-warm: #f7f4ed;
+  --brand-base: #eeeddf;
+  --brand-elegant: #efebe4;
+  --brand-faq: #dce2cb;
+  --error: #9c392b;
+  /* Out-of-stock surfaces: the error hue, softened onto paper. */
+  --error-tint: #f2e7e2;
+  --error-line: #d8b4ad;
+  --control-line: #adb09f;
+  --control-radius: 4px;
+  /* One height for every field and button, so a field and the button
+     beside it always line up. */
+  --control-height: 52px;
+  /* Motion (mirrored in lib/motion.ts): fast for small state changes,
+     base for things that appear or move, slow for panels and sheets;
+     exits are quicker than entrances. */
+  --motion-fast: 150ms;
+  --motion-base: 240ms;
+  --motion-slow: 320ms;
+  --motion-exit: 180ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  /* A drawn line speeds up and settles, the way a pen stroke does. */
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --control-transition: var(--motion-fast) ease-out;
+  --panel-transition: var(--motion-base) var(--ease-out);
+  --media-radius: 6px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --section-space: clamp(40px, 5vw, 64px);
+  --page-gutter: clamp(20px, 4.5vw, 72px);
+  --content-width: 1320px;
+  --content-gutter: max(
+    var(--page-gutter),
+    calc((100% - var(--content-width)) / 2)
+  );
+  --header-height: 80px;
+}
+@media (max-width: 800px) {
+  :root {
+    --header-height: 68px;
+  }
+}
