@@ -183,7 +183,7 @@ export type OrderSheetPayload = {
   customerName: string;
   phone: string;
   email: string;
-  // The shopper's site language: the owner writes the order confirmation in it.
+  // The shopper's site language, so the owner can reply in it.
   languageLabel: string;
   pickupPointLabel: string;
   paymentLabel: string;
