@@ -1,12 +1,17 @@
 /* The store's design tokens: colours, sizes, spacing and motion. Every
    other stylesheet reads these; none of them sets a value of its own. */
 :root {
-  --ink: #252622;
-  --paper: #f6f5f1;
+  /* Ink, paper and olive are kept as channels too, so their see-through
+     versions follow them: rgb(var(--olive-rgb) / 0.24). */
+  --ink-rgb: 37 38 34;
+  --paper-rgb: 246 245 241;
+  --olive-rgb: 98 104 79;
+  --ink: rgb(var(--ink-rgb));
+  --paper: rgb(var(--paper-rgb));
   --surface: #efeee8;
   --line: #d5d4cd;
   --muted: #56594d;
-  --olive: #62684f;
+  --olive: rgb(var(--olive-rgb));
   --brand-warm: #f7f4ed;
   --brand-base: #eeeddf;
   --brand-elegant: #efebe4;
@@ -16,6 +21,23 @@
   --error-tint: #f2e7e2;
   --error-line: #d8b4ad;
   --control-line: #adb09f;
+  /* Dividers, each tuned to its section's background. */
+  --line-base: #d5d4c2;
+  --line-elegant: #d8d2c6;
+  --line-warm: #dedbd2;
+  --line-faq: #b9c3a4;
+  /* On the ink footer: dividers and quieter text. */
+  --on-ink-line: #4e5548;
+  --on-ink-muted: #bfc4b6;
+  /* The dim behind an open dialog. */
+  --scrim: #1c241c75;
+  /* The row of the size the fit guide chose, in a size table. */
+  --highlight: #e7eddf;
+  /* The line drawings are drawn on white. The tick on a colour swatch is
+     white with a dark halo, so it reads on light and dark colours alike. */
+  --drawing-white: #fff;
+  --swatch-tick: #fff;
+  --swatch-tick-halo: rgb(0 0 0 / 0.55);
   --control-radius: 4px;
   /* One height for every field and button, so a field and the button
      beside it always line up. */

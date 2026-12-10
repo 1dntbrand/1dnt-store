@@ -23,8 +23,8 @@
 .swatch .swatch-check {
   display: grid;
   place-items: center;
-  color: #fff;
-  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.55));
+  color: var(--swatch-tick);
+  filter: drop-shadow(0 1px 2px var(--swatch-tick-halo));
 }
 .swatch .swatch-check .icon {
   width: 18px;
@@ -237,12 +237,12 @@
   from {
     box-shadow:
       inset 0 0 0 1px var(--ink),
-      0 0 0 0 rgb(98 104 79 / 0.45);
+      0 0 0 0 rgb(var(--olive-rgb) / 0.45);
   }
   to {
     box-shadow:
       inset 0 0 0 1px var(--ink),
-      0 0 0 8px rgb(98 104 79 / 0);
+      0 0 0 8px rgb(var(--olive-rgb) / 0);
   }
 }
 @keyframes check-draw {
@@ -255,7 +255,7 @@
 }
 @keyframes header-lift {
   to {
-    box-shadow: 0 6px 20px -16px rgb(37 38 34 / 0.5);
+    box-shadow: 0 6px 20px -16px rgb(var(--ink-rgb) / 0.5);
   }
 }
 

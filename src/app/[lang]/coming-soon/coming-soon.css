@@ -28,7 +28,7 @@
     padding: var(--cs-pad);
   }
   .coming-soon .mark {
-    border-color: rgb(246 245 241 / 40%);
+    border-color: rgb(var(--paper-rgb) / 40%);
   }
   .coming-soon-message {
     display: flex;
@@ -59,7 +59,7 @@
     gap: var(--space-3);
     min-height: var(--control-height);
     padding: var(--space-3) var(--space-5) var(--space-3) var(--space-4);
-    border: 1px solid rgb(246 245 241 / 45%);
+    border: 1px solid rgb(var(--paper-rgb) / 45%);
     border-radius: var(--control-radius);
     font-size: var(--text-sm);
     font-weight: 500;
@@ -135,7 +135,7 @@
       display: inline;
     }
     .coming-soon .brand .mark {
-      border-right: 1px solid rgb(246 245 241 / 40%);
+      border-right: 1px solid rgb(var(--paper-rgb) / 40%);
       padding-right: 14px;
     }
     .coming-soon-photo img {
