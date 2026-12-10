@@ -61,6 +61,12 @@ button:disabled {
     background-color var(--control-transition),
     border-color var(--control-transition);
 }
+/* The second action beside a primary one: the same size, drawn in outline.
+   The doubled class outweighs .btn's own hover and press fill. */
+.btn.btn-secondary {
+  background-color: transparent;
+  color: var(--ink);
+}
 .text-button {
   min-height: 44px;
   border: 0;
@@ -3382,6 +3388,10 @@ dialog::backdrop {
     background-color: var(--olive);
     border-color: var(--olive);
   }
+  .btn.btn-secondary:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--surface);
+    border-color: var(--ink);
+  }
   :is(.icon-button, .language-select, .quantity-control button):hover:not(
       :disabled
     ) {
@@ -3432,6 +3442,10 @@ dialog::backdrop {
   .btn:active:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--olive);
     border-color: var(--olive);
+  }
+  .btn.btn-secondary:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--surface);
+    border-color: var(--ink);
   }
   :is(
       .icon-button,

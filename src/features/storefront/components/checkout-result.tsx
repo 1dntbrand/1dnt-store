@@ -195,11 +195,12 @@ export function CheckoutResultView({
         )}
         {/* Beside the "check again" button the way back steps aside. */}
         <Link
-          className="btn result-action result-back"
-          href="/"
-          data-quiet={
-            result.status === "pending" && !autoChecking ? "" : undefined
+          className={
+            result.status === "pending" && !autoChecking
+              ? "btn btn-secondary result-action result-back"
+              : "btn result-action result-back"
           }
+          href="/"
         >
           {t("resultBackToShop")}
         </Link>

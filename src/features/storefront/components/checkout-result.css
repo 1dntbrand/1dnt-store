@@ -163,10 +163,6 @@
   .result-check + .result-back {
     margin-top: var(--space-3);
   }
-  .btn.result-back[data-quiet] {
-    background: transparent;
-    color: var(--ink);
-  }
   .btn.result-check[aria-busy="true"] {
     cursor: progress;
   }
