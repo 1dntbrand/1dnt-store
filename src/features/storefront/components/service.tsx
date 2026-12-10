@@ -1,4 +1,5 @@
 "use client";
+import { TERMS_VERSION } from "@/domain/commerce/terms";
 import { useStorefront } from "../storefront-context";
 import { Dialog } from "./dialog";
 import { CloseButton } from "./close-button";
@@ -22,7 +23,11 @@ export function Service() {
         <CloseButton label={t("guideClose")} onClick={closeDialog} />
       </div>
       <div className="modal-body">
-        <p className="service-draft">{service.draft}</p>
+        {/* Shown only while the terms are a draft; a final TERMS_VERSION
+            hides it. */}
+        {TERMS_VERSION.startsWith("draft") && (
+          <p className="service-draft">{service.draft}</p>
+        )}
         <ServiceContent />
       </div>
     </Dialog>

@@ -24,8 +24,8 @@
     "uk": "Кожен виріб ми робимо вручну. Для нас важливо не лише те, як аксесуар виглядає, а й те, як він служить вам обом щодня."
   },
   "menuTitle": {
-    "en": "Explore",
-    "pl": "Odkrywaj",
+    "en": "Menu",
+    "pl": "Menu",
     "ru": "Меню",
     "uk": "Меню"
   },
@@ -420,7 +420,7 @@
     "uk": "One identity."
   },
   "footerTogether": {
-    "en": "Everyday, together.",
+    "en": "Every day, together.",
     "pl": "Codziennie, razem.",
     "ru": "Каждый день вместе.",
     "uk": "Щодня разом."
@@ -571,7 +571,7 @@
   },
   "faqMeasureIntro": {
     "en": "Use a soft measuring tape. Your dog should stand naturally on all four paws on a level surface. Keep the tape close to the body without tightening it or compressing the coat.",
-    "pl": "Użyj miękkiej miarki krawieckiej. Pies powinien stać naturalnie na czterech łapach na równym podłożu. Miarka powinna przylegać do ciała, ale nie uciskać ani nie ściskać sierści.",
+    "pl": "Użyj miękkiej miarki krawieckiej. Pies powinien stać naturalnie na czterech łapach na równym podłożu. Miarka powinna przylegać do ciała, ale nie uciskać go ani nie ściskać sierści.",
     "ru": "Используйте мягкую сантиметровую ленту. Собака должна спокойно стоять на четырёх лапах на ровной поверхности. Лента должна прилегать к телу, но не стягивать его и не сдавливать шерсть.",
     "uk": "Використовуйте м’яку сантиметрову стрічку. Собака має спокійно стояти на чотирьох лапах на рівній поверхні. Стрічка повинна прилягати до тіла, але не стягувати його й не стискати шерсть."
   },
@@ -678,10 +678,10 @@
     "uk": "Які способи оплати доступні?"
   },
   "faqPayA": {
-    "en": "Payment cards, BLIK and Przelewy24. Ordering on the site is not open yet.",
-    "pl": "Karty płatnicze, BLIK i Przelewy24. Zamówienia na stronie nie są jeszcze przyjmowane.",
-    "ru": "Банковские карты, BLIK и Przelewy24. Заказы на сайте пока не принимаются.",
-    "uk": "Банківські картки, BLIK і Przelewy24. Замовлення на сайті поки не приймаються."
+    "en": "Payment cards, BLIK, Przelewy24, Apple Pay, Google Pay and other methods shown on the Stripe payment page.",
+    "pl": "Karty płatnicze, BLIK, Przelewy24, Apple Pay, Google Pay i inne metody dostępne na stronie płatności Stripe.",
+    "ru": "Банковские карты, BLIK, Przelewy24, Apple Pay, Google Pay и другие способы, доступные на странице оплаты Stripe.",
+    "uk": "Банківські картки, BLIK, Przelewy24, Apple Pay, Google Pay та інші способи, доступні на сторінці оплати Stripe."
   },
   "faqReturnTitle": {
     "en": "Returns",
@@ -1041,7 +1041,7 @@
     "en": "The map didn't load. Check your connection and try again.",
     "pl": "Nie udało się załadować mapy. Sprawdź połączenie i spróbuj ponownie.",
     "ru": "Карта не загрузилась. Проверьте соединение и попробуйте ещё раз.",
-    "uk": "Карта не завантажилася. Перевірте з'єднання і спробуйте ще раз."
+    "uk": "Карта не завантажилася. Перевірте з’єднання і спробуйте ще раз."
   },
   "pickupRetry": {
     "en": "Try again",
@@ -1059,7 +1059,7 @@
     "en": "Test points: the real map appears once the InPost token is set.",
     "pl": "Punkty testowe: prawdziwa mapa pojawi się po ustawieniu tokenu InPost.",
     "ru": "Тестовые пункты: настоящая карта появится после настройки токена InPost.",
-    "uk": "Тестові пункти: справжня карта з'явиться після налаштування токена InPost."
+    "uk": "Тестові пункти: справжня карта з’явиться після налаштування токена InPost."
   },
   "continuePayment": {
     "en": "Order and pay",
@@ -1759,7 +1759,7 @@
   },
   "resultNotFoundText": {
     "en": "It may have expired or been copied incompletely. If you paid, the confirmation will come by email.",
-    "pl": "Mógł wygasnąć lub został skopiowany niecały. Jeśli zapłaciłeś, potwierdzenie przyjdzie e-mailem.",
+    "pl": "Link mógł wygasnąć albo nie został skopiowany w całości. Jeśli zamówienie zostało opłacone, potwierdzenie przyjdzie e-mailem.",
     "ru": "Возможно, у неё истёк срок или она скопирована не полностью. Если вы оплатили заказ, подтверждение придёт на почту.",
     "uk": "Можливо, у нього минув строк або його скопійовано не повністю. Якщо ви оплатили замовлення, підтвердження прийде на пошту."
   },
@@ -1801,7 +1801,7 @@
   },
   "resultErrorText": {
     "en": "We could not check the payment right now. If you paid, the order is safe: the confirmation will come by email. Try again in a moment.",
-    "pl": "Nie udało się teraz sprawdzić płatności. Jeśli zapłaciłeś, zamówienie jest bezpieczne: potwierdzenie przyjdzie e-mailem. Spróbuj ponownie za chwilę.",
+    "pl": "Nie udało się teraz sprawdzić płatności. Jeśli zamówienie zostało opłacone, nie przepadnie: potwierdzenie przyjdzie e-mailem. Spróbuj ponownie za chwilę.",
     "ru": "Сейчас не получилось проверить оплату. Если вы оплатили, заказ не потеряется: подтверждение придёт на почту. Попробуйте ещё раз через минуту.",
     "uk": "Зараз не вдалося перевірити оплату. Якщо ви оплатили, замовлення не загубиться: підтвердження прийде на пошту. Спробуйте ще раз за хвилину."
   },

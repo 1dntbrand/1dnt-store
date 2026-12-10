@@ -2,7 +2,7 @@
   "en": {
     "heading": "Customer care",
     "close": "Close",
-    "draft": "Pre-launch information: orders and payments are not accepted yet.",
+    "draft": "These terms are still being finalised before the store opens.",
     "pending": "To be confirmed",
     "labels": [
       "Contact & seller details",
@@ -64,7 +64,12 @@
           "title": "Payment",
           "blocks": [
             {
-              "list": ["Payment cards", "BLIK", "Przelewy24"]
+              "list": [
+                "Payment cards",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay and other methods shown on the payment page"
+              ]
             }
           ]
         }
@@ -252,7 +257,12 @@
           "blocks": [
             "Prices are in PLN and include 23% VAT. Delivery is charged separately: {shippingPrice} per order. You see the total before paying.",
             {
-              "list": ["Payment cards", "BLIK", "Przelewy24"]
+              "list": [
+                "Payment cards",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay and other methods shown on the payment page"
+              ]
             },
             "Payments are handled by an external payment provider. We never receive your card details."
           ]
@@ -436,7 +446,7 @@
           "title": "1. Returns",
           "blocks": [
             "The buyer may withdraw from the purchase of a standard item within 14 calendar days of receiving it, without giving a reason.",
-            "To withdraw, the buyer must notify 1DNT by email at 1dntbrand@gmail.com.",
+            "To withdraw, the buyer may notify 1DNT in any form, for example by email at 1dntbrand@gmail.com.",
             "For convenience and faster processing, we recommend completing the official 1DNT return form and sending it to that email address.",
             {
               "download": {
@@ -526,7 +536,7 @@
   "ru": {
     "heading": "Для покупателей",
     "close": "Закрыть",
-    "draft": "Информация перед запуском: заказы и оплата пока не принимаются.",
+    "draft": "Тексты условий ещё уточняются перед запуском магазина.",
     "pending": "Будет уточнено",
     "labels": [
       "Контакты и продавец",
@@ -588,7 +598,12 @@
           "title": "Оплата",
           "blocks": [
             {
-              "list": ["Банковские карты", "BLIK", "Przelewy24"]
+              "list": [
+                "Банковские карты",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay и другие способы, доступные на странице оплаты"
+              ]
             }
           ]
         }
@@ -704,7 +719,7 @@
           "blocks": [
             {
               "list": [
-                "Перед каждой прогулкой проверяйте стропу, пряжки и карабины.",
+                "Перед каждой прогулкой проверяйте ленту, пряжки и карабины.",
                 "Не используйте изделие, если оно повреждено или застёжка работает неправильно."
               ]
             }
@@ -782,7 +797,12 @@
           "blocks": [
             "Цены указаны в PLN и включают 23% НДС. Доставка оплачивается отдельно: {shippingPrice} за заказ. Итоговая сумма видна до оплаты.",
             {
-              "list": ["Банковские карты", "BLIK", "Przelewy24"]
+              "list": [
+                "Банковские карты",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay и другие способы, доступные на странице оплаты"
+              ]
             },
             "Платёж обрабатывает внешний платёжный оператор. Данные карты мы не получаем."
           ]
@@ -971,7 +991,7 @@
           "title": "1. Возврат товара",
           "blocks": [
             "Покупатель имеет право отказаться от приобретённого стандартного товара в течение 14 календарных дней с момента его получения без объяснения причины.",
-            "Для оформления возврата покупателю необходимо уведомить 1DNT по электронной почте: 1dntbrand@gmail.com.",
+            "Чтобы отказаться от покупки, покупатель может уведомить 1DNT в любой форме, например по электронной почте: 1dntbrand@gmail.com.",
             "Для удобства и оперативной обработки возврата рекомендуем заполнить официальную форму возврата 1DNT и направить её на указанный электронный адрес.",
             {
               "download": {
@@ -1061,7 +1081,7 @@
   "pl": {
     "heading": "Obsługa klienta",
     "close": "Zamknij",
-    "draft": "Informacje przed premierą: zamówienia i płatności nie są jeszcze przyjmowane.",
+    "draft": "Treść regulaminu jest jeszcze uzupełniana przed uruchomieniem sklepu.",
     "pending": "Do uzupełnienia",
     "labels": [
       "Kontakt i dane sprzedawcy",
@@ -1120,7 +1140,12 @@
           "title": "Płatności",
           "blocks": [
             {
-              "list": ["Karty płatnicze", "BLIK", "Przelewy24"]
+              "list": [
+                "Karty płatnicze",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay i inne metody dostępne na stronie płatności"
+              ]
             }
           ]
         }
@@ -1311,7 +1336,12 @@
           "blocks": [
             "Ceny podane są w PLN i zawierają 23% VAT. Dostawa jest płatna osobno: {shippingPrice} za zamówienie. Łączną kwotę widzisz przed płatnością.",
             {
-              "list": ["Karty płatnicze", "BLIK", "Przelewy24"]
+              "list": [
+                "Karty płatnicze",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay i inne metody dostępne na stronie płatności"
+              ]
             },
             "Płatności obsługuje zewnętrzny operator płatności. Nie otrzymujemy danych Twojej karty."
           ]
@@ -1495,7 +1525,7 @@
           "title": "1. Zwrot towaru",
           "blocks": [
             "Kupujący ma prawo odstąpić od umowy zakupu produktu standardowego w terminie 14 dni kalendarzowych od jego otrzymania, bez podawania przyczyny.",
-            "Aby odstąpić od umowy, kupujący powinien powiadomić 1DNT drogą elektroniczną na adres: 1dntbrand@gmail.com.",
+            "Aby odstąpić od umowy, kupujący może złożyć oświadczenie w dowolnej formie, na przykład e-mailem na adres: 1dntbrand@gmail.com.",
             "Dla wygody i sprawnej obsługi zwrotu zalecamy wypełnienie oficjalnego formularza zwrotu 1DNT i przesłanie go na wskazany adres e-mail.",
             {
               "download": {
@@ -1585,7 +1615,7 @@
   "uk": {
     "heading": "Для покупців",
     "close": "Закрити",
-    "draft": "Інформація перед запуском: замовлення й оплата поки не приймаються.",
+    "draft": "Тексти умов ще уточнюються перед запуском магазину.",
     "pending": "Буде уточнено",
     "labels": [
       "Контакти та продавець",
@@ -1644,7 +1674,12 @@
           "title": "Оплата",
           "blocks": [
             {
-              "list": ["Банківські картки", "BLIK", "Przelewy24"]
+              "list": [
+                "Банківські картки",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay та інші способи, доступні на сторінці оплати"
+              ]
             }
           ]
         }
@@ -1835,7 +1870,12 @@
           "blocks": [
             "Ціни вказано в PLN, вони включають 23% ПДВ. Доставка оплачується окремо: {shippingPrice} за замовлення. Загальну суму видно до оплати.",
             {
-              "list": ["Банківські картки", "BLIK", "Przelewy24"]
+              "list": [
+                "Банківські картки",
+                "BLIK",
+                "Przelewy24",
+                "Apple Pay, Google Pay та інші способи, доступні на сторінці оплати"
+              ]
             },
             "Платіж обробляє зовнішній платіжний оператор. Дані картки ми не отримуємо."
           ]
@@ -1987,9 +2027,9 @@
           ]
         },
         {
-          "title": "Мапа InPost",
+          "title": "Карта InPost",
           "blocks": [
-            "Мапа пунктів видачі надана InPost і завантажується лише тоді, коли ви відкриваєте вибір пункту. Як мапа обробляє дані, описано в політиці конфіденційності InPost."
+            "Карта пунктів видачі надана InPost і завантажується лише тоді, коли ви відкриваєте вибір пункту. Як карта обробляє дані, описано в політиці конфіденційності InPost."
           ]
         },
         {
@@ -2021,7 +2061,7 @@
           "title": "1. Повернення товару",
           "blocks": [
             "Покупець має право відмовитися від придбаного стандартного товару протягом 14 календарних днів з моменту його отримання без пояснення причини.",
-            "Для оформлення повернення покупцеві необхідно повідомити 1DNT електронною поштою: 1dntbrand@gmail.com.",
+            "Щоб відмовитися від покупки, покупець може повідомити 1DNT у будь-якій формі, наприклад електронною поштою: 1dntbrand@gmail.com.",
             "Для зручності та оперативного опрацювання повернення радимо заповнити офіційну форму повернення 1DNT і надіслати її на вказану електронну адресу.",
             {
               "download": {
