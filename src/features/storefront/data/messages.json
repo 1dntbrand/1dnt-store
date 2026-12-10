@@ -684,10 +684,10 @@
     "uk": "Які способи оплати доступні?"
   },
   "faqPayA": {
-    "en": "Payment cards, BLIK, Przelewy24, Apple Pay, Google Pay and other methods shown on the Stripe payment page.",
-    "pl": "Karty płatnicze, BLIK, Przelewy24, Apple Pay, Google Pay i inne metody dostępne na stronie płatności Stripe.",
-    "ru": "Банковские карты, BLIK, Przelewy24, Apple Pay, Google Pay и другие способы, доступные на странице оплаты Stripe.",
-    "uk": "Банківські картки, BLIK, Przelewy24, Apple Pay, Google Pay та інші способи, доступні на сторінці оплати Stripe."
+    "en": "Payment cards, BLIK, Apple Pay, Google Pay, Revolut Pay and Link on the Stripe payment page. Apple Pay and Google Pay appear on devices that support them.",
+    "pl": "Karty płatnicze, BLIK, Apple Pay, Google Pay, Revolut Pay i Link na stronie płatności Stripe. Apple Pay i Google Pay pojawiają się na urządzeniach, które je obsługują.",
+    "ru": "Банковские карты, BLIK, Apple Pay, Google Pay, Revolut Pay и Link на странице оплаты Stripe. Apple Pay и Google Pay появляются на устройствах, которые их поддерживают.",
+    "uk": "Банківські картки, BLIK, Apple Pay, Google Pay, Revolut Pay і Link на сторінці оплати Stripe. Apple Pay і Google Pay з’являються на пристроях, які їх підтримують."
   },
   "faqReturnTitle": {
     "en": "Returns",

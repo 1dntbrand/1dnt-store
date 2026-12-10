@@ -4,4 +4,4 @@
  * the terms text in src/features/storefront/data/services.json, e.g. to the
  * date the new text takes effect.
  */
-export const TERMS_VERSION = "draft-2026-12-10.2";
+export const TERMS_VERSION = "draft-2026-12-10.3";

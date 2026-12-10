@@ -69,8 +69,9 @@
               "list": [
                 "Payment cards",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay and other methods shown on the payment page"
+                "Apple Pay and Google Pay on devices that support them",
+                "Revolut Pay",
+                "Link — payment details saved with Stripe"
               ]
             }
           ]
@@ -263,8 +264,9 @@
               "list": [
                 "Payment cards",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay and other methods shown on the payment page"
+                "Apple Pay and Google Pay on devices that support them",
+                "Revolut Pay",
+                "Link — payment details saved with Stripe"
               ]
             },
             "Payments are handled by an external payment provider. We never receive your card details."
@@ -608,8 +610,9 @@
               "list": [
                 "Банковские карты",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay и другие способы, доступные на странице оплаты"
+                "Apple Pay и Google Pay на устройствах, которые их поддерживают",
+                "Revolut Pay",
+                "Link — платёжные данные, сохранённые в Stripe"
               ]
             }
           ]
@@ -808,8 +811,9 @@
               "list": [
                 "Банковские карты",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay и другие способы, доступные на странице оплаты"
+                "Apple Pay и Google Pay на устройствах, которые их поддерживают",
+                "Revolut Pay",
+                "Link — платёжные данные, сохранённые в Stripe"
               ]
             },
             "Платёж обрабатывает внешний платёжный оператор. Данные карты мы не получаем."
@@ -1155,8 +1159,9 @@
               "list": [
                 "Karty płatnicze",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay i inne metody dostępne na stronie płatności"
+                "Apple Pay i Google Pay na urządzeniach, które je obsługują",
+                "Revolut Pay",
+                "Link — dane płatności zapisane w Stripe"
               ]
             }
           ]
@@ -1352,8 +1357,9 @@
               "list": [
                 "Karty płatnicze",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay i inne metody dostępne na stronie płatności"
+                "Apple Pay i Google Pay na urządzeniach, które je obsługują",
+                "Revolut Pay",
+                "Link — dane płatności zapisane w Stripe"
               ]
             },
             "Płatności obsługuje zewnętrzny operator płatności. Nie otrzymujemy danych Twojej karty."
@@ -1694,8 +1700,9 @@
               "list": [
                 "Банківські картки",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay та інші способи, доступні на сторінці оплати"
+                "Apple Pay і Google Pay на пристроях, які їх підтримують",
+                "Revolut Pay",
+                "Link — платіжні дані, збережені в Stripe"
               ]
             }
           ]
@@ -1891,8 +1898,9 @@
               "list": [
                 "Банківські картки",
                 "BLIK",
-                "Przelewy24",
-                "Apple Pay, Google Pay та інші способи, доступні на сторінці оплати"
+                "Apple Pay і Google Pay на пристроях, які їх підтримують",
+                "Revolut Pay",
+                "Link — платіжні дані, збережені в Stripe"
               ]
             },
             "Платіж обробляє зовнішній платіжний оператор. Дані картки ми не отримуємо."
