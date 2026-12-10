@@ -222,9 +222,10 @@ function BundlePart({
   chooseColour,
   chooseSize,
 }: BundlePartSelection) {
-  const { t, choiceSummary } = useStorefront((state) => ({
+  const { t, choiceSummary, centimetres } = useStorefront((state) => ({
     t: state.t,
     choiceSummary: state.choiceSummary,
+    centimetres: state.centimetres,
   }));
   const { collection, kind, colour, size } = variant;
   const title = t(productTitleKey(variant));
@@ -283,7 +284,9 @@ function BundlePart({
             {variantSizeOptions(variant).map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
-                {option.detail ? ` · ${option.detail}` : ""}
+                {option.detail
+                  ? ` (${centimetres(option.detail.replace(/ cm$/, ""))})`
+                  : ""}
               </option>
             ))}
           </select>

@@ -6,10 +6,10 @@
     "uk": "Наш бренд для тих, хто ділить зі своїм собакою більше, ніж прогулянки."
   },
   "philosophyReflection": {
-    "en": "We believe a dog is a reflection of their person — an extension of their character and style.",
-    "pl": "Wierzymy, że pies jest odzwierciedleniem swojego człowieka — przedłużeniem jego charakteru i stylu.",
-    "ru": "Мы верим, что собака — это отражение своего человека, продолжение его характера и стиля.",
-    "uk": "Ми віримо, що собака — це відображення своєї людини, продовження її характеру та стилю."
+    "en": "A dog reflects the character and style of its person.",
+    "pl": "Pies odzwierciedla charakter i styl swojego człowieka.",
+    "ru": "Собака отражает характер и стиль своего человека.",
+    "uk": "Собака відображає характер і стиль своєї людини."
   },
   "philosophyFounded": {
     "en": "Founded in 2026.",
@@ -264,16 +264,16 @@
     "uk": "Довжина повідця"
   },
   "handHeldOnly": {
-    "en": "Hand-held · fixed handle",
-    "pl": "W dłoni · stała rączka",
-    "ru": "В руке · фиксированная ручка",
-    "uk": "У руці · фіксована ручка"
+    "en": "Hand-held only",
+    "pl": "Tylko w dłoni",
+    "ru": "Только в руке",
+    "uk": "Тільки в руці"
   },
   "convertibleUse": {
-    "en": "Hand-held / hands-free",
-    "pl": "W dłoni / hands-free",
-    "ru": "В руке / со свободными руками",
-    "uk": "У руці / з вільними руками"
+    "en": "Hand-held or hands-free",
+    "pl": "W dłoni lub przez ramię",
+    "ru": "В руке или через плечо",
+    "uk": "У руці або через плече"
   },
   "leashFixedTitle": {
     "en": "Full length",
@@ -606,7 +606,7 @@
     "uk": "Як підібрати розмір?"
   },
   "faqChooseSizeA": {
-    "en": "Open the guide for the accessory you have chosen and find the range that includes your dog’s measurements. For a collar, compare the neck circumference; for a harness, check both neck and chest measurements — both must fall within the same size’s adjustment ranges.",
+    "en": "Open the guide for the accessory you have chosen and find the range that includes your dog’s measurements. For a collar, compare the neck circumference; for a harness, check both neck and chest measurements. Both must fall within the same size’s adjustment ranges.",
     "pl": "Otwórz tabelę wybranego akcesorium i znajdź zakres obejmujący wymiary Twojego psa. Dla obroży porównaj obwód szyi; dla szelek sprawdź obwód szyi i klatki piersiowej — oba wymiary muszą mieścić się w zakresach regulacji tego samego rozmiaru.",
     "ru": "Откройте таблицу выбранного аксессуара и найдите диапазон, в который входят мерки вашей собаки. Для ошейника сравните обхват шеи, для шлейки — обхват шеи и груди. Оба значения должны входить в диапазон регулировки одного размера.",
     "uk": "Відкрийте таблицю вибраного аксесуара та знайдіть діапазон, до якого входять мірки вашого собаки. Для нашийника порівняйте обхват шиї; для шлеї — обхвати шиї та грудей: обидва значення мають входити в діапазони регулювання одного розміру."
@@ -820,12 +820,6 @@
     "pl": "Zobacz kolekcję",
     "ru": "Смотреть коллекцию",
     "uk": "Переглянути колекцію"
-  },
-  "storyEyebrow": {
-    "en": "Philosophy",
-    "pl": "Filozofia",
-    "ru": "Философия",
-    "uk": "Філософія"
   },
   "storyHeadingFirst": {
     "en": "Everyone has their own path.",
@@ -1380,10 +1374,10 @@
     "uk": "Колекція Elegant BioThane®"
   },
   "elegantFullDescription": {
-    "en": "Elegant is a range of collars, leashes and harnesses in deep tones with distinctive hardware. Made for city walks, coffee with friends and evenings out with your dog.",
-    "pl": "Elegant to obroże, smycze i szelki w głębokich odcieniach z wyrazistymi okuciami. Na spacery po mieście, kawę z przyjaciółmi i wieczorne wyjścia z psem.",
-    "ru": "Elegant — ошейники, поводки и шлейки в глубоких оттенках с выразительной фурнитурой. Для городских прогулок, кофе с друзьями и вечерних выходов вместе с собакой.",
-    "uk": "Elegant — нашийники, повідці та шлеї в глибоких відтінках із виразною фурнітурою. Для прогулянок містом, кави з друзями та вечірніх виходів із собакою."
+    "en": "Elegant is a range of collars, leashes and harnesses in deep tones with antique brass hardware.",
+    "pl": "Elegant to obroże, smycze i szelki w głębokich odcieniach z okuciami w kolorze antycznego mosiądzu.",
+    "ru": "Elegant — ошейники, поводки и шлейки в глубоких оттенках с фурнитурой цвета античной латуни.",
+    "uk": "Elegant — нашийники, повідці та шлеї в глибоких відтінках із фурнітурою кольору античної латуні."
   },
   "elegantHardwareColour": {
     "en": "Colour: antique brass.",
@@ -1488,10 +1482,10 @@
     "uk": "Відкрити кошик"
   },
   "setAddedLine": {
-    "en": "Set · {count} items",
-    "pl": "Zestaw · {count} szt.",
-    "ru": "Комплект · {count} шт.",
-    "uk": "Комплект · {count} шт."
+    "en": "Set of {count}",
+    "pl": "Zestaw z {count} produktów",
+    "ru": "Комплект из {count} изделий",
+    "uk": "Комплект із {count} виробів"
   },
   "galleryOpen": {
     "en": "open full screen",
@@ -1602,10 +1596,10 @@
     "uk": "Написати нам"
   },
   "setDockLine": {
-    "en": "Set · {count} items · −{rate}%",
-    "pl": "Zestaw · {count} szt. · −{rate}%",
-    "ru": "Комплект · {count} шт. · −{rate}%",
-    "uk": "Комплект · {count} шт. · −{rate}%"
+    "en": "Set with {rate}% off",
+    "pl": "Zestaw z rabatem {rate}%",
+    "ru": "Комплект со скидкой {rate}%",
+    "uk": "Комплект зі знижкою {rate}%"
   },
   "addSetShort": {
     "en": "Add set",

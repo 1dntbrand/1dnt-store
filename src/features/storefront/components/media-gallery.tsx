@@ -128,7 +128,7 @@ export function MediaGallery({
               <button
                 type="button"
                 className="media-slide"
-                aria-label={`${photo.alt} · ${t("galleryOpen")}`}
+                aria-label={`${photo.alt}, ${t("galleryOpen")}`}
                 tabIndex={slide === active ? 0 : -1}
                 onClick={openLightbox}
               >

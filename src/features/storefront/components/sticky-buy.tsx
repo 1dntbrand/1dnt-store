@@ -190,10 +190,11 @@ export function StickyBuy({
           <strong>{money(setMode ? offer.total : itemPrice(variant))}</strong>
           <span>
             {setMode
-              ? t(offer.rate > 0 ? "setDockLine" : "setAddedLine", {
-                  count: String(offer.variants.length),
-                  rate: String(Math.round(offer.rate * 100)),
-                })
+              ? offer.rate > 0
+                ? t("setDockLine", {
+                    rate: String(Math.round(offer.rate * 100)),
+                  })
+                : t("setAddedLine", { count: String(offer.variants.length) })
               : choiceSummary(variant.colour, variant.size)}
           </span>
         </div>

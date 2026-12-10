@@ -184,7 +184,7 @@ function ElegantProductPanel({
             className="product-gallery elegant-gallery"
             photos={variantPhotos(variant).map((src, index) => ({
               src,
-              alt: `${title} · ${colourName} · ${t("galleryPhoto")} ${index + 1}`,
+              alt: `${title}, ${colourName}, ${t("galleryPhoto")} ${index + 1}`,
               label: `${t("galleryPhoto")} ${index + 1}`,
             }))}
             missing={`${title} · ${colourName}`}

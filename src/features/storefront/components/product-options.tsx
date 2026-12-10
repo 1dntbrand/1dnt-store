@@ -67,6 +67,7 @@ export function ColourSwatches({
       <div className="swatches">
         {options.map(({ value, label, fill, soldOut }) => {
           const name = soldOut ? `${label} · ${t("outOfStock")}` : label;
+          const spoken = soldOut ? `${label}, ${t("outOfStock")}` : label;
           return (
             <button
               key={value}
@@ -74,7 +75,7 @@ export function ColourSwatches({
               type="button"
               data-sold-out={soldOut || undefined}
               data-picked={picked === value || undefined}
-              aria-label={name}
+              aria-label={spoken}
               aria-pressed={selected === value}
               onClick={() => {
                 if (value !== selected) setPicked(value);

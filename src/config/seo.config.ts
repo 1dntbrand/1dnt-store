@@ -48,22 +48,22 @@ export const seoConfig = {
     en: {
       title: "BioThane® Dog Collars, Leashes & Harnesses | ONE IDENTITY",
       description:
-        "Handmade dog collars, leashes and harnesses of waterproof, vegan BioThane®. Easy to clean and built for every walk. Delivered to InPost points across Poland.",
+        "Handmade dog collars, leashes and harnesses of waterproof, vegan BioThane®. Easy to clean, made in 1–3 working days. Delivered to InPost points across Poland.",
     },
     pl: {
       title: "Obroże, smycze i szelki dla psa z BioThane® | ONE IDENTITY",
       description:
-        "Ręcznie robione obroże, smycze i szelki dla psa z wodoodpornego, wegańskiego BioThane®. Łatwe w czyszczeniu, na każdy spacer. Dostawa do punktów odbioru InPost.",
+        "Ręcznie robione obroże, smycze i szelki dla psa z wodoodpornego, wegańskiego BioThane®. Łatwe w czyszczeniu, gotowe w 1–3 dni robocze. Wysyłka InPost.",
     },
     ru: {
       title: "Ошейники, поводки и шлейки из BioThane® | ONE IDENTITY",
       description:
-        "Ошейники, поводки и шлейки для собак ручной работы из водостойкого веганского BioThane®. Легко моются, служат каждый день. Доставка в пункты InPost по Польше.",
+        "Ошейники, поводки и шлейки для собак ручной работы из водостойкого веганского BioThane®. Легко моются, готовы за 1–3 рабочих дня. Доставка InPost по Польше.",
     },
     uk: {
       title: "Нашийники, повідці та шлейки з BioThane® | ONE IDENTITY",
       description:
-        "Нашийники, повідці та шлейки для собак ручної роботи з водостійкого веганського BioThane®. Легко миються, служать щодня. Доставка до пунктів InPost у Польщі.",
+        "Нашийники, повідці та шлейки для собак ручної роботи з водостійкого веганського BioThane®. Легко миються, готові за 1–3 робочі дні. Доставка InPost у Польщі.",
     },
   },
 

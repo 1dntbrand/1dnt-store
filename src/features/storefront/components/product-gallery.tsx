@@ -16,9 +16,8 @@ export function ProductGallery({ kind }: { kind: ProductKind }) {
   }));
   const title = t(config.titleKey);
   // Leash photos differ by length, so the length is part of the name.
-  const name = [title, t(colour), kind === "leash" ? `${size} m` : null]
-    .filter(Boolean)
-    .join(" · ");
+  const parts = [title, t(colour), kind === "leash" ? `${size} m` : null];
+  const name = parts.filter(Boolean).join(" · ");
   const photos = variantPhotos({
     collection: "base",
     kind,
@@ -26,7 +25,10 @@ export function ProductGallery({ kind }: { kind: ProductKind }) {
     size,
   }).map((src, index) => ({
     src,
-    alt: `${name} · ${t("galleryPhoto")} ${index + 1}`,
+    // Alt text is read aloud, where commas give the pauses.
+    alt: [...parts, `${t("galleryPhoto")} ${index + 1}`]
+      .filter(Boolean)
+      .join(", "),
     label: `${t("galleryPhoto")} ${index + 1}`,
   }));
   return (

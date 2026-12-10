@@ -135,7 +135,7 @@ function Stepper({
     <div className="quantity-control">
       <button
         type="button"
-        aria-label={`${t("decrease")} · ${label}`}
+        aria-label={`${t("decrease")}, ${label}`}
         onClick={onDecrease}
       >
         −
@@ -145,7 +145,7 @@ function Stepper({
       </Figure>
       <button
         type="button"
-        aria-label={`${t("increase")} · ${label}`}
+        aria-label={`${t("increase")}, ${label}`}
         disabled={!canAdd}
         onClick={onIncrease}
       >
