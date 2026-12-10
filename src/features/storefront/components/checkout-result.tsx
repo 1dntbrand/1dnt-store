@@ -1,22 +1,16 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { OrderResult } from "@/domain/commerce/order-result";
+import type { OrderResult, ResultLink } from "@/domain/commerce/order-result";
 import { useStorefront } from "../storefront-context";
-import { readSnapshot } from "../lib/storage";
+import { readSavedCart } from "../lib/storage";
 import { clearAttempt } from "../lib/checkout-attempt";
 import { clearFormDraft } from "../lib/checkout-form-draft";
-import {
-  isCartCleared,
-  markCartCleared,
-  paidCartCleanup,
-} from "../lib/paid-cart";
+import { fetchOrderResult, forgetOpenOrder } from "../lib/open-orders";
+import { settlePaidOrder } from "../lib/paid-cart";
 import { SwapLabel } from "./swap-label";
 import { CheckIcon } from "./icons";
 import "./checkout-result.css";
-
-/** The signed link's query, sent back as is when checking again. */
-export type ResultLink = { order: string; expires: string; token: string };
 
 // While the payment is being confirmed the page asks again, less and less
 // often: most payments settle within seconds, a bank transfer may take
@@ -48,14 +42,9 @@ export function CheckoutResultView({
     if (checking) return;
     setChecking(true);
     try {
-      const query = new URLSearchParams(link).toString();
-      const response = await fetch(`/api/checkout/result?${query}`, {
-        cache: "no-store",
-      });
-      const body: unknown = await response.json().catch(() => null);
-      if (isResult(body)) setResult(body);
-    } catch {
-      // Offline for a moment: the next try asks again.
+      // null while offline for a moment: the next try asks again.
+      const body = await fetchOrderResult(link);
+      if (body) setResult(body);
     } finally {
       setChecking(false);
       setTries((count) => count + 1);
@@ -75,17 +64,22 @@ export function CheckoutResultView({
   }, [result.status, tries]);
 
   // Paid: the order's lines leave the bag once, and this tab forgets the
-  // attempt and the typed contacts, so the next order starts fresh.
+  // attempt and the typed contacts, so the next order starts fresh. Not
+  // paid: the order is no longer open, and the storefront stops asking.
   useEffect(() => {
+    if (result.status === "failed")
+      forgetOpenOrder(localStorage, result.orderId);
     if (result.status !== "paid") return;
     clearAttempt(sessionStorage);
     clearFormDraft(sessionStorage);
-    if (isCartCleared(localStorage, result.orderId)) return;
     // The bag as saved; the store was filled from it just before this runs.
-    const cleanup = paidCartCleanup(readSnapshot().cart, result.lines);
-    changeQuantities(cleanup.remove.map((id) => ({ id, qty: 0 })));
-    markCartCleared(localStorage, result.orderId);
-    if (cleanup.check.length > 0) {
+    const cleanup = settlePaidOrder(
+      localStorage,
+      result,
+      readSavedCart(),
+      (ids) => changeQuantities(ids.map((id) => ({ id, qty: 0 }))),
+    );
+    if (cleanup && cleanup.check.length > 0) {
       // Not during this effect's own pass: React would render twice.
       queueMicrotask(() => setCheckBag(true));
     }
@@ -259,19 +253,3 @@ const markIcon = {
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
-
-function isResult(value: unknown): value is OrderResult {
-  if (typeof value !== "object" || value === null || !("status" in value))
-    return false;
-  const status = value.status;
-  if (status === "not_found") return true;
-  return (
-    (status === "pending" || status === "paid" || status === "failed") &&
-    "orderId" in value &&
-    typeof value.orderId === "string" &&
-    "total" in value &&
-    typeof value.total === "number" &&
-    "lines" in value &&
-    Array.isArray(value.lines)
-  );
-}

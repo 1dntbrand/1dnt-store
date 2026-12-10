@@ -1,5 +1,7 @@
 import type { CartItem } from "@/domain/commerce/catalog";
+import type { ResultLink } from "@/domain/commerce/order-result";
 import type { Language } from "./catalog";
+import { resultLinkFrom } from "./open-orders";
 
 // One checkout attempt as the storefront sees it. The attemptId lives in
 // sessionStorage next to a key of the data it was sent with: it survives the
@@ -33,12 +35,15 @@ export type NextAttempt = { attemptId: string; replacesAttemptId?: string };
 export type CheckoutField =
   "firstName" | "lastName" | "email" | "phone" | "terms";
 
+/** The order's result link, when the server sent one for this site. */
+type OpenOrder = { resultLink?: ResultLink };
+
 /** What the storefront does with the server's answer. */
 export type CheckoutAction =
   // Open Stripe.
-  | { type: "pay"; url: string }
+  | ({ type: "pay"; url: string } & OpenOrder)
   // The server's total differs from the one shown: ask before Stripe.
-  | { type: "confirm_total"; url: string; total: number }
+  | ({ type: "confirm_total"; url: string; total: number } & OpenOrder)
   // Already paid: show the result page instead of a second payment.
   | { type: "result"; url: string }
   // A temporary failure: the same request, with the same attemptId, may work.
@@ -244,9 +249,23 @@ export function checkoutAction(
       return { type: "error" };
     }
 
+    // Kept so the storefront can learn the outcome if the shopper never
+    // comes back to the result page (open-orders.ts). Without it the
+    // payment still opens.
+    const resultLink =
+      typeof answer.resultUrl === "string"
+        ? resultLinkFrom(answer.resultUrl, context.origin)
+        : null;
+    const order: OpenOrder = resultLink ? { resultLink } : {};
+
     return answer.total === context.shownTotal
-      ? { type: "pay", url: answer.checkoutUrl }
-      : { type: "confirm_total", url: answer.checkoutUrl, total: answer.total };
+      ? { type: "pay", url: answer.checkoutUrl, ...order }
+      : {
+          type: "confirm_total",
+          url: answer.checkoutUrl,
+          total: answer.total,
+          ...order,
+        };
   }
 
   return failureAction(answer, context.origin);

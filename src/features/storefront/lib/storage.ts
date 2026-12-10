@@ -69,10 +69,14 @@ export interface Snapshot {
   cart: CartItem[];
 }
 
-const STORAGE_KEY = "one-identity-store-v1";
-// A bag left alone for a day starts empty on the next visit; the language
-// stays. Counted from the last change to the bag.
-export const CART_LIFETIME_MS = 24 * 60 * 60 * 1000;
+/** The bag and the language; other tabs listen for changes to it. */
+export const CART_STORAGE_KEY = "one-identity-store-v1";
+// A bag left alone for a week starts empty on the next visit; the language
+// stays. Counted from the last change to the bag, or from the last trip to
+// the payment page (renewCartLifetime). A week leaves time to measure the
+// dog; prices and stock are checked again at checkout, so an older bag
+// cannot buy at an old price.
+export const CART_LIFETIME_MS = 7 * 24 * 60 * 60 * 1000;
 
 /** Whether a bag last changed at savedAt (ms) is still kept at now. Bags
  * saved before the time was stored count as old. */
@@ -197,8 +201,40 @@ function migrateCart(values: unknown): CartItem[] {
   return [...lines.values()];
 }
 
+/** The saved bag, or an empty one once it is older than CART_LIFETIME_MS. */
+function freshCart(saved: { cart?: unknown; cartSavedAt?: unknown } | null) {
+  return isCartFresh(saved?.cartSavedAt, Date.now())
+    ? migrateCart(saved?.cart)
+    : [];
+}
+
+/** The bag as saved now: another tab may have changed it. */
+export function readSavedCart(): CartItem[] {
+  return freshCart(read(CART_STORAGE_KEY));
+}
+
+/**
+ * Restarts the bag's week without changing it. Called on the way to the
+ * payment page, so a shopper who cancels there never comes back to a bag
+ * that expired while they were paying.
+ */
+export function renewCartLifetime(storage: Storage, now = Date.now()) {
+  try {
+    const saved: unknown = JSON.parse(
+      storage.getItem(CART_STORAGE_KEY) ?? "null",
+    );
+    if (typeof saved !== "object" || saved === null) return;
+    storage.setItem(
+      CART_STORAGE_KEY,
+      JSON.stringify({ ...saved, cartSavedAt: now }),
+    );
+  } catch {
+    // Blocked storage: the bag keeps its old time.
+  }
+}
+
 export function readSnapshot(fallbackLanguage = "en"): Snapshot {
-  const saved = read(STORAGE_KEY);
+  const saved = read(CART_STORAGE_KEY);
   const savedSelection = read(SELECTION_KEY, "sessionStorage");
   const selection = savedSelection ?? saved;
   const legacyKeys: string[] = [];
@@ -255,9 +291,7 @@ export function readSnapshot(fallbackLanguage = "en"): Snapshot {
     fields,
     categories,
     bundleExtras,
-    cart: isCartFresh(saved?.cartSavedAt, Date.now())
-      ? migrateCart(saved?.cart)
-      : [],
+    cart: freshCart(saved),
   };
 
   const hasLegacySelection =
@@ -304,11 +338,11 @@ export function saveCartAndLanguage(
   try {
     let cartSavedAt = Date.now();
     if (!cartChanged) {
-      const previous: unknown = read(STORAGE_KEY)?.cartSavedAt;
+      const previous: unknown = read(CART_STORAGE_KEY)?.cartSavedAt;
       if (typeof previous === "number") cartSavedAt = previous;
     }
     localStorage.setItem(
-      STORAGE_KEY,
+      CART_STORAGE_KEY,
       JSON.stringify({ language, cart, cartSavedAt }),
     );
     return true;

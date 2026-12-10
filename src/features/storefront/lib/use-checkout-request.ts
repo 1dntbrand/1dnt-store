@@ -8,6 +8,8 @@ import {
   type CheckoutDraft,
   type CheckoutField,
 } from "./checkout-attempt";
+import { rememberOpenOrder } from "./open-orders";
+import { renewCartLifetime } from "./storage";
 
 export type CheckoutMessage =
   | "checkoutTemporaryError"
@@ -109,6 +111,9 @@ export function useCheckoutRequest({
    * shopper pressed Stop, the network dropped), the button comes back.
    */
   function leaveFor(url: string) {
+    // The bag's week starts again: a cancel on the payment page must find
+    // it still there.
+    renewCartLifetime(localStorage);
     leaving.current = true;
     sending.current = true;
     setStatus({ kind: "leaving" });
@@ -183,6 +188,16 @@ export function useCheckoutRequest({
       // for this request's data only (key, see shownStatus).
       const show = (message: CheckoutMessage, retry = false) =>
         setStatus({ kind: "message", message, retry, key });
+
+      // An order the shopper may pay from now on: remembered before the
+      // page can leave, so its outcome reaches the bag even if the shopper
+      // never returns to the result page.
+      if (
+        (action.type === "pay" || action.type === "confirm_total") &&
+        action.resultLink
+      ) {
+        rememberOpenOrder(localStorage, action.resultLink);
+      }
 
       switch (action.type) {
         case "pay":

@@ -402,7 +402,7 @@
         {
           "title": "Browser storage",
           "blocks": [
-            "Your bag and product choices are saved in your browser. Clearing this site’s data removes them."
+            "Your bag and product choices are saved in your browser. The bag is kept for 7 days after it last changed. While an order is being paid, its number and the link to its order page are saved too, so the paid items can leave the bag even if you close the tab; they are removed once the payment is settled. Clearing this site’s data removes all of it."
           ]
         },
         {
@@ -947,7 +947,7 @@
         {
           "title": "Хранение в браузере",
           "blocks": [
-            "Корзина и выбор изделий сохраняются в вашем браузере. Если очистить данные сайта, они удалятся."
+            "Корзина и выбор изделий сохраняются в вашем браузере. Корзина хранится 7 дней после последнего изменения. Пока заказ оплачивается, сохраняются также его номер и ссылка на страницу заказа — чтобы оплаченные изделия ушли из корзины, даже если вы закроете вкладку; после завершения оплаты они удаляются. Если очистить данные сайта, всё это удалится."
           ]
         },
         {
@@ -1481,7 +1481,7 @@
         {
           "title": "Pamięć przeglądarki",
           "blocks": [
-            "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Wyczyszczenie danych strony je usuwa."
+            "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Koszyk jest przechowywany przez 7 dni od ostatniej zmiany. Na czas płatności zapisujemy też numer zamówienia i link do jego strony, aby opłacone produkty zniknęły z koszyka nawet po zamknięciu karty; usuwamy je po zakończeniu płatności. Wyczyszczenie danych strony usuwa to wszystko."
           ]
         },
         {
@@ -2017,7 +2017,7 @@
         {
           "title": "Зберігання в браузері",
           "blocks": [
-            "Кошик і вибір виробів зберігаються у вашому браузері. Якщо очистити дані сайту, вони видаляться."
+            "Кошик і вибір виробів зберігаються у вашому браузері. Кошик зберігається 7 днів після останньої зміни. Поки замовлення оплачується, зберігаються також його номер і посилання на сторінку замовлення — щоб оплачені вироби зникли з кошика, навіть якщо ви закриєте вкладку; після завершення оплати вони видаляються. Якщо очистити дані сайту, усе це видалиться."
           ]
         },
         {

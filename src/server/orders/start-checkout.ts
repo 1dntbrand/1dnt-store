@@ -44,7 +44,9 @@ type InputFailure = Extract<
 >;
 
 export type StartCheckoutResult =
-  | { ok: true; checkoutUrl: string; total: number }
+  // resultUrl: the signed result page link Stripe returns to. The
+  // storefront keeps it to learn the outcome if the shopper never returns.
+  | { ok: true; checkoutUrl: string; total: number; resultUrl: string }
   // invalid_input (with the field) or a cart code: out_of_stock, …
   | InputFailure
   // The same attemptId came with a different request.
@@ -198,6 +200,7 @@ const fromSession = async (
       ok: true,
       checkoutUrl: session.url ?? "",
       total: order.amountTotal,
+      resultUrl: deps.resultUrl(order),
     };
   }
 
@@ -278,7 +281,12 @@ async function continueToPayment(
   }
   if (!attached) return { ok: false, code: "attempt_closed" };
 
-  return { ok: true, checkoutUrl: opened.url, total: order.amountTotal };
+  return {
+    ok: true,
+    checkoutUrl: opened.url,
+    total: order.amountTotal,
+    resultUrl: deps.resultUrl(order),
+  };
 }
 
 /**

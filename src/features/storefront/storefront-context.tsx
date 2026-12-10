@@ -11,7 +11,7 @@ import {
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { createStorefrontStore, type StorefrontState } from "./store";
-import { validCategory } from "./lib/storage";
+import { CART_STORAGE_KEY, validCategory } from "./lib/storage";
 import { markPageReady } from "./lib/fade-on-change";
 import { scrollBehavior } from "./lib/motion";
 import type { Language } from "./lib/catalog";
@@ -110,8 +110,17 @@ export function StorefrontProvider({
       if (store.getState().activeDialog) pushOverlayEntry();
     });
     window.addEventListener("hashchange", onHashChange);
+    // Another tab changed the bag: paid it, added to it, or cleared the
+    // site's data (key null). Without this, the next change here would save
+    // this tab's old bag over it and bring paid items back.
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === null || event.key === CART_STORAGE_KEY)
+        store.getState().syncCart();
+    };
+    window.addEventListener("storage", onStorage);
     return () => {
       unsubscribe();
+      window.removeEventListener("storage", onStorage);
       stopBack();
       window.cancelAnimationFrame(pendingScroll);
       window.removeEventListener("hashchange", onHashChange);

@@ -1739,6 +1739,18 @@
     "ru": "Пока вы платили, корзина изменилась в другой вкладке. Проверьте её перед следующим заказом.",
     "uk": "Поки ви платили, кошик змінився в іншій вкладці. Перевірте його перед наступним замовленням."
   },
+  "paidOrderNoticeTitle": {
+    "en": "Order {order} is paid",
+    "pl": "Zamówienie {order} jest opłacone",
+    "ru": "Заказ {order} оплачен",
+    "uk": "Замовлення {order} оплачено"
+  },
+  "paidOrderNoticeText": {
+    "en": "The paid items have left your bag.",
+    "pl": "Opłacone produkty zostały usunięte z koszyka.",
+    "ru": "Оплаченные изделия убраны из корзины.",
+    "uk": "Оплачені вироби прибрано з кошика."
+  },
   "resultFailedTitle": {
     "en": "The payment did not go through",
     "pl": "Płatność nie powiodła się",

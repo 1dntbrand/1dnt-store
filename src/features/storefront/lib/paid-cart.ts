@@ -1,5 +1,6 @@
 import type { CartItem } from "@/domain/commerce/catalog";
 import type { ResultLine } from "@/domain/commerce/order-result";
+import { forgetOpenOrder } from "./open-orders";
 
 // After a paid order, its lines leave the bag once. The bag lives in
 // localStorage and may have changed since the payment started (another tab,
@@ -65,5 +66,24 @@ export function paidCartCleanup(
     if (inBag.qty === line.qty) cleanup.remove.push(line.id);
     else cleanup.check.push(line.id);
   }
+  return cleanup;
+}
+
+/**
+ * Settles a paid order on this device, once: its lines leave the bag (by
+ * `removeLines`, the store's own update) and the order is no longer open.
+ * Returns what changed, or null when this device had already settled it.
+ */
+export function settlePaidOrder(
+  storage: Storage,
+  order: { orderId: string; lines: PaidLine[] },
+  cart: CartItem[],
+  removeLines: (ids: string[]) => void,
+): CartCleanup | null {
+  forgetOpenOrder(storage, order.orderId);
+  if (isCartCleared(storage, order.orderId)) return null;
+  const cleanup = paidCartCleanup(cart, order.lines);
+  if (cleanup.remove.length > 0) removeLines(cleanup.remove);
+  markCartCleared(storage, order.orderId);
   return cleanup;
 }
