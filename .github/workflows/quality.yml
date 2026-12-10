@@ -26,3 +26,6 @@ jobs:
       - run: npm run check
       - run: npm test
       - run: npm run build
+      # Starts the build locally and checks titles, headings, robots.txt,
+      # sitemap.xml, noindex and JSON-LD; fails on critical findings.
+      - run: npm run seo:check

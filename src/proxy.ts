@@ -1,8 +1,9 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { staysOpenWhenClosed } from "@/server/store-switch";
+import { whenClosed } from "@/server/store-switch";
 
 /**
- * Until the store opens, Production shows only the coming-soon page.
+ * Until the store opens, Production shows only the coming-soon page, at the
+ * public addresses of src/config/seo.config.ts; other addresses are 404.
  * Development and Preview (dev.1dnt.eu) keep the full store.
  * To open the store: set STORE_OPEN=true for Production in Vercel, redeploy.
  * Closing never blocks what finishes a paid order (store-switch.ts).
@@ -11,18 +12,24 @@ export function proxy(request: NextRequest) {
   const isClosed =
     process.env.VERCEL_ENV === "production" &&
     process.env.STORE_OPEN !== "true";
-  if (!isClosed || staysOpenWhenClosed(request.nextUrl.pathname))
-    return NextResponse.next();
+  if (!isClosed) return NextResponse.next();
 
-  // No orders or forms while closed.
-  if (request.nextUrl.pathname.startsWith("/api/")) {
-    return NextResponse.json(
-      { error: "The store is not open yet." },
-      { status: 503 },
-    );
+  switch (whenClosed(request.nextUrl.pathname)) {
+    case "open":
+      return NextResponse.next();
+    // No orders or forms while closed.
+    case "closed-api":
+      return NextResponse.json(
+        { error: "The store is not open yet." },
+        { status: 503 },
+      );
+    // A public page shows the placeholder; the URL stays the same.
+    case "placeholder":
+      return NextResponse.rewrite(new URL("/coming-soon", request.url));
+    // Anything else renders the not-found page with status 404.
+    case "not-found":
+      return NextResponse.rewrite(new URL("/_store-closed", request.url));
   }
-  // Every page address shows the placeholder; the URL stays the same.
-  return NextResponse.rewrite(new URL("/coming-soon", request.url));
 }
 
 export const config = {

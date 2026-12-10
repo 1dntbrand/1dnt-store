@@ -1,3 +1,5 @@
+import { seoConfig } from "@/config/seo.config";
+
 /**
  * The paths that keep working while the store is closed (STORE_OPEN is not
  * "true" in Production). Closing stops new orders and forms; it must not
@@ -21,4 +23,21 @@ export function staysOpenWhenClosed(pathname: string): boolean {
     alwaysOpen.some((path) => pathname === path) ||
     alwaysOpenPrefixes.some((prefix) => pathname.startsWith(prefix))
   );
+}
+
+/**
+ * What a closed store answers at this path: the paid-order paths stay open,
+ * the API refuses, a public page shows the coming-soon placeholder, and any
+ * other address is a real 404, so neither a made-up address nor a page
+ * missing from routes.public answers 200 or shows the store.
+ */
+export function whenClosed(
+  pathname: string,
+): "open" | "closed-api" | "placeholder" | "not-found" {
+  if (staysOpenWhenClosed(pathname)) return "open";
+  if (pathname === "/api" || pathname.startsWith("/api/")) return "closed-api";
+  const page = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
+  return (seoConfig.routes.public as readonly string[]).includes(page)
+    ? "placeholder"
+    : "not-found";
 }
