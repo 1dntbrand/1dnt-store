@@ -26,7 +26,6 @@ export function useFadeOnChange(
   value: unknown,
   when = true,
   keyframes: Keyframe[] = FADE_IN,
-  duration: number = MOTION.base,
 ) {
   const previous = useRef(value);
   useEffect(() => {
@@ -35,10 +34,10 @@ export function useFadeOnChange(
     const element = ref.current;
     if (!when || !element || !pageReady() || prefersReducedMotion()) return;
     element.animate(keyframes, {
-      duration,
+      duration: MOTION.base,
       easing: EASE_OUT,
     });
-  }, [ref, value, when, keyframes, duration]);
+  }, [ref, value, when, keyframes]);
 }
 
 const FADE_IN: Keyframe[] = [{ opacity: 0 }, { opacity: 1 }];

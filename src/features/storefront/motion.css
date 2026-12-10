@@ -151,6 +151,21 @@
     animation: dog-ear 1.4s ease-in-out 450ms;
   }
 
+  /* A swatch's name label settles in after a short pause, so sweeping across
+     the swatches does not flash every name; it leaves at once. */
+  .swatch-tip {
+    transition:
+      opacity var(--motion-fast) var(--ease-out),
+      translate var(--motion-fast) var(--ease-out),
+      visibility 0s linear var(--motion-fast);
+  }
+  .swatch[aria-pressed="false"]:is(:hover, :focus-visible) .swatch-tip {
+    transition:
+      opacity var(--motion-fast) var(--ease-out) 120ms,
+      translate var(--motion-fast) var(--ease-out) 120ms,
+      visibility 0s linear 120ms;
+  }
+
   /* A size chosen in the fit guide glows once, as the guide leaves. */
   .size-options button[data-from-guide] {
     animation: size-from-guide 900ms var(--ease-out) var(--motion-exit);
