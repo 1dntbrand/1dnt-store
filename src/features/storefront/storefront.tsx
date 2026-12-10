@@ -122,9 +122,15 @@ function StorefrontContent() {
     </>
   );
 }
-export function Storefront({ language }: { language: Language }) {
+export function Storefront({
+  language,
+  titles,
+}: {
+  language: Language;
+  titles?: Readonly<Record<Language, string>>;
+}) {
   return (
-    <StorefrontProvider initialLanguage={language}>
+    <StorefrontProvider initialLanguage={language} titles={titles}>
       <StorefrontContent />
     </StorefrontProvider>
   );

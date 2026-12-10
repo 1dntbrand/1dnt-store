@@ -1,6 +1,10 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { staysOpenWhenClosed, whenClosed } from "../../src/server/store-switch";
+import {
+  leadsNowhere,
+  staysOpenWhenClosed,
+  whenClosed,
+} from "../../src/server/store-switch";
 
 test("finishing a paid order keeps working while the store is closed", () => {
   for (const path of [
@@ -33,16 +37,31 @@ test("new orders, forms and the shop itself close", () => {
 });
 
 test("a closed store shows the placeholder only at public pages", () => {
-  assert.equal(whenClosed("/"), "placeholder");
+  for (const path of ["/pl", "/en", "/ru", "/uk"])
+    assert.equal(whenClosed(path), "placeholder", path);
   assert.equal(whenClosed("/api/checkout"), "closed-api");
   assert.equal(whenClosed("/api"), "closed-api");
   assert.equal(whenClosed("/checkout/result"), "open");
   assert.equal(whenClosed("/api/stripe/webhook"), "open");
   for (const path of [
-    "/made-up",
+    "/pl/coming-soon",
+    "/pl/made-up",
     "/checkout",
     "/checkout/result/x",
-    "/wp-admin",
   ])
     assert.equal(whenClosed(path), "not-found", path);
+});
+
+test("an unknown first segment leads nowhere; languages and app folders do", () => {
+  for (const path of ["/de", "/wp-admin", "/coming-soon", "/de/coming-soon"])
+    assert.equal(leadsNowhere(path), true, path);
+  for (const path of [
+    "/",
+    "/pl",
+    "/en/coming-soon",
+    "/pl/made-up",
+    "/api/checkout",
+    "/checkout/result",
+  ])
+    assert.equal(leadsNowhere(path), false, path);
 });

@@ -2,7 +2,12 @@
 // combine them in <JsonLd graph={[...]} />. Nodes refer to each other by
 // "@id", so the store and the website are described once per page.
 
-import { absoluteUrl, seoConfig, socialProfiles } from "@/config/seo.config";
+import {
+  absoluteUrl,
+  localizedPath,
+  seoConfig,
+  socialProfiles,
+} from "@/config/seo.config";
 import { languages, type Language } from "@/features/storefront/lib/catalog";
 
 export type SchemaNode = { "@type": string } & Record<string, unknown>;
@@ -56,17 +61,17 @@ export function websiteSchema(language: Language): SchemaNode {
 
 /** One page of the website, in the language it was rendered in. */
 export function webPageSchema({
-  path,
+  page,
   language,
   title,
   description,
 }: {
-  path: string;
+  page: string;
   language: Language;
   title: string;
   description: string;
 }): SchemaNode {
-  const url = absoluteUrl(path);
+  const url = absoluteUrl(localizedPath(language, page));
   return {
     "@type": "WebPage",
     "@id": `${url}#webpage`,

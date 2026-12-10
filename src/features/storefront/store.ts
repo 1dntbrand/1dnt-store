@@ -13,7 +13,7 @@ import { SHIPPING_PRICE } from "@/domain/commerce/shipping";
 import messages from "./data/messages.json";
 import serviceData from "./data/services.json";
 import { languages, type Language } from "./lib/catalog";
-import { readLanguageCookie, rememberLanguage } from "./lib/language";
+import { rememberLanguage } from "./lib/language";
 import { variantChoiceSummary } from "./lib/product-options";
 import type { ServiceText } from "./lib/service-text";
 import {
@@ -203,11 +203,10 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       serviceReturn: null,
       views: { collar: 0, leash: 0, harness: 0 },
       restore() {
-        const snapshot = readSnapshot(get().language);
-        // With a cookie the server already rendered the shopper's language;
-        // storage only decides for visits from before the cookie existed.
-        const language = (readLanguageCookie() ??
-          snapshot.language) as Language;
+        // The page's own language wins (its address, /pl or /en, or the
+        // server's pick for pages without one); it becomes the saved choice.
+        const language = get().language as Language;
+        const snapshot = readSnapshot(language);
         set({
           ...snapshot,
           language,

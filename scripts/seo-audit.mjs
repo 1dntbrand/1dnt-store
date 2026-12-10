@@ -59,7 +59,7 @@ process.emitWarning = (warning, ...rest) => {
   const code = typeof rest[0] === "object" ? rest[0]?.code : rest[1];
   if (code !== "MODULE_TYPELESS_PACKAGE_JSON") emitWarning(warning, ...rest);
 };
-const { seoConfig } = await import(
+const { seoConfig, publicPaths } = await import(
   pathToFileURL(join(root, "src/config/seo.config.ts")).href
 );
 const languages = Object.keys(seoConfig.locales);
@@ -114,7 +114,8 @@ function summary() {
 // ── Helpers ──────────────────────────────────────────────────────────────
 
 const length = (text) => [...text].length;
-const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+const plural = (count, word, many = `${word}s`) =>
+  `${count} ${count === 1 ? word : many}`;
 
 function decode(text) {
   return text
@@ -170,10 +171,25 @@ function isNoindex(html, headers) {
 }
 
 const trimSlash = (path) => (path.length > 1 ? path.replace(/\/+$/, "") : path);
+/** A robots.txt path pattern as a RegExp: "*" is any text, "$" the end. */
+const robotsPattern = (rule) =>
+  new RegExp(
+    `^${rule.replace(/[.+?^{}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}`,
+  );
 const disallowed = (path) =>
   seoConfig.routes.disallow.some(
-    (prefix) => path === trimSlash(prefix) || path.startsWith(prefix),
+    (rule) => path === trimSlash(rule) || robotsPattern(rule).test(path),
   );
+// A real address for a robots pattern: "*" becomes the default language.
+const sample = (rule) =>
+  trimSlash(rule.replace(/\*/g, seoConfig.defaultLanguage));
+/** Every public address: each page of routes.public in each language. */
+const publicAddresses = publicPaths().map(trimSlash);
+/** The language of an address: "/en/..." → "en", else the default. */
+const languageOf = (path) => {
+  const first = path.split("/")[1];
+  return languages.includes(first) ? first : seoConfig.defaultLanguage;
+};
 
 function walk(directory, keep) {
   if (!existsSync(directory)) return [];
@@ -223,10 +239,20 @@ function checkSource() {
       );
     return `/${segments.join("/")}`;
   });
-  const { public: open, noindex } = seoConfig.routes;
-  const unlisted = pages.filter(
-    (route) =>
-      !open.includes(route) && !noindex.includes(route) && !disallowed(route),
+  // "/[lang]/x" stands for /pl/x, /en/x and the other languages.
+  const expand = (route) =>
+    route.includes("[lang]")
+      ? languages.map((language) => route.replace("[lang]", language))
+      : [route];
+  const addresses = pages.flatMap(expand);
+  const { noindex } = seoConfig.routes;
+  const unlisted = pages.filter((route) =>
+    expand(route).some(
+      (address) =>
+        !publicAddresses.includes(address) &&
+        !noindex.includes(address) &&
+        !disallowed(address),
+    ),
   );
   for (const route of unlisted)
     fail(
@@ -234,14 +260,16 @@ function checkSource() {
     );
   if (!unlisted.length)
     pass(
-      `${plural(pages.length, "page")}, each listed as public or private in seo.config.ts`,
+      `${plural(pages.length, "page")} (${plural(addresses.length, "address", "addresses")}), each listed as public or private in seo.config.ts`,
     );
-  for (const route of [...open, ...noindex].filter(
-    (route) => !pages.includes(route),
+  for (const address of [...publicAddresses, ...noindex].filter(
+    (address) => !addresses.includes(address),
   ))
-    fail(`${route} is listed in seo.config.ts, but src/app has no page for it`);
-  for (const route of open.filter(disallowed))
-    fail(`${route} is public, yet robots.txt disallows it`);
+    fail(
+      `${address} is listed in seo.config.ts, but src/app has no page for it`,
+    );
+  for (const address of publicAddresses.filter(disallowed))
+    fail(`${address} is public, yet robots.txt disallows it`);
 
   const special = {
     "robots.txt": /^robots\.(ts|js|txt)$/,
@@ -392,7 +420,7 @@ async function checkRobots() {
   if (!/user-agent\s*:/i.test(body)) fail("robots.txt has no User-agent line");
   const blocks = (path) => {
     const match = rules
-      .filter((rule) => path.startsWith(rule.path.replace(/\*$/, "")))
+      .filter((rule) => robotsPattern(rule.path).test(path))
       .sort(
         (a, b) =>
           b.path.length - a.path.length || Number(b.allow) - Number(a.allow),
@@ -400,10 +428,11 @@ async function checkRobots() {
     return Boolean(match && !match.allow);
   };
   if (blocks("/")) fail("robots.txt closes the whole site (Disallow: /)");
-  for (const path of seoConfig.routes.public)
+  for (const path of publicAddresses)
     if (blocks(path)) fail(`robots.txt disallows the public page ${path}`);
-  for (const prefix of seoConfig.routes.disallow)
-    if (!blocks(prefix)) fail(`robots.txt does not disallow ${prefix}`);
+  for (const rule of seoConfig.routes.disallow)
+    if (!blocks(rule.replace(/\*/g, seoConfig.defaultLanguage)))
+      fail(`robots.txt does not disallow ${rule}`);
   if (!sitemaps.length) fail("robots.txt names no Sitemap");
   for (const url of sitemaps)
     if (!/^https?:\/\//.test(url))
@@ -453,12 +482,24 @@ async function checkSitemap(sitemaps) {
     if (disallowed(path) || seoConfig.routes.noindex.includes(path))
       fail(`${url} is private but listed in sitemap.xml`);
   }
-  for (const path of seoConfig.routes.public)
-    if (!paths.includes(trimSlash(path)))
+  for (const path of publicAddresses)
+    if (!paths.includes(path))
       fail(`Public page ${path} is missing from sitemap.xml`);
   for (const path of paths)
-    if (!seoConfig.routes.public.map(trimSlash).includes(path))
+    if (!publicAddresses.includes(path))
       warn(`${path} is in sitemap.xml but not in routes.public`);
+  // Each entry names every language and x-default (hreflang).
+  for (const [, entry] of body.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = decode(entry.match(/<loc>\s*([^<]+?)\s*<\/loc>/)?.[1] ?? "");
+    const named = [
+      ...entry.matchAll(/<xhtml:link\b[^>]*hreflang="([^"]+)"/g),
+    ].map(([, code]) => code);
+    const missing = [...languages, "x-default"].filter(
+      (code) => !named.includes(code),
+    );
+    if (missing.length)
+      warn(`${loc} in sitemap.xml has no hreflang for ${missing.join(", ")}`);
+  }
   if (siteOrigin !== seoConfig.siteUrl)
     warn(`The site serves ${siteOrigin}, the config says ${seoConfig.siteUrl}`);
   if (
@@ -575,7 +616,7 @@ function jsonLdProblems(html) {
 
 async function checkPage(path, language, seen) {
   const label = `${path} [${language}]`;
-  const { response, body } = await get(path, { "Accept-Language": language });
+  const { response, body } = await get(path);
   if (response.status !== 200) {
     fail(`${label} answers ${response.status}`);
     return;
@@ -590,7 +631,20 @@ async function checkPage(path, language, seen) {
   const lang = body.match(/<html\b[^>]*\blang=["']?([\w-]+)/i)?.[1];
   if (!lang) warning("<html> has no lang");
   else if (lang.split("-")[0] !== language)
-    warning(`<html lang="${lang}"> for a ${language} visitor`);
+    warning(`<html lang="${lang}"> on a ${language} page`);
+
+  // hreflang: every language and x-default, this page among them.
+  const alternates = Object.fromEntries(
+    tags(body, "link")
+      .filter((item) => item.rel === "alternate" && item.hreflang)
+      .map((item) => [item.hreflang, item.href]),
+  );
+  seen.set(`alternates:${path}`, alternates);
+  const missingLanguages = [...languages, "x-default"].filter(
+    (code) => !alternates[code],
+  );
+  if (missingLanguages.length)
+    warning(`has no hreflang for ${missingLanguages.join(", ")}`);
 
   const title = decode(
     body.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? "",
@@ -628,6 +682,10 @@ async function checkPage(path, language, seen) {
     warning(`canonical ${canonical} is not absolute`);
   else if (trimSlash(new URL(canonical).pathname) !== trimSlash(path))
     warning(`canonical points to ${canonical}`);
+  else if (alternates[language] && alternates[language] !== canonical)
+    warning(
+      `hreflang ${language} is ${alternates[language]}, not the canonical`,
+    );
 
   for (const key of [
     "og:title",
@@ -696,15 +754,14 @@ async function checkPrivate() {
   // A noindex page must say so. A disallowed address is already closed by
   // robots.txt; it passes with noindex or a canonical link to a public page
   // (the coming-soon placeholder is "/" while the store is closed).
-  const publicPaths = seoConfig.routes.public.map(trimSlash);
   for (const path of seoConfig.routes.noindex) {
     const { response, body } = await get(path);
     if (isNoindex(body, response.headers))
       pass(`${path} (${response.status}) is noindex`);
     else fail(`${path} (${response.status}) can be indexed: no noindex`);
   }
-  for (const prefix of seoConfig.routes.disallow) {
-    const path = trimSlash(prefix);
+  for (const rule of seoConfig.routes.disallow) {
+    const path = sample(rule);
     if (seoConfig.routes.noindex.includes(path)) continue;
     const { response, body } = await get(path);
     const canonical = tags(body, "link").find((item) =>
@@ -716,7 +773,7 @@ async function checkPrivate() {
       pass(`${path} (${response.status}) is noindex`);
     else if (
       canonicalPath &&
-      publicPaths.includes(canonicalPath) &&
+      publicAddresses.includes(canonicalPath) &&
       canonicalPath !== path
     )
       pass(
@@ -727,38 +784,88 @@ async function checkPrivate() {
         `${path} (${response.status}) is closed only by robots.txt: add noindex`,
       );
   }
-  const probe = `/seo-check-missing-${Date.now()}`;
-  const { response, body } = await get(probe);
-  const noindex = isNoindex(body, response.headers);
-  const canonical = tags(body, "link").find((item) =>
-    item.rel?.split(/\s+/).includes("canonical"),
-  )?.href;
-  const merged =
-    canonical &&
-    publicPaths.includes(trimSlash(new URL(canonical, base).pathname));
-  if (noindex || response.status === 404)
-    pass(
-      `A missing page answers ${response.status}${noindex ? ", noindex" : ""}`,
-    );
-  else if (merged)
-    warn(
-      `A missing page answers ${response.status} (soft 404); its canonical ${canonical} keeps it out of search`,
-    );
-  else fail(`A missing page answers ${response.status} and can be indexed`);
+  // A made-up address, and one under a language: both must be real 404s.
+  const missing = `seo-check-missing-${Date.now()}`;
+  for (const probe of [
+    `/${missing}`,
+    `/${seoConfig.defaultLanguage}/${missing}`,
+  ]) {
+    const { response, body } = await get(probe);
+    const noindex = isNoindex(body, response.headers);
+    const canonical = tags(body, "link").find((item) =>
+      item.rel?.split(/\s+/).includes("canonical"),
+    )?.href;
+    const merged =
+      canonical &&
+      publicAddresses.includes(trimSlash(new URL(canonical, base).pathname));
+    if (response.status === 404)
+      pass(`${probe} answers 404${noindex ? ", noindex" : ""}`);
+    else if (noindex)
+      warn(`${probe} answers ${response.status}, not 404 (soft 404), noindex`);
+    else if (merged)
+      warn(
+        `${probe} answers ${response.status} (soft 404); its canonical ${canonical} keeps it out of search`,
+      );
+    else fail(`${probe} answers ${response.status} and can be indexed`);
+  }
   flush();
+}
+
+async function checkLanguageRedirect() {
+  begin("Language addresses");
+  // "/" sends each visitor to their language, and to x-default without one.
+  const cases = [
+    [undefined, seoConfig.defaultLanguage],
+    ...languages.map((language) => [language, language]),
+  ];
+  for (const [accept, expected] of cases) {
+    const { response } = await get(
+      "/",
+      accept ? { "Accept-Language": accept } : {},
+    );
+    const location = response.headers.get("location");
+    const target = location && trimSlash(new URL(location, base).pathname);
+    const who = accept ? `Accept-Language ${accept}` : "no language";
+    if (response.status < 300 || response.status >= 400)
+      fail(`/ answers ${response.status} for ${who}, expected a redirect`);
+    else if (target !== `/${expected}`)
+      fail(`/ sends ${who} to ${target}, expected /${expected}`);
+    else pass(`/ sends ${who} to /${expected} (${response.status})`);
+  }
+  flush();
+}
+
+/** Every hreflang link must be answered by a link back (reciprocity). */
+function checkReciprocity(seen, pages) {
+  const canonicalOf = (path) =>
+    seen.get(`alternates:${path}`)?.[languageOf(path)];
+  for (const path of pages) {
+    const alternates = seen.get(`alternates:${path}`) ?? {};
+    for (const [code, url] of Object.entries(alternates)) {
+      if (code === "x-default") continue;
+      const other = trimSlash(new URL(url).pathname);
+      if (other === path) continue;
+      const back = seen.get(`alternates:${other}`);
+      if (!back)
+        warn(
+          `${path} → hreflang ${code} ${other}, a page that was not checked`,
+        );
+      else if (!Object.values(back).includes(canonicalOf(path)))
+        warn(`${other} does not link back to ${path} (hreflang)`);
+    }
+  }
 }
 
 async function checkSite() {
   const { sitemaps } = await checkRobots();
   const paths = await checkSitemap(sitemaps);
   await checkLlms();
+  await checkLanguageRedirect();
   begin("Public pages");
   const seen = new Map();
-  const pages = [
-    ...new Set([...paths, ...seoConfig.routes.public.map(trimSlash)]),
-  ];
-  for (const path of pages)
-    for (const language of languages) await checkPage(path, language, seen);
+  const pages = [...new Set([...paths, ...publicAddresses])];
+  for (const path of pages) await checkPage(path, languageOf(path), seen);
+  checkReciprocity(seen, pages);
   flush();
   await checkPrivate();
 }

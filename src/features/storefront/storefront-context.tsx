@@ -15,6 +15,7 @@ import { validCategory } from "./lib/storage";
 import { markPageReady } from "./lib/fade-on-change";
 import { scrollBehavior } from "./lib/motion";
 import type { Language } from "./lib/catalog";
+import { showLanguageInAddress } from "./lib/language";
 import {
   dropOverlayEntry,
   forgetStaleOverlayEntry,
@@ -28,9 +29,12 @@ const StorefrontContext = createContext<ReturnType<
 
 export function StorefrontProvider({
   initialLanguage,
+  titles,
   children,
 }: {
   initialLanguage: Language;
+  /** The page's title in each language, for the tab after a switch. */
+  titles?: Readonly<Record<Language, string>>;
   children: ReactNode;
 }) {
   const [store] = useState(() => createStorefrontStore(initialLanguage));
@@ -86,8 +90,14 @@ export function StorefrontProvider({
     const onHashChange = () => syncHash();
     document.documentElement.lang = store.getState().language;
     const unsubscribe = store.subscribe((state, previous) => {
-      if (state.language !== previous.language)
+      if (state.language !== previous.language) {
         document.documentElement.lang = state.language;
+        // The address and the tab follow the language, without a reload:
+        // /pl#collection becomes /en#collection, the reading place stays.
+        const language = state.language as Language;
+        showLanguageInAddress(language);
+        if (titles) document.title = titles[language];
+      }
       // One history entry per open overlay, whichever dialog is showing.
       if (state.activeDialog && !previous.activeDialog) pushOverlayEntry();
       if (!state.activeDialog && previous.activeDialog) dropOverlayEntry();
@@ -107,7 +117,7 @@ export function StorefrontProvider({
       window.removeEventListener("hashchange", onHashChange);
       window.removeEventListener("popstate", onTraverse);
     };
-  }, [store]);
+  }, [store, titles]);
   return (
     <StorefrontContext.Provider value={store}>
       {children}

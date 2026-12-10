@@ -1,4 +1,5 @@
-import { seoConfig } from "@/config/seo.config";
+import { publicPaths } from "@/config/seo.config";
+import { isLanguage } from "@/features/storefront/lib/language";
 
 /**
  * The paths that keep working while the store is closed (STORE_OPEN is not
@@ -37,7 +38,23 @@ export function whenClosed(
   if (staysOpenWhenClosed(pathname)) return "open";
   if (pathname === "/api" || pathname.startsWith("/api/")) return "closed-api";
   const page = pathname.length > 1 ? pathname.replace(/\/+$/, "") : pathname;
-  return (seoConfig.routes.public as readonly string[]).includes(page)
-    ? "placeholder"
-    : "not-found";
+  return publicPaths().includes(page) ? "placeholder" : "not-found";
 }
+
+/** Top-level folders of the app that are not a language. */
+const nonLanguageRoots = ["api", "checkout", "_next", "_vercel"];
+
+/**
+ * An address no page can answer: its first segment is neither a language
+ * nor one of the app's other folders. "/de" would otherwise reach the
+ * store's layout as language "de"; it goes straight to the 404 page.
+ */
+export function leadsNowhere(pathname: string): boolean {
+  const first = pathname.split("/")[1];
+  return (
+    first !== "" && !isLanguage(first) && !nonLanguageRoots.includes(first)
+  );
+}
+
+/** A rewrite target no route matches, so Next.js renders its 404 page. */
+export const notFoundPath = "/404/not-found";

@@ -15,7 +15,10 @@ test("falls back to the best supported browser language", () => {
 });
 
 test("ignores unsupported or empty values", () => {
-  assert.equal(pickLanguage("xx", "de-DE,fr;q=0.8"), "en");
-  assert.equal(pickLanguage(undefined, null), "en");
   assert.equal(pickLanguage(undefined, "pl;q=0,en;q=0.4"), "en");
+});
+
+test("with no language of the store, falls back to Polish (x-default)", () => {
+  assert.equal(pickLanguage("xx", "de-DE,fr;q=0.8"), "pl");
+  assert.equal(pickLanguage(undefined, null), "pl");
 });

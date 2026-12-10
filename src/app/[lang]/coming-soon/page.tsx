@@ -7,17 +7,25 @@ import { organizationSchema, websiteSchema } from "@/features/seo/schema";
 import { InstagramIcon } from "@/features/storefront/components/instagram-icon";
 import { brandLinks } from "@/features/storefront/data/brand";
 import { blurProps } from "@/features/storefront/lib/image-placeholder";
+import { isLanguage } from "@/features/storefront/lib/language";
 import "./coming-soon.css";
 
-// Shown on 1dnt.eu until the store opens (see src/proxy.ts).
-// While the store is closed this page is what "/" shows, so it stays
-// indexable and names "/" as its address; robots.txt closes /coming-soon.
-export const metadata: Metadata = publicPageMetadata({
-  path: "/",
-  language: "en",
-  title: `${seoConfig.brand.name} — Opening soon`,
-  description: seoConfig.home.en.description,
-});
+// Shown on 1dnt.eu until the store opens (see src/proxy.ts): /pl, /en and
+// the other public addresses show it in place of the store. It is what
+// those addresses are while closed, so it stays indexable and names them
+// as its own; robots.txt closes /pl/coming-soon and the like.
+export async function generateMetadata({
+  params,
+}: PageProps<"/[lang]/coming-soon">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLanguage(lang)) return {};
+  return publicPageMetadata({
+    page: "/",
+    language: lang,
+    title: `${seoConfig.brand.name} — Opening soon`,
+    description: seoConfig.home[lang].description,
+  });
+}
 
 // The browser bar matches the page's olive.
 export const viewport: Viewport = {

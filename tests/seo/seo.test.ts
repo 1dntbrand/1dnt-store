@@ -36,14 +36,22 @@ test("Preview and Development deployments close the whole site", () => {
   }
 });
 
-test("the sitemap lists every public page and nothing private", () => {
-  const urls = sitemap().map((entry) => new URL(entry.url).pathname);
+test("the sitemap lists every public page in every language", () => {
+  const entries = sitemap();
+  const urls = entries.map((entry) => new URL(entry.url).pathname);
   for (const path of [
     ...seoConfig.routes.noindex,
     ...seoConfig.routes.disallow,
   ])
     assert.ok(!urls.includes(path), `${path} must stay out of the sitemap`);
-  assert.deepEqual(urls, [...seoConfig.routes.public]);
+  assert.deepEqual(urls, ["/en", "/pl", "/ru", "/uk"]);
+  assert.deepEqual(entries[0].alternates?.languages, {
+    en: `${seoConfig.siteUrl}/en`,
+    pl: `${seoConfig.siteUrl}/pl`,
+    ru: `${seoConfig.siteUrl}/ru`,
+    uk: `${seoConfig.siteUrl}/uk`,
+    "x-default": `${seoConfig.siteUrl}/pl`,
+  });
 });
 
 test("JSON-LD text cannot close its script tag", () => {

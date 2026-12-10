@@ -2,7 +2,7 @@
 // AI assistants and answer engines. Built from the SEO config, the
 // catalogue and the storefront's own texts, so it never drifts from them.
 
-import { absoluteUrl, seoConfig } from "@/config/seo.config";
+import { absoluteUrl, localizedPath, seoConfig } from "@/config/seo.config";
 import {
   collections,
   variantPrices,
@@ -12,7 +12,8 @@ import {
 import { SHIPPING_PRICE } from "@/domain/commerce/shipping";
 import messages from "@/features/storefront/data/messages.json";
 
-const language = seoConfig.defaultLanguage;
+// AI assistants get the English texts, whatever the store's default.
+const language = "en";
 const text = (key: keyof typeof messages) => messages[key][language];
 
 const collectionText: Record<
@@ -58,7 +59,7 @@ export function llmsText(): string {
     "",
     "## Store",
     "",
-    `- [Online store](${absoluteUrl("/")}): the full catalogue with colours and sizes, size guides, FAQ, delivery, payment and return terms`,
+    `- [Online store](${absoluteUrl(localizedPath("en", "/"))}): the full catalogue with colours and sizes, size guides, FAQ, delivery, payment and return terms. Also in Polish (${absoluteUrl(localizedPath("pl", "/"))}), Russian (${absoluteUrl(localizedPath("ru", "/"))}) and Ukrainian (${absoluteUrl(localizedPath("uk", "/"))})`,
     "",
     "## Collections",
     "",

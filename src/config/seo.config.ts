@@ -28,8 +28,12 @@ export const seoConfig = {
    */
   siteUrl: origin(process.env.NEXT_PUBLIC_SITE_URL || "https://1dnt.eu"),
 
-  /** The language a visitor with no saved choice sees, and llms.txt uses. */
-  defaultLanguage: "en",
+  /**
+   * Every page has an address per language: /pl, /en, /ru, /uk. This one is
+   * hreflang "x-default", and "/" sends a visitor here when neither a saved
+   * choice nor the browser names a language of the store.
+   */
+  defaultLanguage: "pl",
 
   /** Open Graph locale of each storefront language. */
   locales: {
@@ -90,16 +94,21 @@ export const seoConfig = {
   },
 
   routes: {
-    /** Pages search engines may show; they make up sitemap.xml. */
+    /**
+     * Pages search engines may show, without the language: "/" is served
+     * as /pl, /en, /ru and /uk, "/base/collars" as /pl/base/collars and so
+     * on. Every language of each page goes into sitemap.xml.
+     */
     public: ["/"],
     /** Pages that exist but are kept out of search with noindex. */
     noindex: ["/checkout/result"],
     /**
-     * Address prefixes robots.txt closes to crawlers. /coming-soon is the
-     * placeholder shown at "/" while the store is closed: it is not
-     * noindex (that would hide "/"), only its own address is closed.
+     * Address patterns robots.txt closes to crawlers ("*" is any text).
+     * /pl/coming-soon and the rest are the placeholder a closed store shows
+     * at /pl and the other public addresses; they are closed here, not
+     * noindex, because noindex would hide /pl itself.
      */
-    disallow: ["/api/", "/checkout/", "/coming-soon"],
+    disallow: ["/api/", "/checkout/", "/*/coming-soon"],
   },
 } as const satisfies {
   locales: Record<Language, string>;
@@ -111,6 +120,35 @@ export const seoConfig = {
 /** The full address of a path on the site. */
 export function absoluteUrl(path: string): string {
   return new URL(path, seoConfig.siteUrl).href;
+}
+
+/** The languages of the store, in the order of seoConfig.locales. */
+export const siteLanguages = Object.keys(seoConfig.locales) as Language[];
+
+/** A page in one language: ("pl", "/") → "/pl", ("pl", "/a") → "/pl/a". */
+export function localizedPath(language: Language, page: string): string {
+  return page === "/" ? `/${language}` : `/${language}${page}`;
+}
+
+/** Every public address of the site: each page in each language. */
+export function publicPaths(): string[] {
+  return seoConfig.routes.public.flatMap((page) =>
+    siteLanguages.map((language) => localizedPath(language, page)),
+  );
+}
+
+/**
+ * hreflang links of a page: every language, plus "x-default" for visitors
+ * whose language the store does not speak.
+ */
+export function languageAlternates(page: string): Record<string, string> {
+  return Object.fromEntries([
+    ...siteLanguages.map((language) => [
+      language,
+      absoluteUrl(localizedPath(language, page)),
+    ]),
+    ["x-default", absoluteUrl(localizedPath(seoConfig.defaultLanguage, page))],
+  ]);
 }
 
 /** The brand's profile links that are filled in. */

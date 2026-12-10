@@ -19,6 +19,10 @@ const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // One 404 page for every unmatched address: the app has two root layouts
+  // (src/app/[lang] for the store, src/app/(service) for the payment
+  // result), so no single layout can frame it.
+  experimental: { globalNotFound: true },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
