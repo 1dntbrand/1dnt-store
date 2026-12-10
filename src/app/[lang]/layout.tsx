@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { siteLanguages } from "@/config/seo.config";
 import { siteMetadata } from "@/features/seo/metadata";
+import { fontVariables } from "@/features/storefront/fonts";
 import { isLanguage } from "@/features/storefront/lib/language";
 // Every stylesheet of the store, in its cascade layer (see globals.css).
 import "../globals.css";
@@ -35,7 +36,7 @@ export default async function LanguageLayout({
   // attribute lets Next.js switch that off while it places a new page, so
   // a route change lands at the top at once instead of gliding elsewhere.
   return (
-    <html lang={lang} data-scroll-behavior="smooth">
+    <html lang={lang} className={fontVariables} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

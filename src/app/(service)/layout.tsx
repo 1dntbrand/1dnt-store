@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { siteMetadata } from "@/features/seo/metadata";
+import { fontVariables } from "@/features/storefront/fonts";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
 // Every stylesheet of the store, in its cascade layer (see globals.css).
 import "../globals.css";
@@ -22,7 +23,11 @@ export default async function ServiceLayout({
   children: ReactNode;
 }) {
   return (
-    <html lang={await requestLanguage()} data-scroll-behavior="smooth">
+    <html
+      lang={await requestLanguage()}
+      className={fontVariables}
+      data-scroll-behavior="smooth"
+    >
       <body>{children}</body>
     </html>
   );

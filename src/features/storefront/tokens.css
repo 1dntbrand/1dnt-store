@@ -77,6 +77,11 @@
     calc((100% - var(--content-width)) / 2)
   );
   --header-height: 80px;
+  /* Typefaces: Arimo and Gelasio from features/storefront/fonts.ts, which
+     sets --font-sans and --font-serif on <html>; the system fonts they copy
+     stand in if that class is missing. */
+  --font-body: var(--font-sans, Arial, Helvetica, sans-serif);
+  --font-accent: var(--font-serif, Georgia, serif);
   /* Type. Text sizes come only from these steps, so a new scale is a change
      of these values; 15px is the body text. */
   --text-2xs: 12px;

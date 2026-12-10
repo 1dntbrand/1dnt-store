@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { privatePageMetadata } from "@/features/seo/metadata";
+import { fontVariables } from "@/features/storefront/fonts";
 import { StatusPage } from "@/features/storefront/components/status-page";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
 import { statusText } from "@/features/storefront/lib/status-text";
@@ -20,7 +21,7 @@ export default async function GlobalNotFound() {
   const language = await requestLanguage();
   const text = (key: string) => statusText(language, key);
   return (
-    <html lang={language}>
+    <html lang={language} className={fontVariables}>
       <body>
         <StatusPage
           icon="question"
