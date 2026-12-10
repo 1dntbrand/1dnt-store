@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import type { ProductKind } from "@/domain/commerce/catalog";
 import type { VariantOption } from "../lib/product-options";
 import { useStorefront } from "../storefront-context";
@@ -15,7 +16,8 @@ export function ProductSizeOptions({
   options: readonly VariantOption[];
   selected: string;
   onSelect: (value: string) => void;
-  onOpenGuide: () => void;
+  /** Opens the fit guide; `pick` is how the guide chooses a size. */
+  onOpenGuide: (pick: (value: string) => void) => void;
 }) {
   const { t, centimetres, metres } = useStorefront((state) => ({
     t: state.t,
@@ -24,6 +26,13 @@ export function ProductSizeOptions({
   }));
   const isLeash = kind === "leash";
   const label = t(isLeash ? "lengthLabel" : "sizeOnly");
+  // The size the fit guide just chose glows once behind the closing guide,
+  // so the shopper sees what changed. Cleared when the glow ends.
+  const [fromGuide, setFromGuide] = useState<string | null>(null);
+  const pickFromGuide = (value: string) => {
+    onSelect(value);
+    setFromGuide(value);
+  };
 
   return (
     <fieldset className="variant-group">
@@ -33,7 +42,7 @@ export function ProductSizeOptions({
         <button
           className="text-button size-help"
           type="button"
-          onClick={onOpenGuide}
+          onClick={() => onOpenGuide(pickFromGuide)}
         >
           {t(isLeash ? "sizeGuideLabel" : "fitGuideLabel")}
         </button>
@@ -53,8 +62,10 @@ export function ProductSizeOptions({
               type="button"
               aria-pressed={selected === value}
               data-sold-out={soldOut || undefined}
+              data-from-guide={fromGuide === value || undefined}
               aria-label={soldOut ? `${shown} · ${t("outOfStock")}` : undefined}
               onClick={() => onSelect(value)}
+              onAnimationEnd={() => setFromGuide(null)}
             >
               <span>{shown}</span>
               <small>

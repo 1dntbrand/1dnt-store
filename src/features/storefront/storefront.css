@@ -88,6 +88,14 @@ input:focus-visible {
   outline: 2px solid var(--olive);
   outline-offset: 4px;
 }
+/* Brand details: selected text and the text cursor take the olive. */
+::selection {
+  background: rgb(98 104 79 / 0.24);
+}
+input,
+textarea {
+  caret-color: var(--olive);
+}
 /* A text field shows focus on its own edge, not with a second ring. */
 input:is(
     [type="text"],
@@ -277,6 +285,15 @@ button:disabled {
   padding-inline: var(--content-gutter);
   border-bottom: 1px solid var(--line);
   background: var(--paper);
+}
+/* The header never leaves the screen, but scroll-padding-top counts it as
+   covering the top of the page. Focusing one of its controls (opening the
+   language list, tabbing to the bag) then scrolled the page up by half a
+   screen to "reveal" it. Their scroll area is moved below the header, so
+   the browser sees them as visible and leaves the page where it is. */
+.site-header :is(a, button, select) {
+  scroll-margin-block: calc(-1 * (var(--header-height) + var(--space-4)))
+    calc(var(--header-height) + var(--space-4));
 }
 .header-left {
   display: flex;

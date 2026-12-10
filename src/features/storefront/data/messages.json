@@ -509,6 +509,12 @@
     "ru": "Твоя собака. Твой стиль. One identity.",
     "uk": "Твій собака. Твій стиль. One identity."
   },
+  "consoleHello": {
+    "en": "Hi! Like everything at 1DNT, this site was made by hand.",
+    "pl": "Cześć! Jak wszystko w 1DNT, ta strona została wykonana ręcznie.",
+    "ru": "Привет! Как и всё в 1DNT, этот сайт сделан вручную.",
+    "uk": "Привіт! Як і все в 1DNT, цей сайт зроблено вручну."
+  },
   "fidlockFeature": {
     "en": "FIDLOCK magnetic-mechanical fastening",
     "pl": "Zapięcie magnetyczno-mechaniczne FIDLOCK",
