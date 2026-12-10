@@ -209,10 +209,10 @@ function ElegantProductPanel({
               options={withStock(sizes, variant)}
               selected={size}
               onSelect={setSize}
-              onOpenGuide={() =>
+              onOpenGuide={(pick) =>
                 kind === "leash"
                   ? openDialog(elegantLeashGuideId)
-                  : openSizeGuide(kind, size, setSize)
+                  : openSizeGuide(kind, size, pick)
               }
             />
             {kind === "leash" && (

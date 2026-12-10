@@ -53,6 +53,7 @@ export function StatusPage({
         <span
           className="result-mark"
           data-status="not_found"
+          data-icon={icon}
           aria-hidden="true"
         >
           <svg

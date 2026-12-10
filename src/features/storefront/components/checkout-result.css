@@ -309,3 +309,20 @@
     box-shadow: 0 0 0 7px rgb(98 104 79 / 0);
   }
 }
+
+/* Not found: once the page has settled, the question mark tilts the way a
+   puzzled dog tilts its head, holds, and comes back. Once, never again. */
+@media (prefers-reduced-motion: no-preference) {
+  .result-mark[data-icon="question"] {
+    transform-origin: 50% 90%;
+    animation:
+      state-in var(--motion-slow) var(--ease-out) both,
+      result-head-tilt 1.4s ease-in-out 700ms;
+  }
+}
+@keyframes result-head-tilt {
+  25%,
+  65% {
+    rotate: -14deg;
+  }
+}

@@ -83,7 +83,7 @@ export function ProductDetail({ kind }: { kind: ProductKind }) {
               options={withStock(config.sizes, variant)}
               selected={size}
               onSelect={chooseSize}
-              onOpenGuide={() => openSizeGuide(kind, size, chooseSize)}
+              onOpenGuide={(pick) => openSizeGuide(kind, size, pick)}
             />
             <ProductPurchase
               active={active}

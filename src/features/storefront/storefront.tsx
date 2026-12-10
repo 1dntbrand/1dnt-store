@@ -95,8 +95,25 @@ function DeferredCheckout({
   ) : null;
 }
 
+/** Once per page load, even when React runs effects twice in development. */
+let greeted = false;
+
+/** A hello for the curious who open the browser console. */
+function useConsoleHello(text: string) {
+  useEffect(() => {
+    if (greeted) return;
+    greeted = true;
+    console.info(
+      `%c1DNT%c  ${text}`,
+      "font: 700 13px Arial, sans-serif; letter-spacing: -0.5px",
+      "font: italic 13px Georgia, serif; color: #62684f",
+    );
+  }, [text]);
+}
+
 function StorefrontContent() {
   const { t } = useStorefront((state) => ({ t: state.t }));
+  useConsoleHello(t("consoleHello"));
   const returnedFromPayment = useCheckoutReturn();
   return (
     <>

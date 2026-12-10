@@ -1,6 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { MOTION } from "../lib/motion";
+import { useFadeOnChange } from "../lib/fade-on-change";
 import { useStorefront } from "../storefront-context";
 import { BrandText } from "./brand-text";
 import { CheckIcon } from "./icons";
@@ -36,7 +38,13 @@ export interface SwatchOption {
   soldOut?: boolean;
 }
 
-/** Colour choice as round swatches with the selected name beside the label. */
+/** A colour name that changes settles in: brief, so a sweep never flickers. */
+const NAME_IN: Keyframe[] = [{ opacity: 0.35 }, { opacity: 1 }];
+
+/**
+ * Colour choice as round swatches with the selected name beside the label.
+ * Pointing at a swatch (mouse) or tabbing to it names that colour first.
+ */
 export function ColourSwatches({
   options,
   selected,
@@ -51,13 +59,26 @@ export function ColourSwatches({
   // The colour the shopper just picked: its check is drawn, once. A colour
   // selected on load or restored is not marked, so nothing replays.
   const [picked, setPicked] = useState<string | null>(null);
+  // The colour under the mouse or the keyboard focus, named before it is
+  // chosen. Touch has no hover, so a tap only chooses.
+  const [previewed, setPreviewed] = useState<string | null>(null);
+  const shown = options.find((option) => option.value === previewed) ?? current;
+  const name = useRef<HTMLSpanElement>(null);
+  useFadeOnChange(name, shown?.value, true, NAME_IN, MOTION.fast);
   return (
     <fieldset className="variant-group">
       <legend>
         {t("colourLabel")}{" "}
-        <span data-sold-out={current?.soldOut || undefined}>
-          {current?.label}
+        {/* The eye follows the pointer; a screen reader hears the chosen
+            colour, as before. */}
+        <span
+          ref={name}
+          aria-hidden="true"
+          data-sold-out={shown?.soldOut || undefined}
+        >
+          {shown?.label}
         </span>
+        <span className="sr-only">{current?.label}</span>
       </legend>
       <div className="swatches">
         {options.map(({ value, label, fill, soldOut }) => (
@@ -76,6 +97,17 @@ export function ColourSwatches({
             // Drawn: the mark goes, so a hidden pane shown again does not
             // draw it a second time.
             onAnimationEnd={() => setPicked(null)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") setPreviewed(value);
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") setPreviewed(null);
+            }}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(":focus-visible"))
+                setPreviewed(value);
+            }}
+            onBlur={() => setPreviewed(null)}
           >
             <span style={{ background: fill }} />
             {selected === value && (
