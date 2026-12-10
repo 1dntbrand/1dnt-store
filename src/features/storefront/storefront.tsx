@@ -20,6 +20,7 @@ import { LeashGuide } from "./components/leash-guide";
 import { ElegantLeashGuide } from "./components/elegant-leash-guide";
 import { Service } from "./components/service";
 import { AddedToast } from "./components/added-toast";
+import { PaidOrderNotice } from "./components/paid-order-notice";
 
 const Checkout = dynamic(
   () => import("./components/checkout").then((module) => module.Checkout),
@@ -119,6 +120,7 @@ function StorefrontContent() {
       <ElegantLeashGuide />
       <Service />
       <AddedToast />
+      <PaidOrderNotice />
     </>
   );
 }

@@ -205,6 +205,33 @@ test("a different total asks the shopper before Stripe", () => {
   );
 });
 
+test("the order's result link on this site comes with the payment", () => {
+  const resultUrl =
+    "https://1dnt.store/checkout/result?order=ord_1&expires=1799999999&token=t";
+  const resultLink = { order: "ord_1", expires: "1799999999", token: "t" };
+  assert.deepEqual(
+    act(200, { ok: true, checkoutUrl: stripeUrl, total: 28_299, resultUrl }),
+    { type: "pay", url: stripeUrl, resultLink },
+  );
+  assert.deepEqual(
+    act(200, { ok: true, checkoutUrl: stripeUrl, total: 30_000, resultUrl }),
+    { type: "confirm_total", url: stripeUrl, total: 30_000, resultLink },
+  );
+});
+
+test("a foreign result link is dropped, and the payment still opens", () => {
+  for (const resultUrl of [
+    "https://evil.example/checkout/result?order=o&expires=1&token=t",
+    "not a url",
+    42,
+  ]) {
+    assert.deepEqual(
+      act(200, { ok: true, checkoutUrl: stripeUrl, total: 28_299, resultUrl }),
+      { type: "pay", url: stripeUrl },
+    );
+  }
+});
+
 test("a success that does not lead to Stripe Checkout is an error", () => {
   for (const checkoutUrl of [
     "https://evil.example/pay",

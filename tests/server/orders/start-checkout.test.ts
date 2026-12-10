@@ -249,6 +249,7 @@ test("a new attempt stores the order, opens one session and returns its URL", as
     ok: true,
     checkoutUrl: "https://checkout.stripe.com/c/pay/cs_test_ord_1",
     total: 28_299,
+    resultUrl: "https://shop.test/checkout/result?order=ord_1&token=t",
   });
   assert.equal(w.orderCount(), 1);
   assert.equal(w.order()?.orderId, "ord_1");
@@ -256,9 +257,23 @@ test("a new attempt stores the order, opens one session and returns its URL", as
   assert.deepEqual(w.calls.open, ["ord_1"]);
 });
 
-test("the answer carries only the URL and the total, nothing internal", async () => {
+test("the answer carries the URL, the total and the order's own result link, nothing internal", async () => {
   const result = await startCheckout(request(), world().deps);
-  assert.deepEqual(Object.keys(result).sort(), ["checkoutUrl", "ok", "total"]);
+  assert.deepEqual(Object.keys(result).sort(), [
+    "checkoutUrl",
+    "ok",
+    "resultUrl",
+    "total",
+  ]);
+});
+
+test("a repeated attempt with an open session returns the same result link", async () => {
+  const w = world();
+  const first = await startCheckout(request(), w.deps);
+  const retry = await startCheckout(request(), w.deps);
+  assert.ok(first.ok && retry.ok);
+  assert.equal(retry.resultUrl, first.resultUrl);
+  assert.deepEqual(w.calls.open, ["ord_1"]);
 });
 
 test("the snapshot keeps the point InPost confirmed, with its type and address", async () => {

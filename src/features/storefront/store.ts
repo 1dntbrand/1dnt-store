@@ -20,6 +20,7 @@ import {
   defaultBundleExtras,
   defaultCategories,
   defaultFields,
+  readSavedCart,
   readSnapshot,
   saveCartAndLanguage,
   saveSelection,
@@ -118,6 +119,8 @@ function cartState(cart: CartItem[]) {
 }
 interface StorefrontActions {
   restore: () => void;
+  /** Takes the bag as another tab saved it (paid, changed or expired). */
+  syncCart: () => void;
   setLanguage: (language: string) => void;
   setField: (name: FieldName, value: string) => void;
   setView: (kind: ProductKind, view: number) => void;
@@ -214,6 +217,13 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
           ...cartState(snapshot.cart),
         });
         rememberLanguage(language);
+      },
+      syncCart() {
+        const cart = readSavedCart();
+        const lines = (items: CartItem[]) =>
+          JSON.stringify(items.map(({ id, qty }) => [id, qty]));
+        if (lines(cart) === lines(get().cart)) return;
+        set(cartState(cart));
       },
       setLanguage(language) {
         if (!languages.includes(language as Language)) return;

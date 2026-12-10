@@ -120,3 +120,14 @@
     transform: none;
   }
 }
+
+/* A paid order left the bag: text only, no photo. */
+.paid-toast {
+  grid-template-columns: minmax(0, 1fr);
+}
+.paid-toast .added-toast-body p + p {
+  margin: var(--space-1) 0 0;
+}
+.paid-toast-spacer {
+  flex: 1;
+}
