@@ -278,7 +278,7 @@ button:disabled {
   margin-block: 0 var(--space-6);
 }
 .hero-copy h1 em {
-  font-family: Georgia, serif;
+  font-family: var(--font-accent);
   font-weight: 400;
 }
 .hero-art {
@@ -1454,7 +1454,7 @@ html:lang(uk) .hero-copy h1 em {
   background: var(--brand-elegant);
 }
 .elegant-section h2 {
-  font-family: Georgia, serif;
+  font-family: var(--font-accent);
   font-style: italic;
   font-size: var(--heading-elegant);
 }
