@@ -80,7 +80,7 @@
   body:has(.purchase-dock[data-visible]) .added-toast-region {
     translate: 0
       calc(
-        max(var(--space-3), env(safe-area-inset-bottom)) - 68px -
+        max(var(--space-3), env(safe-area-inset-bottom)) - 72px -
           env(safe-area-inset-bottom)
       );
   }
