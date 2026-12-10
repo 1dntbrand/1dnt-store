@@ -266,3 +266,46 @@
     animation: state-in var(--motion-slow) var(--ease-out) both;
   }
 }
+
+/* Paid, in order: the circle fills, the check is drawn into it, then the
+   steps follow one by one and "now" breathes a few times, then rests.
+   It plays when the page opens paid and when a pending payment turns paid;
+   the heading and the text arrive with the rest of the card (above) and
+   never wait. */
+@media (prefers-reduced-motion: no-preference) {
+  .result-mark[data-status="paid"] {
+    animation: result-mark-fill var(--motion-slow) var(--ease-out) both;
+  }
+  .result-mark[data-status="paid"] .check-stroke {
+    stroke-dasharray: 1;
+    animation: check-draw var(--motion-slow) var(--ease-draw) 160ms both;
+  }
+  .result-steps {
+    animation: state-in var(--motion-base) var(--ease-out) 280ms both;
+  }
+  .result-steps li:nth-child(2) {
+    animation: state-in var(--motion-base) var(--ease-out) 360ms both;
+  }
+  .result-steps li:nth-child(3) {
+    animation: state-in var(--motion-base) var(--ease-out) 440ms both;
+  }
+  .result-steps li[data-now]::before {
+    animation: result-now 1.6s ease-out 800ms 3;
+  }
+}
+@keyframes result-mark-fill {
+  from {
+    opacity: 0;
+    border-color: var(--control-line);
+    background-color: transparent;
+    transform: scale(0.9);
+  }
+}
+@keyframes result-now {
+  from {
+    box-shadow: 0 0 0 0 rgb(98 104 79 / 0.45);
+  }
+  to {
+    box-shadow: 0 0 0 7px rgb(98 104 79 / 0);
+  }
+}
