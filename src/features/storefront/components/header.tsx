@@ -1,6 +1,6 @@
 "use client";
 import { brandLinks } from "../data/brand";
-import { languages } from "../lib/catalog";
+import { languageMarks, languageNames, languages } from "../lib/catalog";
 import { useStorefront } from "../storefront-context";
 import { InstagramIcon } from "./instagram-icon";
 import { flushSync } from "react-dom";
@@ -77,8 +77,13 @@ export function Header() {
           }}
         >
           {languages.map((code) => (
-            <option key={code} value={code}>
-              {code.toUpperCase()}
+            <option
+              key={code}
+              value={code}
+              lang={code}
+              aria-label={languageNames[code]}
+            >
+              {languageMarks[code]}
             </option>
           ))}
         </select>
