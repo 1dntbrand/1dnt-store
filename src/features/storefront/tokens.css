@@ -25,7 +25,9 @@
   /* Out-of-stock surfaces: the error hue, softened onto paper. */
   --error-tint: #f2e7e2;
   --error-line: #d8b4ad;
-  --control-line: #adb09f;
+  /* Edge of fields and selectable cards: 3:1 against paper and the section
+     backgrounds, as WCAG asks of a control's boundary. */
+  --control-line: #858976;
   /* Dividers, each tuned to its section's background. */
   --line-base: #d5d4c2;
   --line-elegant: #d8d2c6;
