@@ -128,7 +128,7 @@ button:disabled {
 }
 .skip-link {
   position: fixed;
-  z-index: 40;
+  z-index: var(--z-skip-link);
   top: 8px;
   left: 8px;
   transform: translateY(-150%);
@@ -144,7 +144,7 @@ button:disabled {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--z-header);
   height: var(--header-height);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -3316,7 +3316,7 @@ dialog::backdrop {
   /* Compact bar that slides up from the bottom edge. */
   .purchase-dock {
     position: fixed;
-    z-index: 9;
+    z-index: var(--z-dock);
     inset: auto 0 0;
     display: block;
     padding: 8px var(--page-gutter) max(8px, env(safe-area-inset-bottom));
