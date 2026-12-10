@@ -83,6 +83,13 @@ export function variantColourLabel(colour: string, t: (key: string) => string) {
   return elegantColours[colour as ElegantColour]?.label ?? t(colour);
 }
 
+/** A colour's swatch fill, in either collection. */
+export function swatchFill(colour: string) {
+  return (
+    elegantColours[colour as ElegantColour]?.swatch ?? swatchColours[colour]
+  );
+}
+
 /**
  * The colour and size a shopper chose, as the bag shows them: "Onyx Black ·
  * 1,5 m", "Military Olive · S". Shared with the order snapshot, so the

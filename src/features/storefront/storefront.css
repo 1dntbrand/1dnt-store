@@ -1428,6 +1428,34 @@ html:lang(uk) .hero-copy h1 em {
   font-size: var(--text-2xs);
   color: var(--muted);
 }
+/* The colour of a set piece: the product's swatches, a size smaller, with
+   the same small label as the size field beside it. */
+.bundle-fields .variant-group {
+  margin-top: 0;
+}
+.bundle-fields .variant-group legend:not(.sr-only) {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-2xs);
+  color: var(--muted);
+}
+.bundle-fields .variant-group legend:not(.sr-only) span {
+  font-size: inherit;
+}
+.swatches-compact .swatch {
+  width: 36px;
+  height: 36px;
+  padding: 4px;
+}
+/* The tap area stays 44px; the 8px gap keeps neighbours from sharing it. */
+.swatches-compact .swatch::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+.swatches-compact .swatch .swatch-check .icon {
+  width: 16px;
+  height: 16px;
+}
 .bundle-fields select {
   display: block;
   width: 100%;
