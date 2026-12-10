@@ -22,9 +22,13 @@ dialog:focus-visible {
   }
 }
 .panel-top {
-  min-height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
   gap: var(--space-4);
+  min-height: 64px;
   padding: var(--space-3) var(--panel-gutter);
+  border-bottom: 1px solid var(--line);
 }
 /* The close button lines up with the title's first line, also when a long
    title wraps: both start at the top, the title nudged to the button's
@@ -67,9 +71,13 @@ dialog:focus-visible {
 .service-dialog {
   width: min(720px, calc(100% - 48px));
 }
-.service-dialog .service-draft {
+/* The note shown while the texts are still drafts. */
+.service-draft {
   margin: 0 0 var(--space-2);
+  padding: 16px;
   border-radius: var(--control-radius);
+  background: var(--surface);
+  font-size: 13px;
 }
 #serviceContent {
   margin-top: var(--space-4);
@@ -371,56 +379,6 @@ dialog:focus-visible {
   margin-block: -11px;
   color: inherit;
   font-size: inherit;
-}
-
-/* Empty bag: show the way back into the collection. */
-.cart-empty {
-  justify-content: flex-start;
-  gap: 0;
-}
-.cart-empty p {
-  max-width: 34ch;
-}
-.cart-empty-label {
-  margin: var(--space-2) 0 var(--space-3) !important;
-  color: var(--muted);
-  font-size: 13px;
-}
-.cart-empty-picks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  width: 100%;
-}
-.cart-empty-pick {
-  display: grid;
-  gap: var(--space-2);
-  font-size: 14px;
-}
-.cart-empty-photo {
-  position: relative;
-  display: block;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: var(--media-radius);
-  background: var(--surface);
-}
-.cart-empty-photo img {
-  object-fit: cover;
-  transition: transform 600ms var(--ease-out);
-}
-@media (hover: hover) {
-  .cart-empty-pick:hover .cart-empty-photo img {
-    transform: scale(1.035);
-  }
-}
-.cart-empty-offer {
-  margin: var(--space-5) 0 var(--space-4) !important;
-  color: var(--muted);
-  font-size: 13px;
-}
-.cart-empty .btn {
-  width: 100%;
 }
 
 @media (max-width: 720px) {

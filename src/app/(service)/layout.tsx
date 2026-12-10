@@ -2,11 +2,8 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { siteMetadata } from "@/features/seo/metadata";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
+// Every stylesheet of the store, in its cascade layer (see globals.css).
 import "../globals.css";
-import "@/features/storefront/storefront.css";
-import "@/features/storefront/motion.css";
-import "@/features/storefront/toast.css";
-import "@/features/storefront/modal.css";
 
 // Pages outside the store's language addresses, such as the payment result
 // Stripe returns to. They are never indexed and speak the shopper's

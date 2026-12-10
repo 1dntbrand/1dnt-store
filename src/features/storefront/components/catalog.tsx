@@ -22,6 +22,33 @@ import type { Category } from "../lib/storage";
 const categoryImageSizes =
   "(max-width: 540px) 96px, (max-width: 1480px) 31vw, 424px";
 
+/* One card per category in the overview, with the lowest price. */
+const categoryPreviews = [
+  {
+    category: "collars",
+    label: "cat_collars",
+    src: "/assets/products/dscf6080.webp",
+    prices: collarPrices,
+  },
+  {
+    category: "leashes",
+    label: "cat_leashes",
+    src: "/assets/products/dscf5947.webp",
+    prices: leashPrices,
+  },
+  {
+    category: "harnesses",
+    label: "cat_harnesses",
+    src: "/assets/products/dscf6630.webp",
+    prices: harnessPrices,
+  },
+] as const satisfies readonly {
+  category: Category;
+  label: string;
+  src: string;
+  prices: Readonly<Record<string, number>>;
+}[];
+
 const baseCategories = [
   ["all", "allCategories"],
   ["collars", "cat_collars"],
@@ -78,93 +105,37 @@ export function Catalog() {
         hidden={current !== "all"}
       >
         <div className="catalog-overview">
-          <a
-            className="catalog-preview"
-            href="#collection/collars"
-            onClick={(event) => {
-              if (!isPlainClick(event)) return;
-              event.preventDefault();
-              // The product opens where the overview was; nothing scrolls.
-              showCategory(setCategory, "base", "collars");
-            }}
-          >
-            <span className="catalog-preview-media">
-              <Image
-                src="/assets/products/dscf6080.webp"
-                {...blurProps("/assets/products/dscf6080.webp")}
-                alt=""
-                loading="lazy"
-                width={1333}
-                height={2000}
-                sizes={categoryImageSizes}
-              />
-            </span>
-            <div>
-              <h3>{t("cat_collars")}</h3>
-              <p className="catalog-start-price">
-                {t("priceFrom")}{" "}
-                {money(Math.min(...Object.values(collarPrices)))}
-              </p>
-            </div>
-          </a>
-          <a
-            className="catalog-preview"
-            href="#collection/leashes"
-            onClick={(event) => {
-              if (!isPlainClick(event)) return;
-              event.preventDefault();
-              // The product opens where the overview was; nothing scrolls.
-              showCategory(setCategory, "base", "leashes");
-            }}
-          >
-            <span className="catalog-preview-media">
-              <Image
-                src="/assets/products/dscf5947.webp"
-                {...blurProps("/assets/products/dscf5947.webp")}
-                alt=""
-                loading="lazy"
-                width={1333}
-                height={2000}
-                sizes={categoryImageSizes}
-              />
-            </span>
-            <div>
-              <h3>{t("cat_leashes")}</h3>
-              <p className="catalog-start-price">
-                {t("priceFrom")}{" "}
-                {money(Math.min(...Object.values(leashPrices)))}
-              </p>
-            </div>
-          </a>
-          <a
-            className="catalog-preview"
-            href="#collection/harnesses"
-            onClick={(event) => {
-              if (!isPlainClick(event)) return;
-              event.preventDefault();
-              // The product opens where the overview was; nothing scrolls.
-              showCategory(setCategory, "base", "harnesses");
-            }}
-          >
-            <span className="catalog-preview-media">
-              <Image
-                src="/assets/products/dscf6630.webp"
-                {...blurProps("/assets/products/dscf6630.webp")}
-                alt=""
-                loading="lazy"
-                width={1333}
-                height={2000}
-                sizes={categoryImageSizes}
-              />
-            </span>
-            <div>
-              <h3>{t("cat_harnesses")}</h3>
-              <p className="catalog-start-price">
-                {t("priceFrom")}{" "}
-                {money(Math.min(...Object.values(harnessPrices)))}
-              </p>
-            </div>
-          </a>
+          {categoryPreviews.map(({ category, label, src, prices }) => (
+            <a
+              key={category}
+              className="catalog-preview"
+              href={`#collection/${category}`}
+              onClick={(event) => {
+                if (!isPlainClick(event)) return;
+                event.preventDefault();
+                // The product opens where the overview was; nothing scrolls.
+                showCategory(setCategory, "base", category);
+              }}
+            >
+              <span className="catalog-preview-media">
+                <Image
+                  src={src}
+                  {...blurProps(src)}
+                  alt=""
+                  loading="lazy"
+                  width={1333}
+                  height={2000}
+                  sizes={categoryImageSizes}
+                />
+              </span>
+              <div>
+                <h3>{t(label)}</h3>
+                <p className="catalog-start-price">
+                  {t("priceFrom")} {money(Math.min(...Object.values(prices)))}
+                </p>
+              </div>
+            </a>
+          ))}
         </div>
       </div>
       <ProductDetail kind="collar" />

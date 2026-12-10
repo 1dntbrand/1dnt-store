@@ -3,11 +3,8 @@ import { notFound } from "next/navigation";
 import { siteLanguages } from "@/config/seo.config";
 import { siteMetadata } from "@/features/seo/metadata";
 import { isLanguage } from "@/features/storefront/lib/language";
+// Every stylesheet of the store, in its cascade layer (see globals.css).
 import "../globals.css";
-import "@/features/storefront/storefront.css";
-import "@/features/storefront/motion.css";
-import "@/features/storefront/toast.css";
-import "@/features/storefront/modal.css";
 
 // The store's pages live under their language: /pl, /en, /ru, /uk. Each
 // language is built ahead as a static page; "/" redirects (src/proxy.ts).
