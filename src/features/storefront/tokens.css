@@ -125,6 +125,12 @@
   --focus-ring: 2px solid var(--olive);
   --focus-offset: 3px;
   --focus-offset-inset: -3px;
+  /* Dialogs: one frame for every centred dialog (guides, care pages, the
+     checkout, the pickup map) and one inner margin for every panel. On
+     phones a form fills the screen and a page to read rises from the
+     bottom (storefront.css and modal.css, at 640px). */
+  --dialog-radius: 12px;
+  --panel-gutter: clamp(16px, 4vw, 32px);
   /* Elevation, three kinds of shadow: a control or note floating over the
      page, a sheet over the dimmed page, and the edge of a bar or card lying
      over content (cast below the header; above the bottom bar and the

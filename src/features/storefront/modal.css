@@ -42,12 +42,11 @@ dialog:focus-visible {
 
 /* Centred sheets: size guides and customer care pages. */
 .modal-sheet {
-  --panel-gutter: clamp(20px, 3.5vw, 36px);
   width: min(880px, calc(100% - 48px));
   max-height: min(880px, calc(100dvh - 48px));
   padding: 0;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: var(--dialog-radius);
   box-shadow: var(--shadow-sheet);
 }
 .modal-sheet[open] {
@@ -426,7 +425,7 @@ dialog:focus-visible {
     max-width: 100%;
     max-height: 92dvh;
     margin: auto 0 0;
-    border-radius: 16px 16px 0 0;
+    border-radius: var(--dialog-radius) var(--dialog-radius) 0 0;
   }
   .modal-sheet .modal-body {
     padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
