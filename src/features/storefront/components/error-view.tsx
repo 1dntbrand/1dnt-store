@@ -43,7 +43,7 @@ export function ErrorView({
       >
         {text("errorPageRetry")}
       </button>
-      <Link className="btn result-action result-back" href="/" data-quiet="">
+      <Link className="btn btn-secondary result-action result-back" href="/">
         {text("resultBackToShop")}
       </Link>
     </StatusPage>
