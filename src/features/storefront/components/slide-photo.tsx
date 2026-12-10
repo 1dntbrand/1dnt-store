@@ -12,6 +12,7 @@ import { pageReady } from "../lib/fade-on-change";
  */
 export function SlidePhoto({
   src,
+  alt = "",
   sizes,
   position = "50% 50%",
   fit = "cover",
@@ -20,6 +21,12 @@ export function SlidePhoto({
   children,
 }: {
   src: string;
+  /**
+   * What the photo shows, for image search. Inside a button with its own
+   * aria-label it changes nothing for screen readers; leave it empty for
+   * a photo that only decorates.
+   */
+  alt?: string;
   sizes: string;
   /** Which part of the photo stays in view when the frame crops it. */
   position?: string;
@@ -73,7 +80,7 @@ export function SlidePhoto({
       )}
       <Image
         src={src}
-        alt=""
+        alt={alt}
         fill
         sizes={sizes}
         loading={eager ? "eager" : "lazy"}

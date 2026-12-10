@@ -134,6 +134,7 @@ export function MediaGallery({
               >
                 <SlidePhoto
                   src={photo.src}
+                  alt={photo.alt}
                   sizes={sizes}
                   position={photo.position}
                   eager={loadAll || slide === null}

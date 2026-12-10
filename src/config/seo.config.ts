@@ -53,7 +53,7 @@ export const seoConfig = {
     pl: {
       title: "Obroże, smycze i szelki dla psa z BioThane® | ONE IDENTITY",
       description:
-        "Ręcznie robione obroże, smycze i szelki dla psa z wodoodpornego, wegańskiego BioThane®. Łatwe w czyszczeniu, na każdy spacer. Dostawa do paczkomatów InPost.",
+        "Ręcznie robione obroże, smycze i szelki dla psa z wodoodpornego, wegańskiego BioThane®. Łatwe w czyszczeniu, na każdy spacer. Dostawa do punktów odbioru InPost.",
     },
     ru: {
       title: "Ошейники, поводки и шлейки из BioThane® | ONE IDENTITY",
