@@ -48,7 +48,7 @@ dialog:focus-visible {
   padding: 0;
   overflow: hidden;
   border-radius: 14px;
-  box-shadow: 0 30px 80px -40px rgb(28 36 28 / 0.55);
+  box-shadow: var(--shadow-sheet);
 }
 .modal-sheet[open] {
   display: flex;
