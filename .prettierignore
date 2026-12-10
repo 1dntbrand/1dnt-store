@@ -1,2 +1,6 @@
 /.husky/_/
 /AGENTS.md
+
+# Third-party agent skills, kept as installed
+.agents/
+skills-lock.json

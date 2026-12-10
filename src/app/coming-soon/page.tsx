@@ -1,14 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import Image from "next/image";
+import { seoConfig } from "@/config/seo.config";
+import { JsonLd } from "@/features/seo/json-ld";
+import { publicPageMetadata } from "@/features/seo/metadata";
+import { organizationSchema, websiteSchema } from "@/features/seo/schema";
 import { InstagramIcon } from "@/features/storefront/components/instagram-icon";
 import { brandLinks } from "@/features/storefront/data/brand";
 import { blurProps } from "@/features/storefront/lib/image-placeholder";
 import "./coming-soon.css";
 
 // Shown on 1dnt.eu until the store opens (see src/proxy.ts).
-export const metadata: Metadata = {
-  title: "ONE IDENTITY — Opening soon",
-};
+// While the store is closed this page is what "/" shows, so it stays
+// indexable and names "/" as its address; robots.txt closes /coming-soon.
+export const metadata: Metadata = publicPageMetadata({
+  path: "/",
+  language: "en",
+  title: `${seoConfig.brand.name} — Opening soon`,
+  description: seoConfig.home.en.description,
+});
 
 // The browser bar matches the page's olive.
 export const viewport: Viewport = {
@@ -21,6 +30,7 @@ export default function ComingSoonPage() {
   return (
     // One screen, English only, whatever language the shopper prefers.
     <main className="coming-soon" lang="en">
+      <JsonLd graph={[organizationSchema("en"), websiteSchema("en")]} />
       <div className="coming-soon-copy">
         <span className="brand" role="img" aria-label="ONE IDENTITY">
           <span className="mark" aria-hidden="true">

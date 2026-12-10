@@ -1,5 +1,8 @@
+import { seoConfig } from "@/config/seo.config";
+
+/** Set in src/config/seo.config.ts; an empty value hides the icon. */
 export const brandLinks: { instagram: string | null } = {
-  instagram: "https://www.instagram.com/1dnt.eu/",
+  instagram: seoConfig.social.instagram || null,
 };
 
 /** FIDLOCK's own explainer of the magnetic-mechanical fastening. */

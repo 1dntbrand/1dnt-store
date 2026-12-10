@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { privatePageMetadata } from "@/features/seo/metadata";
 import { StorefrontProvider } from "@/features/storefront/storefront-context";
 import { CheckoutResultView } from "@/features/storefront/components/checkout-result";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
@@ -8,10 +9,7 @@ import { getOrderResult } from "@/server/orders/get-order-result";
 // page reads the order per request and never gets indexed.
 export const instant = false;
 
-export const metadata: Metadata = {
-  title: "ONE IDENTITY",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = privatePageMetadata();
 
 const one = (value: string | string[] | undefined) =>
   typeof value === "string" ? value : "";

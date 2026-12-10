@@ -12,11 +12,19 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
 ];
 
+// Server operations and order pages never belong in search, whatever
+// format they answer in (JSON, redirects, HTML).
+const noindex = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/api/:path*", headers: noindex },
+      { source: "/checkout/:path*", headers: noindex },
+    ];
   },
 };
 
