@@ -31,7 +31,7 @@
 }
 .added-toast-body {
   min-width: 0;
-  font-size: 13px;
+  font-size: var(--text-xs);
   line-height: 1.4;
 }
 .added-toast-title {
