@@ -107,6 +107,14 @@
   --z-header: 10;
   --z-toast: 20;
   --z-skip-link: 40;
+  /* Elevation, three kinds of shadow: a control or note floating over the
+     page, a sheet over the dimmed page, and the edge of a bar or card lying
+     over content (cast below the header; above the bottom bar and the
+     stacked cards of a set). */
+  --shadow-float: 0 10px 24px -12px rgb(var(--ink-rgb) / 0.5);
+  --shadow-sheet: 0 30px 80px -40px rgb(var(--ink-rgb) / 0.55);
+  --shadow-edge-below: 0 6px 18px -12px rgb(var(--ink-rgb) / 0.4);
+  --shadow-edge-above: 0 -6px 18px -12px rgb(var(--ink-rgb) / 0.4);
 }
 @media (max-width: 800px) {
   :root {

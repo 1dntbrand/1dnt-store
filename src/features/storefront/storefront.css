@@ -596,7 +596,7 @@ html:lang(uk) .hero-copy h1 em {
   border: 0;
   border-radius: 50%;
   background: color-mix(in srgb, var(--paper) 90%, transparent);
-  box-shadow: 0 6px 18px -10px rgb(var(--ink-rgb) / 0.55);
+  box-shadow: var(--shadow-float);
   color: var(--ink);
   font-size: var(--text-xl);
   opacity: 0;
@@ -2243,7 +2243,7 @@ dialog::backdrop {
   opacity: 0;
 }
 .cart-set[data-collapsed] .cart-set-piece + .cart-set-piece {
-  box-shadow: 0 -6px 12px -10px rgb(var(--ink-rgb) / 0.35);
+  box-shadow: var(--shadow-edge-above);
 }
 .cart-set-foot {
   display: flex;
@@ -3322,7 +3322,7 @@ dialog::backdrop {
     padding: 8px var(--page-gutter) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
     background-color: var(--paper);
-    box-shadow: 0 -6px 18px -12px rgb(var(--ink-rgb) / 0.35);
+    box-shadow: var(--shadow-edge-above);
     transform: translateY(calc(100% + 8px));
     visibility: hidden;
     transition:
