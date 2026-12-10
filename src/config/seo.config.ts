@@ -81,6 +81,7 @@ export const seoConfig = {
 
   contacts: {
     email: "1dntbrand@gmail.com",
+    phone: "+48 780 030 239",
     /** ISO 3166-1 codes of the countries the store delivers to. */
     areaServed: ["PL"],
   },

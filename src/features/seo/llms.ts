@@ -74,6 +74,7 @@ export function llmsText(): string {
     "## Contact",
     "",
     `- Email: ${contacts.email}`,
+    `- Phone: ${contacts.phone}`,
     ...Object.entries(seoConfig.social)
       .filter(([, url]) => url !== "")
       .map(

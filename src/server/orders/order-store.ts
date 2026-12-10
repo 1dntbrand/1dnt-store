@@ -687,27 +687,36 @@ export const failJob = async (
 };
 
 /**
- * Removes the contact from unpaid (expired, failed) orders created before
- * `olderThan`; the rest of the snapshot stays. Paid orders are never
- * touched. `snapshot ? 'contact'` skips orders already cleaned, so a
- * repeated run changes nothing and the count is of real removals.
+ * Removes the shopper's contact (name, email, phone) from orders that no
+ * longer need it; the rest of the snapshot stays for the records:
+ * - unpaid orders (expired, failed) created before `unpaidBefore`;
+ * - paid orders, refunded or not, paid before `paidBefore`.
+ * `snapshot ? 'contact'` skips orders already cleaned, so a repeated run
+ * changes nothing and the count is of real removals.
  *
- * After this an old unpaid order has no snapshot.contact. Nothing reads the
- * contact of an expired or failed order: Stripe gets it only when the
- * session is created, the sheet only for paid orders.
+ * Nothing reads the contact afterwards: Stripe gets it when the session is
+ * created, the sheet and Telegram right after payment, and Stripe no
+ * longer accepts refunds for payments this old.
  */
-export const forgetUnpaidContacts = async (
-  olderThan: Date,
-): Promise<number> => {
+export const forgetOldContacts = async ({
+  unpaidBefore,
+  paidBefore,
+}: {
+  unpaidBefore: Date;
+  paidBefore: Date;
+}): Promise<number> => {
   const result = await getPool().query(
     `
     UPDATE orders
     SET snapshot = snapshot - 'contact', updated_at = now()
-    WHERE payment_status IN ('expired', 'failed')
-      AND created_at < $1
-      AND snapshot ? 'contact'
+    WHERE snapshot ? 'contact'
+      AND (
+        (payment_status IN ('expired', 'failed') AND created_at < $1)
+        OR (payment_status IN ('paid', 'partially_refunded', 'refunded')
+            AND paid_at < $2)
+      )
     `,
-    [olderThan],
+    [unpaidBefore, paidBefore],
   );
   return result.rowCount ?? 0;
 };

@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  CONTACT_RETENTION_DAYS,
+  PAID_CONTACT_YEARS,
+  UNPAID_CONTACT_DAYS,
   isAuthorizedSchedule,
   runScheduledTasks,
   type ScheduledDeps,
@@ -46,7 +47,7 @@ function fakeTasks(
   fail: Partial<Record<"reconcile" | "deliver" | "forget", boolean>> = {},
 ) {
   const calls: string[] = [];
-  let boundary: Date | null = null;
+  let boundary: { unpaidBefore: Date; paidBefore: Date } | null = null;
   const deps: ScheduledDeps = {
     async reconcile() {
       calls.push("reconcile");
@@ -58,9 +59,9 @@ function fakeTasks(
       if (fail.deliver) throw new Error("Connection terminated");
       return { claimed: 3, outcomes: { sent: 3 }, errors: 0 };
     },
-    async forgetContacts(olderThan) {
+    async forgetContacts(cutoffs) {
       calls.push("forget");
-      boundary = olderThan;
+      boundary = cutoffs;
       if (fail.forget) throw new Error("Connection terminated");
       return 4;
     },
@@ -92,14 +93,17 @@ test("reconcile, then deliver, then forget", async () => {
   });
 });
 
-test("contacts are kept for the agreed number of days", async () => {
+test("unpaid contacts go after 30 days, paid ones 2 years after payment", async () => {
   const f = fakeTasks();
   await runScheduledTasks(f.deps);
-  assert.deepEqual(
-    f.boundary,
-    new Date(now.getTime() - CONTACT_RETENTION_DAYS * 24 * 60 * 60_000),
-  );
-  assert.ok(CONTACT_RETENTION_DAYS >= 1);
+  const paidBefore = new Date(now);
+  paidBefore.setUTCFullYear(now.getUTCFullYear() - 2);
+  assert.deepEqual(f.boundary, {
+    unpaidBefore: new Date(now.getTime() - 30 * 24 * 60 * 60_000),
+    paidBefore,
+  });
+  assert.equal(UNPAID_CONTACT_DAYS, 30);
+  assert.equal(PAID_CONTACT_YEARS, 2);
 });
 
 test("one part failing does not stop the others", async (t) => {

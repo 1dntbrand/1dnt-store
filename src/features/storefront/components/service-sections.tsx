@@ -21,9 +21,21 @@ function Text({ text }: { text: string }) {
     );
 }
 
+/** A phone number such as "+48 780 030 239": digits, spaces, leading +. */
+const PHONE = /^\+?\d[\d ]{6,}\d$/;
+
+function PhoneLink({ number }: { number: string }) {
+  return (
+    <a className="text-link" href={`tel:${number.replace(/\s+/g, "")}`}>
+      {number}
+    </a>
+  );
+}
+
 function Value({ value, pending }: { value: string | null; pending: string }) {
   if (value === null) return <span className="service-pending">{pending}</span>;
   if (EMAIL.test(value)) return <MailLink address={value} />;
+  if (PHONE.test(value)) return <PhoneLink number={value} />;
   return value;
 }
 

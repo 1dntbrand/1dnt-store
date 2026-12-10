@@ -34,7 +34,10 @@
           "title": "Contact",
           "blocks": [
             {
-              "rows": [["Email", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["Email", "1dntbrand@gmail.com"],
+                ["Phone", "+48 780 030 239"]
+              ]
             }
           ]
         }
@@ -207,7 +210,8 @@
                 ],
                 ["NIP", "5213641211"],
                 ["KRS", null],
-                ["Email", "1dntbrand@gmail.com"]
+                ["Email", "1dntbrand@gmail.com"],
+                ["Phone", "+48 780 030 239"]
               ]
             }
           ]
@@ -353,7 +357,7 @@
               "rows": [
                 [
                   "Orders",
-                  "While the contract and complaint period last, then as long as tax rules require"
+                  "Contact details are deleted 2 years after payment. Sales documents are kept as long as tax rules require"
                 ],
                 [
                   "Unpaid orders",
@@ -505,7 +509,10 @@
           "title": "6. Contact & return address",
           "blocks": [
             {
-              "rows": [["Email", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["Email", "1dntbrand@gmail.com"],
+                ["Phone", "+48 780 030 239"]
+              ]
             },
             "Address for sending items back:",
             {
@@ -554,7 +561,10 @@
           "title": "Связь с нами",
           "blocks": [
             {
-              "rows": [["Почта", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["Почта", "1dntbrand@gmail.com"],
+                ["Телефон", "+48 780 030 239"]
+              ]
             }
           ]
         }
@@ -730,7 +740,8 @@
                 ],
                 ["NIP", "5213641211"],
                 ["KRS", null],
-                ["Почта", "1dntbrand@gmail.com"]
+                ["Почта", "1dntbrand@gmail.com"],
+                ["Телефон", "+48 780 030 239"]
               ]
             }
           ]
@@ -881,7 +892,7 @@
               "rows": [
                 [
                   "Заказ",
-                  "Пока выполняется договор и идёт срок рекламаций, затем столько, сколько требуют налоговые правила"
+                  "Контактные данные удаляем через 2 года после оплаты заказа. Документы о продаже храним столько, сколько требуют налоговые правила"
                 ],
                 [
                   "Неоплаченный заказ",
@@ -1033,7 +1044,10 @@
           "title": "6. Контактные данные и адрес возврата",
           "blocks": [
             {
-              "rows": [["Почта", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["Почта", "1dntbrand@gmail.com"],
+                ["Телефон", "+48 780 030 239"]
+              ]
             },
             "Адрес для обратной отправки изделий:",
             {
@@ -1079,7 +1093,10 @@
           "title": "Kontakt",
           "blocks": [
             {
-              "rows": [["E-mail", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["E-mail", "1dntbrand@gmail.com"],
+                ["Telefon", "+48 780 030 239"]
+              ]
             }
           ]
         }
@@ -1252,7 +1269,8 @@
                 ],
                 ["NIP", "5213641211"],
                 ["KRS", null],
-                ["E-mail", "1dntbrand@gmail.com"]
+                ["E-mail", "1dntbrand@gmail.com"],
+                ["Telefon", "+48 780 030 239"]
               ]
             }
           ]
@@ -1398,7 +1416,7 @@
               "rows": [
                 [
                   "Zamówienie",
-                  "Przez czas wykonania umowy i okres reklamacji, a następnie tak długo, jak wymagają przepisy podatkowe"
+                  "Dane kontaktowe usuwamy 2 lata po opłaceniu zamówienia. Dokumenty sprzedaży przechowujemy tak długo, jak wymagają przepisy podatkowe"
                 ],
                 [
                   "Niezapłacone zamówienie",
@@ -1550,7 +1568,10 @@
           "title": "6. Kontakt i adres do zwrotów",
           "blocks": [
             {
-              "rows": [["E-mail", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["E-mail", "1dntbrand@gmail.com"],
+                ["Telefon", "+48 780 030 239"]
+              ]
             },
             "Adres do odsyłania produktów:",
             {
@@ -1596,7 +1617,10 @@
           "title": "Контакти",
           "blocks": [
             {
-              "rows": [["Пошта", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["Пошта", "1dntbrand@gmail.com"],
+                ["Телефон", "+48 780 030 239"]
+              ]
             }
           ]
         }
@@ -1769,7 +1793,8 @@
                 ],
                 ["NIP", "5213641211"],
                 ["KRS", null],
-                ["Пошта", "1dntbrand@gmail.com"]
+                ["Пошта", "1dntbrand@gmail.com"],
+                ["Телефон", "+48 780 030 239"]
               ]
             }
           ]
@@ -1917,7 +1942,7 @@
               "rows": [
                 [
                   "Замовлення",
-                  "Поки виконується договір і триває строк рекламацій, далі стільки, скільки вимагають податкові правила"
+                  "Контактні дані видаляємо через 2 роки після оплати замовлення. Документи про продаж зберігаємо стільки, скільки вимагають податкові правила"
                 ],
                 [
                   "Неоплачене замовлення",
@@ -2069,7 +2094,10 @@
           "title": "6. Контакти та адреса для повернення",
           "blocks": [
             {
-              "rows": [["Пошта", "1dntbrand@gmail.com"]]
+              "rows": [
+                ["Пошта", "1dntbrand@gmail.com"],
+                ["Телефон", "+48 780 030 239"]
+              ]
             },
             "Адреса для зворотного відправлення виробів:",
             {

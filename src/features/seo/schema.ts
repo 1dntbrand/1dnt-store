@@ -35,11 +35,13 @@ export function organizationSchema(language: Language): SchemaNode {
     description: home[language].description,
     foundingDate: brand.foundingYear,
     email: contacts.email,
+    telephone: contacts.phone,
     areaServed: [...contacts.areaServed],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",
       email: contacts.email,
+      telephone: contacts.phone,
       availableLanguage: [...languages],
     },
     sameAs: socialProfiles(),

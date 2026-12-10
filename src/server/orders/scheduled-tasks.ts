@@ -4,14 +4,17 @@ import {
   type ReconcileReport,
 } from "./confirm-payment";
 import { deliverDueJobs, type DeliveryReport } from "./deliver-notifications";
-import { forgetUnpaidContacts } from "./order-store";
+import { forgetOldContacts } from "./order-store";
 
 // What the hourly schedule does: retries due jobs, finds out how stale
-// pending orders ended (a lost webhook), and forgets the contacts of old
-// unpaid orders. The route only checks who is calling and runs this.
+// pending orders ended (a lost webhook), and forgets old contacts. The route
+// only checks who is calling and runs this.
 
-/** Contacts of unpaid orders are kept this long (to agree with the owner). */
-export const CONTACT_RETENTION_DAYS = 30;
+/** Contacts of unpaid orders are kept this long after the order. */
+export const UNPAID_CONTACT_DAYS = 30;
+/** Contacts of paid orders are kept this long after payment: the
+ * complaint period. The privacy policy says the same. */
+export const PAID_CONTACT_YEARS = 2;
 
 /** One part of the run: its report, or that it failed. */
 export type TaskResult<T> = { ok: true; report: T } | { ok: false };
@@ -25,14 +28,17 @@ export type ScheduledReport = {
 export type ScheduledDeps = {
   reconcile: () => Promise<ReconcileReport>;
   deliver: () => Promise<DeliveryReport>;
-  forgetContacts: (olderThan: Date) => Promise<number>;
+  forgetContacts: (cutoffs: {
+    unpaidBefore: Date;
+    paidBefore: Date;
+  }) => Promise<number>;
   now: () => Date;
 };
 
 export const scheduledDeps: ScheduledDeps = {
   reconcile: () => reconcilePendingOrders(),
   deliver: () => deliverDueJobs(),
-  forgetContacts: forgetUnpaidContacts,
+  forgetContacts: forgetOldContacts,
   now: () => new Date(),
 };
 
@@ -76,13 +82,15 @@ export async function runScheduledTasks(
   deps: ScheduledDeps = scheduledDeps,
 ): Promise<ScheduledReport> {
   const now = deps.now();
-  const olderThan = new Date(
-    now.getTime() - CONTACT_RETENTION_DAYS * 24 * 60 * 60_000,
+  const unpaidBefore = new Date(
+    now.getTime() - UNPAID_CONTACT_DAYS * 24 * 60 * 60_000,
   );
+  const paidBefore = new Date(now);
+  paidBefore.setUTCFullYear(now.getUTCFullYear() - PAID_CONTACT_YEARS);
   const reconcile = await runPart("reconcile", deps.reconcile);
   const deliver = await runPart("deliver", deps.deliver);
   const forget = await runPart("forget", async () => ({
-    forgotten: await deps.forgetContacts(olderThan),
+    forgotten: await deps.forgetContacts({ unpaidBefore, paidBefore }),
   }));
   return { reconcile, deliver, forget };
 }
