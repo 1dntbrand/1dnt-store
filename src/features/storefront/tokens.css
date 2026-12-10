@@ -79,6 +79,12 @@
   --brand-mark-alone: 21px;
   --brand-name: 12px;
   --brand-name-compact: 10px;
+  /* What lies over the page, bottom to top. Stacking inside a component
+     (arrows over a photo) keeps its own small numbers. */
+  --z-dock: 9;
+  --z-header: 10;
+  --z-toast: 20;
+  --z-skip-link: 40;
 }
 @media (max-width: 800px) {
   :root {
