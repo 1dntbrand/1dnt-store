@@ -85,7 +85,7 @@ export function CheckoutResultView({
     }
   }, [result, changeQuantities]);
 
-  // A changed state is announced and focused, so a screen reader hears it.
+  // A changed state takes the focus: a screen reader reads its heading once.
   const shownStatus = result.status;
   useEffect(() => {
     heading.current?.focus();
@@ -107,7 +107,7 @@ export function CheckoutResultView({
           </span>
         </Link>
       </header>
-      <main className="result-card" aria-live="polite">
+      <main className="result-card">
         <StatusMark status={result.status} spinning={autoChecking} />
         {result.status !== "not_found" && (
           <p className="result-order">

@@ -14,12 +14,6 @@ import { useStorefront } from "../storefront-context";
 
 const countries = getCountries();
 
-function countryFlag(country: CountryCode) {
-  return String.fromCodePoint(
-    ...Array.from(country, (letter) => letter.charCodeAt(0) + 127397),
-  );
-}
-
 function formatLocalPart(
   phone: NonNullable<ReturnType<typeof parseContactPhone>>,
 ) {
@@ -87,7 +81,6 @@ export function CheckoutPhone({
       <label htmlFor={id}>{t("phone")}</label>
       <div className="checkout-phone-control">
         <div className="checkout-phone-country">
-          <span aria-hidden="true">{countryFlag(country)}</span>
           <span aria-hidden="true">+{getCountryCallingCode(country)}</span>
           <span className="disclosure-chevron" aria-hidden="true" />
           <select
