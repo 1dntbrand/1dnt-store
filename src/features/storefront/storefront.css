@@ -5,8 +5,8 @@ button:focus-visible,
 a:focus-visible,
 select:focus-visible,
 input:focus-visible {
-  outline: 2px solid var(--olive);
-  outline-offset: 4px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 /* A text field shows focus on its own edge, not with a second ring. */
 input:is(
@@ -60,10 +60,6 @@ button:disabled {
   transition:
     background-color var(--control-transition),
     border-color var(--control-transition);
-}
-.btn:focus-visible:not(:disabled) {
-  background-color: var(--olive);
-  border-color: var(--olive);
 }
 .text-button {
   min-height: 44px;
@@ -212,9 +208,6 @@ button:disabled {
   transition:
     background-color var(--control-transition),
     border-color var(--control-transition);
-}
-.select-control:focus-visible {
-  outline-offset: 2px;
 }
 .language-select[data-pointer]:focus-visible {
   outline: 0;
@@ -583,8 +576,8 @@ html:lang(uk) .hero-copy h1 em {
   cursor: zoom-in;
 }
 .media-slide:focus-visible {
-  outline: 2px solid var(--olive);
-  outline-offset: -4px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset-inset);
 }
 .media-arrow {
   position: absolute;
@@ -764,8 +757,8 @@ html:lang(uk) .hero-copy h1 em {
   outline-offset: 2px;
 }
 .gallery-thumb:focus-visible {
-  outline: 2px solid var(--olive);
-  outline-offset: 4px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 .product-info {
   min-width: 0;
@@ -1256,8 +1249,8 @@ html:lang(uk) .hero-copy h1 em {
   font-size: var(--text-sm);
 }
 .restock-success:focus-visible {
-  outline: 2px solid var(--olive);
-  outline-offset: var(--space-1);
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 .restock-success .icon {
   flex: 0 0 20px;
@@ -1638,7 +1631,7 @@ html:lang(uk) .hero-copy h1 em {
   cursor: pointer;
 }
 .hardware-video-play:focus-visible {
-  outline-offset: -4px;
+  outline-offset: var(--focus-offset-inset);
 }
 .video-source {
   display: inline-flex;
@@ -2159,7 +2152,7 @@ dialog::backdrop {
   transition: background-color var(--control-transition);
 }
 .quantity-control button:focus-visible {
-  outline-offset: -3px;
+  outline-offset: var(--focus-offset-inset);
 }
 .quantity-control output {
   text-align: center;
@@ -2651,8 +2644,8 @@ dialog::backdrop {
 }
 
 .checkout-phone-country:focus-within {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
 }
 
 .checkout-phone-country select {
@@ -2717,10 +2710,6 @@ dialog::backdrop {
   transition:
     border-color var(--control-transition),
     background-color var(--control-transition);
-}
-.pickup-button:focus-visible {
-  border-color: var(--inpost-ink);
-  background-color: color-mix(in srgb, var(--inpost-yellow) 18%, var(--paper));
 }
 @media (hover: hover) {
   .pickup-button:hover {

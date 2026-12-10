@@ -114,6 +114,12 @@
   --z-header: 10;
   --z-toast: 20;
   --z-skip-link: 40;
+  /* Keyboard focus: one ring for every control, drawn inward where the
+     frame would clip it (a photo, the quantity stepper). Focus only adds
+     the ring; a fill or tint belongs to the pointer (hover, press). */
+  --focus-ring: 2px solid var(--olive);
+  --focus-offset: 3px;
+  --focus-offset-inset: -3px;
   /* Elevation, three kinds of shadow: a control or note floating over the
      page, a sheet over the dimmed page, and the edge of a bar or card lying
      over content (cast below the header; above the bottom bar and the

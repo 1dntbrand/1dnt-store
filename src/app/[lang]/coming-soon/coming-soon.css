@@ -75,7 +75,7 @@
     height: 22px;
     transition: transform var(--motion-base) var(--ease-out);
   }
-  .coming-soon-instagram:is(:focus-visible, :active) {
+  .coming-soon-instagram:active {
     border-color: var(--paper);
     background-color: var(--paper);
     color: var(--olive);
@@ -83,7 +83,7 @@
   .coming-soon-instagram:focus-visible {
     outline-color: var(--paper);
   }
-  .coming-soon-instagram:is(:focus-visible, :active) svg {
+  .coming-soon-instagram:active svg {
     transform: rotate(-12deg) scale(1.08);
   }
 
