@@ -124,7 +124,7 @@
               "list": [
                 "your order number",
                 "what is wrong",
-                "what you would like: a repair, a replacement, a price reduction or withdrawal from the contract",
+                "what you would like: a repair or a replacement or, where the law allows, a price reduction or withdrawal from the contract",
                 "photos or videos, if they help"
               ]
             },
@@ -196,7 +196,7 @@
         {
           "title": "General",
           "blocks": [
-            "These terms apply to purchases on 1dnt.eu. By placing an order you accept them.",
+            "These terms apply to purchases on 1dnt.eu. By placing an order you accept them. These terms are published in several languages. If they differ, the Polish version prevails.",
             {
               "rows": [
                 ["Brand", "1DNT (ONE IDENTITY)"],
@@ -223,8 +223,24 @@
                 "Pay on the payment provider’s secure page."
               ]
             },
-            "The sales contract is concluded once the payment is confirmed and we have sent the order confirmation to your email. The confirmation lists the order, price, delivery and these terms.",
-            "To order you need a browser with JavaScript turned on and a working email address. No account is needed."
+            "The sales contract is concluded when the payment is confirmed — you will see this on the order page. We then email you an order confirmation with its contents, price, delivery, these terms and the withdrawal form, no later than delivery of the product."
+          ]
+        },
+        {
+          "title": "Electronic services",
+          "blocks": [
+            "On 1dnt.eu we provide the following electronic services free of charge:",
+            {
+              "list": [
+                "browsing the catalogue and product information",
+                "the bag, saved in your browser",
+                "the order form",
+                "an email alert when a product is back in stock"
+              ]
+            },
+            "The agreement for a service starts when you begin to use it and ends when you leave the page, place the order or, for the alert, once it is sent or you withdraw your consent. You can stop using any service at any time.",
+            "To use the services you need a browser with JavaScript turned on and a working email address. No account is needed. Unlawful content must not be sent through the forms.",
+            "Send complaints about the electronic services to 1dntbrand@gmail.com. We reply within 14 days."
           ]
         },
         {
@@ -258,7 +274,7 @@
         {
           "title": "Withdrawal and complaints",
           "blocks": [
-            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. We are liable for defects and lack of conformity for 2 years. Returns, complaints and custom orders are described under Returns & complaints."
+            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. We are liable for defects and lack of conformity for 2 years. Returns, complaints and custom orders are described under Returns & complaints. The same rights apply to a sole trader who buys a product not directly related to their business, where it is not of a professional nature to them."
           ]
         },
         {
@@ -340,6 +356,10 @@
                   "While the contract and complaint period last, then as long as tax rules require"
                 ],
                 [
+                  "Unpaid orders",
+                  "Contact details are deleted 30 days after the order was placed"
+                ],
+                [
                   "Restock alerts",
                   "Until the alert is sent or you withdraw consent"
                 ]
@@ -369,6 +389,18 @@
           "title": "Browser storage",
           "blocks": [
             "Your bag and product choices are saved in your browser. Clearing this site’s data removes them."
+          ]
+        },
+        {
+          "title": "Order form",
+          "blocks": [
+            "What you enter in the order form — first and last name, email, phone and InPost point — is saved only in this browser tab, so you don’t have to type it again after returning from the payment page. It is removed when you close the tab or pay for the order."
+          ]
+        },
+        {
+          "title": "InPost map",
+          "blocks": [
+            "The pickup point map comes from InPost and loads only when you open the point selection. InPost’s privacy policy describes how the map handles data."
           ]
         },
         {
@@ -609,7 +641,7 @@
               "list": [
                 "номер заказа",
                 "в чём проблема",
-                "какое решение вы хотите: ремонт, замену, снижение цены или отказ от договора",
+                "какое решение вы хотите: ремонт или замену, а в случаях, предусмотренных законом, — снижение цены или отказ от договора",
                 "фото или видео, если они помогут"
               ]
             },
@@ -684,7 +716,7 @@
         {
           "title": "Общие положения",
           "blocks": [
-            "Эти условия действуют для покупок на сайте 1dnt.eu. Оформляя заказ, вы их принимаете.",
+            "Эти условия действуют для покупок на сайте 1dnt.eu. Оформляя заказ, вы их принимаете. Условия опубликованы на нескольких языках. При расхождениях действует польская версия.",
             {
               "rows": [
                 ["Бренд", "1DNT (ONE IDENTITY)"],
@@ -714,8 +746,24 @@
                 "Оплатите заказ на защищённой странице платёжного оператора."
               ]
             },
-            "Договор купли-продажи заключается, когда оплата подтверждена и мы отправили подтверждение заказа на вашу почту. В подтверждении будут состав заказа, цена, доставка и эти условия.",
-            "Для заказа нужен браузер с включённым JavaScript и действующий адрес почты. Регистрироваться не нужно."
+            "Договор купли-продажи заключается в момент подтверждения оплаты — это видно на странице заказа. После этого мы отправим на вашу почту подтверждение заказа с его составом, ценой, доставкой, этими условиями и формой отказа от договора — не позднее доставки изделия."
+          ]
+        },
+        {
+          "title": "Электронные услуги",
+          "blocks": [
+            "На сайте 1dnt.eu мы бесплатно оказываем такие электронные услуги:",
+            {
+              "list": [
+                "просмотр каталога и описаний изделий",
+                "корзина, которая хранится в вашем браузере",
+                "форма заказа",
+                "уведомление на почту, когда изделие снова появится"
+              ]
+            },
+            "Договор об услуге заключается, когда вы начинаете ею пользоваться, и заканчивается, когда вы уходите со страницы, оформляете заказ или — для уведомления — после его отправки или отзыва согласия. Отказаться от любой услуги можно в любой момент.",
+            "Для пользования услугами нужен браузер с включённым JavaScript и действующий адрес почты. Регистрироваться не нужно. Через формы нельзя передавать противоправное содержимое.",
+            "Жалобы на работу электронных услуг присылайте на 1dntbrand@gmail.com. Ответим в течение 14 дней."
           ]
         },
         {
@@ -749,7 +797,7 @@
         {
           "title": "Отказ от покупки и рекламации",
           "blocks": [
-            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. За дефекты и несоответствие договору мы отвечаем 2 года. Порядок возврата, рекламаций и условия индивидуальных заказов описаны в разделе «Возвраты и претензии»."
+            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. За дефекты и несоответствие договору мы отвечаем 2 года. Порядок возврата, рекламаций и условия индивидуальных заказов описаны в разделе «Возвраты и претензии». Те же права есть у индивидуального предпринимателя, если он покупает изделие не для своей профессиональной деятельности."
           ]
         },
         {
@@ -836,6 +884,10 @@
                   "Пока выполняется договор и идёт срок рекламаций, затем столько, сколько требуют налоговые правила"
                 ],
                 [
+                  "Неоплаченный заказ",
+                  "Контактные данные удаляем через 30 дней после оформления"
+                ],
+                [
                   "Уведомление о поступлении",
                   "До отправки уведомления или отзыва согласия"
                 ]
@@ -865,6 +917,18 @@
           "title": "Хранение в браузере",
           "blocks": [
             "Корзина и выбор изделий сохраняются в вашем браузере. Если очистить данные сайта, они удалятся."
+          ]
+        },
+        {
+          "title": "Форма заказа",
+          "blocks": [
+            "Данные из формы заказа — имя, фамилия, почта, телефон и пункт InPost — сохраняются только в этой вкладке браузера, чтобы не вводить их заново после возврата со страницы оплаты. Они удаляются, когда вы закрываете вкладку или оплачиваете заказ."
+          ]
+        },
+        {
+          "title": "Карта InPost",
+          "blocks": [
+            "Карта пунктов выдачи предоставлена InPost и загружается, только когда вы открываете выбор пункта. Как карта обрабатывает данные, описано в политике конфиденциальности InPost."
           ]
         },
         {
@@ -1102,7 +1166,7 @@
               "list": [
                 "numer zamówienia",
                 "na czym polega problem",
-                "czego oczekujesz: naprawy, wymiany, obniżenia ceny lub odstąpienia od umowy",
+                "czego oczekujesz: naprawy lub wymiany, a w przypadkach przewidzianych w przepisach — obniżenia ceny albo odstąpienia od umowy",
                 "zdjęcia lub nagrania, jeśli pomogą"
               ]
             },
@@ -1177,7 +1241,7 @@
         {
           "title": "Postanowienia ogólne",
           "blocks": [
-            "Regulamin dotyczy zakupów w sklepie 1dnt.eu. Składając zamówienie, akceptujesz go.",
+            "Regulamin dotyczy zakupów w sklepie 1dnt.eu. Składając zamówienie, akceptujesz go. Regulamin jest dostępny w kilku językach. W razie rozbieżności rozstrzyga wersja polska.",
             {
               "rows": [
                 ["Marka", "1DNT (ONE IDENTITY)"],
@@ -1204,8 +1268,24 @@
                 "Zapłać na bezpiecznej stronie operatora płatności."
               ]
             },
-            "Umowa sprzedaży zostaje zawarta, gdy płatność zostanie potwierdzona, a my wyślemy potwierdzenie zamówienia na Twój e-mail. Potwierdzenie zawiera zamówienie, cenę, dostawę i ten regulamin.",
-            "Do złożenia zamówienia potrzebna jest przeglądarka z włączonym JavaScript i działający adres e-mail. Rejestracja nie jest wymagana."
+            "Umowa sprzedaży zostaje zawarta z chwilą potwierdzenia płatności — zobaczysz to na stronie zamówienia. Następnie wyślemy na Twój e-mail potwierdzenie zamówienia z jego treścią, ceną, dostawą, tym regulaminem i formularzem odstąpienia od umowy, najpóźniej przed dostarczeniem produktu."
+          ]
+        },
+        {
+          "title": "Usługi elektroniczne",
+          "blocks": [
+            "Na stronie 1dnt.eu świadczymy bezpłatnie następujące usługi elektroniczne:",
+            {
+              "list": [
+                "przeglądanie katalogu i informacji o produktach",
+                "koszyk zapisany w Twojej przeglądarce",
+                "formularz zamówienia",
+                "powiadomienie e-mailem o ponownej dostępności produktu"
+              ]
+            },
+            "Umowa o świadczenie usługi zostaje zawarta, gdy zaczynasz z niej korzystać, i kończy się, gdy opuszczasz stronę, składasz zamówienie albo — w przypadku powiadomienia — po jego wysłaniu lub wycofaniu zgody. Z każdej usługi możesz zrezygnować w dowolnym momencie.",
+            "Do korzystania z usług potrzebna jest przeglądarka z włączonym JavaScript i działający adres e-mail. Rejestracja nie jest wymagana. Przez formularze nie wolno przekazywać treści o charakterze bezprawnym.",
+            "Reklamacje dotyczące działania usług elektronicznych wyślij na 1dntbrand@gmail.com. Odpowiemy w ciągu 14 dni."
           ]
         },
         {
@@ -1239,7 +1319,7 @@
         {
           "title": "Odstąpienie od umowy i reklamacje",
           "blocks": [
-            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania produktu, bez podania przyczyny. Odpowiadamy za wady i niezgodność z umową przez 2 lata. Zasady zwrotów, reklamacji i zamówień indywidualnych opisuje sekcja Zwroty i reklamacje."
+            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania produktu, bez podania przyczyny. Odpowiadamy za wady i niezgodność z umową przez 2 lata. Zasady zwrotów, reklamacji i zamówień indywidualnych opisuje sekcja Zwroty i reklamacje. Te same prawa przysługują osobie prowadzącej jednoosobową działalność gospodarczą, jeśli kupuje produkt niezwiązany bezpośrednio z jej działalnością i nie ma on dla niej charakteru zawodowego."
           ]
         },
         {
@@ -1321,6 +1401,10 @@
                   "Przez czas wykonania umowy i okres reklamacji, a następnie tak długo, jak wymagają przepisy podatkowe"
                 ],
                 [
+                  "Niezapłacone zamówienie",
+                  "Dane kontaktowe usuwamy 30 dni po złożeniu zamówienia"
+                ],
+                [
                   "Powiadomienie o dostępności",
                   "Do wysłania powiadomienia lub wycofania zgody"
                 ]
@@ -1350,6 +1434,18 @@
           "title": "Pamięć przeglądarki",
           "blocks": [
             "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Wyczyszczenie danych strony je usuwa."
+          ]
+        },
+        {
+          "title": "Formularz zamówienia",
+          "blocks": [
+            "Dane wpisane w formularzu zamówienia — imię, nazwisko, e-mail, telefon i punkt InPost — są zapisane tylko w tej karcie przeglądarki, aby nie trzeba było wpisywać ich ponownie po powrocie ze strony płatności. Znikają po zamknięciu karty i po opłaceniu zamówienia."
+          ]
+        },
+        {
+          "title": "Mapa InPost",
+          "blocks": [
+            "Mapa punktów odbioru pochodzi od InPost i ładuje się dopiero, gdy otworzysz wybór punktu. Zasady przetwarzania danych przez mapę opisuje polityka prywatności InPost."
           ]
         },
         {
@@ -1587,7 +1683,7 @@
               "list": [
                 "номер замовлення",
                 "у чому проблема",
-                "яке рішення ви хочете: ремонт, заміну, зниження ціни чи відмову від договору",
+                "яке рішення ви хочете: ремонт або заміну, а у випадках, передбачених законом, — зниження ціни чи відмову від договору",
                 "фото або відео, якщо вони допоможуть"
               ]
             },
@@ -1662,7 +1758,7 @@
         {
           "title": "Загальні положення",
           "blocks": [
-            "Ці умови діють для покупок на сайті 1dnt.eu. Оформлюючи замовлення, ви їх приймаєте.",
+            "Ці умови діють для покупок на сайті 1dnt.eu. Оформлюючи замовлення, ви їх приймаєте. Умови опубліковані кількома мовами. У разі розбіжностей діє польська версія.",
             {
               "rows": [
                 ["Бренд", "1DNT (ONE IDENTITY)"],
@@ -1689,8 +1785,24 @@
                 "Оплатіть замовлення на захищеній сторінці платіжного оператора."
               ]
             },
-            "Договір купівлі-продажу укладається, коли оплату підтверджено і ми надіслали підтвердження замовлення на вашу пошту. У підтвердженні будуть склад замовлення, ціна, доставка й ці умови.",
-            "Для замовлення потрібен браузер з увімкненим JavaScript і дійсна адреса пошти. Реєстрація не потрібна."
+            "Договір купівлі-продажу укладається в момент підтвердження оплати — це видно на сторінці замовлення. Після цього ми надішлемо на вашу пошту підтвердження замовлення з його складом, ціною, доставкою, цими умовами та формою відмови від договору — не пізніше доставки виробу."
+          ]
+        },
+        {
+          "title": "Електронні послуги",
+          "blocks": [
+            "На сайті 1dnt.eu ми безкоштовно надаємо такі електронні послуги:",
+            {
+              "list": [
+                "перегляд каталогу та описів виробів",
+                "кошик, що зберігається у вашому браузері",
+                "форма замовлення",
+                "сповіщення на пошту, коли виріб знову з’явиться"
+              ]
+            },
+            "Договір про послугу укладається, коли ви починаєте нею користуватися, і завершується, коли ви залишаєте сторінку, оформлюєте замовлення або — для сповіщення — після його надсилання чи відкликання згоди. Відмовитися від будь-якої послуги можна будь-коли.",
+            "Для користування послугами потрібен браузер з увімкненим JavaScript і дійсна адреса пошти. Реєстрація не потрібна. Через форми не можна передавати протиправний вміст.",
+            "Скарги на роботу електронних послуг надсилайте на 1dntbrand@gmail.com. Відповімо протягом 14 днів."
           ]
         },
         {
@@ -1724,7 +1836,7 @@
         {
           "title": "Відмова від покупки та рекламації",
           "blocks": [
-            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. За дефекти й невідповідність договору ми відповідаємо 2 роки. Порядок повернення, рекламацій та умови індивідуальних замовлень описано в розділі «Повернення та претензії»."
+            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. За дефекти й невідповідність договору ми відповідаємо 2 роки. Порядок повернення, рекламацій та умови індивідуальних замовлень описано в розділі «Повернення та претензії». Ті самі права має фізична особа-підприємець, якщо купує виріб не для своєї професійної діяльності."
           ]
         },
         {
@@ -1808,6 +1920,10 @@
                   "Поки виконується договір і триває строк рекламацій, далі стільки, скільки вимагають податкові правила"
                 ],
                 [
+                  "Неоплачене замовлення",
+                  "Контактні дані видаляємо через 30 днів після оформлення"
+                ],
+                [
                   "Сповіщення про надходження",
                   "До надсилання сповіщення або відкликання згоди"
                 ]
@@ -1837,6 +1953,18 @@
           "title": "Зберігання в браузері",
           "blocks": [
             "Кошик і вибір виробів зберігаються у вашому браузері. Якщо очистити дані сайту, вони видаляться."
+          ]
+        },
+        {
+          "title": "Форма замовлення",
+          "blocks": [
+            "Дані з форми замовлення — ім’я, прізвище, пошта, телефон і пункт InPost — зберігаються лише в цій вкладці браузера, щоб не вводити їх знову після повернення зі сторінки оплати. Вони видаляються, коли ви закриваєте вкладку або оплачуєте замовлення."
+          ]
+        },
+        {
+          "title": "Мапа InPost",
+          "blocks": [
+            "Мапа пунктів видачі надана InPost і завантажується лише тоді, коли ви відкриваєте вибір пункту. Як мапа обробляє дані, описано в політиці конфіденційності InPost."
           ]
         },
         {
