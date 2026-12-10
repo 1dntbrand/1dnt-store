@@ -159,11 +159,10 @@ export function CheckoutResultView({
         )}
         {result.status === "paid" && (
           <>
-            {/* Two lines in the hero's voice: plain thanks, then the news in
-                the olive serif accent. */}
+            {/* Two lines: the thanks, then the news. */}
             <h1 ref={heading} tabIndex={-1} className="result-paid-title">
               <span>{t("resultPaidThanks")}</span>{" "}
-              <em>{t("resultPaidAccent")}</em>
+              <span>{t("resultPaidAccent")}</span>
             </h1>
             <ol className="result-steps">
               <li data-now="">

@@ -16,10 +16,9 @@ export function BrandStory() {
         aria-labelledby="philosophy-title"
       >
         <div className="philosophy-heading">
-          <p className="eyebrow">{t("storyEyebrow")}</p>
           <h2 id="philosophy-title" className="philosophy-title">
             <span>{t("storyHeadingFirst")}</span>
-            <em>{t("storyHeadingSecond")}</em>
+            <span>{t("storyHeadingSecond")}</span>
           </h2>
         </div>
         <figure className="philosophy-photo">

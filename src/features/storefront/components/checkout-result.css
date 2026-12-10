@@ -46,17 +46,9 @@
 .result-card h1:focus {
   outline: none;
 }
-/* "Thank you!" plain, the news under it in the olive serif, as on the
-   home page. */
-.result-paid-title > :is(span, em) {
+/* "Thank you!", and the news on a line of its own. */
+.result-paid-title > span {
   display: block;
-}
-.result-paid-title em {
-  margin-top: var(--space-1);
-  color: var(--olive);
-  font-family: Georgia, serif;
-  font-style: italic;
-  letter-spacing: -0.02em;
 }
 
 /* The round mark: olive and filled once paid, quiet outlines otherwise. */
@@ -249,9 +241,6 @@
   }
   .result-card h1 {
     font-size: 24px;
-  }
-  .result-paid-title em {
-    margin-top: 0;
   }
   .result-steps li {
     padding-bottom: var(--space-2);

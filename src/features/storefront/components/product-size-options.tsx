@@ -63,7 +63,7 @@ export function ProductSizeOptions({
               aria-pressed={selected === value}
               data-sold-out={soldOut || undefined}
               data-from-guide={fromGuide === value || undefined}
-              aria-label={soldOut ? `${shown} · ${t("outOfStock")}` : undefined}
+              aria-label={soldOut ? `${shown}, ${t("outOfStock")}` : undefined}
               onClick={() => onSelect(value)}
               onAnimationEnd={() => setFromGuide(null)}
             >

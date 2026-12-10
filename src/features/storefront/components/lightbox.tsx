@@ -259,7 +259,7 @@ export function Lightbox({
                   ? { width: zoom.width, height: zoom.height }
                   : undefined
               }
-              aria-label={`${photo.alt} · ${t(zoomed === slide ? "galleryZoomOut" : "galleryZoomIn")}`}
+              aria-label={`${photo.alt}, ${t(zoomed === slide ? "galleryZoomOut" : "galleryZoomIn")}`}
               tabIndex={slide === index ? 0 : -1}
               onClick={(event) => slide !== null && toggleZoom(event, slide)}
             >

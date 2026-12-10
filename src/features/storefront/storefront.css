@@ -170,10 +170,6 @@ button:disabled {
 .section {
   padding: var(--section-space) var(--content-gutter);
 }
-.eyebrow {
-  font-size: 14px;
-  color: var(--muted);
-}
 .btn {
   display: inline-flex;
   align-items: center;
@@ -613,7 +609,8 @@ html:lang(uk) .hero-copy h1 em {
 .product-gallery .media-stage {
   aspect-ratio: var(--frame);
 }
-/* A product still waiting for its photos: an empty frame that says so. */
+/* A product still waiting for its photos: a still frame that says so.
+   Nothing is loading here, so nothing moves. */
 .photo-missing {
   position: absolute;
   inset: 0;
@@ -624,34 +621,13 @@ html:lang(uk) .hero-copy h1 em {
   gap: var(--space-2);
   margin: 0;
   padding: var(--space-4);
-  background: linear-gradient(
-      100deg,
-      transparent 30%,
-      color-mix(in srgb, var(--paper) 55%, transparent) 50%,
-      transparent 70%
-    )
-    var(--surface);
-  background-size: 250% 100%;
+  background: var(--surface);
   color: var(--muted);
   text-align: center;
-  animation: photo-missing-shimmer 2.4s linear infinite;
 }
 .photo-missing-detail {
   font-size: 0.85em;
   opacity: 0.8;
-}
-@keyframes photo-missing-shimmer {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: -150% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .photo-missing {
-    animation: none;
-  }
 }
 /* Shared carousel (lib/use-carousel.ts): the slides lie on top of each
    other and move by transform, so the photo shown never depends on a
@@ -1645,23 +1621,19 @@ html:lang(uk) .hero-copy h1 em {
   grid-area: heading;
   padding-bottom: var(--space-5);
 }
-.philosophy-heading > .eyebrow {
-  margin-bottom: var(--space-4);
-}
 .philosophy-title {
   font-size: clamp(31px, 4.2vw, 60px);
   line-height: 1.07;
   letter-spacing: -0.045em;
 }
-.philosophy-title > :is(span, em) {
+.philosophy-title > span {
   display: block;
   text-wrap: balance;
 }
-.philosophy-title em {
+/* The answer in the brand's olive; the serif accent stays the hero's. */
+.philosophy-title > span + span {
   margin-top: var(--space-1);
   color: var(--olive);
-  font-family: Georgia, serif;
-  font-weight: 400;
 }
 .philosophy-photo {
   grid-area: photo;
