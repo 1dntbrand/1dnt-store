@@ -2616,6 +2616,20 @@ dialog::backdrop {
   justify-content: center;
   padding: var(--space-6) var(--panel-gutter);
 }
+/* A line-drawn dog above the empty bag's message, in the brand olive. */
+.cart-empty-dog {
+  display: block;
+  flex: none;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+  overflow: visible;
+  color: var(--olive);
+}
+.cart-empty-dog-ear {
+  transform-box: view-box;
+  transform-origin: 14.4px 5.3px;
+}
 .cart-empty h3 {
   font-size: 24px;
 }
