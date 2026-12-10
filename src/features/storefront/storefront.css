@@ -2482,10 +2482,12 @@ dialog::backdrop {
 .cart-breakdown-toggle[aria-expanded="false"] .disclosure-chevron {
   transform: translateY(2px) rotate(225deg);
 }
-/* Folded, the chevron nudges upward now and then: there is more here. */
+/* Folded, the chevron nudges upward three times after the bag opens:
+   there is more here. Then it rests, so nothing keeps moving beside the
+   total while it is read. */
 @media (prefers-reduced-motion: no-preference) {
   .cart-breakdown-toggle[aria-expanded="false"] .disclosure-chevron {
-    animation: details-nudge 2.6s var(--ease-out) 1.2s infinite;
+    animation: details-nudge 2.6s var(--ease-out) 1.2s 3;
   }
 }
 @keyframes details-nudge {
@@ -3515,10 +3517,15 @@ dialog::backdrop {
   }
   :is(
     .product-information .disclosure-summary,
-    .faq-question > .disclosure-summary,
     .menu-collections > .disclosure-summary
   ):hover {
     color: var(--olive);
+  }
+  /* On the FAQ's green the olive falls below 4.5:1: the question keeps its
+     ink and underlines instead. */
+  .faq-question > .disclosure-summary:hover > span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .instagram-footer:hover {
     opacity: 0.7;

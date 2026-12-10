@@ -115,7 +115,7 @@ function FaqTopic({ id, active }: { id: string; active: boolean }) {
             <Disclosure
               className="faq-question"
               key={question.question}
-              summary={t(question.question)}
+              summary={<span>{t(question.question)}</span>}
             >
               {question.answers.map((answer) => (
                 <p key={answer}>{t(answer)}</p>
