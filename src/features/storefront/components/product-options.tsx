@@ -46,10 +46,13 @@ export function ColourSwatches({
   options,
   selected,
   onSelect,
+  compact = false,
 }: {
   options: readonly SwatchOption[];
   selected: string;
   onSelect: (value: string) => void;
+  /** Smaller swatches for the set builder; the tap area stays 44px. */
+  compact?: boolean;
 }) {
   const t = useStorefront((state) => state.t);
   const current = options.find((option) => option.value === selected);
@@ -57,7 +60,9 @@ export function ColourSwatches({
   // selected on load or restored is not marked, so nothing replays.
   const [picked, setPicked] = useState<string | null>(null);
   return (
-    <fieldset className="variant-group">
+    <fieldset
+      className={compact ? "variant-group swatches-compact" : "variant-group"}
+    >
       <legend>
         {t("colourLabel")}{" "}
         <span data-sold-out={current?.soldOut || undefined}>

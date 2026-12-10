@@ -20,10 +20,13 @@ import { VariantThumb } from "./variant-thumb";
 import {
   productBundleId,
   productOptions,
+  colourSoldOut,
   productTitleKey,
+  swatchFill,
   variantColourLabel,
   variantSizeOptions,
 } from "../lib/product-options";
+import { ColourSwatches } from "./product-options";
 import type { FieldName } from "../lib/storage";
 import { useStorefront } from "../storefront-context";
 import { BrandText } from "./brand-text";
@@ -222,10 +225,11 @@ function BundlePart({
   chooseColour,
   chooseSize,
 }: BundlePartSelection) {
-  const { t, choiceSummary, centimetres } = useStorefront((state) => ({
+  const { t, choiceSummary, centimetres, metres } = useStorefront((state) => ({
     t: state.t,
     choiceSummary: state.choiceSummary,
     centimetres: state.centimetres,
+    metres: state.metres,
   }));
   const { collection, kind, colour, size } = variant;
   const title = t(productTitleKey(variant));
@@ -259,20 +263,18 @@ function BundlePart({
           </>
         }
       >
-        <label>
-          {t("colourLabel")}
-          <select
-            className="select-control"
-            value={colour}
-            onChange={(event) => chooseColour(event.target.value)}
-          >
-            {variantColours(collection, kind).map((value) => (
-              <option key={value} value={value}>
-                {variantColourLabel(value, t)}
-              </option>
-            ))}
-          </select>
-        </label>
+        {/* The same swatches as the product above, a size smaller. */}
+        <ColourSwatches
+          compact
+          options={variantColours(collection, kind).map((value) => ({
+            value,
+            label: variantColourLabel(value, t),
+            fill: swatchFill(value),
+            soldOut: colourSoldOut({ ...variant, colour: value }),
+          }))}
+          selected={colour}
+          onSelect={chooseColour}
+        />
         <label>
           {t(kind === "leash" ? "lengthLabel" : "sizeOnly")}
           <select
@@ -283,7 +285,8 @@ function BundlePart({
           >
             {variantSizeOptions(variant).map((option) => (
               <option key={option.value} value={option.value}>
-                {option.label}
+                {/* A length reads in the shopper's language: 1,5 m. */}
+                {kind === "leash" ? metres(option.value) : option.label}
                 {option.detail
                   ? ` (${centimetres(option.detail.replace(/ cm$/, ""))})`
                   : ""}
