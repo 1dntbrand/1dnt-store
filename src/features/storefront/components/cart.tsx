@@ -12,6 +12,7 @@ import { Dialog } from "./dialog";
 import { CloseButton } from "./close-button";
 import { BrandText } from "./brand-text";
 import { foldAway } from "../lib/exit-motion";
+import { EmptyBagDog } from "./empty-bag-dog";
 import {
   useId,
   useRef,
@@ -490,6 +491,7 @@ export function Cart() {
       </div>
       {cartCount === 0 ? (
         <div className="cart-empty" ref={empty}>
+          <EmptyBagDog />
           <h3>{t("cartEmpty")}</h3>
           <p className="cart-empty-label">{t("emptyBagPick")}</p>
           <div className="cart-empty-picks">

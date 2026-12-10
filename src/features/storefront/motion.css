@@ -6,6 +6,7 @@
  * - a check that confirms what the shopper just did is drawn like a pen
  *   stroke: a picked colour, "Added", a saved request, a paid order;
  * - a size the fit guide chose glows once, so the change behind it shows;
+ * - the empty bag has a dog that peeks in, puzzled, once per opening;
  * - accordions and sheets move from where they open;
  * - the sticky header gains a hairline once content passes under it.
  * - results (errors, confirmations, notices) arrive with a short fade, and
@@ -137,6 +138,19 @@
     animation-delay: 120ms;
   }
 
+  /* The empty bag: the dog peeks in, then tilts its head and lifts an ear,
+     puzzled. A closed bag panel is not displayed, so this plays once each
+     time the empty bag opens, and when the last piece leaves it. */
+  .cart-empty-dog {
+    transform-origin: 50% 85%;
+    animation:
+      dog-peek var(--motion-slow) var(--ease-out) both,
+      dog-tilt 1.4s ease-in-out 450ms;
+  }
+  .cart-empty-dog-ear {
+    animation: dog-ear 1.4s ease-in-out 450ms;
+  }
+
   /* A size chosen in the fit guide glows once, as the guide leaves. */
   .size-options button[data-from-guide] {
     animation: size-from-guide 900ms var(--ease-out) var(--motion-exit);
@@ -184,6 +198,24 @@
 @keyframes bag-take {
   40% {
     transform: translateY(2px);
+  }
+}
+@keyframes dog-peek {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+@keyframes dog-tilt {
+  25%,
+  65% {
+    rotate: -8deg;
+  }
+}
+@keyframes dog-ear {
+  20%,
+  60% {
+    rotate: -14deg;
   }
 }
 @keyframes size-from-guide {
