@@ -8,13 +8,16 @@ input:focus-visible {
   outline: var(--focus-ring);
   outline-offset: var(--focus-offset);
 }
-/* A text field shows focus on its own edge, not with a second ring. */
+/* A field shows focus on its own edge, not with a second ring around it:
+   text fields, and the set's size list, whose ring a folding panel would
+   also cut off. */
 input:is(
     [type="text"],
     [type="email"],
     [type="tel"],
     :not([type])
-  ):focus-visible {
+  ):focus-visible,
+.bundle-fields select:focus-visible {
   outline: 0;
   border-color: var(--olive);
   box-shadow: inset 0 0 0 1px var(--olive);
@@ -1104,10 +1107,14 @@ html:lang(uk) .hero-copy h1 em {
     visibility 0s;
 }
 /* Its own formatting context, so margins inside never stick out of the
-   fold; no padding, so it folds to exactly zero. */
+   fold; no vertical padding, so it folds to exactly zero. The 6px at its
+   sides (given back by the negative margin) is room for the focus ring of
+   anything that spans the full width, which the clip would cut off. */
 .disclosure-content {
   display: flow-root;
   min-height: 0;
+  margin-inline: -6px;
+  padding-inline: 6px;
   overflow: hidden;
   opacity: 0;
   transition: opacity var(--motion-base) var(--ease-out);
