@@ -102,6 +102,10 @@
     max-width: 440px;
     margin-bottom: var(--space-5);
   }
+  /* The explanation is read; a hint under it (.field-hint) stays muted. */
+  .result-text:not(.field-hint) {
+    color: var(--ink-soft);
+  }
 
   /* What happens next: when on the left in small type, what beside it,
    joined by a thin line from "now" to the parcel. */

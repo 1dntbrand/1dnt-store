@@ -147,6 +147,10 @@ dialog:focus-visible {
 .guide-measure-text p {
   margin: 0;
 }
+/* How to measure is read; the tip box under it stays muted. */
+.guide-measure-text p:not(.guide-tip) {
+  color: var(--ink-soft);
+}
 .measure-legend {
   display: grid;
   gap: var(--space-2);
