@@ -1493,6 +1493,12 @@
     "ru": "Фото",
     "uk": "Фото"
   },
+  "galleryPhotoOf": {
+    "en": "Photo {number} of {total}",
+    "pl": "Zdjęcie {number} z {total}",
+    "ru": "Фото {number} из {total}",
+    "uk": "Фото {number} з {total}"
+  },
   "photoMissing": {
     "en": "Photo coming soon",
     "pl": "Zdjęcie wkrótce",

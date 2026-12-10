@@ -161,9 +161,22 @@ export function MediaGallery({
             >
               <ArrowIcon />
             </button>
-            <div className="media-dots" aria-hidden="true">
+            <div
+              className="media-dots"
+              role="group"
+              aria-label={t("productPhotos")}
+            >
               {photos.map((photo, slide) => (
-                <span key={photo.src} data-active={slide === active} />
+                <button
+                  key={photo.src}
+                  type="button"
+                  aria-label={t("galleryPhotoOf", {
+                    number: String(slide + 1),
+                    total: String(photos.length),
+                  })}
+                  aria-pressed={slide === active}
+                  onClick={() => onIndexChange(slide)}
+                />
               ))}
             </div>
           </>

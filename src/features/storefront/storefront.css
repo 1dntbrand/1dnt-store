@@ -619,19 +619,31 @@ html:lang(uk) .hero-copy h1 em {
     opacity: 1;
   }
 }
+/* Phones: a dot per photo, each a button. The pill stays small; every dot
+   is a 24 by 44px target that reaches above and below it, side by side
+   with its neighbours, never overlapping them. */
 .media-dots {
   position: absolute;
   left: 50%;
   bottom: 12px;
   display: none;
-  gap: 6px;
-  padding: 6px 8px;
+  padding: 6px 4px;
   border-radius: 999px;
   background: color-mix(in srgb, var(--paper) 78%, transparent);
   translate: -50% 0;
-  pointer-events: none;
 }
-.media-dots span {
+.media-dots button {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 44px;
+  margin-block: -19px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.media-dots button::before {
+  content: "";
   width: 6px;
   height: 6px;
   border-radius: 3px;
@@ -641,13 +653,25 @@ html:lang(uk) .hero-copy h1 em {
     opacity var(--motion-base) var(--ease-out),
     width var(--motion-slow) var(--ease-out);
 }
-.media-dots span[data-active="true"] {
+.media-dots button[aria-pressed="true"]::before {
   width: 16px;
   opacity: 1;
 }
+.media-dots button:focus-visible {
+  outline-offset: var(--focus-offset-inset);
+}
+/* Touch screens: the photo turns by swipe or by its dots. The arrows stay
+   for screen readers and switch access, out of sight, and come into view
+   when a keyboard focuses them; the full-screen view shows them always. */
 @media (hover: none) {
-  .media-arrow {
-    display: none;
+  .media-stage .media-arrow:not(:focus-visible) {
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
