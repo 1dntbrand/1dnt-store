@@ -767,6 +767,18 @@
     "ru": "Скидки на комплекты",
     "uk": "Знижки на комплекти"
   },
+  "removedLine": {
+    "en": "Removed: {name}",
+    "pl": "Usunięto: {name}",
+    "ru": "Удалено: {name}",
+    "uk": "Видалено: {name}"
+  },
+  "undoRemove": {
+    "en": "Undo",
+    "pl": "Cofnij",
+    "ru": "Вернуть",
+    "uk": "Повернути"
+  },
   "remove": {
     "en": "Remove",
     "pl": "Usuń",

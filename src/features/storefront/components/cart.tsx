@@ -14,6 +14,7 @@ import { BrandText } from "./brand-text";
 import { foldAway } from "../lib/exit-motion";
 import { EmptyBagDog } from "./empty-bag-dog";
 import {
+  useEffect,
   useId,
   useRef,
   useState,
@@ -117,6 +118,8 @@ function PieceInfo({
   );
 }
 
+/** One fewer, down to one: taking the last one out is "Remove"'s job,
+ * which can be undone. */
 function Stepper({
   label,
   value,
@@ -127,7 +130,7 @@ function Stepper({
   label: string;
   value: number;
   canAdd: boolean;
-  onDecrease: (event: MouseEvent<HTMLElement>) => void;
+  onDecrease: () => void;
   onIncrease: () => void;
 }) {
   const t = useStorefront((state) => state.t);
@@ -136,6 +139,7 @@ function Stepper({
       <button
         type="button"
         aria-label={`${t("decrease")}, ${label}`}
+        disabled={value <= 1}
         onClick={onDecrease}
       >
         −
@@ -157,16 +161,19 @@ function Stepper({
 
 /** A piece on its own: its units that are not part of any set. */
 function CartLine({ group, editable }: { group: BagItem; editable: boolean }) {
-  const { t, money, changeQuantity } = useStorefront((state) => ({
+  const { t, money, changeQuantity, removeItems } = useStorefront((state) => ({
     t: state.t,
     money: state.money,
     changeQuantity: state.changeQuantity,
+    removeItems: state.removeItems,
   }));
   const { item, qty } = group;
   const limit = variantLimit(item);
   const title = t(productTitleKey(item));
   const removeLoose = (event: MouseEvent<HTMLElement>) =>
-    foldEntry(event, () => changeQuantity(item.id, item.qty - qty));
+    foldEntry(event, () =>
+      removeItems([{ id: item.id, qty: item.qty - qty }], title),
+    );
   return (
     <li
       className={editable ? "cart-item cart-item-editable" : "cart-item"}
@@ -189,11 +196,7 @@ function CartLine({ group, editable }: { group: BagItem; editable: boolean }) {
             label={title}
             value={qty}
             canAdd={item.qty < limit}
-            onDecrease={(event) =>
-              qty > 1
-                ? changeQuantity(item.id, item.qty - 1)
-                : removeLoose(event)
-            }
+            onDecrease={() => changeQuantity(item.id, item.qty - 1)}
             onIncrease={() => changeQuantity(item.id, item.qty + 1)}
           />
           <button
@@ -214,12 +217,15 @@ function CartLine({ group, editable }: { group: BagItem; editable: boolean }) {
  * one control for the whole set. Changing it changes every piece together.
  */
 function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
-  const { t, money, cart, changeQuantities } = useStorefront((state) => ({
-    t: state.t,
-    money: state.money,
-    cart: state.cart,
-    changeQuantities: state.changeQuantities,
-  }));
+  const { t, money, cart, changeQuantities, removeItems } = useStorefront(
+    (state) => ({
+      t: state.t,
+      money: state.money,
+      cart: state.cart,
+      changeQuantities: state.changeQuantities,
+      removeItems: state.removeItems,
+    }),
+  );
   const { members, count, rate } = group;
   const label = t("setAddedLine", { count: String(members.length) });
   const total = (id: string) => cart.find((item) => item.id === id)?.qty ?? 0;
@@ -228,7 +234,15 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
       members.map((member) => ({ id: member.id, qty: total(member.id) + by })),
     );
   const removeAll = (event: MouseEvent<HTMLElement>) =>
-    foldEntry(event, () => shift(-count));
+    foldEntry(event, () =>
+      removeItems(
+        members.map((member) => ({
+          id: member.id,
+          qty: total(member.id) - count,
+        })),
+        label,
+      ),
+    );
   const canAdd = members.every(
     (member) => total(member.id) < variantLimit(member),
   );
@@ -279,7 +293,7 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
               label={label}
               value={count}
               canAdd={canAdd}
-              onDecrease={(event) => (count > 1 ? shift(-1) : removeAll(event))}
+              onDecrease={() => shift(-1)}
               onIncrease={() => shift(1)}
             />
             <button
@@ -439,6 +453,50 @@ function SetSuggestionNote() {
   );
 }
 
+/**
+ * "Removed: … · Undo" for six seconds after a line or a set leaves the bag.
+ * It sits at the foot of the bag panel whether the bag still holds
+ * something or not, so screen readers always hear it.
+ */
+function RemovedNote() {
+  const { t, lastRemoved, undoRemove, dismissRemoved } = useStorefront(
+    (state) => ({
+      t: state.t,
+      lastRemoved: state.lastRemoved,
+      undoRemove: state.undoRemove,
+      dismissRemoved: state.dismissRemoved,
+    }),
+  );
+  const stamp = lastRemoved?.stamp;
+  useEffect(() => {
+    if (!stamp) return;
+    const timer = window.setTimeout(dismissRemoved, 6000);
+    return () => window.clearTimeout(timer);
+  }, [stamp, dismissRemoved]);
+  return (
+    <div className="cart-undo" role="status">
+      {lastRemoved && (
+        <p className="state-in" key={lastRemoved.stamp}>
+          <span>{t("removedLine", { name: lastRemoved.label })}</span>
+          <button
+            type="button"
+            className="text-button"
+            onClick={(event) => {
+              // The button leaves with the note; focus stays in the bag.
+              event.currentTarget
+                .closest("dialog")
+                ?.focus({ preventScroll: true });
+              undoRemove();
+            }}
+          >
+            {t("undoRemove")}
+          </button>
+        </p>
+      )}
+    </div>
+  );
+}
+
 /* The same shots as the catalogue's category previews. */
 const emptyBagPicks = [
   {
@@ -553,6 +611,7 @@ export function Cart() {
           </div>
         </>
       )}
+      <RemovedNote />
     </Dialog>
   );
 }

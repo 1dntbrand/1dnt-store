@@ -2331,6 +2331,32 @@ dialog::backdrop {
 .checkout-summary .cart-set-piece {
   --cart-photo-width: 40px;
 }
+/* The undo note at the foot of the bag: a quiet bar under everything,
+   gone after a few seconds. */
+.cart-undo {
+  flex-shrink: 0;
+}
+/* .state-in sets its own display; this bar stays a row. */
+.cart-undo > p.state-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) var(--panel-gutter)
+    max(var(--space-1), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+}
+.cart-undo > p > span {
+  min-width: 0;
+}
+.cart-undo .text-button {
+  flex-shrink: 0;
+  font-size: inherit;
+  font-weight: 500;
+}
 .cart-remove {
   color: var(--muted);
   font-size: var(--text-xs);
