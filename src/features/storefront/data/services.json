@@ -25,7 +25,9 @@
                   "Registered address",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
-                ["NIP", "5213641211"]
+                ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"]
               ]
             }
           ]
@@ -214,7 +216,8 @@
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
                 ["NIP", "5213641211"],
-                ["KRS", null],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["Email", "1dntbrand@gmail.com"],
                 ["Phone", "+48 780 030 239"]
               ]
@@ -321,6 +324,8 @@
                 ["Name", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
                 ["Address", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["Email", "1dntbrand@gmail.com"]
               ]
             }
@@ -562,7 +567,9 @@
                   "Юридический адрес",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
-                ["NIP", "5213641211"]
+                ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"]
               ]
             }
           ]
@@ -754,7 +761,8 @@
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
                 ["NIP", "5213641211"],
-                ["KRS", null],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["Почта", "1dntbrand@gmail.com"],
                 ["Телефон", "+48 780 030 239"]
               ]
@@ -866,6 +874,8 @@
                 ],
                 ["Адрес", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["Почта", "1dntbrand@gmail.com"]
               ]
             }
@@ -1104,7 +1114,9 @@
                   "Adres rejestrowy",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
-                ["NIP", "5213641211"]
+                ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"]
               ]
             }
           ]
@@ -1293,7 +1305,8 @@
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
                 ["NIP", "5213641211"],
-                ["KRS", null],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["E-mail", "1dntbrand@gmail.com"],
                 ["Telefon", "+48 780 030 239"]
               ]
@@ -1400,6 +1413,8 @@
                 ["Nazwa", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
                 ["Adres", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["E-mail", "1dntbrand@gmail.com"]
               ]
             }
@@ -1638,7 +1653,9 @@
                   "Юридична адреса",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
-                ["NIP", "5213641211"]
+                ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"]
               ]
             }
           ]
@@ -1827,7 +1844,8 @@
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
                 ["NIP", "5213641211"],
-                ["KRS", null],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["Пошта", "1dntbrand@gmail.com"],
                 ["Телефон", "+48 780 030 239"]
               ]
@@ -1936,6 +1954,8 @@
                 ["Назва", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
                 ["Адреса", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["NIP", "5213641211"],
+                ["REGON", "146433467"],
+                ["KRS", "0000442857"],
                 ["Пошта", "1dntbrand@gmail.com"]
               ]
             }
