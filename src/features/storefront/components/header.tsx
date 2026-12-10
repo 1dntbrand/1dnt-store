@@ -16,6 +16,9 @@ export function Header() {
       cartCount: state.cartCount,
       lastAdded: state.lastAdded,
     }));
+  // Each add remounts the bag and its count, which replays their motion.
+  // Siblings need keys of their own.
+  const addKey = lastAdded?.stamp ?? "idle";
   return (
     <header className="site-header">
       <div className="header-left">
@@ -86,7 +89,12 @@ export function Header() {
           aria-label={`${t("bagAction")} (${cartCount})`}
           onClick={() => openDialog("cartPanel")}
         >
+          {/* The handles reach inside the bag, so they stay attached when
+              they lift on hover. */}
           <svg
+            key={`bag-${addKey}`}
+            className="cart-bag"
+            data-bump={lastAdded ? true : undefined}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -94,12 +102,15 @@ export function Header() {
             aria-hidden="true"
           >
             <path d="M5 8h14l1 13H4L5 8Z" />
-            <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            <path
+              className="cart-bag-handles"
+              d="M9 10.5V6a3 3 0 0 1 6 0v4.5"
+            />
           </svg>
           <span className="cart-label">{t("bagAction")}</span>
           <span
             className="cart-count"
-            key={lastAdded?.stamp ?? "idle"}
+            key={`count-${addKey}`}
             data-bump={lastAdded ? true : undefined}
           >
             {cartCount}

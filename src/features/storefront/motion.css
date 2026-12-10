@@ -1,7 +1,10 @@
 /*
  * Motion, only where it explains a change of state:
  * - content switches (tabs, categories, photos) crossfade so the swap reads as one;
- * - controls answer a press; the bag count reacts to an add;
+ * - controls answer a press; the bag takes an add: it dips as if something
+ *   dropped in, and its count swells once (no bounce, no overshoot);
+ * - a check that confirms what the shopper just did is drawn like a pen
+ *   stroke: a picked colour, "Added", a saved request, a paid order;
  * - accordions and sheets move from where they open;
  * - the sticky header gains a hairline once content passes under it.
  * - results (errors, confirmations, notices) arrive with a short fade, and
@@ -100,9 +103,37 @@
   /* No squash on press: a tap answers with colour and border, the way a
      well-made physical control does, not with a bounce. */
 
-  /* The bag count confirms that something was added: it fades in anew. */
+  /* An add lands in the bag: the bag dips under it and the count swells
+     once; both elements are keyed by the add, so each add replays it. */
+  .cart-bag[data-bump] {
+    animation: bag-take var(--motion-slow) var(--ease-out);
+  }
   .cart-count[data-bump] {
     animation: count-bump var(--motion-slow) var(--ease-out);
+  }
+  /* Pointing at the bag picks it up: the handles rise. */
+  .cart-bag-handles {
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+
+  /* A check that confirms something just done is drawn, not switched on.
+     Each place shows its check only after the shopper's action, so none of
+     these replays on page load. :where() keeps it easy to adjust per
+     place. */
+  :where(
+      .swatch[data-picked],
+      .btn[data-added],
+      .added-toast-title,
+      .restock-success
+    )
+    .check-stroke {
+    stroke-dasharray: 1;
+    animation: check-draw var(--motion-base) var(--ease-draw) both;
+  }
+  /* In a toast, after the card has mostly arrived. */
+  .added-toast-title .check-stroke {
+    animation-duration: var(--motion-slow);
+    animation-delay: 120ms;
   }
 
   /* Sticky header: a hairline shadow only once something scrolls beneath it. */
@@ -140,14 +171,37 @@
   }
 }
 @keyframes count-bump {
+  40% {
+    transform: scale(1.2);
+  }
+}
+@keyframes bag-take {
+  40% {
+    transform: translateY(2px);
+  }
+}
+@keyframes check-draw {
   from {
-    opacity: 0.2;
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 @keyframes header-lift {
   to {
     box-shadow: 0 6px 20px -16px rgb(37 38 34 / 0.5);
   }
+}
+
+/* The bag's handles rise when it is pointed at or focused. */
+@media (hover: hover) {
+  .cart-button:hover .cart-bag-handles {
+    transform: translateY(-2px);
+  }
+}
+.cart-button:focus-visible .cart-bag-handles {
+  transform: translateY(-2px);
 }
 
 /* Something on its way out (a sheet, a bag line, a toast) takes no taps. */

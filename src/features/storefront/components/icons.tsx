@@ -9,10 +9,18 @@ const base = {
   "aria-hidden": true,
 } as const;
 
+/**
+ * The stroke's length is 1, so motion.css can draw it like a pen stroke
+ * where the check confirms something the shopper just did.
+ */
 export function CheckIcon({ className = "icon" }: { className?: string }) {
   return (
     <svg {...base} className={className}>
-      <path d="m5 12.5 4.5 4.5L19 7.5" />
+      <path
+        className="check-stroke"
+        pathLength={1}
+        d="m5 12.5 4.5 4.5L19 7.5"
+      />
     </svg>
   );
 }
