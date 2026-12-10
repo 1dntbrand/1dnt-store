@@ -10,7 +10,12 @@
   --paper: rgb(var(--paper-rgb));
   --surface: #efeee8;
   --line: #d5d4cd;
+  /* Text, four levels: ink for titles, figures and controls; ink-soft for
+     text to read; muted for hints, labels and notes; faint for what cannot
+     be used right now. */
+  --ink-soft: #3d4036;
   --muted: #56594d;
+  --faint: #84877a;
   --olive: rgb(var(--olive-rgb));
   --brand-warm: #f7f4ed;
   --brand-base: #eeeddf;

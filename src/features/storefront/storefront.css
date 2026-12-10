@@ -340,6 +340,7 @@ html:lang(uk) .hero-copy h1 em {
   max-width: 84ch;
   margin-top: var(--space-2);
   font-size: var(--text-sm);
+  color: var(--ink-soft);
 }
 /* Positioned from the start, so the indicator's first measurement is
    already right. */
@@ -1138,7 +1139,7 @@ html:lang(uk) .hero-copy h1 em {
 .product-information ul {
   font-size: var(--text-sm);
   margin-block: 0 var(--space-4);
-  color: var(--muted);
+  color: var(--ink-soft);
 }
 .product-information ul {
   padding-left: 20px;
@@ -1172,7 +1173,7 @@ html:lang(uk) .hero-copy h1 em {
   opacity: 1;
   border-color: var(--line);
   background: var(--surface);
-  color: var(--muted);
+  color: var(--faint);
 }
 .cart-stock-message {
   color: var(--error);
@@ -1531,6 +1532,9 @@ html:lang(uk) .hero-copy h1 em {
   grid-area: copy;
   max-width: 53ch;
 }
+.philosophy-copy > p {
+  color: var(--ink-soft);
+}
 .philosophy-copy > p + p {
   margin-top: var(--space-3);
 }
@@ -1597,6 +1601,7 @@ html:lang(uk) .hero-copy h1 em {
 }
 .faq-question p,
 .fidlock-faq p {
+  color: var(--ink-soft);
   font-size: var(--text-sm);
   max-width: 66ch;
   margin-block: 0 var(--space-4);
@@ -1956,6 +1961,11 @@ dialog::backdrop {
   gap: var(--space-3);
   font-size: var(--text-sm);
   line-height: 1.55;
+}
+/* Customer-care pages are read in full: one reading colour for their
+   paragraphs, lists and values (labels stay muted). */
+.service-section :is(p, li, dd) {
+  color: var(--ink-soft);
 }
 .service-section > * {
   margin: 0;
@@ -2677,6 +2687,11 @@ dialog::backdrop {
   margin-top: var(--space-3);
   padding-top: var(--space-4);
   border-top: 1px solid var(--line);
+}
+/* The delivery description is read; the error and notice below it keep
+   their own colours. */
+.delivery-section > h3 + p {
+  color: var(--ink-soft);
 }
 .delivery-section > p {
   font-size: var(--text-sm);
