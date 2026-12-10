@@ -161,7 +161,7 @@ test("creates a row with the site columns, a payment date and the status «Но�
   assert.equal(row[10], undefined);
 });
 
-test("updates the same row and keeps Nadya's status and tracking number", () => {
+test("updates the same row and keeps the owner's status and tracking number", () => {
   const book = createOrdersBook();
   book.submit(order);
   book.state.rows[1][9] = "Отправлен";

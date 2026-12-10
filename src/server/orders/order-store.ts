@@ -397,7 +397,7 @@ export const markOrderPaid = async (
 };
 
 // ---------------------------------------------------------------------------
-// Refunds (exercise 17, used by sync-refunds.ts)
+// Refunds (used by sync-refunds.ts)
 // ---------------------------------------------------------------------------
 
 /** What a refund leaves of the payment; "paid" when every refund failed. */
@@ -427,7 +427,7 @@ export type RecordRefundResult =
  * Records a confirmed refund in one transaction: the event once in
  * stripe_events, the order's refund total assigned (Stripe's total, never
  * added to, so a duplicate or a late event changes nothing) with its
- * status, and the sheet row re-requested so «Оплата» shows it. Nadya's
+ * status, and the sheet row re-requested so «Оплата» shows it. The owner's
  * fulfilment status and tracking live only in the sheet, so they stay.
  * The order is locked first: two events for one order are applied one
  * after the other.

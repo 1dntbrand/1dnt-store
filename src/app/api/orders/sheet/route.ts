@@ -4,7 +4,7 @@ import { sheetLinkTarget } from "@/server/orders/sheet-link";
 
 // The Telegram button under an order: finds the order's row in the private
 // sheet now and redirects there with the row selected (sheet-link.ts).
-// Opening the sheet still needs Nadya's Google access.
+// Opening the sheet still needs the owner's Google access.
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   try {

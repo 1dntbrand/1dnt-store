@@ -4,7 +4,7 @@ import { SettingError } from "../setting-error";
 
 // The Telegram button under an order opens the private sheet on that
 // order's row. The row is looked up when the button is tapped, not when the
-// message is sent: Nadya may sort or delete rows, and a stale number would
+// message is sent: the owner may sort or delete rows, and a stale number would
 // open someone else's order. The button points at our route, signed so
 // nobody can use it to probe order numbers; the route asks the book for the
 // row and redirects to the sheet with that row selected.
@@ -20,7 +20,7 @@ const setting = (name: string): string => {
 
 /** The link's signature: an HMAC of the order id with the server secret,
  * kept apart from result-page tokens by its own prefix. It does not
- * expire: Nadya may open an order months later. */
+ * expire: the owner may open an order months later. */
 export function signSheetLink(
   orderId: string,
   secret: string = setting("RESULT_TOKEN_SECRET"),

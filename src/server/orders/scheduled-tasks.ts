@@ -10,7 +10,7 @@ import { forgetUnpaidContacts } from "./order-store";
 // pending orders ended (a lost webhook), and forgets the contacts of old
 // unpaid orders. The route only checks who is calling and runs this.
 
-/** Contacts of unpaid orders are kept this long (to agree with Nadya). */
+/** Contacts of unpaid orders are kept this long (to agree with the owner). */
 export const CONTACT_RETENTION_DAYS = 30;
 
 /** One part of the run: its report, or that it failed. */

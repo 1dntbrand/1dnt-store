@@ -2,7 +2,7 @@
 // The browser sends only the id; everything the order keeps comes from InPost.
 // Points API (public, no token): https://api-shipx-pl.easypack24.net/v1/points/{id}
 
-/** What the order keeps about the pickup point (exercise 03). */
+/** What the order keeps about the pickup point. */
 export type VerifiedPickupPoint = {
   id: string;
   country: "PL";

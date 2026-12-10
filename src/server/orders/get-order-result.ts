@@ -31,7 +31,7 @@ export type ResultDeps = {
   readOrder: (orderId: string) => Promise<StoredOrder | null>;
   /** null when Stripe does not know the id; rejects when unreachable. */
   readSession: (sessionId: string) => Promise<PaymentSession | null>;
-  /** The webhook's own path (exercise 13). Rejects when Postgres fails. */
+  /** The webhook's own path. Rejects when Postgres fails. */
   confirm: (event: PaymentEvent) => Promise<ApplyResult>;
   now: () => Date;
   /** Tests pass one; the page uses RESULT_TOKEN_SECRET. */
@@ -98,7 +98,7 @@ export async function getOrderResult(
   let order = await deps.readOrder(orderId);
   if (!order) return notFound;
 
-  // Confirmation on return (ADR-2): the webhook may be late or lost.
+  // Confirmation on return: the webhook may be late or lost.
   if (order.paymentStatus === "pending" && order.stripeSessionId) {
     try {
       const session = await deps.readSession(order.stripeSessionId);

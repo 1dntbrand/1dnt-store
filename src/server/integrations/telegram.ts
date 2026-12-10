@@ -1,8 +1,8 @@
 import type { OrderSnapshot } from "../orders/order-snapshot";
 import { SettingError } from "../setting-error";
 
-// Telegram messages to Nadya about paid orders (exercise 15), sent and
-// retried by the jobs worker (exercise 16). Two separate steps: the text is
+// Telegram messages to the owner about paid orders, sent and
+// retried by the jobs worker. Two separate steps: the text is
 // built from the stored order without I/O; sending is one HTTP call whose
 // result says whether trying again can help. Contacts never go to Telegram:
 // the message links to the private sheet instead.
@@ -30,7 +30,7 @@ export const TELEGRAM_API = "https://api.telegram.org";
 /** A Telegram answer usually takes well under a second. */
 export const SEND_TIMEOUT_MS = 10_000;
 
-/** Grosze as Nadya reads them: "282,99 zł". */
+/** Grosze as the owner reads them: "282,99 zł". */
 export function zloty(grosze: number): string {
   return new Intl.NumberFormat("pl-PL", {
     style: "currency",
@@ -48,11 +48,11 @@ function chatFrom(tokenName: string, chatName: string): TelegramChat {
   return { token, chatId };
 }
 
-/** Nadya's chat (a test chat outside Production). */
+/** The owner's chat (a test chat outside Production). */
 export const ordersChat = (): TelegramChat =>
   chatFrom("TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID");
 
-/** The developer's chat for failed jobs (exercise 16). */
+/** The developer's chat for failed jobs. */
 export const alertsChat = (): TelegramChat =>
   chatFrom("TELEGRAM_BOT_TOKEN", "TELEGRAM_ALERT_CHAT_ID");
 
@@ -84,7 +84,7 @@ export type TelegramMessage = {
 };
 
 /**
- * The message about a paid order, in Russian for Nadya; no I/O. The
+ * The message about a paid order, in Russian for the owner; no I/O. The
  * contacts stay in the private sheet: a button under the message opens it.
  */
 export function orderMessage(

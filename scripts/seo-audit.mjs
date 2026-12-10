@@ -7,7 +7,7 @@
 //
 // Every finding is critical, a warning or a pass. The score starts at 100:
 // a critical finding costs 10 points, a warning 3. The command exits with
-// code 1 when anything critical is found. SEO_GUIDE.md explains the rules.
+// code 1 when anything critical is found.
 
 import { spawn } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";

@@ -35,7 +35,7 @@ export function environmentLabel(
   }
 }
 
-/** "9 дек., 19:22", Warsaw time: the shop's and Nadya's clock. */
+/** "9 дек., 19:22", Warsaw time: the shop's and the owner's clock. */
 export function warsawTime(at: Date): string {
   return new Intl.DateTimeFormat("ru-RU", {
     timeZone: "Europe/Warsaw",

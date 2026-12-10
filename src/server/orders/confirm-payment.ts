@@ -20,8 +20,8 @@ import {
 
 // Payment confirmation. Stripe tells how a Checkout Session ended (webhook),
 // or reconciliation asks it later; both turn the session into one of our
-// events and apply it to the stored order. The page result does the same on
-// return (exercise 14). Applying is idempotent: the same event twice, or the
+// events and apply it to the stored order. The result page does the same
+// when the shopper returns. Applying is idempotent: the same event twice, or the
 // webhook and reconciliation for one payment, confirm the order once.
 
 /** The four session events the webhook endpoint subscribes to. */

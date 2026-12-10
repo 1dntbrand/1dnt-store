@@ -44,8 +44,4 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# local project documentation
-/docs/
 
-# Personal Claude Code settings
-.claude/settings.local.json

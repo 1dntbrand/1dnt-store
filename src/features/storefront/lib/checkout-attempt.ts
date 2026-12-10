@@ -143,7 +143,7 @@ export function saveAttempt(storage: Storage, attempt: SavedAttempt): void {
 }
 
 /**
- * Forgets the attempt once its order is paid (exercise 14). Otherwise buying
+ * Forgets the attempt once its order is paid. Otherwise buying
  * the same items again in this tab would reuse the paid attempt and land on
  * its result page instead of a new payment.
  */

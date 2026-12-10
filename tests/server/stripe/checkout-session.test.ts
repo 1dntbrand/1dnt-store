@@ -639,7 +639,7 @@ test("a session without a URL is not a success", async (t) => {
   assert.equal(result.ok, false);
 });
 
-// --- Payment session (exercise 13) -----------------------------------------
+// --- Payment session ----------------------------------------------------------
 
 const stripeSession = (overrides: Record<string, unknown> = {}) =>
   ({

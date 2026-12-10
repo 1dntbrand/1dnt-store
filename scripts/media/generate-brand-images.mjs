@@ -1,10 +1,18 @@
-// Builds the link preview and app icons into src/app (Next.js file conventions).
+// Builds the link preview picture and the app icons.
 // Run: node scripts/media/generate-brand-images.mjs
-import { writeFile } from "node:fs/promises";
+//
+// The preview goes where src/config/seo.config.ts points (ogImage.path, in
+// public/); its alt text lives in that config too. The icons go to src/app
+// (Next.js file conventions).
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 
 const app = join(process.cwd(), "src/app");
+const { seoConfig } = await import(
+  pathToFileURL(join(process.cwd(), "src/config/seo.config.ts")).href
+);
+const preview = join(process.cwd(), "public", seoConfig.ogImage.path);
 const INK = "#252622";
 const PAPER = "#f7f4ed";
 const MUTED = "#56594d";
@@ -34,11 +42,7 @@ const copy =
 await sharp(copy)
   .composite([{ input: photo, left: 640, top: 0 }])
   .jpeg({ quality: 86, mozjpeg: true })
-  .toFile(join(app, "opengraph-image.jpg"));
-await writeFile(
-  join(app, "opengraph-image.alt.txt"),
-  "ONE IDENTITY — Your dog. Your style. One identity. Handmade BioThane® collars, leashes and harnesses.",
-);
+  .toFile(preview);
 
 /* App icon: the stacked 1D/NT mark on ink. */
 const icon = (size) =>
@@ -52,4 +56,4 @@ const icon = (size) =>
 
 await sharp(icon(512)).png().toFile(join(app, "icon.png"));
 await sharp(icon(180)).png().toFile(join(app, "apple-icon.png"));
-console.log("opengraph-image.jpg, icon.png, apple-icon.png");
+console.log(`${seoConfig.ogImage.path}, icon.png, apple-icon.png`);

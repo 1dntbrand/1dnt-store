@@ -5,7 +5,7 @@ import type { PickupPoint } from "./inpost-geowidget";
 // type the contacts and pick the point again. sessionStorage ends with the
 // tab and never reaches the URL or the saved cart. The terms checkbox is not
 // kept: the shopper accepts the terms again for every order. The result page
-// clears the draft once the order is paid (exercise 14).
+// clears the draft once the order is paid.
 
 export const FORM_DRAFT_KEY = "one-identity-checkout-form";
 

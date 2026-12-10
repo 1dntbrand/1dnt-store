@@ -30,7 +30,7 @@ export async function POST(request: Request) {
     return json(400, { ok: false });
   }
 
-  // A refund Nadya made in the Dashboard (exercise 17). The endpoint must
+  // A refund the owner made in the Dashboard. The endpoint must
   // subscribe to charge.refunded and refund.updated.
   if (isRefundEventType(event.type)) {
     try {

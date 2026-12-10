@@ -5,7 +5,7 @@ import type { DetailedHTMLProps, HTMLAttributes } from "react";
 // API: https://geowidget.inpost.pl/docs/interfaces/ApiInterface.html
 
 /** What the checkout keeps: the id goes to the server, the rest is for display
- * until the server verifies the point (exercise 09). */
+ * until the server verifies the point. */
 export type PickupPoint = {
   id: string;
   address: string;
@@ -41,9 +41,9 @@ const isProduction = process.env.NEXT_PUBLIC_VERCEL_ENV === "production";
 /**
  * widget — the real map.
  * demo — no token outside Production: a labelled list of test points, so the
- *   checkout can be built and tested before Nadya's InPost account exists.
+ *   checkout can be built and tested before the owner's InPost account exists.
  * unavailable — no token in Production: nothing to choose from; the server
- *   (exercise 09) would reject a demo point anyway.
+ *   would reject a demo point anyway.
  */
 export const pickupMode: "widget" | "demo" | "unavailable" = token
   ? "widget"

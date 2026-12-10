@@ -174,7 +174,7 @@ export const writeRestockRequest = async (value: RestockRequest) => {
 // ---------------------------------------------------------------------------
 
 // One row of «Заказы», columns A–I. Labels are formatted here so the script
-// stays a thin writer. Nadya's columns (status, tracking number) are not part
+// stays a thin writer. The owner's columns (status, tracking number) are not part
 // of the payload.
 export type OrderSheetPayload = {
   orderId: string;
@@ -183,7 +183,7 @@ export type OrderSheetPayload = {
   customerName: string;
   phone: string;
   email: string;
-  // The shopper's site language: Nadya writes the order confirmation in it.
+  // The shopper's site language: the owner writes the order confirmation in it.
   languageLabel: string;
   pickupPointLabel: string;
   paymentLabel: string;

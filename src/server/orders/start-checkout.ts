@@ -84,7 +84,7 @@ export type StartCheckoutDeps = {
   /** Closes an open session; returns its final state (an already completed
    * session stays complete). Rejects when Stripe is unreachable. */
   expireSession: (sessionId: string) => Promise<CheckoutSessionState | null>;
-  /** The signed result page link of an order (exercise 10). */
+  /** The signed result page link of an order. */
   resultUrl: (order: StoredOrder) => string;
   newOrderId: () => string;
   now: () => Date;

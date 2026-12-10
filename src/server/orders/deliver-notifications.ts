@@ -25,7 +25,7 @@ import {
 } from "./order-store";
 
 // The jobs worker. A paid order leaves two jobs in Postgres: a Telegram
-// message to Nadya and the order's row in the sheet. The webhook delivers
+// message to the owner and the order's row in the sheet. The webhook delivers
 // its own order right after answering Stripe; the schedule picks up
 // whatever is still due. A job is held by one worker for a limited time,
 // retried with growing pauses, and given up after MAX_ATTEMPTS with a
@@ -75,7 +75,7 @@ export type DeliverDeps = {
     input: { error: string; nextAttemptAt: Date },
   ) => Promise<boolean>;
   fail: (job: ClaimedJob, error: string) => Promise<boolean>;
-  /** Nadya's chat. */
+  /** The owner's chat. */
   sendOrderMessage: (message: TelegramMessage) => Promise<SendResult>;
   writeSheetRow: (order: StoredOrder) => Promise<SheetWrite>;
   /** The developer's chat. */
@@ -124,7 +124,7 @@ export function retryDelayMs(
 }
 
 const taskNames: Record<ClaimedJob["taskType"], string> = {
-  telegram: "сообщение Наде в Telegram",
+  telegram: "сообщение владельцу в Telegram",
   sheets_sync: "строка в книге заказов",
 };
 
@@ -146,13 +146,13 @@ export function describeJobFailure(error: string): {
         detail === "403"
           ? "Telegram отказал (403): бот заблокирован или удалён из чата."
           : `Telegram отклонил сообщение (${detail}): неверный чат или текст.`,
-      todo: "Проверь, что бот есть в чате TELEGRAM_CHAT_ID и не заблокирован. Перешли заказ Наде вручную.",
+      todo: "Проверь, что бот есть в чате TELEGRAM_CHAT_ID и не заблокирован. Перешли заказ владельцу вручную.",
     };
   }
   if (source === "telegram") {
     return {
       what: `Telegram был недоступен все попытки, почти сутки (${reason}).`,
-      todo: "Перешли заказ Наде вручную: номер, состав и пункт есть в книге.",
+      todo: "Перешли заказ владельцу вручную: номер, состав и пункт есть в книге.",
     };
   }
   if (source === "sheets") {
@@ -402,7 +402,7 @@ export function deliverDueJobs(
 
 /**
  * For after() in the webhook and the result page: this order's jobs at
- * once, so Nadya hears within seconds instead of at the next run.
+ * once, so the owner hears within seconds instead of at the next run.
  */
 export function deliverOrderJobs(
   orderId: string,

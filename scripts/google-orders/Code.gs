@@ -339,7 +339,7 @@ function normalizeRestockDates() {
 // Columns A–I are written by the site: № заказа, Дата оплаты, Что изготовить,
 // Покупатель, Телефон, Эл. почта, Язык, Пункт InPost, Оплата.
 // Column J «Статус заказа» is set to «Новый» once, on creation.
-// Columns J «Статус заказа» and K «Трек-номер» belong to Nadya after that and
+// Columns J «Статус заказа» and K «Трек-номер» belong to the owner after that and
 // are never overwritten. The server sends the current order state every time,
 // so a repeated call is safe.
 
@@ -375,7 +375,7 @@ function handleOrderUpsert(payload) {
 }
 
 // Where an order's row is now, for the Telegram button that opens the sheet
-// on it. Read at the moment of the tap: Nadya may sort or delete rows, so a
+// on it. Read at the moment of the tap: the owner may sort or delete rows, so a
 // row number written into the message would go stale. Reads only.
 function handleOrderLocate(payload) {
   if (!hasRequiredText(payload, ["orderId"])) {
@@ -452,7 +452,7 @@ function saveOrderRow(payload) {
       buildCellsUpdate(sheetId, rowIndex, 2, buildOrderDetails(payload)),
     ];
 
-    // Nadya owns «Статус заказа» after creation and «Трек-номер» always.
+    // The owner owns «Статус заказа» after creation and «Трек-номер» always.
     if (isNew) {
       requests.push(
         buildCellsUpdate(sheetId, rowIndex, 9, [textCell("Новый")]),

@@ -19,7 +19,7 @@ import {
   type RefundDeps,
 } from "../../../src/server/orders/sync-refunds";
 
-// The exercise's order: 26600 of goods and 1699 of delivery.
+// A sample order: 26600 of goods and 1699 of delivery.
 const TOTAL = 28_299;
 const at = new Date("2026-12-09T12:00:00.000Z");
 
@@ -117,7 +117,7 @@ function fakeWorld(stored: StoredOrder | null = order()) {
     deps,
     state,
     order: () => current,
-    /** Nadya refunds `amount` more in the Dashboard; Stripe confirms it. */
+    /** The owner refunds `amount` more in the Dashboard; Stripe confirms it. */
     refund(amount: number) {
       state.stripeRefunded += amount;
     },
@@ -152,7 +152,7 @@ test("the whole total is a full refund, and more is never less than full", () =>
   assert.equal(refundState(TOTAL, TOTAL + 1).paymentStatus, "refunded");
 });
 
-// --- The exercise: 5000, then the remaining 23299 ---------------------------
+// --- A partial refund of 5000, then the remaining 23299 ---------------------
 
 test("a partial refund, then the rest: partially_refunded, then refunded", async () => {
   const w = fakeWorld();

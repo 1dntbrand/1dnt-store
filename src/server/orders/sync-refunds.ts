@@ -9,12 +9,12 @@ import {
   type StoredOrder,
 } from "./order-store";
 
-// Refunds. Nadya refunds in the Stripe Dashboard, fully or in part; Stripe
+// Refunds. The owner refunds in the Stripe Dashboard, fully or in part; Stripe
 // sends an event, and the order takes the payment's confirmed refund total
 // and the status it means. The event is only a signal: the total is read
 // from Stripe each time, so duplicates and events out of order end in the
 // same state. The sheet row is rewritten in the same transaction (a job),
-// and Nadya's own columns there (fulfilment status, tracking) stay.
+// and the owner's own columns there (fulfilment status, tracking) stay.
 
 /** What a confirmed refund total means for an order. */
 export type RefundState = {

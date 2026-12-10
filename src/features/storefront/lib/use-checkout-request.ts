@@ -28,7 +28,7 @@ export type CheckoutStatus =
   | { kind: "leaving" }
   // A message under the button. retry repeats the same attempt. Each message
   // brings its own way out: checkoutFixCart offers a reload (availability
-  // changed with a new release), checkoutError a way to contact Nadya.
+  // changed with a new release), checkoutError a way to contact the owner.
   | {
       kind: "message";
       message: CheckoutMessage;

@@ -39,7 +39,7 @@ export const parseCheckoutInput = (input: unknown) => {
     // snapshot records which version and when.
     termsAccepted: z.literal(true),
     // The attempt this one replaces after the shopper changed the cart or
-    // contacts; its unpaid Stripe session is closed (exercise 11).
+    // contacts; its unpaid Stripe session is closed.
     replacesAttemptId: z.uuid().optional(),
   });
 

@@ -5,7 +5,7 @@ import { CheckoutResultView } from "@/features/storefront/components/checkout-re
 import { requestLanguage } from "@/features/storefront/lib/request-language";
 import { getOrderResult } from "@/server/orders/get-order-result";
 
-// Stripe returns here after payment with a signed link (exercise 10). The
+// Stripe returns here after payment with a signed link. The
 // page reads the order per request and never gets indexed.
 export const instant = false;
 

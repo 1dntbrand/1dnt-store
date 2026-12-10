@@ -15,8 +15,8 @@
     "lint": "eslint --max-warnings=0",
     "lint:staged": "lint-staged",
     "typecheck": "next typegen && tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "format": "git ls-files -z --cached --others --exclude-standard | xargs -0 prettier --write --ignore-unknown",
+    "format:check": "git ls-files -z --cached --others --exclude-standard | xargs -0 prettier --check --ignore-unknown",
     "check": "npm run lint && npm run typecheck && npm run format:check",
     "seo:check": "node scripts/seo-audit.mjs",
     "prepare": "node .husky/install.mjs"

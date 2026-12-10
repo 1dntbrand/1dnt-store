@@ -382,7 +382,7 @@ export async function findCheckoutSession(
 }
 
 // ---------------------------------------------------------------------------
-// Payment confirmation (exercise 13): webhook, reconciliation, result page
+// Payment confirmation: webhook, reconciliation, result page
 // ---------------------------------------------------------------------------
 
 /** What payment confirmation reads from a session. */
@@ -485,7 +485,7 @@ export async function expireCheckoutSession(
 }
 
 // ---------------------------------------------------------------------------
-// Refunds (exercise 17): Nadya refunds in the Stripe Dashboard
+// Refunds: the owner refunds in the Stripe Dashboard
 // ---------------------------------------------------------------------------
 
 /**

@@ -4,7 +4,7 @@ import { escapeHtml } from "./telegram";
 // What the bot says when someone writes to it. The bot is a notifier: in
 // its private chat it answers every message with what it is and the chat's
 // number (that number goes into TELEGRAM_CHAT_ID or TELEGRAM_ALERT_CHAT_ID);
-// in a group, such as Nadya's, it stays silent except for /chatid, so the
+// in a group, such as the owner's, it stays silent except for /chatid, so the
 // group only ever sees orders and alerts. Telegram posts each message to
 // /api/telegram/webhook (scripts/telegram/set-webhook.mjs points the bot
 // there). One bot has one webhook: dev until the release, then 1dnt.eu.
