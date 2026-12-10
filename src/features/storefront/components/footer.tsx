@@ -53,9 +53,6 @@ export function Footer() {
       <div className="footer-bottom">
         <span>{"© 2026 1DNT"}</span>
         <span>{t("footerSignature")}</span>
-        <span>
-          <span>{t("previewStatus")}</span>
-        </span>
       </div>
     </footer>
   );
