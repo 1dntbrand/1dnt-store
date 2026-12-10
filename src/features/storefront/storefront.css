@@ -328,6 +328,9 @@ button:disabled {
 .select-control:focus-visible {
   outline-offset: 2px;
 }
+.language-select[data-pointer]:focus-visible {
+  outline: 0;
+}
 .select-control:disabled {
   background-image: none;
   cursor: default;

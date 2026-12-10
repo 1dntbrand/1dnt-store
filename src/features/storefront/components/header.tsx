@@ -60,6 +60,13 @@ export function Header() {
           className="language-select select-control"
           aria-label={t("languageLabel")}
           value={language}
+          // A mouse or touch choice leaves no focus ring; the keyboard brings it back.
+          onPointerDown={(event) => {
+            event.currentTarget.dataset.pointer = "";
+          }}
+          onKeyDown={(event) => {
+            delete event.currentTarget.dataset.pointer;
+          }}
           onChange={(event) => {
             const next = event.target.value;
             // Same place on the page in the new language.
