@@ -992,6 +992,55 @@ html:lang(uk) .hero-copy h1 em {
 .swatch .swatch-check {
   position: absolute;
 }
+/* Another colour's name in a small label under its swatch, while the mouse
+   points at it or the keyboard focuses it; never on touch. Under, not
+   above: above it would cover the chosen colour's name beside "Colour". */
+.swatch-tip {
+  --tip-x: -50%;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 2;
+  padding: 4px 8px;
+  border-radius: var(--control-radius);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 12px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: var(--tip-x) -3px;
+}
+.swatch-tip::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: var(--tip-arrow, 50%);
+  border: 4px solid transparent;
+  border-bottom-color: var(--ink);
+  translate: -50% 0;
+}
+/* The first swatch's label starts at its edge, so a long name never runs
+   off the left of a narrow window. */
+.swatch:first-child .swatch-tip {
+  --tip-x: 0%;
+  --tip-arrow: 22px;
+  left: 0;
+}
+@media (hover: hover) {
+  .swatch[aria-pressed="false"]:hover .swatch-tip {
+    opacity: 1;
+    visibility: visible;
+    translate: var(--tip-x) 0;
+  }
+}
+.swatch[aria-pressed="false"]:focus-visible .swatch-tip {
+  opacity: 1;
+  visibility: visible;
+  translate: var(--tip-x) 0;
+}
 /* Sold out: a hairline through the colour, like a struck-out label. */
 .swatch[data-sold-out]::after {
   content: "";
