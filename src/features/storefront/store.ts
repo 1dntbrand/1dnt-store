@@ -151,6 +151,14 @@ interface StorefrontActions {
   changeQuantity: (id: string, quantity: number) => void;
   /** Several lines at once, e.g. every piece of a set: one update. */
   changeQuantities: (changes: { id: string; qty: number }[]) => void;
+  /**
+   * Takes a line or a set out of the bag and keeps the bag as it was, so
+   * the removal can be undone until anything else changes it.
+   */
+  removeItems: (changes: { id: string; qty: number }[], label: string) => void;
+  /** Puts back what the last removal took out. */
+  undoRemove: () => void;
+  dismissRemoved: () => void;
   dismissAdded: () => void;
 }
 
@@ -158,6 +166,14 @@ interface StorefrontActions {
 export interface AddedNotice {
   stamp: number;
   variants: readonly ProductVariant[];
+}
+
+/** The latest removal from the bag, with the bag as it was before it. */
+export interface RemovedNotice {
+  stamp: number;
+  /** What left: a product's name, or the set's line ("Set of 2"). */
+  label: string;
+  cart: CartItem[];
 }
 export type StorefrontState = Snapshot &
   StorefrontActions &
@@ -167,6 +183,7 @@ export type StorefrontState = Snapshot &
     guideSize: string;
     cartNotice: string | null;
     lastAdded: AddedNotice | null;
+    lastRemoved: RemovedNotice | null;
     serviceIndex: number;
     /** The dialog the customer-care page was opened from, if any. */
     serviceReturn: string | null;
@@ -181,7 +198,13 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       activeDialog: string,
       extra: Partial<StorefrontState> = {},
     ) {
-      set({ serviceReturn: null, ...extra, activeDialog, lastAdded: null });
+      set({
+        serviceReturn: null,
+        ...extra,
+        activeDialog,
+        lastAdded: null,
+        lastRemoved: null,
+      });
     }
     function updateField(name: FieldName, value: string) {
       if (get().fields[name] === value || !validField(name, value))
@@ -198,6 +221,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
       ...cartState([]),
       cartNotice: null,
       lastAdded: null,
+      lastRemoved: null,
       categories: { ...defaultCategories },
       bundleExtras: { ...defaultBundleExtras },
       activeDialog: null,
@@ -223,7 +247,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
         const lines = (items: CartItem[]) =>
           JSON.stringify(items.map(({ id, qty }) => [id, qty]));
         if (lines(cart) === lines(get().cart)) return;
-        set(cartState(cart));
+        set({ ...cartState(cart), lastRemoved: null });
       },
       setLanguage(language) {
         if (!languages.includes(language as Language)) return;
@@ -261,11 +285,12 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
         set({
           activeDialog: activeDialog === "serviceDialog" ? serviceReturn : null,
           serviceReturn: null,
+          lastRemoved: null,
         });
       },
       closeAllDialogs() {
         applySize = undefined;
-        set({ activeDialog: null, serviceReturn: null });
+        set({ activeDialog: null, serviceReturn: null, lastRemoved: null });
       },
       openSizeGuide(kind, size, onSelect) {
         applySize = onSelect;
@@ -304,6 +329,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
           ...cartState([...next.values()]),
           cartNotice: null,
           lastAdded: { stamp: Date.now(), variants: [...variants] },
+          lastRemoved: null,
         });
         saveCartAndLanguage(get());
       },
@@ -320,7 +346,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
             item.id === id ? { ...item, qty: quantity } : item,
           )
           .filter((item) => item.qty > 0);
-        set({ ...cartState(cart), cartNotice: null });
+        set({ ...cartState(cart), cartNotice: null, lastRemoved: null });
         saveCartAndLanguage(get());
       },
       changeQuantities(changes) {
@@ -336,8 +362,31 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
             next.has(item.id) ? { ...item, qty: next.get(item.id)! } : item,
           )
           .filter((item) => item.qty > 0);
-        set({ ...cartState(cart), cartNotice: null });
+        set({ ...cartState(cart), cartNotice: null, lastRemoved: null });
         saveCartAndLanguage(get());
+      },
+      removeItems(changes, label) {
+        const before = get().cart;
+        get().changeQuantities(changes);
+        const after = get().cart;
+        const changed =
+          after.length !== before.length ||
+          after.some((item, index) => item.qty !== before[index].qty);
+        if (changed)
+          set({ lastRemoved: { stamp: Date.now(), label, cart: before } });
+      },
+      undoRemove() {
+        const removed = get().lastRemoved;
+        if (!removed) return;
+        set({
+          ...cartState(removed.cart),
+          cartNotice: null,
+          lastRemoved: null,
+        });
+        saveCartAndLanguage(get());
+      },
+      dismissRemoved() {
+        set({ lastRemoved: null });
       },
     };
   });
