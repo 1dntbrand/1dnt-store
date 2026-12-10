@@ -293,10 +293,10 @@
   }
   @keyframes result-now {
     from {
-      box-shadow: 0 0 0 0 rgb(98 104 79 / 0.45);
+      box-shadow: 0 0 0 0 rgb(var(--olive-rgb) / 0.45);
     }
     to {
-      box-shadow: 0 0 0 7px rgb(98 104 79 / 0);
+      box-shadow: 0 0 0 7px rgb(var(--olive-rgb) / 0);
     }
   }
 

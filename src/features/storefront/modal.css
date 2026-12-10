@@ -130,7 +130,7 @@ dialog:focus-visible {
 .measure-drawing {
   overflow: hidden;
   border-radius: var(--media-radius);
-  background: #fff;
+  background: var(--drawing-white);
 }
 .measure-drawing img {
   display: block;

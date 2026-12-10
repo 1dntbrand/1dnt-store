@@ -309,7 +309,7 @@ html:lang(uk) .hero-copy h1 em {
 
 /* Collections and product discovery. */
 .catalog-section {
-  --line: #d5d4c2;
+  --line: var(--line-base);
   background: var(--brand-base);
 }
 .collection-switch {
@@ -596,7 +596,7 @@ html:lang(uk) .hero-copy h1 em {
   border: 0;
   border-radius: 50%;
   background: color-mix(in srgb, var(--paper) 90%, transparent);
-  box-shadow: 0 6px 18px -10px rgb(37 38 34 / 0.55);
+  box-shadow: 0 6px 18px -10px rgb(var(--ink-rgb) / 0.55);
   color: var(--ink);
   font-size: var(--text-xl);
   opacity: 0;
@@ -1455,7 +1455,7 @@ html:lang(uk) .hero-copy h1 em {
 
 /* Elegant collection. */
 .elegant-section {
-  --line: #d8d2c6;
+  --line: var(--line-elegant);
   border-top: 1px solid var(--line);
   background: var(--brand-elegant);
 }
@@ -1479,7 +1479,7 @@ html:lang(uk) .hero-copy h1 em {
 }
 /* Brand story and customer questions. */
 .philosophy {
-  --line: #dedbd2;
+  --line: var(--line-warm);
   padding: clamp(40px, 6vw, 88px) var(--content-gutter);
   background: var(--brand-warm);
   border-top: 1px solid var(--line);
@@ -1541,7 +1541,7 @@ html:lang(uk) .hero-copy h1 em {
   color: var(--muted);
 }
 .faq {
-  --line: #b9c3a4;
+  --line: var(--line-faq);
   padding: var(--section-space) var(--content-gutter);
   background: var(--brand-faq);
   border-top: 1px solid var(--line);
@@ -1722,10 +1722,10 @@ html:lang(uk) .hero-copy h1 em {
   align-items: start;
   padding-top: var(--space-5);
   margin-block: var(--space-6) var(--space-5);
-  border-top: 1px solid #4e5548;
+  border-top: 1px solid var(--on-ink-line);
 }
 .service-heading {
-  color: #bfc4b6;
+  color: var(--on-ink-muted);
   font-size: var(--text-xs);
   padding-block: var(--space-3);
 }
@@ -1748,9 +1748,9 @@ html:lang(uk) .hero-copy h1 em {
   flex-wrap: wrap;
   gap: 16px;
   padding-top: var(--space-5);
-  border-top: 1px solid #4e5548;
+  border-top: 1px solid var(--on-ink-line);
   font-size: var(--text-2xs);
-  color: #bfc4b6;
+  color: var(--on-ink-muted);
 }
 
 /* Native dialogs, menu and size guides. */
@@ -1764,7 +1764,7 @@ dialog {
   overscroll-behavior: contain;
 }
 dialog::backdrop {
-  background: #1c241c75;
+  background: var(--scrim);
 }
 .site-panel {
   width: min(100%, 520px);
@@ -1948,7 +1948,7 @@ dialog::backdrop {
 }
 .size-table-tall :is(th, td)[data-current],
 .size-guide tbody tr[aria-current="true"] {
-  background: #e7eddf;
+  background: var(--highlight);
 }
 /* Customer-care copy: one section per topic, details as label/value rows. */
 .service-section {
@@ -2243,7 +2243,7 @@ dialog::backdrop {
   opacity: 0;
 }
 .cart-set[data-collapsed] .cart-set-piece + .cart-set-piece {
-  box-shadow: 0 -6px 12px -10px rgb(37 38 34 / 0.35);
+  box-shadow: 0 -6px 12px -10px rgb(var(--ink-rgb) / 0.35);
 }
 .cart-set-foot {
   display: flex;
@@ -3322,7 +3322,7 @@ dialog::backdrop {
     padding: 8px var(--page-gutter) max(8px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
     background-color: var(--paper);
-    box-shadow: 0 -6px 18px -12px rgb(37 38 34 / 0.35);
+    box-shadow: 0 -6px 18px -12px rgb(var(--ink-rgb) / 0.35);
     transform: translateY(calc(100% + 8px));
     visibility: hidden;
     transition:

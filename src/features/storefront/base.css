@@ -48,7 +48,7 @@ textarea {
 }
 /* Brand details: selected text and the text cursor take the olive. */
 ::selection {
-  background: rgb(98 104 79 / 0.24);
+  background: rgb(var(--olive-rgb) / 0.24);
 }
 input,
 textarea {
