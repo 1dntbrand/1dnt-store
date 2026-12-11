@@ -40,6 +40,7 @@ const order = {
 type Cell = string | number;
 type CellData = {
   userEnteredValue: { stringValue?: string; numberValue?: number };
+  userEnteredFormat?: { numberFormat?: { type: string; pattern: string } };
 };
 type Request = {
   appendDimension?: { sheetId: number; dimension: string; length: number };
@@ -161,6 +162,58 @@ test("creates a row with the site columns, a payment date and the status «Но�
   assert.equal(row[10], undefined);
 });
 
+// The site sends the sums too (L «Сумма», M «Возвращено»), in grosze.
+const withSums = { ...order, amountTotal: 28_299, amountRefunded: 0 };
+
+test("writes the total and the refunded part as money numbers in L and M", () => {
+  const book = createOrdersBook();
+
+  assert.deepEqual(book.submit(withSums), { ok: true, status: "created" });
+  assert.deepEqual(book.state.rows[1].slice(11, 13), [282.99, 0]);
+  const sums = book.batches[0].find(
+    (request) => request.updateCells?.start.columnIndex === 11,
+  );
+  for (const cell of sums!.updateCells!.rows[0].values) {
+    assert.deepEqual(cell.userEnteredFormat?.numberFormat, {
+      type: "NUMBER",
+      pattern: '#,##0.00" zł";-#,##0.00" zł";""',
+    });
+  }
+});
+
+test("a refund updates the sums and keeps the owner's columns", () => {
+  const book = createOrdersBook();
+  book.submit(withSums);
+  book.state.rows[1][9] = "Отправлен";
+  book.state.rows[1][10] = "TRACK-123";
+
+  book.submit({
+    ...withSums,
+    paymentLabel: "Частичный возврат · возвращено 50,00 zł",
+    amountRefunded: 5000,
+  });
+
+  assert.deepEqual(book.state.rows[1].slice(9, 13), [
+    "Отправлен",
+    "TRACK-123",
+    282.99,
+    50,
+  ]);
+});
+
+test("a payload without sums, from an older site, leaves L and M alone", () => {
+  const book = createOrdersBook();
+  book.submit(withSums);
+
+  assert.deepEqual(book.submit(order), { ok: true, status: "updated" });
+  assert.deepEqual(book.state.rows[1].slice(11, 13), [282.99, 0]);
+  assert.ok(
+    book.batches[1].every(
+      (request) => (request.updateCells?.start.columnIndex ?? 0) < 9,
+    ),
+  );
+});
+
 test("updates the same row and keeps the owner's status and tracking number", () => {
   const book = createOrdersBook();
   book.submit(order);
@@ -232,6 +285,10 @@ test("rejects incomplete payloads without writing", () => {
     { ...order, languageLabel: "" },
     { ...order, paidAt: "not a date" },
     { ...order, orderId: 1 },
+    { ...withSums, amountTotal: "282.99" },
+    { ...withSums, amountTotal: 282.99 },
+    { ...withSums, amountRefunded: -1 },
+    { ...order, amountTotal: 28_299 },
   ]) {
     assert.deepEqual(book.submit(payload), {
       ok: false,

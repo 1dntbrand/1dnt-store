@@ -7,6 +7,7 @@ import {
 import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
+import { zloty } from "./owner-format";
 
 type RestockWritePayload = {
   requestedAt: string;
@@ -48,17 +49,14 @@ const variantLabel = (variant: ProductVariant): string => {
   return [title, colour, size].join(" · ");
 };
 
-const formatZloty = (amount: number): string =>
-  `${(amount / 100).toFixed(2).replace(".", ",")} zł`;
-
 const paymentLabel = (order: StoredOrder): string => {
   switch (order.paymentStatus) {
     case "paid":
-      return `Оплачено · ${formatZloty(order.amountTotal)}`;
+      return `Оплачено · ${zloty(order.amountTotal)}`;
     case "partially_refunded":
-      return `Частичный возврат · возвращено ${formatZloty(order.amountRefunded)}`;
+      return `Частичный возврат · возвращено ${zloty(order.amountRefunded)}`;
     case "refunded":
-      return `Возврат · возвращено ${formatZloty(order.amountRefunded)}`;
+      return `Возврат · возвращено ${zloty(order.amountRefunded)}`;
     default:
       throw new Error(`Order ${order.orderId} is not paid`);
   }
@@ -173,9 +171,9 @@ export const writeRestockRequest = async (value: RestockRequest) => {
 // Orders sheet «Заказы»
 // ---------------------------------------------------------------------------
 
-// One row of «Заказы», columns A–I. Labels are formatted here so the script
-// stays a thin writer. The owner's columns (status, tracking number) are not part
-// of the payload.
+// One row of «Заказы»: the text columns A–I and the sums in L and M. Labels
+// are formatted here so the script stays a thin writer. The owner's columns
+// between them (status, tracking number) are not part of the payload.
 export type OrderSheetPayload = {
   orderId: string;
   paidAt: string;
@@ -186,7 +184,13 @@ export type OrderSheetPayload = {
   // The shopper's site language, so the owner can reply in it.
   languageLabel: string;
   pickupPointLabel: string;
+  // The payment state in words: «Оплачено · 282,99 zł».
   paymentLabel: string;
+  // The order's total and what has been refunded, in grosze: the script
+  // writes them as numbers the owner can add up and sort («Сумма»,
+  // «Возвращено»).
+  amountTotal: number;
+  amountRefunded: number;
 };
 
 export const buildOrderSheetPayload = (
@@ -209,6 +213,8 @@ export const buildOrderSheetPayload = (
       snapshot.language,
     pickupPointLabel: `${snapshot.pickupPoint.id} · ${snapshot.pickupPoint.address}`,
     paymentLabel: paymentLabel(order),
+    amountTotal: order.amountTotal,
+    amountRefunded: order.amountRefunded,
   };
 };
 

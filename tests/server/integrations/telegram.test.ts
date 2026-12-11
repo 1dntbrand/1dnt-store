@@ -8,8 +8,8 @@ import {
   ordersSheetUrl,
   orderMessage,
   sendTelegramMessage,
-  zloty,
 } from "../../../src/server/integrations/telegram";
+import { zloty } from "../../../src/server/integrations/owner-format";
 import type { OrderSnapshot } from "../../../src/server/orders/order-snapshot";
 
 const sheet = "https://docs.google.com/spreadsheets/d/abc/edit?gid=1&x=2";

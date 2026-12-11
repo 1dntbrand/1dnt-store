@@ -1,5 +1,6 @@
 import type { OrderSnapshot } from "../orders/order-snapshot";
 import { SettingError } from "../setting-error";
+import { zloty } from "./owner-format";
 
 // Telegram messages to the owner about paid orders, sent and
 // retried by the jobs worker. Two separate steps: the text is
@@ -29,16 +30,6 @@ export type SendResult =
 export const TELEGRAM_API = "https://api.telegram.org";
 /** A Telegram answer usually takes well under a second. */
 export const SEND_TIMEOUT_MS = 10_000;
-
-/** Grosze as the owner reads them: "282,99 zł". */
-export function zloty(grosze: number): string {
-  return new Intl.NumberFormat("pl-PL", {
-    style: "currency",
-    currency: "PLN",
-  })
-    .format(grosze / 100)
-    .replace(/ /g, " ");
-}
 
 function chatFrom(tokenName: string, chatName: string): TelegramChat {
   const token = process.env[tokenName];
