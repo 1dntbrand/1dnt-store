@@ -340,8 +340,15 @@ function normalizeRestockDates() {
 // Покупатель, Телефон, Эл. почта, Язык, Пункт InPost, Оплата.
 // Column J «Статус заказа» is set to «Новый» once, on creation.
 // Columns J «Статус заказа» and K «Трек-номер» belong to the owner after that and
-// are never overwritten. The server sends the current order state every time,
-// so a repeated call is safe.
+// are never overwritten. Columns L «Сумма» and M «Возвращено» are the site's
+// again: the order's total and the refunded part, as numbers in złoty the
+// owner can add up. A payload without them (from a site older than this
+// script) leaves them as they are, so the site and this script can be
+// updated in either order. The server sends the current order state every
+// time, so a repeated call is safe.
+
+// A refund of zero shows as an empty cell but still counts in a sum.
+const MONEY_FORMAT = '#,##0.00" zł";-#,##0.00" zł";""';
 
 function getOrdersSheet() {
   return getBookSheet("Заказы", "orders_sheet_not_found");
@@ -362,7 +369,8 @@ function handleOrderUpsert(payload) {
 
   if (
     !hasRequiredText(payload, requiredFields) ||
-    !Number.isFinite(Date.parse(payload.paidAt))
+    !Number.isFinite(Date.parse(payload.paidAt)) ||
+    !hasValidAmounts(payload)
   ) {
     return jsonResponse({ ok: false, code: "invalid_payload" });
   }
@@ -409,6 +417,41 @@ function buildOrderDetails(payload) {
   ].map(textCell);
 }
 
+// The sums may be left out (see above); when sent, both are whole grosze.
+function hasValidAmounts(payload) {
+  const amounts = [payload.amountTotal, payload.amountRefunded];
+  if (amounts.every((amount) => amount === undefined)) return true;
+  return amounts.every((amount) => Number.isSafeInteger(amount) && amount >= 0);
+}
+
+function moneyCell(grosze) {
+  return {
+    userEnteredValue: { numberValue: grosze / 100 },
+    userEnteredFormat: {
+      numberFormat: { type: "NUMBER", pattern: MONEY_FORMAT },
+    },
+  };
+}
+
+// «Сумма» and «Возвращено» (L, M), with their money format, so the cells
+// read right even before setupOrderBook has run.
+function buildOrderAmountsUpdate(sheetId, rowIndex, payload) {
+  return {
+    updateCells: {
+      start: { sheetId, rowIndex, columnIndex: 11 },
+      rows: [
+        {
+          values: [
+            moneyCell(payload.amountTotal),
+            moneyCell(payload.amountRefunded),
+          ],
+        },
+      ],
+      fields: "userEnteredValue,userEnteredFormat.numberFormat",
+    },
+  };
+}
+
 // 1-based row number of the order, or null if the sheet has no such order.
 // Compares whole values in column A, so ord_1 never finds ord_10.
 // TextFinder.findNext() is not used: it starts after the first cell of the
@@ -451,6 +494,10 @@ function saveOrderRow(payload) {
       ),
       buildCellsUpdate(sheetId, rowIndex, 2, buildOrderDetails(payload)),
     ];
+
+    if (payload.amountTotal !== undefined) {
+      requests.push(buildOrderAmountsUpdate(sheetId, rowIndex, payload));
+    }
 
     // The owner owns «Статус заказа» after creation and «Трек-номер» always.
     if (isNew) {

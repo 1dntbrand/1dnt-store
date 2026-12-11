@@ -7,6 +7,7 @@ import {
   buildOrderSheetPayload,
   writeOrderRow,
 } from "../../../src/server/integrations/sheets";
+import { zloty } from "../../../src/server/integrations/owner-format";
 
 const signingSecret = "orders-sheets-test-secret";
 
@@ -96,8 +97,6 @@ test("builds the sheet row in Russian with one item per line", () => {
 test("formats the payment column for every paid state", () => {
   const order = paidOrder();
   const total = order.amountTotal;
-  const zloty = (amount: number) =>
-    `${(amount / 100).toFixed(2).replace(".", ",")} zł`;
 
   assert.equal(
     buildOrderSheetPayload(order).paymentLabel,
@@ -114,6 +113,37 @@ test("formats the payment column for every paid state", () => {
       paidOrder({ paymentStatus: "refunded", amountRefunded: total }),
     ).paymentLabel,
     `Возврат · возвращено ${zloty(total)}`,
+  );
+});
+
+test("sends the total and the refunded part in grosze for the sum columns", () => {
+  const order = paidOrder();
+  const total = order.amountTotal;
+  const sums = (payload: ReturnType<typeof buildOrderSheetPayload>) => [
+    payload.amountTotal,
+    payload.amountRefunded,
+  ];
+
+  assert.deepEqual(sums(buildOrderSheetPayload(order)), [total, 0]);
+  assert.deepEqual(
+    sums(
+      buildOrderSheetPayload(
+        paidOrder({
+          paymentStatus: "partially_refunded",
+          amountRefunded: 5000,
+        }),
+      ),
+    ),
+    [total, 5000],
+  );
+  // A full refund keeps the order's total beside what came back.
+  assert.deepEqual(
+    sums(
+      buildOrderSheetPayload(
+        paidOrder({ paymentStatus: "refunded", amountRefunded: total }),
+      ),
+    ),
+    [total, total],
   );
 });
 
