@@ -34,7 +34,7 @@ const order = {
   email: "anna@example.com",
   languageLabel: "Польский",
   pickupPointLabel: "WAW-DEMO · Adres testowy",
-  paymentLabel: "Оплачено · 282,99 zł",
+  paymentLabel: "Оплачено",
 };
 
 type Cell = string | number;
@@ -189,7 +189,7 @@ test("a refund updates the sums and keeps the owner's columns", () => {
 
   book.submit({
     ...withSums,
-    paymentLabel: "Частичный возврат · возвращено 50,00 zł",
+    paymentLabel: "Частичный возврат",
     amountRefunded: 5000,
   });
 
@@ -222,7 +222,7 @@ test("updates the same row and keeps the owner's status and tracking number", ()
 
   const refunded = {
     ...order,
-    paymentLabel: "Частичный возврат · возвращено 50,00 zł",
+    paymentLabel: "Частичный возврат",
   };
   assert.deepEqual(book.submit(refunded), { ok: true, status: "updated" });
 
