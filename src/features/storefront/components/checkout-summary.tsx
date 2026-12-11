@@ -2,7 +2,6 @@
 import { useId, useState } from "react";
 import { useStorefront } from "../storefront-context";
 import { OrderItems, OrderTotals } from "./cart";
-import { PaymentMarks } from "./payment-marks";
 
 /** The order beside the form; on phones it folds into a toggle. */
 export function CheckoutSummary({ compact }: { compact: boolean }) {
@@ -49,9 +48,6 @@ export function CheckoutSummary({ compact }: { compact: boolean }) {
           {t("editOrder")}
         </button>
       </div>
-      {/* Wide screens: the ways to pay under the total, where the summary
-          has room; the form beside it stays within the window. */}
-      {!compact && <PaymentMarks />}
     </aside>
   );
 }

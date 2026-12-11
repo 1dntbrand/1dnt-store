@@ -7,9 +7,9 @@ import { useStorefront } from "../storefront-context";
  * acceptance mark (developers.google.com/pay/api/web/guides/brand-guidelines)
  * and the BLIK logo as blik.com serves it. Their rules: no changes or
  * effects, every mark at the same height, a clear space of at least a
- * quarter of that height around each. Cards are shown by a neutral icon
- * and the word, not by the Visa or Mastercard marks, whose artwork comes
- * only under an agreement with those brands.
+ * quarter of that height around each. Cards are shown by a neutral badge,
+ * not by the Visa or Mastercard marks, whose artwork comes only under an
+ * agreement with those brands.
  */
 const marks = [
   { src: "/assets/payments/blik.svg", alt: "BLIK", width: 136, height: 64 },
@@ -35,24 +35,48 @@ const marks = [
   className?: string;
 }[];
 
-/** The ways to pay that Stripe's page offers, near the way to pay: under
- * the bag's total, and in the checkout's summary or under its button. */
+/** The ways to pay that Stripe's page offers, under the pay button. */
 export function PaymentMarks() {
   const t = useStorefront((state) => state.t);
   return (
     <ul className="payment-marks" aria-label={t("paymentMethods")}>
-      <li className="payment-card">
+      <li>
+        {/* A badge drawn like the Apple Pay mark beside it (its size,
+            corners and outline), holding the "credit-card" icon from
+            Lucide (lucide.dev, ISC licence). */}
         <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          aria-hidden="true"
+          role="img"
+          aria-label={t("paymentCard")}
+          viewBox="0 0 166 106"
+          width="166"
+          height="106"
         >
-          <rect x="3" y="5.5" width="18" height="13" rx="2" />
-          <path d="M3 9.5h18M6.5 15h4" />
+          <rect
+            x="1.75"
+            y="1.75"
+            width="162.5"
+            height="102.5"
+            rx="13"
+            fill="#fff"
+            stroke="#000"
+            strokeWidth="3.5"
+          />
+          <svg
+            x="43"
+            y="13"
+            width="80"
+            height="80"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#000"
+            strokeWidth="1.75"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect width="20" height="14" x="2" y="5" rx="2" />
+            <line x1="2" x2="22" y1="10" y2="10" />
+          </svg>
         </svg>
-        {t("paymentCard")}
       </li>
       {marks.map((mark) => (
         <li key={mark.src}>
