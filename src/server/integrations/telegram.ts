@@ -1,6 +1,6 @@
 import type { OrderSnapshot } from "../orders/order-snapshot";
 import { SettingError } from "../setting-error";
-import { zloty } from "./owner-format";
+import { languageName, zloty } from "./owner-format";
 
 // Telegram messages to the owner about paid orders, sent and
 // retried by the jobs worker. Two separate steps: the text is
@@ -75,8 +75,9 @@ export type TelegramMessage = {
 };
 
 /**
- * The message about a paid order, in Russian for the owner; no I/O. The
- * contacts stay in the private sheet: a button under the message opens it.
+ * The message about a paid order, in Russian for the owner; no I/O. It names
+ * the shopper's language, in which the owner writes to them; the contacts
+ * stay in the private sheet: a button under the message opens it.
  */
 export function orderMessage(
   order: OrderSnapshot,
@@ -85,7 +86,8 @@ export function orderMessage(
   return {
     text: `🧾 <b>Новый заказ ${escapeHtml(order.orderId)}</b> — ${zloty(order.total)}
 ${order.items.map((item) => `• ${escapeHtml(item.title)} · ${escapeHtml(item.variant)} × ${item.qty}`).join("\n")}
-📦 InPost ${escapeHtml(order.pickupPoint.id)}: ${escapeHtml(order.pickupPoint.address)}`,
+📦 InPost ${escapeHtml(order.pickupPoint.id)}: ${escapeHtml(order.pickupPoint.address)}
+🌐 Язык: ${escapeHtml(languageName(order.language))}`,
     button: { text: "Контакты покупателя в таблице заказов", url: sheetUrl },
   };
 }
