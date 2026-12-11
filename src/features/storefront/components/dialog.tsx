@@ -1,18 +1,28 @@
 "use client";
-import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useEffectEvent,
+  useRef,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import { useStorefront } from "../storefront-context";
 import { openerOf, rememberOpener, returnFocus } from "../lib/focus-return";
 import { cancelDialogExit, playDialogExit } from "../lib/exit-motion";
+import { keepPagePlace } from "../lib/page-place";
 
 export function Dialog({
   id,
   labelledBy,
   className,
+  onClosed,
   children,
 }: {
   id: string;
   labelledBy: string;
   className: string;
+  /** Once it has closed and is out of sight. */
+  onClosed?: () => void;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -28,17 +38,17 @@ export function Dialog({
   // Whether the store still wants this dialog shown: a close that waits a
   // moment must not shut a dialog that was opened again meanwhile.
   const shown = useRef(false);
+  const closed = useEffectEvent(() => onClosed?.());
   useEffect(() => {
     shown.current = isOpen;
     const dialog = ref.current;
     if (!dialog || !isOpen) return;
     const previousOverflow = document.body.style.overflow;
-    const pageScroll = window.scrollY;
-    const pageHash = window.location.hash;
     // Reopened while it was still fading out: keep it, drop the exit.
     exit.current?.cancel();
     exit.current = null;
     cancelDialogExit(dialog);
+    const leavePage = keepPagePlace(dialog);
     // Before showModal: the dialog this one replaces is still open, and so
     // is the control that opened this one.
     rememberOpener(dialog);
@@ -49,22 +59,13 @@ export function Dialog({
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
-      // The page under a dialog should not move, but iPhone can still pan
-      // it (a field focused inside a sheet, the keyboard, rubber-banding).
-      // Closing puts the shopper back exactly where they opened it; a link
-      // in the dialog scrolls on its own afterwards.
-      const panned =
-        window.location.hash === pageHash &&
-        Math.abs(window.scrollY - pageScroll) > 1;
+      // First of all, while the dialog still covers the page.
+      leavePage();
       const finish = () => {
         if (exit.current !== running || shown.current) return;
         exit.current = null;
         dialog.close();
         cancelDialogExit(dialog);
-        // Only once the dialog is closed: scrolled back while it is still
-        // modal, iPhone Safari keeps hit-testing the sticky header where it
-        // sat while panned, and taps on it miss until the next scroll.
-        if (panned) window.scrollTo({ top: pageScroll, behavior: "instant" });
         // Another dialog may have opened meanwhile; it keeps the focus,
         // unless it is the dialog this one was opened from: then focus goes
         // back to the control that opened this one. With nothing open,
@@ -73,13 +74,12 @@ export function Dialog({
         const opener = openerOf(dialog);
         if (!underneath || (opener && underneath.contains(opener)))
           returnFocus(opener, dialog);
+        closed();
       };
-      // A short exit the way it came in, then the real close. A panned page
-      // skips it: the sheet goes and the page returns in the same frame, so
-      // nothing is seen jumping. Even then it closes a moment later, once
-      // the dialog that replaces it has opened and taken note of the focus,
-      // the same order as with the exit.
-      const running = panned ? null : playDialogExit(dialog);
+      // A short exit the way it came in, then the real close. Without one it
+      // still closes a moment later, once the dialog that replaces it has
+      // opened and taken note of the focus, the same order as with the exit.
+      const running = playDialogExit(dialog);
       exit.current = running;
       if (running) running.finished.then(finish, () => {});
       else queueMicrotask(finish);
