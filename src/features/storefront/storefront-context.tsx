@@ -16,6 +16,7 @@ import { markPageReady } from "./lib/fade-on-change";
 import { scrollBehavior } from "./lib/motion";
 import type { Language } from "./lib/catalog";
 import { showLanguageInAddress } from "./lib/language";
+import { isPlainClick } from "./lib/category-nav";
 import {
   dropOverlayEntry,
   forgetStaleOverlayEntry,
@@ -49,11 +50,12 @@ export function StorefrontProvider({
     forgetStaleOverlayEntry();
     let pendingScroll = 0;
     // A reload or Back/Forward restores the shopper's own scroll position;
-    // only a fresh visit to a shared #collection/... link should move.
+    // only a fresh visit to a shared #collection/... address, or a link
+    // followed on the page, should move.
     const navigation = performance.getEntriesByType("navigation")[0] as
       PerformanceNavigationTiming | undefined;
-    let scrollToSection = !navigation || navigation.type === "navigate";
-    let lastTraversal = -Infinity;
+    const freshVisit = !navigation || navigation.type === "navigate";
+    let linkFollowed = -Infinity;
     function syncHash(arriving = false) {
       window.cancelAnimationFrame(pendingScroll);
       const [section, requested] = window.location.hash.slice(1).split("/");
@@ -68,8 +70,7 @@ export function StorefrontProvider({
       if (collection) {
         if (validCategory(collection, requested))
           state.setCategory(collection, requested);
-        const traversed = performance.now() - lastTraversal < 500;
-        if (scrollToSection && !traversed)
+        if (arriving ? freshVisit : performance.now() - linkFollowed < 500)
           pendingScroll = window.requestAnimationFrame(() =>
             document.getElementById(section)?.scrollIntoView({
               block: "start",
@@ -78,14 +79,19 @@ export function StorefrontProvider({
             }),
           );
       }
-      // Links clicked later are explicit navigation and scroll; Back and
-      // Forward (a popstate just before) keep the position the browser restores.
-      scrollToSection = true;
     }
-    const onTraverse = () => {
-      lastTraversal = performance.now();
+    // Links are told by their click: popstate comes for them as well as for
+    // Back and Forward.
+    const onLink = (event: MouseEvent) => {
+      const link =
+        event.target instanceof Element &&
+        event.target.closest<HTMLAnchorElement>("a[href^='#']");
+      if (!link || !isPlainClick(event)) return;
+      linkFollowed = performance.now();
+      // Already at this address: no hashchange will follow.
+      if (link.hash === window.location.hash) syncHash();
     };
-    window.addEventListener("popstate", onTraverse);
+    document.addEventListener("click", onLink);
     syncHash(true);
     const onHashChange = () => syncHash();
     document.documentElement.lang = store.getState().language;
@@ -124,7 +130,7 @@ export function StorefrontProvider({
       stopBack();
       window.cancelAnimationFrame(pendingScroll);
       window.removeEventListener("hashchange", onHashChange);
-      window.removeEventListener("popstate", onTraverse);
+      document.removeEventListener("click", onLink);
     };
   }, [store, titles]);
   return (

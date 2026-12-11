@@ -1,6 +1,5 @@
 "use client";
 
-import type { MouseEvent } from "react";
 import type { Collection } from "@/domain/commerce/catalog";
 import type { Category } from "./storage";
 
@@ -24,7 +23,17 @@ export function showCategory(
 }
 
 /** Plain clicks switch in place; new-tab and modified clicks keep the link. */
-export function isPlainClick(event: MouseEvent<HTMLElement>) {
+export function isPlainClick(
+  event: Pick<
+    MouseEvent,
+    | "defaultPrevented"
+    | "button"
+    | "metaKey"
+    | "ctrlKey"
+    | "shiftKey"
+    | "altKey"
+  >,
+) {
   return !(
     event.defaultPrevented ||
     event.button !== 0 ||
