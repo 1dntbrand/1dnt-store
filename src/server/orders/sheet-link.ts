@@ -52,10 +52,10 @@ export function sheetLinkUrl(
   return url.href;
 }
 
-/** The sheet opened on the order's row, columns A–K selected. */
+/** The sheet opened on the order's row, the whole row (A–M) selected. */
 export function sheetUrlAt(sheetUrl: string, place: OrderRowPlace): string {
   const url = new URL(sheetUrl);
-  url.hash = `gid=${place.sheetId}&range=A${place.row}:K${place.row}`;
+  url.hash = `gid=${place.sheetId}&range=A${place.row}:M${place.row}`;
   return url.href;
 }
 

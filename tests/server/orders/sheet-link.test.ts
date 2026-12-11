@@ -29,15 +29,15 @@ test("a signature fits its order and secret only", () => {
   assert.equal(verifySheetLink("ord_1", sig.slice(1), secret), false);
 });
 
-test("the sheet opens on the order's row, columns A to K selected", () => {
+test("the sheet opens on the order's row, the whole row selected", () => {
   assert.equal(
     sheetUrlAt(sheet, { row: 12, sheetId: 0 }),
-    `${sheet}#gid=0&range=A12:K12`,
+    `${sheet}#gid=0&range=A12:M12`,
   );
   // A link copied with its own anchor gets ours instead.
   assert.equal(
     sheetUrlAt(`${sheet}?gid=5#gid=5`, { row: 3, sheetId: 5 }),
-    `${sheet}?gid=5#gid=5&range=A3:K3`,
+    `${sheet}?gid=5#gid=5&range=A3:M3`,
   );
 });
 
@@ -55,7 +55,7 @@ test("a tapped button goes to the order's current row", async () => {
     { order: "ord_1", sig: signSheetLink("ord_1", secret) },
     deps({ row: 7, sheetId: 0 }),
   );
-  assert.equal(target, `${sheet}#gid=0&range=A7:K7`);
+  assert.equal(target, `${sheet}#gid=0&range=A7:M7`);
 });
 
 test("without the row the sheet still opens", async () => {

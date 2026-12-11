@@ -165,9 +165,10 @@ export const writeRestockRequest = async (value: RestockRequest) => {
 // Orders sheet «Заказы»
 // ---------------------------------------------------------------------------
 
-// One row of «Заказы»: the text columns A–I and the sums in L and M. Labels
-// are formatted here so the script stays a thin writer. The owner's columns
-// between them (status, tracking number) are not part of the payload.
+// The site's part of a row of «Заказы», columns C–M: the order, the payment
+// state and the sums. Labels are formatted here so the script stays a thin
+// writer. The owner's columns A and B (status, tracking number) are not part
+// of the payload.
 export type OrderSheetPayload = {
   orderId: string;
   paidAt: string;
