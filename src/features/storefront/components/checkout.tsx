@@ -122,7 +122,7 @@ export function Checkout({
   const phone = parseContactPhone(values.phone, phoneCountry);
 
   const invalid = (name: ContactField) =>
-    isContactFieldInvalid(name, values, phone, phoneCountry);
+    isContactFieldInvalid(name, values, phone);
   const errorShown = (name: ContactField) =>
     (submitted || touched.has(name)) && invalid(name);
   const leave = (name: ContactField) => {
@@ -239,8 +239,10 @@ export function Checkout({
                   setValues((current) => ({ ...current, [name]: value }));
               }}
               phoneCountry={phoneCountry}
-              onPhoneCountryChange={(country) => {
-                if (!busy) setPhoneCountry(country);
+              onPhoneChange={({ value, country }) => {
+                if (busy) return;
+                setValues((current) => ({ ...current, phone: value }));
+                setPhoneCountry(country);
               }}
               errorShown={errorShown}
               onLeave={leave}

@@ -1,6 +1,5 @@
 import type { parseContactPhone } from "@/domain/commerce/phone";
 import { isContactEmail, isContactName } from "@/domain/commerce/contact";
-import type { CountryCode } from "libphonenumber-js/max";
 
 // The four contact fields of the checkout and their checks. The rules are
 // the server's own (src/domain/commerce/contact.ts).
@@ -33,12 +32,11 @@ export function isContactFieldInvalid(
   name: ContactField,
   values: ContactValues,
   phone: ParsedPhone,
-  phoneCountry: CountryCode,
 ): boolean {
   const value = values[name];
   if (!value.trim()) return true;
   if (name === "email") return !isContactEmail(value);
-  if (name === "phone") return phone?.country !== phoneCountry;
+  if (name === "phone") return !phone?.country;
   return !isContactName(value);
 }
 

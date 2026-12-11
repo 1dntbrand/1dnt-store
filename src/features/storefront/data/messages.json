@@ -1019,6 +1019,18 @@
     "ru": "Страна или регион номера",
     "uk": "Країна або регіон номера"
   },
+  "phoneCountrySearch": {
+    "en": "Country or code",
+    "pl": "Kraj lub kod",
+    "ru": "Страна или код",
+    "uk": "Країна або код"
+  },
+  "phoneCountryNone": {
+    "en": "Nothing found.",
+    "pl": "Nic nie znaleziono.",
+    "ru": "Ничего не найдено.",
+    "uk": "Нічого не знайдено."
+  },
   "checkoutLoading": {
     "en": "Loading checkout…",
     "pl": "Wczytywanie zamówienia…",

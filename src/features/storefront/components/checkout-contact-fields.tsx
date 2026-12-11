@@ -11,6 +11,7 @@ import {
   type ContactField,
   type ContactValues,
 } from "../lib/checkout-contact";
+import type { PhoneField } from "../lib/phone-input";
 import { CheckoutPhone } from "./checkout-phone";
 
 /** The contact section: four fields, each with its error line. */
@@ -19,7 +20,7 @@ export function CheckoutContactFields({
   values,
   onValueChange,
   phoneCountry,
-  onPhoneCountryChange,
+  onPhoneChange,
   errorShown,
   onLeave,
   pointChosen,
@@ -29,7 +30,7 @@ export function CheckoutContactFields({
   values: ContactValues;
   onValueChange: (name: ContactField, value: string) => void;
   phoneCountry: CountryCode;
-  onPhoneCountryChange: (country: CountryCode) => void;
+  onPhoneChange: (phone: PhoneField) => void;
   /** Whether a field's error is shown now (left or submitted, and invalid). */
   errorShown: (name: ContactField) => boolean;
   onLeave: (name: ContactField) => void;
@@ -52,8 +53,7 @@ export function CheckoutContactFields({
               invalid={errorShown("phone")}
               enterKeyHint={pointChosen ? "go" : "next"}
               onLeave={() => onLeave("phone")}
-              onCountryChange={onPhoneCountryChange}
-              onChange={(value) => onValueChange("phone", value)}
+              onChange={onPhoneChange}
             />
           ) : (
             <label
