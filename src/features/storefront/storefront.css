@@ -3471,6 +3471,11 @@ dialog::backdrop {
     border-radius: 0;
     box-shadow: none;
   }
+  /* With the keyboard up, iPhone slides the whole screen up and shows what
+     lies below the checkout: plain paper, not a strip of the page. */
+  body:has(.checkout-panel[open] :is(input, select):focus) :is(main, footer) {
+    visibility: hidden;
+  }
   .checkout-layout {
     padding-bottom: max(var(--space-6), env(safe-area-inset-bottom));
   }

@@ -62,7 +62,7 @@ export function InpostPickup({
 
   function closePicker() {
     setOpen(false);
-    buttonRef.current?.focus();
+    buttonRef.current?.focus({ preventScroll: true });
   }
 
   function choose(point: PickupPoint) {
