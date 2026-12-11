@@ -7,7 +7,6 @@ import {
   buildOrderSheetPayload,
   writeOrderRow,
 } from "../../../src/server/integrations/sheets";
-import { zloty } from "../../../src/server/integrations/owner-format";
 
 const signingSecret = "orders-sheets-test-secret";
 
@@ -94,25 +93,24 @@ test("builds the sheet row in Russian with one item per line", () => {
   }
 });
 
-test("formats the payment column for every paid state", () => {
+test("names the payment state in a word, the sums apart", () => {
   const order = paidOrder();
-  const total = order.amountTotal;
 
-  assert.equal(
-    buildOrderSheetPayload(order).paymentLabel,
-    `Оплачено · ${zloty(total)}`,
-  );
+  assert.equal(buildOrderSheetPayload(order).paymentLabel, "Оплачено");
   assert.equal(
     buildOrderSheetPayload(
       paidOrder({ paymentStatus: "partially_refunded", amountRefunded: 5000 }),
     ).paymentLabel,
-    "Частичный возврат · возвращено 50,00 zł",
+    "Частичный возврат",
   );
   assert.equal(
     buildOrderSheetPayload(
-      paidOrder({ paymentStatus: "refunded", amountRefunded: total }),
+      paidOrder({
+        paymentStatus: "refunded",
+        amountRefunded: order.amountTotal,
+      }),
     ).paymentLabel,
-    `Возврат · возвращено ${zloty(total)}`,
+    "Возврат",
   );
 });
 

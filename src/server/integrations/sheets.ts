@@ -7,7 +7,7 @@ import {
 import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
-import { languageName, zloty } from "./owner-format";
+import { languageName } from "./owner-format";
 
 type RestockWritePayload = {
   requestedAt: string;
@@ -42,14 +42,15 @@ const variantLabel = (variant: ProductVariant): string => {
   return [title, colour, size].join(" · ");
 };
 
+// The payment state in a word; the sums have columns of their own.
 const paymentLabel = (order: StoredOrder): string => {
   switch (order.paymentStatus) {
     case "paid":
-      return `Оплачено · ${zloty(order.amountTotal)}`;
+      return "Оплачено";
     case "partially_refunded":
-      return `Частичный возврат · возвращено ${zloty(order.amountRefunded)}`;
+      return "Частичный возврат";
     case "refunded":
-      return `Возврат · возвращено ${zloty(order.amountRefunded)}`;
+      return "Возврат";
     default:
       throw new Error(`Order ${order.orderId} is not paid`);
   }
@@ -177,7 +178,8 @@ export type OrderSheetPayload = {
   // The shopper's site language, so the owner can reply in it.
   languageLabel: string;
   pickupPointLabel: string;
-  // The payment state in words: «Оплачено · 282,99 zł».
+  // The payment state in a word: «Оплачено», «Частичный возврат» or
+  // «Возврат».
   paymentLabel: string;
   // The order's total and what has been refunded, in grosze: the script
   // writes them as numbers the owner can add up and sort («Сумма»,
