@@ -1572,10 +1572,10 @@
     "uk": "Способи оплати"
   },
   "paymentCard": {
-    "en": "Card",
-    "pl": "Karta",
-    "ru": "Карта",
-    "uk": "Картка"
+    "en": "Payment card",
+    "pl": "Karta płatnicza",
+    "ru": "Банковская карта",
+    "uk": "Банківська картка"
   },
   "securePayment": {
     "en": "Secure payment via Stripe",

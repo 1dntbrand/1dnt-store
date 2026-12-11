@@ -2965,51 +2965,33 @@ dialog::backdrop {
 .checkout-submit {
   margin-top: var(--space-4);
 }
-/* The ways to pay, under a pay button: one row, every mark the same
-   height and at least a quarter of it apart, as the brands ask. */
+/* The ways to pay, under the pay button (modal.css places them): one
+   quiet row, every mark the same height and at least a quarter of it
+   apart, as the brands ask. */
 .payment-marks {
+  --mark-height: 18px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: var(--space-2) var(--space-3);
-  margin: var(--space-3) 0 0;
+  gap: var(--space-2);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 .payment-marks li {
   display: flex;
 }
-.payment-marks img {
+.payment-marks li > * {
   width: auto;
-  height: 24px;
+  height: var(--mark-height);
 }
 /* Google's file holds the mark (a pill 400 units tall) inside its own
-   clear space (742 units): drawn 44.5px tall, the pill itself is 24px like
-   the other marks, and the clear space folds into the gap. */
+   clear space (171 units on every side): drawn taller, the pill itself
+   matches the other marks and the clear space folds into the gap. */
 .payment-marks .payment-mark-google {
-  height: 44.5px;
-  margin: -10.25px;
-}
-.checkout-summary .payment-marks {
-  justify-content: flex-start;
-  margin-top: var(--space-4);
-}
-.payment-card {
-  align-items: center;
-  gap: 6px;
-  height: 24px;
-  padding: 0 var(--space-2);
-  border: 1px solid var(--line);
-  border-radius: var(--control-radius);
-  background: var(--paper);
-  color: var(--ink);
-  font-size: var(--text-xs);
-  line-height: 1;
-}
-.payment-card svg {
-  width: 16px;
-  height: 16px;
+  height: calc(var(--mark-height) * 742 / 400);
+  margin: calc(var(--mark-height) * -171 / 400);
 }
 .checkout-submit .btn {
   width: 100%;
@@ -3151,7 +3133,7 @@ dialog::backdrop {
   .checkout-layout .checkout-consent {
     margin-bottom: var(--space-1);
   }
-  .checkout-layout .checkout-trust {
+  .checkout-layout .checkout-assurance {
     margin-top: var(--space-2);
   }
   .checkout-summary .cart-list {

@@ -343,33 +343,36 @@ export function Checkout({
                 onRetry={() => form.current?.requestSubmit()}
                 onConfirmTotal={confirmTotal}
               />
-              {/* Phones: under the pay button (wide screens show them in
-                  the summary). */}
-              {compact && <PaymentMarks />}
-              <p className="checkout-trust">
-                <span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.5"
-                    aria-hidden="true"
+              {/* The ways to pay and the safety line: side by side where
+                  the form has room for both, stacked and centred where it
+                  is narrow. */}
+              <div className="checkout-assurance">
+                <PaymentMarks />
+                <p className="checkout-trust">
+                  <span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.5"
+                      aria-hidden="true"
+                    >
+                      <rect x="5" y="10.5" width="14" height="10" rx="2" />
+                      <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
+                    </svg>
+                    {t("securePayment")}
+                  </span>
+                  {/* The returns page opens over the checkout and closes back
+                      to it, with everything entered still in place. */}
+                  <button
+                    type="button"
+                    className="text-button"
+                    onClick={() => openService("returns", "checkoutPanel")}
                   >
-                    <rect x="5" y="10.5" width="14" height="10" rx="2" />
-                    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
-                  </svg>
-                  {t("securePayment")}
-                </span>
-                {/* The returns page opens over the checkout and closes back
-                    to it, with everything entered still in place. */}
-                <button
-                  type="button"
-                  className="text-button"
-                  onClick={() => openService("returns", "checkoutPanel")}
-                >
-                  {t("productReturnPolicy")}
-                </button>
-              </p>
+                    {t("productReturnPolicy")}
+                  </button>
+                </p>
+              </div>
             </div>
           </form>
         </div>

@@ -357,12 +357,29 @@ dialog:focus-visible {
   background: var(--ink);
   color: var(--paper);
 }
+/* Under the pay button: the ways to pay, then the safety line, centred.
+   Where the form has room for both on one line, the line goes left and
+   the marks right, so the checkout still fits a 1280 by 720 window. */
+.checkout-assurance {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+@container checkout-form (min-width: 540px) {
+  .checkout-assurance {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+}
 .checkout-trust {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--space-2) var(--space-4);
-  margin: var(--space-3) 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: var(--text-xs);
 }
