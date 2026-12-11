@@ -130,7 +130,16 @@ export function InpostPickup({
         aria-describedby={missing && !value ? errorId : undefined}
         onClick={openPicker}
       >
-        <span className="inpost-name">InPost</span>
+        {/* InPost's own logo, unaltered (inpost.pl/do-pobrania). Its guide
+            for shops asks for at least 12px of height, better 20px. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="inpost-logo"
+          src="/assets/delivery/inpost.svg"
+          alt="InPost"
+          width={216}
+          height={88}
+        />
         {value ? (
           <span className="pickup-choice">
             <strong>{value.description || value.id}</strong>
