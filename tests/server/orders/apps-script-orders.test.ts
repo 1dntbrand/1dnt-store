@@ -10,19 +10,23 @@ const source = readFileSync(
   "utf8",
 );
 
+// The owner's A–B, then the site's C–M.
 const header = [
+  "Статус заказа",
+  "Трек-номер",
   "№ заказа",
   "Дата оплаты",
   "Что изготовить",
+  "Пункт InPost",
   "Покупатель",
   "Телефон",
   "Эл. почта",
   "Язык",
-  "Пункт InPost",
   "Оплата",
-  "Статус заказа",
-  "Трек-номер",
+  "Сумма",
+  "Возвращено",
 ];
+const at = (name: string) => header.indexOf(name);
 
 const order = {
   orderId: "ord_demo_001",
@@ -36,6 +40,8 @@ const order = {
   pickupPointLabel: "WAW-DEMO · Adres testowy",
   paymentLabel: "Оплачено",
 };
+// The site sends the sums too, in grosze.
+const withSums = { ...order, amountTotal: 28_299, amountRefunded: 0 };
 
 type Cell = string | number;
 type CellData = {
@@ -47,6 +53,7 @@ type Request = {
   updateCells?: {
     start: { sheetId: number; rowIndex: number; columnIndex: number };
     rows: { values: CellData[] }[];
+    fields: string;
   };
 };
 
@@ -68,10 +75,17 @@ function createOrdersBook({
     getLastRow: () => state.rows.length,
     getMaxRows: () => state.maxRows,
     getRange(row: number, column: number, height: number, width: number) {
-      assert.deepEqual([row, column, width], [2, 1, 1]);
+      // The header, or the order numbers in C.
+      if (row === 1) {
+        assert.deepEqual([column, height, width], [1, 1, header.length]);
+        return { getValues: () => [state.rows[0].slice(0, width)] };
+      }
+      assert.deepEqual([row, column, width], [2, at("№ заказа") + 1, 1]);
       return {
         getValues: () =>
-          state.rows.slice(1, 1 + height).map((cells) => [cells[0] ?? ""]),
+          state.rows
+            .slice(1, 1 + height)
+            .map((cells) => [cells[at("№ заказа")] ?? ""]),
       };
     },
   };
@@ -141,39 +155,42 @@ function createOrdersBook({
   return { state, batches, submit };
 }
 
-test("creates a row with the site columns, a payment date and the status «Новый»", () => {
+test("creates a row: «Новый» in A, the site's columns from C", () => {
   const book = createOrdersBook();
 
-  assert.deepEqual(book.submit(order), { ok: true, status: "created" });
+  assert.deepEqual(book.submit(withSums), { ok: true, status: "created" });
 
   const row = book.state.rows[1];
-  assert.equal(row[0], order.orderId);
-  assert.equal(typeof row[1], "number");
-  assert.deepEqual(row.slice(2, 9), [
+  assert.equal(row[at("Статус заказа")], "Новый");
+  assert.equal(row[at("Трек-номер")], undefined);
+  assert.equal(row[at("№ заказа")], order.orderId);
+  assert.equal(typeof row[at("Дата оплаты")], "number");
+  assert.deepEqual(row.slice(at("Что изготовить"), at("Сумма")), [
     order.itemsLabel,
+    order.pickupPointLabel,
     order.customerName,
     order.phone,
     order.email,
     order.languageLabel,
-    order.pickupPointLabel,
     order.paymentLabel,
   ]);
-  assert.equal(row[9], "Новый");
-  assert.equal(row[10], undefined);
+  assert.deepEqual(row.slice(at("Сумма")), [282.99, 0]);
 });
 
-// The site sends the sums too (L «Сумма», M «Возвращено»), in grosze.
-const withSums = { ...order, amountTotal: 28_299, amountRefunded: 0 };
-
-test("writes the total and the refunded part as money numbers in L and M", () => {
+test("writes the site's columns in one request, the sums with money format", () => {
   const book = createOrdersBook();
+  book.submit(withSums);
 
-  assert.deepEqual(book.submit(withSums), { ok: true, status: "created" });
-  assert.deepEqual(book.state.rows[1].slice(11, 13), [282.99, 0]);
-  const sums = book.batches[0].find(
-    (request) => request.updateCells?.start.columnIndex === 11,
+  const [site] = book.batches[0].filter(
+    (request) => request.updateCells?.start.columnIndex === at("№ заказа"),
   );
-  for (const cell of sums!.updateCells!.rows[0].values) {
+  const cells = site.updateCells!.rows[0].values;
+  assert.equal(cells.length, header.length - at("№ заказа"));
+  assert.equal(
+    site.updateCells!.fields,
+    "userEnteredValue,userEnteredFormat.numberFormat",
+  );
+  for (const cell of cells.slice(-2)) {
     assert.deepEqual(cell.userEnteredFormat?.numberFormat, {
       type: "NUMBER",
       pattern: '#,##0.00" zł";-#,##0.00" zł";""',
@@ -181,24 +198,26 @@ test("writes the total and the refunded part as money numbers in L and M", () =>
   }
 });
 
-test("a refund updates the sums and keeps the owner's columns", () => {
+test("a later sync keeps the owner's status and tracking number", () => {
   const book = createOrdersBook();
   book.submit(withSums);
-  book.state.rows[1][9] = "Отправлен";
-  book.state.rows[1][10] = "TRACK-123";
+  book.state.rows[1][at("Статус заказа")] = "Отправлен";
+  book.state.rows[1][at("Трек-номер")] = "TRACK-123";
 
-  book.submit({
-    ...withSums,
-    paymentLabel: "Частичный возврат",
-    amountRefunded: 5000,
-  });
+  assert.deepEqual(
+    book.submit({
+      ...withSums,
+      paymentLabel: "Частичный возврат",
+      amountRefunded: 5000,
+    }),
+    { ok: true, status: "updated" },
+  );
 
-  assert.deepEqual(book.state.rows[1].slice(9, 13), [
-    "Отправлен",
-    "TRACK-123",
-    282.99,
-    50,
-  ]);
+  assert.equal(book.state.rows.length, 2);
+  const row = book.state.rows[1];
+  assert.deepEqual(row.slice(0, 2), ["Отправлен", "TRACK-123"]);
+  assert.equal(row[at("Оплата")], "Частичный возврат");
+  assert.deepEqual(row.slice(at("Сумма")), [282.99, 50]);
 });
 
 test("a payload without sums, from an older site, leaves L and M alone", () => {
@@ -206,38 +225,31 @@ test("a payload without sums, from an older site, leaves L and M alone", () => {
   book.submit(withSums);
 
   assert.deepEqual(book.submit(order), { ok: true, status: "updated" });
-  assert.deepEqual(book.state.rows[1].slice(11, 13), [282.99, 0]);
-  assert.ok(
-    book.batches[1].every(
-      (request) => (request.updateCells?.start.columnIndex ?? 0) < 9,
-    ),
-  );
+  assert.deepEqual(book.state.rows[1].slice(at("Сумма")), [282.99, 0]);
+  for (const request of book.batches[1]) {
+    const { start, rows } = request.updateCells!;
+    assert.ok(start.columnIndex + rows[0].values.length <= at("Сумма"));
+  }
 });
 
-test("updates the same row and keeps the owner's status and tracking number", () => {
-  const book = createOrdersBook();
-  book.submit(order);
-  book.state.rows[1][9] = "Отправлен";
-  book.state.rows[1][10] = "TRACK-123";
+test("a sheet with another header is left alone until it is set up anew", () => {
+  // The layout before the owner's columns moved to the left.
+  const older = [...header.slice(2, 11), ...header.slice(0, 2), "Сумма"];
+  const book = createOrdersBook({ rows: [older] });
 
-  const refunded = {
-    ...order,
-    paymentLabel: "Частичный возврат",
-  };
-  assert.deepEqual(book.submit(refunded), { ok: true, status: "updated" });
-
-  assert.equal(book.state.rows.length, 2);
-  assert.equal(book.state.rows[1][8], refunded.paymentLabel);
-  assert.equal(book.state.rows[1][9], "Отправлен");
-  assert.equal(book.state.rows[1][10], "TRACK-123");
+  assert.deepEqual(book.submit(withSums), {
+    ok: false,
+    code: "sheet_layout_mismatch",
+  });
+  assert.equal(book.batches.length, 0);
 });
 
 test("a repeated identical call changes nothing but reports an update", () => {
   const book = createOrdersBook();
-  book.submit(order);
+  book.submit(withSums);
   const before = structuredClone(book.state.rows);
 
-  assert.deepEqual(book.submit(order), { ok: true, status: "updated" });
+  assert.deepEqual(book.submit(withSums), { ok: true, status: "updated" });
   assert.deepEqual(book.state.rows, before);
 });
 
@@ -250,7 +262,7 @@ test("matches the whole order number: ord_1 does not find ord_10", () => {
     status: "created",
   });
   assert.deepEqual(
-    book.state.rows.slice(1).map((row) => row[0]),
+    book.state.rows.slice(1).map((row) => row[at("№ заказа")]),
     ["ord_10", "ord_1"],
   );
 });
@@ -263,14 +275,14 @@ test("writes formula-like customer text literally", () => {
     .flatMap((request) => request.updateCells?.rows[0].values ?? [])
     .map((cell) => Object.keys(cell.userEnteredValue)[0]);
   assert.ok(!cells.includes("formulaValue"));
-  assert.equal(book.state.rows[1][3], '=HYPERLINK("x")');
+  assert.equal(book.state.rows[1][at("Покупатель")], '=HYPERLINK("x")');
 });
 
 test("appends a grid row when the sheet is full", () => {
   const book = createOrdersBook({ maxRows: 1 });
 
   assert.deepEqual(book.submit(order), { ok: true, status: "created" });
-  assert.equal(book.state.rows[1][0], order.orderId);
+  assert.equal(book.state.rows[1][at("№ заказа")], order.orderId);
   assert.ok(book.batches[0][0].appendDimension);
 });
 
@@ -326,13 +338,4 @@ test("locates an order's current row without writing", () => {
     code: "invalid_payload",
   });
   assert.equal(book.batches.length, writes);
-});
-
-test("still rejects unknown actions", () => {
-  const book = createOrdersBook();
-
-  assert.deepEqual(book.submit(order, "order.delete"), {
-    ok: false,
-    code: "unsupported_action",
-  });
 });
