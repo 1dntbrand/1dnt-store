@@ -13,6 +13,7 @@ import { CloseButton } from "./close-button";
 import { BrandText } from "./brand-text";
 import { foldAway } from "../lib/exit-motion";
 import { EmptyBagDog } from "./empty-bag-dog";
+import { PaymentMarks } from "./payment-marks";
 import {
   useEffect,
   useId,
@@ -429,6 +430,7 @@ function CheckoutBar({
           {t("checkoutAction")}
         </button>
       </div>
+      <PaymentMarks />
     </>
   );
 }
