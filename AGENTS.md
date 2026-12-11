@@ -19,6 +19,7 @@ The online store of ONE IDENTITY (1DNT): handmade BioThane® dog collars, leashe
 - `npm run build` — production build.
 - `npm run seo:check` — after a build: titles, headings, hreflang, robots.txt, sitemap.xml, structured data.
 - `npm run db:migrate` — applies new files from `migrations/` to the database in `.env.local`.
+- `npm run sheets:resync` — queues every paid order's row to be written to the orders sheet again from the database in `.env.local` (`sheets:resync:main` reads `.env.main`); the hourly schedule writes them in Production, elsewhere call `/api/tasks/notifications` by hand.
 
 CI runs all of these on every push. Use Node 26 locally, in CI and on Vercel.
 
@@ -35,6 +36,7 @@ CI runs all of these on every push. Use Node 26 locally, in CI and on Vercel.
 | Product photos | `public/assets/products/` + `src/features/storefront/data/product-photos.ts` (`scripts/media/import-product-photos.mjs`) |
 | Search and link previews: domain, titles, share image, contacts | `src/config/seo.config.ts` (see `SEO_GUIDE.md`) |
 | Store open or closed | `STORE_OPEN` environment variable (see `src/proxy.ts`) |
+| The owner's order book: sheet columns, statuses, colours | `scripts/google-orders/Code.gs`: paste it into each book's Apps Script, deploy a new version of the web app, run `setupOrderBook` once; then `npm run sheets:resync` rewrites the existing rows |
 | Environment variables | `.env.example` lists every one, with its purpose |
 
 Store pages live in `src/app/[lang]/` (`/pl`, `/en`, `/ru`, `/uk`); the payment result in `src/app/(service)/`; server routes in `src/app/api/`. Server code (Stripe, InPost, Postgres, Sheets, Telegram) is in `src/server/`.

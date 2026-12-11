@@ -12,6 +12,8 @@
     "test": "node --import tsx --test \"tests/**/*.test.ts\"",
     "db:migrate": "node --env-file=.env.local --import tsx scripts/migrate.ts",
     "db:migrate:main": "node --env-file=.env.main --import tsx scripts/migrate.ts",
+    "sheets:resync": "node --env-file=.env.local --import tsx scripts/resync-order-sheet.ts",
+    "sheets:resync:main": "node --env-file=.env.main --import tsx scripts/resync-order-sheet.ts",
     "lint": "eslint --max-warnings=0",
     "lint:staged": "lint-staged",
     "typecheck": "next typegen && tsc --noEmit",
