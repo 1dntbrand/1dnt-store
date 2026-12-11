@@ -532,6 +532,18 @@ const enqueueTelegram = async (
 // payment and again after every refund. A new request re-arms the existing
 // job and bumps its generation; the worker reads the order state at delivery
 // time and marks the job sent only for the generation it claimed.
+const rearmSheetsSync = `
+        ON CONFLICT (order_id, task_type)
+        DO UPDATE SET
+            status = 'pending',
+            attempts = 0,
+            next_attempt_at = now(),
+            locked_until = NULL,
+            last_error = NULL,
+            generation = jobs.generation + 1,
+            updated_at = now()
+`;
+
 const requestSheetsSync = async (
   client: pg.PoolClient,
   orderId: string,
@@ -539,18 +551,30 @@ const requestSheetsSync = async (
   await client.query(
     `
         INSERT INTO jobs (order_id, task_type) VALUES ($1, 'sheets_sync')
-        ON CONFLICT (order_id, task_type) 
-        DO UPDATE SET 
-            status = 'pending', 
-            attempts = 0, 
-            next_attempt_at = now(), 
-            locked_until = NULL, 
-            last_error = NULL,
-            generation = jobs.generation + 1, 
-            updated_at = now()
+        ${rearmSheetsSync}
     `,
     [orderId],
   );
+};
+
+/**
+ * Queues every paid order's row to be written to the sheet again from the
+ * database, as after a payment: for a sheet that gained columns, or rows
+ * deleted by hand. The owner's status and tracking number stay. Orders whose
+ * contacts were forgotten are left out: their row could not be written.
+ * Returns how many orders were queued.
+ */
+export const requestSheetsResync = async (
+  client: Pick<pg.ClientBase, "query">,
+): Promise<number> => {
+  const result = await client.query(`
+        INSERT INTO jobs (order_id, task_type)
+        SELECT order_id, 'sheets_sync' FROM orders
+        WHERE payment_status IN ('paid', 'partially_refunded', 'refunded')
+          AND snapshot ? 'contact'
+        ${rearmSheetsSync}
+  `);
+  return result.rowCount ?? 0;
 };
 
 // ---------------------------------------------------------------------------
