@@ -2414,23 +2414,49 @@ dialog::backdrop {
 .checkout-summary .cart-set-piece {
   --cart-photo-width: 40px;
 }
-/* The undo note at the foot of the bag: a quiet bar under everything,
-   gone after a few seconds. */
+/* The undo note: a card over the end of the bag's list, gone after a few
+   seconds. It takes no room of its own, so the pinned total below it stays
+   where it is. */
 .cart-undo {
-  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  height: 0;
 }
-/* .state-in sets its own display; this bar stays a row. */
-.cart-undo > p.state-in {
+.cart-undo > p {
+  position: absolute;
+  inset-inline: var(--panel-gutter);
+  bottom: var(--space-3);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-1) var(--panel-gutter)
-    max(var(--space-1), env(safe-area-inset-bottom));
-  border-top: 1px solid var(--line);
-  background: var(--surface);
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--media-radius) + 2px);
+  background: var(--paper);
+  box-shadow: var(--shadow-float);
   color: var(--ink);
   font-size: var(--text-sm);
+}
+/* In an emptied bag there is no total under it. */
+.cart-undo:last-child > p {
+  bottom: max(var(--space-3), env(safe-area-inset-bottom));
+}
+.cart-undo > p[data-leaving] {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cart-undo > p {
+    animation: toast-up var(--motion-slow) var(--ease-out) backwards;
+  }
+  .cart-undo > p[data-leaving] {
+    transition:
+      opacity var(--motion-exit) var(--ease-in),
+      visibility 0s linear var(--motion-exit);
+  }
 }
 .cart-undo > p > span {
   min-width: 0;
@@ -2451,7 +2477,7 @@ dialog::backdrop {
   border-top: 1px solid var(--line);
   background: var(--paper);
 }
-.order-totals > div {
+.order-row {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -2459,12 +2485,38 @@ dialog::backdrop {
   padding-block: var(--space-1);
   font-size: var(--text-sm);
 }
-.order-totals > div > :last-child {
+.order-row > :last-child {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 .order-totals .order-discount {
   color: var(--olive);
+}
+.order-discount-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+}
+.order-discount-fold[data-open] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+.order-discount-fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .order-discount-fold {
+    transition:
+      grid-template-rows var(--motion-slow) var(--ease-out),
+      opacity var(--motion-base) var(--ease-out),
+      visibility 0s linear var(--motion-slow);
+  }
+  .order-discount-fold[data-open] {
+    transition-delay: 0s;
+  }
 }
 .set-suggestion {
   display: flex;
@@ -2599,6 +2651,9 @@ dialog::backdrop {
   font-size: var(--text-sm);
   font-weight: 500;
 }
+.cart-total-note .swap-label > span {
+  justify-content: flex-start;
+}
 /* The breakdown unfolds upward from the total, inside the pinned block. */
 .cart-breakdown {
   display: grid;
@@ -2622,11 +2677,11 @@ dialog::backdrop {
 .cart-breakdown .order-totals .field-hint {
   margin-top: var(--space-1);
 }
-/* Half the row, so the total and its saving fit on one line beside it.
-   The label never breaks: where the row is too narrow for both, the
-   button takes its own full-width row under the total. */
+/* Just under half the row, so the total and its saving fit on one line
+   beside it. The label never breaks: where the row is too narrow for both,
+   the button takes its own full-width row under the total. */
 .cart-total-bar .btn {
-  flex: 1 0 50%;
+  flex: 1 0 46%;
   min-width: max-content;
   padding-inline: var(--space-4);
   white-space: nowrap;
@@ -3258,6 +3313,10 @@ dialog::backdrop {
   .cart-scroll {
     flex: 1 0 auto;
     overflow: visible;
+  }
+  .cart-undo {
+    position: sticky;
+    bottom: 0;
   }
 }
 @media (max-width: 1050px) {

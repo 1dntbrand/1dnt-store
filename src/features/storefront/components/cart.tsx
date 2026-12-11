@@ -19,6 +19,7 @@ import { BrandText } from "./brand-text";
 import { foldAway } from "../lib/exit-motion";
 import { rearrange } from "../lib/rearrange";
 import { EmptyBagDog } from "./empty-bag-dog";
+import { SwapLabel } from "./swap-label";
 import {
   useEffect,
   useId,
@@ -453,6 +454,13 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
     </li>
   );
 }
+/** The set discount; once it is gone, the last one, to fade out with. */
+function useLastDiscount(discount: number) {
+  const [last, setLast] = useState(discount);
+  if (discount > 0 && discount !== last) setLast(discount);
+  return discount || last;
+}
+
 /** The order's amounts; the bag pins its total separately, so it can leave it out. */
 export function OrderTotals({ withTotal = true }: { withTotal?: boolean }) {
   const { t, money, pricing } = useStorefront((state) => ({
@@ -460,26 +468,32 @@ export function OrderTotals({ withTotal = true }: { withTotal?: boolean }) {
     money: state.money,
     pricing: state.pricing,
   }));
-  const discountRow = useRef<HTMLDivElement>(null);
-  useFadeOnChange(discountRow, pricing.discount > 0);
+  const discount = useLastDiscount(pricing.discount);
   return (
     <div className="order-totals" aria-live="polite" aria-atomic="true">
-      <div>
+      <div className="order-row">
         <span>{t("cartSubtotal")}</span>
         <Figure value={pricing.subtotal}>{money(pricing.subtotal)}</Figure>
       </div>
-      {pricing.discount > 0 && (
-        <div className="order-discount" ref={discountRow}>
-          <span>{t("setDiscounts")}</span>
-          <Figure value={pricing.discount}>−{money(pricing.discount)}</Figure>
+      {/* Folds in and out, so the rows above it never jump. */}
+      <div
+        className="order-discount-fold"
+        data-open={pricing.discount > 0 || undefined}
+        aria-hidden={pricing.discount === 0}
+      >
+        <div>
+          <div className="order-row order-discount">
+            <span>{t("setDiscounts")}</span>
+            <Figure value={discount}>−{money(discount)}</Figure>
+          </div>
         </div>
-      )}
-      <div>
+      </div>
+      <div className="order-row">
         <span>{t("deliveryInpost")}</span>
         <Figure value={pricing.shipping}>{money(pricing.shipping)}</Figure>
       </div>
       {withTotal && (
-        <div className="cart-subtotal">
+        <div className="order-row cart-subtotal">
           <span>{t("totalLabel")}</span>
           <Figure as="strong" value={pricing.grandTotal}>
             {money(pricing.grandTotal)}
@@ -491,7 +505,6 @@ export function OrderTotals({ withTotal = true }: { withTotal?: boolean }) {
   );
 }
 
-/** The amount to pay, pinned beside the checkout button. */
 /**
  * The pinned end of the bag: what to pay and the button to pay it. The
  * total doubles as the switch for the breakdown that unfolds above it,
@@ -519,6 +532,7 @@ function CheckoutBar({
       window.matchMedia("(min-width: 641px) and (min-height: 720px)").matches,
   );
   const breakdownId = useId();
+  const discount = useLastDiscount(pricing.discount);
   return (
     <>
       <div
@@ -551,9 +565,14 @@ function CheckoutBar({
             {money(pricing.grandTotal)}
           </Figure>
           <span className="cart-total-note" aria-live="polite">
-            {pricing.discount > 0
-              ? `${t("saveLabel")}${money(pricing.discount)}`
-              : t("totalWithDelivery")}
+            {/* One may take two lines where the other takes one. */}
+            <SwapLabel
+              shown={pricing.discount > 0 ? 0 : 1}
+              options={[
+                `${t("saveLabel")}${money(discount)}`,
+                t("totalWithDelivery"),
+              ]}
+            />
           </span>
         </p>
         <button
@@ -591,8 +610,9 @@ function SetSuggestionNote() {
 
 /**
  * "Removed: … · Undo" for six seconds after a line or a set leaves the bag.
- * It sits at the foot of the bag panel whether the bag still holds
- * something or not, so screen readers always hear it.
+ * It floats over the end of the list, so nothing moves as it comes and
+ * goes, and is there whether the bag still holds something or not, so
+ * screen readers always hear it.
  */
 function RemovedNote() {
   const { t, lastRemoved, undoRemove, dismissRemoved } = useStorefront(
@@ -603,6 +623,9 @@ function RemovedNote() {
       dismissRemoved: state.dismissRemoved,
     }),
   );
+  // The latest note stays in place while it fades out.
+  const [note, setNote] = useState(lastRemoved);
+  if (lastRemoved && lastRemoved !== note) setNote(lastRemoved);
   const stamp = lastRemoved?.stamp;
   useEffect(() => {
     if (!stamp) return;
@@ -611,9 +634,13 @@ function RemovedNote() {
   }, [stamp, dismissRemoved]);
   return (
     <div className="cart-undo" role="status">
-      {lastRemoved && (
-        <p className="state-in" key={lastRemoved.stamp}>
-          <span>{t("removedLine", { name: lastRemoved.label })}</span>
+      {note && (
+        <p
+          key={note.stamp}
+          data-leaving={!lastRemoved || undefined}
+          inert={!lastRemoved}
+        >
+          <span>{t("removedLine", { name: note.label })}</span>
           <button
             type="button"
             className="text-button"
@@ -714,39 +741,39 @@ export function Cart() {
           </a>
         </div>
       ) : (
-        <>
-          <div className="cart-scroll">
-            {cartNotice && (
-              <p className="integration-notice state-in" role="status">
-                {t(cartNotice)}
-              </p>
-            )}
-            <OrderItems editable />
-            <div className="cart-summary" data-bag-block="summary">
-              <SetSuggestionNote />
-              <button
-                type="button"
-                className="text-button continue-shopping"
-                onClick={closeDialog}
-              >
-                {t("continueShopping")}
-              </button>
-            </div>
+        <div className="cart-scroll">
+          {cartNotice && (
+            <p className="integration-notice state-in" role="status">
+              {t(cartNotice)}
+            </p>
+          )}
+          <OrderItems editable />
+          <div className="cart-summary" data-bag-block="summary">
+            <SetSuggestionNote />
+            <button
+              type="button"
+              className="text-button continue-shopping"
+              onClick={closeDialog}
+            >
+              {t("continueShopping")}
+            </button>
           </div>
-          <div className="cart-footer">
-            {cartHasStockIssue && (
-              <p className="cart-stock-message state-in" role="status">
-                {t("cartStockIssue")}
-              </p>
-            )}
-            <CheckoutBar
-              disabled={cartHasStockIssue}
-              onCheckout={() => openDialog("checkoutPanel")}
-            />
-          </div>
-        </>
+        </div>
       )}
       <RemovedNote />
+      {cartCount > 0 && (
+        <div className="cart-footer">
+          {cartHasStockIssue && (
+            <p className="cart-stock-message state-in" role="status">
+              {t("cartStockIssue")}
+            </p>
+          )}
+          <CheckoutBar
+            disabled={cartHasStockIssue}
+            onCheckout={() => openDialog("checkoutPanel")}
+          />
+        </div>
+      )}
     </Dialog>
   );
 }
