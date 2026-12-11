@@ -19,6 +19,7 @@ const order = (overrides: Partial<OrderSnapshot> = {}) =>
   ({
     orderId: "ord_demo_001",
     total: 28_299,
+    language: "pl",
     items: [
       {
         title: "Ошейник Base BioThane®",
@@ -63,6 +64,22 @@ test("the message names the order, the total, every line and the point", () => {
   );
   assert.ok(text.includes("Поводок Base BioThane® · Onyx Black · 1,5 м × 2"));
   assert.ok(text.includes("WAW-DEMO") && text.includes("Adres testowy 1"));
+});
+
+test("the message names the shopper's language, in which to reply", () => {
+  const { text } = orderMessage(order(), sheet);
+  assert.ok(text.endsWith("\n🌐 Язык: Польский"), text);
+  assert.ok(
+    orderMessage(order({ language: "uk" }), sheet).text.endsWith(
+      "Язык: Украинский",
+    ),
+  );
+  // A code without a name shows as it is, still escaped.
+  assert.ok(
+    orderMessage(order({ language: "<de>" }), sheet).text.endsWith(
+      "Язык: &lt;de&gt;",
+    ),
+  );
 });
 
 test("a button opens the sheet; the message carries no contacts", () => {

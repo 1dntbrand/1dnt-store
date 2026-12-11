@@ -10,3 +10,15 @@ export function zloty(grosze: number): string {
     .format(grosze / 100)
     .replace(/ /g, " ");
 }
+
+const languageNames: Partial<Record<string, string>> = {
+  en: "Английский",
+  pl: "Польский",
+  ru: "Русский",
+  uk: "Украинский",
+};
+
+/** The shopper's site language, named in Russian: "pl" is "Польский". */
+export function languageName(code: string): string {
+  return languageNames[code] ?? code;
+}

@@ -35,6 +35,7 @@ function order(orderId = "ord_1", status: PaymentStatus = "paid"): StoredOrder {
     snapshot: {
       orderId,
       total: 28_299,
+      language: "pl",
       items: [{ title: "Ошейник", variant: "Olive · S", qty: 1 }],
       pickupPoint: {
         id: "WAW01M",

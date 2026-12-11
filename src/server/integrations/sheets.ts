@@ -7,7 +7,7 @@ import {
 import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
-import { zloty } from "./owner-format";
+import { languageName, zloty } from "./owner-format";
 
 type RestockWritePayload = {
   requestedAt: string;
@@ -28,13 +28,6 @@ type SignedSheetsRequest = {
 const dictionary: Partial<
   Record<string, Partial<Record<RestockRequest["language"], string>>>
 > = messages;
-
-const languageLabels: Record<RestockRequest["language"], string> = {
-  en: "Английский",
-  pl: "Польский",
-  ru: "Русский",
-  uk: "Украинский",
-};
 
 const translateToRussian = (key: string): string => dictionary[key]?.ru ?? key;
 
@@ -70,7 +63,7 @@ export const buildRestockWritePayload = (
     requestedAt: requestDate.toISOString(),
     productLabel: variantLabel(value),
     email: value.email,
-    languageLabel: languageLabels[value.language],
+    languageLabel: languageName(value.language),
     variantKey: value.variantKey,
   };
 };
@@ -208,9 +201,7 @@ export const buildOrderSheetPayload = (
     customerName: `${snapshot.contact.firstName} ${snapshot.contact.lastName}`,
     phone: snapshot.contact.phone,
     email: snapshot.contact.email,
-    languageLabel:
-      languageLabels[snapshot.language as RestockRequest["language"]] ??
-      snapshot.language,
+    languageLabel: languageName(snapshot.language),
     pickupPointLabel: `${snapshot.pickupPoint.id} · ${snapshot.pickupPoint.address}`,
     paymentLabel: paymentLabel(order),
     amountTotal: order.amountTotal,
