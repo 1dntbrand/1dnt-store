@@ -2,6 +2,7 @@
 import { brandLinks } from "../data/brand";
 import { languageMarks, languageNames, languages } from "../lib/catalog";
 import { useStorefront } from "../storefront-context";
+import { lineIcon } from "./icons";
 import { InstagramIcon } from "./instagram-icon";
 import { flushSync } from "react-dom";
 import { keepReadingPlace } from "../lib/keep-reading-place";
@@ -29,13 +30,7 @@ export function Header() {
           aria-label={t("menuOpen")}
           onClick={() => openDialog("menuPanel")}
         >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
+          <svg {...lineIcon} strokeWidth={1.5}>
             <path d="M4 7h16M4 12h16M4 17h16" />
           </svg>
         </button>
@@ -100,11 +95,8 @@ export function Header() {
             key={`bag-${addKey}`}
             className="cart-bag"
             data-bump={lastAdded ? true : undefined}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            aria-hidden="true"
+            {...lineIcon}
+            strokeWidth={1.65}
           >
             <path d="M5 8h14l1 13H4L5 8Z" />
             <path

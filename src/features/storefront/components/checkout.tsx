@@ -32,6 +32,7 @@ import { useCompactLayout, useFoldedSummary } from "../lib/use-compact-layout";
 import { CheckoutContactFields } from "./checkout-contact-fields";
 import { CheckoutStatusArea } from "./checkout-status";
 import { CheckoutSummary } from "./checkout-summary";
+import { lineIcon } from "./icons";
 import { CheckoutSteps } from "./checkout-steps";
 import { SwapLabel } from "./swap-label";
 import { PaymentMarks } from "./payment-marks";
@@ -353,13 +354,7 @@ export function Checkout({
                 <PaymentMarks />
                 <p className="checkout-trust">
                   <span>
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.5"
-                      aria-hidden="true"
-                    >
+                    <svg {...lineIcon} strokeWidth={2}>
                       <rect x="5" y="10.5" width="14" height="10" rx="2" />
                       <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" />
                     </svg>
