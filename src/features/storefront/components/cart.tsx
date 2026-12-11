@@ -1,5 +1,5 @@
 "use client";
-import { ArrowIcon } from "./icons";
+import { ArrowIcon, CloseIcon, TrashIcon } from "./icons";
 import Image from "next/image";
 import { useStorefront } from "../storefront-context";
 import { itemPrice, type CartItem } from "@/domain/commerce/catalog";
@@ -7,11 +7,17 @@ import { variantLimit } from "@/domain/commerce/availability";
 import { VariantThumb } from "./variant-thumb";
 import { productTitleKey } from "../lib/product-options";
 import { suggestSetItem } from "../lib/set-suggestion";
-import { groupBag, type BagItem, type BagSet } from "../lib/cart-groups";
+import {
+  groupBag,
+  whereItLeaves,
+  type BagItem,
+  type BagSet,
+} from "../lib/cart-groups";
 import { Dialog } from "./dialog";
 import { CloseButton } from "./close-button";
 import { BrandText } from "./brand-text";
 import { foldAway } from "../lib/exit-motion";
+import { rearrange } from "../lib/rearrange";
 import { EmptyBagDog } from "./empty-bag-dog";
 import {
   useEffect,
@@ -69,15 +75,33 @@ export function OrderItems({ editable = false }: { editable?: boolean }) {
   );
 }
 
-/** Folds a bag entry away before it leaves, so the change is seen. */
-function foldEntry(event: MouseEvent<HTMLElement>, done: () => void) {
-  const entry = event.currentTarget.closest("[data-cart-item]");
-  foldAway(entry as HTMLElement | null, () => {
+/** The name rearrange() knows a piece by: which entry it is in, and what. */
+const blockName = (entryKey: string, itemId: string) => `${entryKey} ${itemId}`;
+
+/**
+ * Folds something in the bag away before it leaves, so the change is seen;
+ * what stays then moves to its new place.
+ */
+function takeOut(
+  entry: HTMLElement | null,
+  bag: HTMLElement | null,
+  change: () => void,
+) {
+  foldAway(entry, () => {
     // The pressed button leaves with its entry; focus stays in the bag.
     if (entry?.contains(document.activeElement))
-      entry.closest("dialog")?.focus({ preventScroll: true });
-    done();
+      bag?.focus({ preventScroll: true });
+    rearrange(bag, change);
   });
+}
+
+function takeOutEntry(event: MouseEvent<HTMLElement>, change: () => void) {
+  const button = event.currentTarget;
+  takeOut(
+    button.closest<HTMLElement>("[data-cart-item]"),
+    button.closest("dialog"),
+    change,
+  );
 }
 
 /** Photo, name and choice of one piece; shared by lines and sets. */
@@ -95,10 +119,10 @@ function PieceInfo({
   const limit = variantLimit(item);
   return (
     <>
-      <div className="cart-photo">
-        <VariantThumb variant={item} sizes="80px" />
+      <div className="cart-photo" data-bag-part={`photo ${item.id}`}>
+        <VariantThumb variant={item} sizes="80px" steady />
       </div>
-      <div className="cart-item-body">
+      <div className="cart-item-body" data-bag-part={`name ${item.id}`}>
         <h3>
           <BrandText>{t(productTitleKey(item))}</BrandText>
         </h3>
@@ -171,13 +195,14 @@ function CartLine({ group, editable }: { group: BagItem; editable: boolean }) {
   const limit = variantLimit(item);
   const title = t(productTitleKey(item));
   const removeLoose = (event: MouseEvent<HTMLElement>) =>
-    foldEntry(event, () =>
+    takeOutEntry(event, () =>
       removeItems([{ id: item.id, qty: item.qty - qty }], title),
     );
   return (
     <li
       className={editable ? "cart-item cart-item-editable" : "cart-item"}
       data-cart-item
+      data-bag-block={blockName(group.key, item.id)}
       data-sold-out={limit === 0 || undefined}
     >
       <PieceInfo item={item}>
@@ -213,8 +238,84 @@ function CartLine({ group, editable }: { group: BagItem; editable: boolean }) {
 }
 
 /**
+ * One piece of a set, on its card. In the bag it can leave the set on its
+ * own; where the set is there more than once, the card asks how many of
+ * them it should leave.
+ */
+function SetPiece({
+  item,
+  setKey,
+  count,
+  editable,
+  asking,
+  onAsk,
+  onRemove,
+}: {
+  item: CartItem;
+  setKey: string;
+  count: number;
+  editable: boolean;
+  asking: boolean;
+  onAsk: (asking: boolean) => void;
+  onRemove: (button: HTMLElement, units: number) => void;
+}) {
+  const t = useStorefront((state) => state.t);
+  const choiceId = useId();
+  const title = t(productTitleKey(item));
+  const several = count > 1;
+  const choose = (units: number) => (event: MouseEvent<HTMLElement>) =>
+    onRemove(event.currentTarget, units);
+  return (
+    <li
+      className={
+        editable
+          ? "cart-item cart-set-piece cart-set-piece-editable"
+          : "cart-item cart-set-piece"
+      }
+      data-bag-block={blockName(setKey, item.id)}
+      data-asking={asking || undefined}
+    >
+      <PieceInfo item={item} />
+      {editable && (
+        <>
+          <button
+            type="button"
+            className="icon-button cart-piece-remove"
+            aria-label={`${t("remove")}, ${title}`}
+            aria-expanded={several ? asking : undefined}
+            aria-controls={several ? choiceId : undefined}
+            onClick={several ? () => onAsk(!asking) : choose(1)}
+          >
+            <TrashIcon />
+            <CloseIcon />
+          </button>
+          <div
+            id={choiceId}
+            className="cart-piece-choice"
+            role="group"
+            aria-label={`${t("removeFromSets")} ${title}`}
+            inert={!asking}
+          >
+            <div>
+              <p>{t("removeFromSets")}</p>
+              <button type="button" onClick={choose(1)}>
+                {t("removeFromOne")}
+              </button>
+              <button type="button" onClick={choose(count)}>
+                {t(count > 2 ? "removeFromAll" : "removeFromBoth")}
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+    </li>
+  );
+}
+
+/**
  * Pieces bought as a set, read as one: what the set is, what it saves, and
- * one control for the whole set. Changing it changes every piece together.
+ * one control for the whole set. Changing it changes every piece together;
+ * opened, each piece can also be taken out on its own.
  */
 function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
   const { t, money, cart, changeQuantities, removeItems } = useStorefront(
@@ -234,7 +335,7 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
       members.map((member) => ({ id: member.id, qty: total(member.id) + by })),
     );
   const removeAll = (event: MouseEvent<HTMLElement>) =>
-    foldEntry(event, () =>
+    takeOutEntry(event, () =>
       removeItems(
         members.map((member) => ({
           id: member.id,
@@ -248,11 +349,34 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
   );
   // A set starts as a card file: its pieces stacked, each name showing.
   const [open, setOpen] = useState(false);
+  /** The piece whose card asks how many of the sets it should leave. */
+  const [asking, setAsking] = useState<string | null>(null);
+  const removePiece = (
+    button: HTMLElement,
+    member: CartItem,
+    units: number,
+  ) => {
+    setAsking(null);
+    const bag = button.closest("dialog");
+    // The card's question closes with its buttons; focus stays in the bag.
+    if (button.closest(".cart-piece-choice"))
+      bag?.focus({ preventScroll: true });
+    const change = { id: member.id, qty: total(member.id) - units };
+    const key = whereItLeaves(cart, change, group.key);
+    const name = key && blockName(key, member.id);
+    const leaving = [
+      ...(bag?.querySelectorAll<HTMLElement>("[data-bag-block]") ?? []),
+    ].find((block) => block.dataset.bagBlock === name);
+    takeOut(leaving ?? null, bag, () =>
+      removeItems([change], t(productTitleKey(member))),
+    );
+  };
   const piecesId = useId();
   return (
     <li
       className="cart-set"
       data-cart-item
+      data-bag-block={group.key}
       data-collapsed={!open || undefined}
       data-sold-out={
         members.some((member) => variantLimit(member) === 0) || undefined
@@ -264,11 +388,16 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
           className="cart-set-toggle"
           aria-expanded={open}
           aria-controls={piecesId}
-          onClick={() => setOpen((value) => !value)}
+          onClick={() => {
+            setOpen((value) => !value);
+            setAsking(null);
+          }}
         >
           <span>{label}</span>
           <span className="cart-set-meta">
-            <span className="cart-set-rate">−{Math.round(rate * 100)}%</span>
+            <Figure className="cart-set-rate" value={rate}>
+              −{Math.round(rate * 100)}%
+            </Figure>
             <span className="disclosure-chevron" aria-hidden="true" />
           </span>
         </button>
@@ -281,12 +410,19 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
         onClick={open ? undefined : () => setOpen(true)}
       >
         {members.map((member) => (
-          <li key={member.id} className="cart-item cart-set-piece">
-            <PieceInfo item={member} />
-          </li>
+          <SetPiece
+            key={member.id}
+            item={member}
+            setKey={group.key}
+            count={count}
+            editable={editable}
+            asking={count > 1 && asking === member.id}
+            onAsk={(ask) => setAsking(ask ? member.id : null)}
+            onRemove={(button, units) => removePiece(button, member, units)}
+          />
         ))}
       </ul>
-      <div className="cart-set-foot">
+      <div className="cart-set-foot" data-bag-block={`${group.key} foot`}>
         {editable ? (
           <div className="cart-actions">
             <Stepper
@@ -311,7 +447,7 @@ function SetGroup({ group, editable }: { group: BagSet; editable: boolean }) {
         )}
         <div className="cart-line-price">
           <s>{money(group.original)}</s>
-          <span>{money(group.total)}</span>
+          <Figure value={group.total}>{money(group.total)}</Figure>
         </div>
       </div>
     </li>
@@ -483,10 +619,9 @@ function RemovedNote() {
             className="text-button"
             onClick={(event) => {
               // The button leaves with the note; focus stays in the bag.
-              event.currentTarget
-                .closest("dialog")
-                ?.focus({ preventScroll: true });
-              undoRemove();
+              const bag = event.currentTarget.closest("dialog");
+              bag?.focus({ preventScroll: true });
+              rearrange(bag, undoRemove);
             }}
           >
             {t("undoRemove")}
@@ -587,7 +722,7 @@ export function Cart() {
               </p>
             )}
             <OrderItems editable />
-            <div className="cart-summary">
+            <div className="cart-summary" data-bag-block="summary">
               <SetSuggestionNote />
               <button
                 type="button"

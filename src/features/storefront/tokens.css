@@ -58,6 +58,7 @@
   --motion-exit: 180ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
   /* A drawn line speeds up and settles, the way a pen stroke does. */
   --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
   --control-transition: var(--motion-fast) ease-out;

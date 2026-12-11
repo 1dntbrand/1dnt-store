@@ -45,6 +45,24 @@ export function ArrowIcon({
   );
 }
 
+/** Takes a piece out of the bag. */
+export function TrashIcon({ className = "icon" }: { className?: string }) {
+  return (
+    <svg {...base} className={className}>
+      <path d="M4.5 7h15M9.5 7V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V7" />
+      <path d="m6.5 7 .7 11a1.6 1.6 0 0 0 1.6 1.5h6.4a1.6 1.6 0 0 0 1.6-1.5l.7-11M10.25 11v4.5M13.75 11v4.5" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className = "icon" }: { className?: string }) {
+  return (
+    <svg {...base} className={className}>
+      <path d="m6.5 6.5 11 11M6.5 17.5l11-11" />
+    </svg>
+  );
+}
+
 /** A crossed circle: this option cannot be ordered right now. */
 export function UnavailableIcon({
   className = "icon",

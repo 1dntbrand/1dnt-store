@@ -2157,6 +2157,11 @@ dialog::backdrop {
 .cart-item:last-child {
   border-bottom: 0;
 }
+/* Opaque, so an entry moving to its new place (lib/rearrange.ts) covers
+   what it passes over. */
+:is(.cart-item-editable, .cart-panel .cart-summary) {
+  background: var(--paper);
+}
 .cart-photo {
   grid-area: photo;
   position: relative;
@@ -2265,7 +2270,10 @@ dialog::backdrop {
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
 }
+/* Every card keeps its gap below, the last one's included: a card that is
+   taken out folds together with its gap and leaves no jump behind. */
 .cart-set-pieces {
+  display: flow-root;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -2290,8 +2298,83 @@ dialog::backdrop {
     margin var(--motion-slow) var(--ease-out),
     box-shadow var(--motion-slow) var(--ease-out);
 }
-.cart-item.cart-set-piece:last-child {
-  margin-bottom: 0;
+.cart-item.cart-set-piece-editable {
+  grid-template-columns: var(--cart-photo-width) minmax(0, 1fr) auto;
+  grid-template-areas:
+    "photo item remove"
+    "choice choice choice";
+  row-gap: 0;
+}
+/* Taking one piece out, on its card's right edge. A folded stack has no
+   such button: the first tap opens it. */
+.cart-piece-remove {
+  grid-area: remove;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  margin-inline-end: calc(-1 * var(--space-2));
+  color: var(--muted);
+  transition:
+    color var(--control-transition),
+    background-color var(--control-transition),
+    opacity var(--motion-base) var(--ease-out),
+    visibility 0s;
+}
+.cart-piece-remove:focus-visible {
+  outline-offset: var(--focus-offset-inset);
+}
+.cart-set[data-collapsed] .cart-piece-remove {
+  visibility: hidden;
+  opacity: 0;
+}
+.cart-piece-remove svg {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  transition: opacity var(--control-transition);
+}
+.cart-set-piece:not([data-asking]) .cart-piece-remove svg + svg,
+.cart-set-piece[data-asking] .cart-piece-remove svg:first-child {
+  opacity: 0;
+}
+/* The same set twice or more: the card opens and asks how many of them
+   the piece should leave. */
+.cart-item.cart-set-piece[data-asking] {
+  max-height: 320px;
+}
+.cart-piece-choice {
+  grid-area: choice;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--motion-slow) var(--ease-out);
+}
+[data-asking] > .cart-piece-choice {
+  grid-template-rows: 1fr;
+}
+.cart-piece-choice > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 var(--space-2);
+  min-height: 0;
+  overflow: hidden;
+}
+.cart-piece-choice p {
+  grid-column: 1 / -1;
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: var(--text-xs);
+}
+.cart-piece-choice button {
+  min-height: 44px;
+  margin-bottom: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--control-line);
+  border-radius: var(--control-radius);
+  background: transparent;
+  font-size: var(--text-sm);
+  transition: border-color var(--control-transition);
+}
+.cart-piece-choice button:focus-visible {
+  outline-offset: var(--focus-offset-inset);
 }
 .cart-set[data-collapsed] .cart-set-pieces {
   cursor: pointer;
@@ -2318,9 +2401,9 @@ dialog::backdrop {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  margin-top: var(--space-2);
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
+  background: var(--surface);
 }
 .cart-set-foot .cart-item-quantity {
   font-size: var(--text-xs);
@@ -3554,12 +3637,16 @@ dialog::backdrop {
       .bundle-fields select,
       .faq-topics button,
       .swatch,
-      .size-options button
+      .size-options button,
+      .cart-piece-choice button
     ):hover:not(:disabled) {
     border-color: var(--olive);
   }
   :is(.text-button, .text-link, .cart-button):hover:not(:disabled) {
     color: var(--olive);
+  }
+  .cart-piece-remove:hover {
+    color: var(--ink);
   }
   :is(
     .product-information .disclosure-summary,
@@ -3593,6 +3680,7 @@ dialog::backdrop {
     .fit-result,
     .faq-topics button,
     .size-options button,
+    .cart-piece-choice button,
     .catalog-preview
   ):active {
     border-color: var(--olive);

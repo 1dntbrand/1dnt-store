@@ -785,6 +785,30 @@
     "ru": "Удалить",
     "uk": "Видалити"
   },
+  "removeFromSets": {
+    "en": "Remove from sets:",
+    "pl": "Usuń z zestawów:",
+    "ru": "Удалить из комплектов:",
+    "uk": "Видалити з комплектів:"
+  },
+  "removeFromOne": {
+    "en": "From one",
+    "pl": "Z jednego",
+    "ru": "Из одного",
+    "uk": "З одного"
+  },
+  "removeFromBoth": {
+    "en": "From both",
+    "pl": "Z obu",
+    "ru": "Из обоих",
+    "uk": "З обох"
+  },
+  "removeFromAll": {
+    "en": "From all",
+    "pl": "Ze wszystkich",
+    "ru": "Из всех",
+    "uk": "З усіх"
+  },
   "quantity": {
     "en": "Quantity",
     "pl": "Liczba sztuk",
