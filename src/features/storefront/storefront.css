@@ -9,15 +9,16 @@ input:focus-visible {
   outline-offset: var(--focus-offset);
 }
 /* A field shows focus on its own edge, not with a second ring around it:
-   text fields, and the set's size list, whose ring a folding panel would
-   also cut off. */
+   text fields, the phone's country beside them, and the set's size list,
+   whose ring a folding panel would also cut off. */
 input:is(
     [type="text"],
     [type="email"],
     [type="tel"],
     :not([type])
   ):focus-visible,
-.bundle-fields select:focus-visible {
+.bundle-fields select:focus-visible,
+.checkout-phone-country:focus-within {
   outline: 0;
   border-color: var(--olive);
   box-shadow: inset 0 0 0 1px var(--olive);
@@ -2869,14 +2870,9 @@ dialog::backdrop {
 }
 
 @media (hover: hover) {
-  .checkout-phone-country:hover {
+  .checkout-phone-country:not(:focus-within):hover {
     border-color: var(--ink);
   }
-}
-
-.checkout-phone-country:focus-within {
-  outline: var(--focus-ring);
-  outline-offset: var(--focus-offset);
 }
 
 .checkout-phone-country select {
