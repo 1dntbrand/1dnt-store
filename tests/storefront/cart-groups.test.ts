@@ -6,7 +6,10 @@ import {
   type CartItem,
   type ProductVariant,
 } from "../../src/domain/commerce/catalog";
-import { groupBag } from "../../src/features/storefront/lib/cart-groups";
+import {
+  groupBag,
+  whereItLeaves,
+} from "../../src/features/storefront/lib/cart-groups";
 
 const line = (variant: ProductVariant, qty = 1): CartItem => ({
   ...variant,
@@ -104,4 +107,87 @@ test("every unit in the bag appears exactly once", () => {
         units.set(member.id, (units.get(member.id) ?? 0) + group.count);
     else units.set(group.item.id, (units.get(group.item.id) ?? 0) + group.qty);
   for (const item of cart) assert.equal(units.get(item.id), item.qty);
+});
+
+const orangeCollar = line({
+  collection: "base",
+  kind: "collar",
+  colour: "orange",
+  size: "S",
+});
+
+const without = (cart: CartItem[], id: string, qty = 0) =>
+  cart
+    .map((item) => (item.id === id ? { ...item, qty } : item))
+    .filter((item) => item.qty > 0);
+
+test("a set of three without its harness is the same set, now of two", () => {
+  const cart = [collar, leash, harness];
+  const [before] = bag(cart).groups;
+  const { groups } = bag(without(cart, harness.id));
+  assert.equal(groups.length, 1);
+  const [after] = groups;
+  assert.equal(after.type === "set" && after.rate, 0.05);
+  assert.equal(after.key, before.key);
+});
+
+test("a set of two without a piece falls apart into a plain line", () => {
+  for (const [taken, left] of [
+    [collar, leash],
+    [leash, collar],
+  ]) {
+    const { groups, pricing } = bag(without([collar, leash], taken.id));
+    assert.deepEqual(
+      groups.map((group) => group.type === "item" && group.item.id),
+      [left.id],
+    );
+    assert.equal(pricing.discount, 0);
+  }
+});
+
+test("one of two identical sets can lose a piece: the other stays a set", () => {
+  const cart = [
+    { ...leash, qty: 2 },
+    { ...collar, qty: 2 },
+  ];
+  const { groups } = bag(without(cart, collar.id, 1));
+  assert.deepEqual(
+    groups.map((group) =>
+      group.type === "set" ? ["set", group.count] : [group.item.id, group.qty],
+    ),
+    [
+      ["set", 1],
+      [leash.id, 1],
+    ],
+  );
+});
+
+test("sets that share a leash still have keys of their own", () => {
+  const { groups } = bag([{ ...leash, qty: 2 }, collar, orangeCollar]);
+  assert.equal(groups.length, 2);
+  assert.equal(new Set(groups.map((group) => group.key)).size, 2);
+});
+
+test("a piece taken out of a set disappears from that set", () => {
+  const cart = [collar, leash];
+  const [set] = bag(cart).groups;
+  assert.equal(
+    whereItLeaves(cart, { id: collar.id, qty: 0 }, set.key),
+    set.key,
+  );
+});
+
+test("a spare of the same kind steps into the set: its own line goes", () => {
+  const cart = [{ ...collar, qty: 2 }, leash];
+  const [set] = bag(cart).groups;
+  assert.equal(
+    whereItLeaves(cart, { id: collar.id, qty: 1 }, set.key),
+    collar.id,
+  );
+});
+
+test("with spares to spare nothing disappears, only a number changes", () => {
+  const cart = [{ ...collar, qty: 3 }, leash];
+  const [set] = bag(cart).groups;
+  assert.equal(whereItLeaves(cart, { id: collar.id, qty: 2 }, set.key), null);
 });

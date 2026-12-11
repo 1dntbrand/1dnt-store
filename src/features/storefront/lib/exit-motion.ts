@@ -1,4 +1,4 @@
-import { EASE_IN, EASE_OUT, MOTION, prefersReducedMotion } from "./motion";
+import { EASE_IN, EASE_MOVE, MOTION, prefersReducedMotion } from "./motion";
 
 const EXIT_MS = MOTION.exit;
 const EXIT_EASE = EASE_IN;
@@ -57,26 +57,44 @@ export function playDialogExit(dialog: HTMLDialogElement): Animation | null {
   return running;
 }
 
-/** Folds an element away (height and opacity), then runs `done`. */
+/**
+ * Folds an element away (height and opacity), then runs `done`, which
+ * takes it out of the page. If it is still there afterwards (the bag
+ * regrouped and its place was filled again), it unfolds at once.
+ */
 export function foldAway(element: HTMLElement | null, done: () => void) {
   if (!element || prefersReducedMotion()) return done();
   if (element.dataset.leaving) return;
   element.dataset.leaving = "";
   const height = element.getBoundingClientRect().height;
   element.style.overflow = "hidden";
-  element
-    .animate(
-      [
-        { height: `${height}px`, opacity: 1 },
-        { height: "0px", opacity: 0, paddingBlock: "0px", marginBlock: "0px" },
-      ],
+  const folding = element.animate(
+    [
+      { height: `${height}px`, opacity: 1 },
       {
-        duration: MOTION.base,
-        easing: EASE_OUT,
-        fill: "forwards",
+        height: "0px",
+        opacity: 0,
+        paddingBlock: "0px",
+        marginBlock: "0px",
+        borderBlockWidth: "0px",
       },
-    )
-    .finished.then(done, done);
+    ],
+    {
+      duration: EXIT_MS,
+      // Not the steep ease-out: it would be folded halfway through and
+      // stand still for the rest, a pause before whatever moves next.
+      easing: EASE_MOVE,
+      fill: "forwards",
+    },
+  );
+  const finish = () => {
+    done();
+    if (!element.isConnected) return;
+    folding.cancel();
+    element.style.overflow = "";
+    delete element.dataset.leaving;
+  };
+  folding.finished.then(finish, finish);
 }
 
 /** A short fade on something that is about to disappear. */

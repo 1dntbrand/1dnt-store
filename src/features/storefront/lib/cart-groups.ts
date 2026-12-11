@@ -1,4 +1,5 @@
 import {
+  calculateCart,
   itemPrice,
   type CartItem,
   type CartSet,
@@ -14,6 +15,10 @@ const kindOrder: Record<ProductKind, number> = {
 
 export interface BagSet {
   type: "set";
+  /**
+   * Named after the leash, the one piece every set has: a set keeps its
+   * identity when a piece joins or leaves it, as long as it stays a set.
+   */
   key: string;
   rate: number;
   /** How many identical sets: two of the same trio show once, as ×2. */
@@ -73,9 +78,54 @@ export function groupBag(cart: CartItem[], sets: CartSet[]) {
         total,
       });
   }
+  const bagSets = [...groups.values()];
+  /** How many sets each leash is in: they need different keys. */
+  const perLeash = new Map<string, number>();
+  for (const set of bagSets) {
+    const leash = set.members[0].id;
+    const earlier = perLeash.get(leash) ?? 0;
+    perLeash.set(leash, earlier + 1);
+    set.key = earlier ? `set ${leash} ${earlier}` : `set ${leash}`;
+  }
   const loose: BagItem[] = cart.flatMap((item) => {
     const qty = item.qty - (used.get(item.id) ?? 0);
     return qty > 0 ? [{ type: "item" as const, key: item.id, item, qty }] : [];
   });
-  return [...groups.values(), ...loose];
+  return [...bagSets, ...loose];
+}
+
+type BagGroup = BagSet | BagItem;
+
+function unitsOf(group: BagGroup | undefined, id: string) {
+  if (!group) return 0;
+  if (group.type === "item") return group.item.id === id ? group.qty : 0;
+  return group.members.some((member) => member.id === id) ? group.count : 0;
+}
+
+/**
+ * Where in the bag a piece disappears when its line goes down to `qty`:
+ * the key of the set or the line, or null when only a number changes.
+ *
+ * Usually it is where the shopper took it from. But sets form themselves:
+ * take one of two identical collars out of a set and the spare one steps
+ * in, so what disappears is the spare's own line.
+ */
+export function whereItLeaves(
+  cart: CartItem[],
+  { id, qty }: { id: string; qty: number },
+  takenFrom: string,
+) {
+  const next = cart
+    .map((item) => (item.id === id ? { ...item, qty } : item))
+    .filter((item) => item.qty > 0);
+  const after = new Map(
+    groupBag(next, calculateCart(next).sets).map((group) => [group.key, group]),
+  );
+  const emptied = groupBag(cart, calculateCart(cart).sets)
+    .filter(
+      (group) =>
+        unitsOf(group, id) > 0 && unitsOf(after.get(group.key), id) === 0,
+    )
+    .map((group) => group.key);
+  return emptied.includes(takenFrom) ? takenFrom : (emptied[0] ?? null);
 }
