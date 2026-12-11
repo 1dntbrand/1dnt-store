@@ -2918,8 +2918,6 @@ dialog::backdrop {
   margin-top: var(--space-1);
 }
 .pickup-button {
-  --inpost-yellow: #ffcc05;
-  --inpost-ink: #1d1d1d;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -2929,8 +2927,7 @@ dialog::backdrop {
   border: 1px solid var(--control-line);
   border-radius: var(--control-radius);
   padding: var(--space-3) var(--space-4);
-  background-color: color-mix(in srgb, var(--inpost-yellow) 10%, var(--paper));
-  color: var(--inpost-ink);
+  background-color: transparent;
   font-size: var(--text-sm);
   text-align: start;
   margin-top: var(--space-3);
@@ -2940,24 +2937,16 @@ dialog::backdrop {
 }
 @media (hover: hover) {
   .pickup-button:hover {
-    border-color: var(--inpost-ink);
-    background-color: color-mix(
-      in srgb,
-      var(--inpost-yellow) 18%,
-      var(--paper)
-    );
+    border-color: var(--ink);
+    background-color: var(--surface);
   }
 }
-.inpost-name {
-  display: inline-flex;
-  align-items: center;
-  min-height: 28px;
-  padding-inline: var(--space-2);
-  border-radius: var(--control-radius);
-  background-color: var(--inpost-yellow);
-  font-size: var(--text-md);
-  font-weight: 700;
-  white-space: nowrap;
+.inpost-logo {
+  width: auto;
+  height: 32px;
+  /* Taller than a line of text, yet the button keeps its height. */
+  margin-block: -2px;
+  margin-inline-end: var(--space-1);
 }
 /* Pickup point: the chosen point inside the button, and the map dialog. */
 .pickup-choice {
@@ -2975,6 +2964,16 @@ dialog::backdrop {
   font-size: var(--text-sm);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+/* Phones: the chosen point takes a line of its own, under the logo. */
+@media (max-width: 540px) {
+  .pickup-button .pickup-choice {
+    grid-area: 2 / 1 / auto / -1;
+  }
+  .pickup-button .pickup-change {
+    grid-area: 1 / 2 / auto / -1;
+    justify-self: end;
+  }
 }
 .pickup-error {
   margin-top: var(--space-2);
