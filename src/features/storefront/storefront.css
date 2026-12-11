@@ -3114,9 +3114,12 @@ dialog::backdrop {
     max-height: max(140px, calc(100dvh - 500px));
   }
 }
-/* Short laptop windows: the same layout, a tighter frame, so the button
-   still shows without scrolling down to it. */
-@media (min-width: 801px) and (max-height: 800px) {
+/* Short laptop windows, and narrow ones up to 900px tall (the folded
+   order above the form takes some of their height): the same layout in a
+   tighter frame. The whole checkout then fits any window from 800px tall,
+   and the button a window 1024px or wider from 680px tall. */
+@media (min-width: 801px) and (max-height: 820px),
+  (min-width: 801px) and (max-width: 1023px) and (max-height: 900px) {
   .checkout-panel {
     max-height: calc(100dvh - 24px);
   }
@@ -3140,9 +3143,12 @@ dialog::backdrop {
     max-height: max(140px, calc(100dvh - 460px));
   }
 }
-/* A mouse does not need a finger-sized row for the checkbox. */
-@media (min-width: 801px) and (max-height: 800px) and (pointer: fine) {
-  .checkout-consent-check {
+/* A mouse does not need finger-sized rows for the checkbox and the
+   folded order. */
+@media (min-width: 801px) and (max-height: 820px) and (pointer: fine),
+  (min-width: 801px) and (max-width: 1023px) and (max-height: 900px) and (pointer: fine) {
+  .checkout-consent-check,
+  .mobile-order-toggle {
     min-height: 36px;
   }
 }
@@ -3286,6 +3292,12 @@ dialog::backdrop {
   .checkout-panel {
     width: min(640px, calc(100% - 32px));
   }
+}
+/* Up to a small laptop the order folds into one line above the form
+   (checkout-summary.tsx) and the form takes the whole width: beside the
+   order it would be too narrow to pair its fields, and too tall to fit
+   the window. */
+@media (max-width: 1023px) {
   .checkout-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
@@ -3300,6 +3312,12 @@ dialog::backdrop {
   .checkout-summary .cart-subtotal {
     margin-top: var(--space-2);
     padding-top: var(--space-3);
+  }
+}
+/* Within the window's frame the folded order sits close to the form. */
+@media (min-width: 801px) and (max-width: 1023px) {
+  .checkout-layout {
+    gap: var(--space-3);
   }
 }
 /* Phones: the checkout form takes the whole screen, like the pickup map. */

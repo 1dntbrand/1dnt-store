@@ -28,7 +28,7 @@ import {
   useCheckoutRequest,
   type CheckoutFocusTarget,
 } from "../lib/use-checkout-request";
-import { useCompactLayout } from "../lib/use-compact-layout";
+import { useCompactLayout, useFoldedSummary } from "../lib/use-compact-layout";
 import { CheckoutContactFields } from "./checkout-contact-fields";
 import { CheckoutStatusArea } from "./checkout-status";
 import { CheckoutSummary } from "./checkout-summary";
@@ -63,6 +63,7 @@ export function Checkout({
     language: state.language,
   }));
   const compact = useCompactLayout();
+  const foldSummary = useFoldedSummary();
   // What the shopper typed before Stripe's cancel link reloaded the page
   // (lib/checkout-form-draft.ts). Read once, when the checkout first opens.
   const [restored] = useState(() =>
@@ -221,7 +222,7 @@ export function Checkout({
         </div>
       ) : (
         <div className="checkout-layout">
-          <CheckoutSummary compact={compact} />
+          <CheckoutSummary compact={foldSummary} />
           <form
             ref={form}
             className="checkout-form"

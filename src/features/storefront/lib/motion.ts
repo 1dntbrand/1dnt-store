@@ -3,6 +3,9 @@
 /** Phone layout: matches the CSS breakpoint used for stacked product pages. */
 export const phoneLayoutQuery = "(max-width: 800px)";
 
+/** Up to a small laptop the checkout folds the order summary (storefront.css). */
+export const foldedSummaryQuery = "(max-width: 1023px)";
+
 /**
  * One timing system for the whole storefront, mirrored by the CSS custom
  * properties --motion-* and --ease-*: small state changes are fast, things

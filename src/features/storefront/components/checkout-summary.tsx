@@ -3,7 +3,8 @@ import { useId, useState } from "react";
 import { useStorefront } from "../storefront-context";
 import { OrderItems, OrderTotals } from "./cart";
 
-/** The order beside the form; on phones it folds into a toggle. */
+/** The order beside the form; on phones and narrow windows it folds into
+ * a toggle above the form. */
 export function CheckoutSummary({ compact }: { compact: boolean }) {
   const { t, openDialog, cartCount, money, total } = useStorefront((state) => ({
     t: state.t,

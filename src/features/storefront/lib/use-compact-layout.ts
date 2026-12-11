@@ -1,18 +1,30 @@
-import { useSyncExternalStore } from "react";
-import { phoneLayoutQuery } from "./motion";
+import { useCallback, useSyncExternalStore } from "react";
+import { foldedSummaryQuery, phoneLayoutQuery } from "./motion";
 
-// Phone layout: the checkout folds the order summary and moves the steps
-// out of the title row.
-
-function subscribe(listener: () => void) {
-  const query = window.matchMedia(phoneLayoutQuery);
-  query.addEventListener("change", listener);
-  return () => query.removeEventListener("change", listener);
+/** Whether a media query matches; follows resizes. */
+function useMediaQuery(query: string): boolean {
+  const subscribe = useCallback(
+    (listener: () => void) => {
+      const list = window.matchMedia(query);
+      list.addEventListener("change", listener);
+      return () => list.removeEventListener("change", listener);
+    },
+    [query],
+  );
+  return useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
 }
-const snapshot = () => window.matchMedia(phoneLayoutQuery).matches;
-const serverSnapshot = () => false;
 
-/** Whether the screen uses the phone layout; follows resizes. */
+/** Phone layout: the checkout moves its steps out of the title row. */
 export function useCompactLayout(): boolean {
-  return useSyncExternalStore(subscribe, snapshot, serverSnapshot);
+  return useMediaQuery(phoneLayoutQuery);
+}
+
+/** Phones and narrow windows: the checkout folds the order summary into
+ * one line above the form. */
+export function useFoldedSummary(): boolean {
+  return useMediaQuery(foldedSummaryQuery);
 }
