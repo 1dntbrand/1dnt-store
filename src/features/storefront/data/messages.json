@@ -1565,6 +1565,18 @@
     "ru": "Шаги оформления",
     "uk": "Кроки оформлення"
   },
+  "paymentMethods": {
+    "en": "Payment methods",
+    "pl": "Metody płatności",
+    "ru": "Способы оплаты",
+    "uk": "Способи оплати"
+  },
+  "paymentCard": {
+    "en": "Card",
+    "pl": "Karta",
+    "ru": "Карта",
+    "uk": "Картка"
+  },
   "securePayment": {
     "en": "Secure payment via Stripe",
     "pl": "Bezpieczna płatność przez Stripe",

@@ -34,6 +34,7 @@ import { CheckoutStatusArea } from "./checkout-status";
 import { CheckoutSummary } from "./checkout-summary";
 import { CheckoutSteps } from "./checkout-steps";
 import { SwapLabel } from "./swap-label";
+import { PaymentMarks } from "./payment-marks";
 import { scrollBehavior } from "../lib/motion";
 
 export function Checkout({
@@ -342,6 +343,9 @@ export function Checkout({
                 onRetry={() => form.current?.requestSubmit()}
                 onConfirmTotal={confirmTotal}
               />
+              {/* Phones: under the pay button (wide screens show them in
+                  the summary). */}
+              {compact && <PaymentMarks />}
               <p className="checkout-trust">
                 <span>
                   <svg
