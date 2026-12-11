@@ -9,16 +9,15 @@ input:focus-visible {
   outline-offset: var(--focus-offset);
 }
 /* A field shows focus on its own edge, not with a second ring around it:
-   text fields, the phone's country beside them, and the set's size list,
-   whose ring a folding panel would also cut off. */
+   text fields, and the set's size list, whose ring a folding panel would
+   also cut off. */
 input:is(
     [type="text"],
     [type="email"],
     [type="tel"],
     :not([type])
   ):focus-visible,
-.bundle-fields select:focus-visible,
-.checkout-phone-country:focus-within {
+.bundle-fields select:focus-visible {
   outline: 0;
   border-color: var(--olive);
   box-shadow: inset 0 0 0 1px var(--olive);
@@ -2848,51 +2847,165 @@ dialog::backdrop {
 }
 
 .checkout-phone-control {
-  display: grid;
-  /* Fixed chip width: "+1" and "+380" leave the number field in place. */
-  grid-template-columns: 7.5em minmax(0, 1fr);
-  gap: var(--space-2);
-}
-
-.checkout-phone-country {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  min-height: var(--control-height);
-  padding-inline: var(--space-3);
-  border: 1px solid var(--control-line);
-  border-radius: var(--control-radius);
-  background: var(--brand-warm);
-  font-size: var(--text-sm);
-  font-weight: 600;
+}
+/* The flag stands inside the field's frame, before the number. */
+.contact-fields .checkout-phone-control > input {
+  padding-inline-start: 80px;
   font-variant-numeric: tabular-nums;
 }
-
+.checkout-phone input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.checkout-phone-country {
+  position: absolute;
+  inset-block: 1px;
+  inset-inline-start: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 64px;
+  padding: 0;
+  border: 0;
+  border-radius: calc(var(--control-radius) - 1px) 0 0
+    calc(var(--control-radius) - 1px);
+  background: transparent;
+}
+/* The hairline between the flag and the number. */
+.checkout-phone-country::after {
+  content: "";
+  position: absolute;
+  inset-block: 12px;
+  inset-inline-end: 0;
+  width: 1px;
+  background: var(--line);
+}
+.checkout-phone-country:focus-visible {
+  outline-offset: -2px;
+}
 @media (hover: hover) {
-  .checkout-phone-country:not(:focus-within):hover {
-    border-color: var(--ink);
+  .checkout-phone-country:hover {
+    background: var(--surface);
   }
 }
+.country-flag {
+  flex: none;
+  width: 24px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--surface) center / cover no-repeat;
+  /* The edge of a white flag on white paper. */
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 0.14);
+}
 
-.checkout-phone-country select {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
+/* The list of countries: under the phone field; on phones, the whole
+   screen (its place under the field is set in phone-country-picker.tsx). */
+.phone-countries {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--media-radius);
+  box-shadow: var(--shadow-sheet);
+  overflow: hidden;
+  --panel-enter-from: translateY(-4px);
+}
+.phone-countries[open] {
+  display: flex;
+  flex-direction: column;
+}
+.phone-countries::backdrop {
+  background: transparent;
+}
+.phone-countries > .panel-top {
+  display: none;
+}
+.phone-countries-search {
+  flex: none;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+.phone-countries ul {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  outline: 0;
+}
+.phone-countries li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-sm);
+  line-height: 1.35;
   cursor: pointer;
-  font-size: var(--text-md);
+  -webkit-tap-highlight-color: transparent;
 }
-
-.checkout-phone-country .disclosure-chevron {
-  width: 7px;
-  height: 7px;
-  margin-top: -3px;
+.phone-countries li[data-active] {
+  background: var(--surface);
 }
-
-.checkout-phone input {
-  font-size: var(--text-md);
+.phone-countries li[aria-selected="true"] {
+  font-weight: 600;
+}
+/* The common countries, then everyone else. */
+.phone-countries ul[data-all] li[data-last-common] {
+  border-bottom: 1px solid var(--line);
+}
+.phone-countries-name {
+  flex: 1;
+  min-width: 0;
+}
+.phone-countries-code {
+  flex: none;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.phone-countries-none {
+  padding: 0 var(--space-4);
+  font-size: var(--text-sm);
+}
+.phone-countries-none:not(:empty) {
+  padding-block: var(--space-2) var(--space-4);
+}
+@media (max-width: 640px) {
+  .phone-countries {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    --panel-enter-from: translateY(8px);
+  }
+  .phone-countries > .panel-top {
+    display: flex;
+    flex: none;
+  }
+  .phone-countries-search {
+    padding: var(--space-3) var(--panel-gutter);
+  }
+  .phone-countries ul {
+    /* The last row clears the phone's keyboard. */
+    padding-bottom: max(
+      var(--keyboard, 0px),
+      env(safe-area-inset-bottom),
+      var(--space-4)
+    );
+  }
+  .phone-countries li {
+    min-height: 52px;
+    padding-inline: var(--panel-gutter);
+    font-size: var(--text-md);
+  }
+  .phone-countries-none {
+    padding-inline: var(--panel-gutter);
+  }
 }
 
 .field-error {

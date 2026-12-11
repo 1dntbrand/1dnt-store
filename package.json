@@ -26,6 +26,7 @@
   "dependencies": {
     "@upstash/ratelimit": "^2.2.4",
     "@upstash/redis": "^1.41.1",
+    "country-flag-icons": "1.6.20",
     "libphonenumber-js": "1.13.17",
     "next": "16.4.6",
     "pg": "^8.23.1",
