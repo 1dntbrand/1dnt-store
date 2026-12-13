@@ -409,13 +409,19 @@ export const markOrderPaid = async (
 /** What a refund leaves of the payment; "paid" when every refund failed. */
 export type RefundedStatus = "paid" | "partially_refunded" | "refunded";
 
+/** What the payment's confirmed refunds mean for the order now. */
+export type RefundTotals = {
+  /** Stripe's total of confirmed refunds, assigned as is. */
+  amountRefunded: number;
+  paymentStatus: RefundedStatus;
+};
+
 export type RecordRefundInput = {
   eventId: string;
   eventType: string;
   orderId: string;
-  /** Stripe's total of confirmed refunds, assigned as is. */
-  amountRefunded: number;
-  paymentStatus: RefundedStatus;
+  /** Asks Stripe for the totals; called once the order is locked. */
+  readTotals: () => Promise<RefundTotals>;
 };
 
 export type RecordRefundResult =
@@ -435,8 +441,10 @@ export type RecordRefundResult =
  * added to, so a duplicate or a late event changes nothing) with its
  * status, and the sheet row re-requested so «Оплата» shows it. The owner's
  * fulfilment status and tracking live only in the sheet, so they stay.
- * The order is locked first: two events for one order are applied one
- * after the other.
+ * The order is locked first and Stripe is asked only then: of two events
+ * for one order the second waits for the first and reads a total at least
+ * as new, so an older total is never written last. If Stripe fails, the
+ * transaction (and the event) is rolled back and Stripe retries.
  */
 export const recordRefund = async (
   input: RecordRefundInput,
@@ -474,10 +482,12 @@ export const recordRefund = async (
       return { ok: false, code: "unexpected_state", orderId: input.orderId };
     }
 
+    const totals = await input.readTotals();
+
     // charge.refunded and refund.updated for one refund read the same total.
     if (
-      row.amount_refunded === input.amountRefunded &&
-      row.payment_status === input.paymentStatus
+      row.amount_refunded === totals.amountRefunded &&
+      row.payment_status === totals.paymentStatus
     ) {
       await recordOutcome("unchanged");
       return { ok: true, outcome: "unchanged", orderId: input.orderId };
@@ -489,7 +499,7 @@ export const recordRefund = async (
       SET amount_refunded = $2, payment_status = $3, updated_at = now()
       WHERE order_id = $1
       `,
-      [input.orderId, input.amountRefunded, input.paymentStatus],
+      [input.orderId, totals.amountRefunded, totals.paymentStatus],
     );
     await requestSheetsSync(client, input.orderId);
     await recordOutcome("updated");
