@@ -43,25 +43,30 @@ export const seoConfig = {
     uk: "uk_UA",
   },
 
-  /** Text of the home page: title up to 60 characters, description 140–160. */
+  /**
+   * Text of the home page: title up to 60 characters, description 140–160.
+   * The title opens with "Dog Gear", what a browser tab shows next to the
+   * logo; the words people search for follow it. The brand name reaches
+   * search results and share cards as the site name (brand.name).
+   */
   home: {
     en: {
-      title: "BioThane® Dog Collars, Leashes & Harnesses | ONE IDENTITY",
+      title: "Dog Gear — BioThane® Collars, Leashes & Harnesses | 1DNT",
       description:
         "Handmade dog collars, leashes and harnesses of waterproof, vegan BioThane®. Easy to clean, made in 1–3 working days. Delivered to InPost points across Poland.",
     },
     pl: {
-      title: "Obroże, smycze i szelki dla psa z BioThane® | ONE IDENTITY",
+      title: "Dog Gear — obroże, smycze i szelki z BioThane® | 1DNT",
       description:
         "Ręcznie robione obroże, smycze i szelki dla psa z wodoodpornego, wegańskiego BioThane®. Łatwe w czyszczeniu, gotowe w 1–3 dni robocze. Wysyłka InPost.",
     },
     ru: {
-      title: "Ошейники, поводки и шлейки из BioThane® | ONE IDENTITY",
+      title: "Dog Gear — ошейники, поводки и шлейки из BioThane® | 1DNT",
       description:
         "Ошейники, поводки и шлейки для собак ручной работы из водостойкого веганского BioThane®. Легко моются, готовы за 1–3 рабочих дня. Доставка InPost по Польше.",
     },
     uk: {
-      title: "Нашийники, повідці та шлейки з BioThane® | ONE IDENTITY",
+      title: "Dog Gear — нашийники, повідці та шлейки з BioThane® | 1DNT",
       description:
         "Нашийники, повідці та шлейки для собак ручної роботи з водостійкого веганського BioThane®. Легко миються, готові за 1–3 робочі дні. Доставка InPost у Польщі.",
     },
