@@ -1,3 +1,4 @@
+import { attachDatabasePool } from "@vercel/functions";
 import pg from "pg";
 import { databaseUrl } from "@/server/database";
 import { errorSummary } from "@/server/http/error-summary";
@@ -20,6 +21,11 @@ const getPool = (): pg.Pool => {
     pool.on("error", (error) => {
       console.error("Postgres pool error", errorSummary(error));
     });
+    // A Vercel function sleeps between requests; idle connections are closed
+    // before it does, so a request after a quiet spell never gets one the
+    // pooler has dropped meanwhile ("Connection terminated unexpectedly").
+    // https://vercel.com/docs/functions/functions-api-reference/vercel-functions-package
+    attachDatabasePool(pool);
   }
   return pool;
 };
