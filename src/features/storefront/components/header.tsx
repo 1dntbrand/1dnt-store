@@ -3,6 +3,7 @@ import { brandLinks } from "../data/brand";
 import { languageMarks, languageNames, languages } from "../lib/catalog";
 import { useStorefront } from "../storefront-context";
 import { lineIcon } from "./icons";
+import { BrandMark } from "./brand-mark";
 import { InstagramIcon } from "./instagram-icon";
 import { flushSync } from "react-dom";
 import { keepReadingPlace } from "../lib/keep-reading-place";
@@ -47,10 +48,7 @@ export function Header() {
         )}
       </div>
       <a className="brand" href="#" aria-label="ONE IDENTITY">
-        <span className="mark">
-          <span>1D</span>
-          <span>NT</span>
-        </span>
+        <BrandMark />
         <span className="brand-name">ONE IDENTITY</span>
       </a>
       <div className="header-tools">
