@@ -12,30 +12,35 @@ import {
 const MAX_BODY_BYTES = 16 * 1024;
 
 // Redis is provisioned for Production only. Decide by environment, not by
-// missing variables, so a forgotten Production secret still fails closed.
+// missing variables.
 const rateLimitApplies = () => process.env.VERCEL_ENV === "production";
 
+/**
+ * 429 when this client is over the limit, otherwise null. The limit fails
+ * open: a Redis outage or a missing setting must not stop every sale, and
+ * what it guards is cheap (Stripe sessions are free, InPost is a public
+ * lookup, an order row is small). The failure is logged instead.
+ */
 const limitCheckoutRequest = async (
   request: Request,
 ): Promise<Response | null> => {
   const clientKey = request.headers.get("x-vercel-forwarded-for");
 
   if (!clientKey) {
-    return Response.json(
-      { ok: false, code: "rate_limit_unavailable" },
-      { status: 503 },
-    );
+    console.error("Checkout rate limit skipped", { reason: "no_client" });
+    return null;
   }
 
   try {
     if (await checkCheckoutRateLimit(clientKey)) return null;
 
     return Response.json({ ok: false, code: "rate_limited" }, { status: 429 });
-  } catch {
-    return Response.json(
-      { ok: false, code: "rate_limit_unavailable" },
-      { status: 503 },
-    );
+  } catch (error) {
+    console.error("Checkout rate limit skipped", {
+      reason: "unavailable",
+      ...errorSummary(error),
+    });
+    return null;
   }
 };
 
