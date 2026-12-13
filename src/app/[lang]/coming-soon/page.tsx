@@ -23,7 +23,8 @@ export async function generateMetadata({
   return publicPageMetadata({
     page: "/",
     language: lang,
-    title: `${seoConfig.brand.name} — Opening soon`,
+    // As in the store: "Dog Gear" next to the logo in the browser tab.
+    title: "Dog Gear — Opening soon | 1DNT",
     description: seoConfig.home[lang].description,
   });
 }
