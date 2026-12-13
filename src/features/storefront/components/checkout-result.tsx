@@ -11,6 +11,7 @@ import { settlePaidOrder } from "../lib/paid-cart";
 import { SwapLabel } from "./swap-label";
 import { CheckIcon } from "./icons";
 import "./checkout-result.css";
+import { BrandMark } from "./brand-mark";
 
 // While the payment is being confirmed the page asks again, less and less
 // often: most payments settle within seconds, a bank transfer may take
@@ -98,10 +99,7 @@ export function CheckoutResultView({
     <div className="result-page">
       <header className="result-top">
         <Link href="/" className="result-brand" aria-label="ONE IDENTITY">
-          <span className="mark" aria-hidden="true">
-            <span>1D</span>
-            <span>NT</span>
-          </span>
+          <BrandMark />
           <span className="result-brand-name" aria-hidden="true">
             ONE IDENTITY
           </span>
