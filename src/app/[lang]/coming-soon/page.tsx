@@ -4,6 +4,7 @@ import { seoConfig } from "@/config/seo.config";
 import { JsonLd } from "@/features/seo/json-ld";
 import { publicPageMetadata } from "@/features/seo/metadata";
 import { organizationSchema, websiteSchema } from "@/features/seo/schema";
+import { BrandMark } from "@/features/storefront/components/brand-mark";
 import { InstagramIcon } from "@/features/storefront/components/instagram-icon";
 import { brandLinks } from "@/features/storefront/data/brand";
 import { blurProps } from "@/features/storefront/lib/image-placeholder";
@@ -41,10 +42,7 @@ export default function ComingSoonPage() {
       <JsonLd graph={[organizationSchema("en"), websiteSchema("en")]} />
       <div className="coming-soon-copy">
         <span className="brand" role="img" aria-label="ONE IDENTITY">
-          <span className="mark" aria-hidden="true">
-            <span>1D</span>
-            <span>NT</span>
-          </span>
+          <BrandMark />
           <span className="brand-name" aria-hidden="true">
             ONE IDENTITY
           </span>
