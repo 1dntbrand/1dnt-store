@@ -7,6 +7,7 @@ import {
 import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
+import { SettingError } from "../setting-error";
 import { languageName } from "./owner-format";
 
 type RestockWritePayload = {
@@ -212,12 +213,26 @@ export const buildOrderSheetPayload = (
   };
 };
 
+/** The book's settings, named when missing: a job records "config:<NAME>"
+ * and its alert says what to set, not that the book refused. */
+const requireSheetsSettings = (): void => {
+  for (const name of [
+    "GOOGLE_SHEETS_SCRIPT_URL",
+    "GOOGLE_SHEETS_SIGNING_SECRET",
+  ] as const) {
+    if (!process.env[name]) throw new SettingError(name);
+  }
+};
+
+/** Writes the order's row. Throws a SettingError when the book's settings
+ * are missing; any other failure is a storage error to retry. */
 export const writeOrderRow = async (
   order: StoredOrder,
 ): Promise<
   | { ok: true; status: "created" | "updated" }
   | { ok: false; code: "storage_error" }
 > => {
+  requireSheetsSettings();
   const result = await postToSheets(
     "order.upsert",
     () => buildOrderSheetPayload(order),
