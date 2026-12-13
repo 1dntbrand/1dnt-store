@@ -215,3 +215,25 @@ test("returns a storage error for every failed Sheets reply", async (t) => {
     });
   }
 });
+
+test("missing book settings are named, not taken for a refusing book", async (t) => {
+  for (const missing of [
+    "GOOGLE_SHEETS_SCRIPT_URL",
+    "GOOGLE_SHEETS_SIGNING_SECRET",
+  ]) {
+    configureSheets(t);
+    const original = process.env[missing];
+    delete process.env[missing];
+    const fetchMock = t.mock.method(globalThis, "fetch", async () =>
+      Response.json({ ok: true, status: "created" }),
+    );
+
+    await assert.rejects(writeOrderRow(paidOrder()), {
+      name: "SettingError",
+      setting: missing,
+    });
+    assert.equal(fetchMock.mock.callCount(), 0);
+    fetchMock.mock.restore();
+    process.env[missing] = original;
+  }
+});
