@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import "./checkout-result.css";
+import { BrandMark } from "./brand-mark";
 
 // A page that only says what happened and where to go: not found, or an
 // error. The same frame as the payment result page (checkout-result.css),
@@ -40,10 +41,7 @@ export function StatusPage({
     <div className="result-page">
       <header className="result-top">
         <Link href="/" className="result-brand" aria-label="ONE IDENTITY">
-          <span className="mark" aria-hidden="true">
-            <span>1D</span>
-            <span>NT</span>
-          </span>
+          <BrandMark />
           <span className="result-brand-name" aria-hidden="true">
             ONE IDENTITY
           </span>

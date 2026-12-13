@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import { privatePageMetadata } from "@/features/seo/metadata";
 import { StorefrontProvider } from "@/features/storefront/storefront-context";
 import { CheckoutResultView } from "@/features/storefront/components/checkout-result";
@@ -19,6 +20,9 @@ export default async function CheckoutResultPage({
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
+  // Per request, always: the order's state and the link's expiry are read
+  // now, never prerendered (the check uses the current time).
+  await connection();
   const query = await searchParams;
   const link = {
     order: one(query.order),
