@@ -183,6 +183,33 @@ export const listStalePendingOrders = async (
   return result.rows.map(toStoredOrder);
 };
 
+/**
+ * Unpaid orders of the same request (same cart, contacts, point and
+ * language) under another attemptId, made before `order` but after
+ * `createdAfter`: the same purchase started in another tab. Their sessions
+ * may still be open; checkout closes them so one purchase is paid once.
+ */
+export const listEarlierTwins = async (
+  requestFingerprint: string,
+  order: Pick<StoredOrder, "orderId" | "createdAt">,
+  createdAfter: Date,
+): Promise<StoredOrder[]> => {
+  const result = await getPool().query<OrderRow>(
+    `
+    SELECT * FROM orders
+    WHERE request_fingerprint = $1
+      AND order_id <> $2
+      AND payment_status = 'pending'
+      AND created_at < $3
+      AND created_at > $4
+    ORDER BY created_at
+    LIMIT 10
+    `,
+    [requestFingerprint, order.orderId, order.createdAt, createdAfter],
+  );
+  return result.rows.map(toStoredOrder);
+};
+
 export type AttemptLookup =
   | { status: "none" }
   // The same attemptId was used for a different request.

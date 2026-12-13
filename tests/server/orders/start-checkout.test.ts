@@ -172,6 +172,20 @@ function world() {
       const row = rows.get(id);
       return row ? structuredClone(row.order) : null;
     },
+    async findEarlierTwins(fingerprint, order) {
+      // Same request, unpaid, made before this order within a session's hour.
+      const hourBefore = order.createdAt.getTime() - 60 * 60_000;
+      return [...rows.values()]
+        .filter(
+          (row) =>
+            row.fingerprint === fingerprint &&
+            row.order.orderId !== order.orderId &&
+            row.order.paymentStatus === "pending" &&
+            row.order.createdAt < order.createdAt &&
+            row.order.createdAt.getTime() > hourBefore,
+        )
+        .map((row) => structuredClone(row.order));
+    },
     async expireSession(sessionId) {
       calls.expire.push(sessionId);
       const session = [...stripe.values()].find(({ id }) => id === sessionId);
@@ -446,6 +460,7 @@ test("a new attemptId with the same cart is a new order", async () => {
   const w = world();
   await startCheckout(request(), w.deps);
   const otherId = "0b8f5f8e-3c0a-4d55-9d1b-2f6f0f7e9a11";
+  w.later(2);
   const second = await startCheckout(request({ attemptId: otherId }), w.deps);
 
   assert.equal(second.ok, true);
@@ -661,4 +676,85 @@ test("an unknown replaced attempt is ignored", async () => {
 
   assert.equal(result.ok, true);
   assert.equal(w.calls.expire.length, 0);
+});
+
+// --- The same purchase started in another tab ----------------------------
+
+// Each tab keeps its own attemptId (sessionStorage), so the same cart sent
+// from two tabs makes two orders; only the newer one stays payable.
+const otherTab = (overrides: Record<string, unknown> = {}) =>
+  request({ attemptId: newAttemptId, ...overrides });
+
+test("the same purchase from another tab closes the earlier tab's session", async () => {
+  const w = world();
+  await startCheckout(request(), w.deps);
+  w.later(3);
+  const result = await startCheckout(otherTab(), w.deps);
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(w.calls.expire, ["cs_test_ord_1"]);
+  assert.equal(w.stripe.get("ord_1")?.status, "expired");
+  assert.equal(w.order()?.paymentStatus, "expired");
+  assert.equal(w.order(newAttemptId)?.paymentStatus, "pending");
+});
+
+test("an earlier tab already paid is left alone", async () => {
+  const w = world();
+  await startCheckout(request(), w.deps);
+  w.stripe.get("ord_1")!.status = "complete";
+  w.later(3);
+
+  assert.equal((await startCheckout(otherTab(), w.deps)).ok, true);
+  assert.equal(w.order()?.paymentStatus, "pending");
+  assert.equal(w.stripe.get("ord_1")?.status, "complete");
+});
+
+test("an earlier attempt of a different purchase stays payable", async () => {
+  const w = world();
+  await startCheckout(request(), w.deps);
+  w.later(3);
+  const result = await startCheckout(
+    otherTab({ items: [collar, { ...leash, qty: 2 }] }),
+    w.deps,
+  );
+
+  assert.equal(result.ok, true);
+  assert.equal(w.calls.expire.length, 0);
+  assert.equal(w.stripe.get("ord_1")?.status, "open");
+});
+
+test("an earlier tab past its session's hour is left to reconciliation", async () => {
+  const w = world();
+  await startCheckout(request(), w.deps);
+  w.later(61);
+
+  assert.equal((await startCheckout(otherTab(), w.deps)).ok, true);
+  assert.equal(w.calls.expire.length, 0);
+});
+
+test("an attempt that is both replaced and a twin is closed once", async () => {
+  const w = world();
+  await startCheckout(request(), w.deps);
+  w.later(3);
+  // A fresh attempt after attempt_closed: the same data, naming the old id.
+  const result = await startCheckout(
+    otherTab({ replacesAttemptId: attemptId }),
+    w.deps,
+  );
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(w.calls.expire, ["cs_test_ord_1"]);
+  assert.deepEqual(w.calls.close, ["ord_1"]);
+});
+
+test("a failure finding the other tabs does not stop the new checkout", async (t) => {
+  const errors = t.mock.method(console, "error", () => {});
+  const w = world();
+  await startCheckout(request(), w.deps);
+  w.deps.findEarlierTwins = failWith("connection terminated");
+  w.later(3);
+
+  assert.equal((await startCheckout(otherTab(), w.deps)).ok, true);
+  assert.equal(w.order()?.paymentStatus, "pending");
+  assert.ok(errors.mock.callCount() > 0);
 });

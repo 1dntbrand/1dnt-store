@@ -6,6 +6,7 @@ import {
   createOrReadOrder,
   findAttempt,
   getOrderByAttemptId,
+  listEarlierTwins,
   transitionPaymentStatus,
   type AttemptLookup,
   type CreateOrderInput,
@@ -22,6 +23,7 @@ import {
   findCheckoutSession,
   retrieveCheckoutSession,
   returnUrls,
+  SESSION_TTL_SECONDS,
   type CheckoutSessionState,
   type CreateSessionResult,
 } from "../integrations/stripe";
@@ -83,6 +85,12 @@ export type StartCheckoutDeps = {
   /** The order of another attempt, read without a fingerprint: it is the
    * attempt this request replaces, so its request differs by design. */
   findReplacedOrder: (attemptId: string) => Promise<StoredOrder | null>;
+  /** Unpaid orders of the same request made before this one while their
+   * sessions could still be open: the same purchase in another tab. */
+  findEarlierTwins: (
+    requestFingerprint: string,
+    order: StoredOrder,
+  ) => Promise<StoredOrder[]>;
   /** Closes an open session; returns its final state (an already completed
    * session stays complete). Rejects when Stripe is unreachable. */
   expireSession: (sessionId: string) => Promise<CheckoutSessionState | null>;
@@ -103,6 +111,12 @@ export const checkoutDeps: StartCheckoutDeps = {
   readSession: retrieveCheckoutSession,
   findSession: findCheckoutSession,
   findReplacedOrder: getOrderByAttemptId,
+  findEarlierTwins: (requestFingerprint, order) =>
+    listEarlierTwins(
+      requestFingerprint,
+      order,
+      new Date(order.createdAt.getTime() - SESSION_TTL_SECONDS * 1000),
+    ),
   expireSession: expireCheckoutSession,
   resultUrl: (order) => returnUrls(order).success,
   newOrderId: () => `ord_${randomBytes(8).toString("hex")}`,
@@ -184,8 +198,13 @@ export async function startCheckout(
     return { ok: false, code: "storage_error" };
   }
 
-  if (created && checkout.replacesAttemptId) {
-    await closeReplacedAttempt(checkout.replacesAttemptId, order, deps);
+  if (created) {
+    await closeEarlierAttempts(
+      order,
+      fingerprint,
+      checkout.replacesAttemptId,
+      deps,
+    );
   }
   return continueToPayment(order, deps);
 }
@@ -290,33 +309,69 @@ async function continueToPayment(
 }
 
 /**
- * Closes the unpaid session of the attempt this one replaces, so the
- * shopper cannot pay both the old and the new cart. Best effort: a failure
- * is logged and does not stop the new checkout.
+ * Closes the unpaid sessions this new order makes redundant, so the shopper
+ * cannot pay for one purchase twice: the attempt it replaces (the cart or
+ * contacts changed), and earlier attempts of the very same request (the
+ * same purchase started in another tab, whose attempt the browser keeps
+ * apart). Best effort: each failure is logged and stops neither the others
+ * nor the new checkout.
  */
-async function closeReplacedAttempt(
-  replacesAttemptId: string,
+async function closeEarlierAttempts(
   newOrder: StoredOrder,
+  fingerprint: string,
+  replacesAttemptId: string | undefined,
   deps: StartCheckoutDeps,
 ): Promise<void> {
+  const earlier: StoredOrder[] = [];
+  if (replacesAttemptId) {
+    try {
+      const replaced = await deps.findReplacedOrder(replacesAttemptId);
+      if (replaced) earlier.push(replaced);
+    } catch (error) {
+      console.error("Replaced attempt not found", {
+        attemptId: replacesAttemptId,
+        ...errorSummary(error),
+      });
+    }
+  }
   try {
-    const replaced = await deps.findReplacedOrder(replacesAttemptId);
-    if (!replaced) return;
-    if (replaced.orderId === newOrder.orderId) return;
-    if (replaced.paymentStatus !== "pending") return;
+    earlier.push(...(await deps.findEarlierTwins(fingerprint, newOrder)));
+  } catch (error) {
+    console.error("Earlier attempts not found", {
+      orderId: newOrder.orderId,
+      ...errorSummary(error),
+    });
+  }
 
+  const seen = new Set([newOrder.orderId]);
+  for (const order of earlier) {
+    if (seen.has(order.orderId)) continue;
+    seen.add(order.orderId);
+    await closeEarlierAttempt(order, deps);
+  }
+}
+
+/** Closes one earlier attempt unless it is paid or being paid. */
+async function closeEarlierAttempt(
+  order: StoredOrder,
+  deps: StartCheckoutDeps,
+): Promise<void> {
+  // Paid, or already closed: the shopper may be buying more.
+  if (order.paymentStatus !== "pending") return;
+  try {
     let finalSession: CheckoutSessionState | null = null;
 
-    if (replaced.stripeSessionId) {
-      finalSession = await deps.expireSession(replaced.stripeSessionId);
+    if (order.stripeSessionId) {
+      finalSession = await deps.expireSession(order.stripeSessionId);
     }
 
+    // Paid before its webhook arrived: the order stays for confirmation.
     if (finalSession?.status === "complete") return;
 
-    await deps.closeOrder(replaced.orderId);
+    await deps.closeOrder(order.orderId);
   } catch (error) {
-    console.error("Replaced attempt not closed", {
-      attemptId: replacesAttemptId,
+    console.error("Earlier attempt not closed", {
+      orderId: order.orderId,
       ...errorSummary(error),
     });
   }
