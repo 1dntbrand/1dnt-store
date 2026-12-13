@@ -8,8 +8,8 @@ import {
 } from "../../../src/server/integrations/stripe";
 import type {
   PaymentStatus,
-  RecordRefundInput,
   RecordRefundResult,
+  RefundTotals,
   StoredOrder,
 } from "../../../src/server/orders/order-store";
 import type { OrderSnapshot } from "../../../src/server/orders/order-snapshot";
@@ -46,10 +46,18 @@ const refundEvent = (overrides: Partial<RefundEvent> = {}): RefundEvent => ({
   ...overrides,
 });
 
+/** What a record applied: the event and the totals read under the lock. */
+type AppliedRecord = {
+  eventId: string;
+  eventType: string;
+  orderId: string;
+} & RefundTotals;
+
 /**
  * One order in a fake store and a fake Stripe. The store behaves the way
- * recordRefund is meant to (one event once, assign, sync the sheet only on
- * a change), so the tests read the order's final state, not the calls.
+ * recordRefund is meant to (lock, one event once, ask Stripe, assign, sync
+ * the sheet only on a change; a failure rolls the event back), so the tests
+ * read the order's final state, not the calls.
  */
 function fakeWorld(stored: StoredOrder | null = order()) {
   let current = stored;
@@ -62,7 +70,9 @@ function fakeWorld(stored: StoredOrder | null = order()) {
     sheetSyncs: 0,
     unmatched: [] as { eventId: string; eventType: string }[],
     stripeReads: 0,
-    records: [] as RecordRefundInput[],
+    records: [] as AppliedRecord[],
+    /** Runs once the order is locked, before Stripe is asked. */
+    onLock: () => {},
   };
 
   const deps: RefundDeps = {
@@ -79,30 +89,40 @@ function fakeWorld(stored: StoredOrder | null = order()) {
     },
     async record(input): Promise<RecordRefundResult> {
       if (state.storeDown) throw new Error("connection terminated");
-      state.records.push(input);
       if (!current) throw new Error("no order");
+      state.onLock();
       if (state.seenEvents.has(input.eventId)) {
         return { ok: true, outcome: "duplicate_event", orderId: input.orderId };
       }
-      state.seenEvents.add(input.eventId);
       const refundable: PaymentStatus[] = [
         "paid",
         "partially_refunded",
         "refunded",
       ];
       if (!refundable.includes(current.paymentStatus)) {
+        state.seenEvents.add(input.eventId);
         return { ok: false, code: "unexpected_state", orderId: input.orderId };
       }
+      // A rejection here rolls the whole transaction back: the event is
+      // not kept, so Stripe's retry is applied.
+      const totals = await input.readTotals();
+      state.seenEvents.add(input.eventId);
+      state.records.push({
+        eventId: input.eventId,
+        eventType: input.eventType,
+        orderId: input.orderId,
+        ...totals,
+      });
       if (
-        current.amountRefunded === input.amountRefunded &&
-        current.paymentStatus === input.paymentStatus
+        current.amountRefunded === totals.amountRefunded &&
+        current.paymentStatus === totals.paymentStatus
       ) {
         return { ok: true, outcome: "unchanged", orderId: input.orderId };
       }
       current = {
         ...current,
-        amountRefunded: input.amountRefunded,
-        paymentStatus: input.paymentStatus,
+        amountRefunded: totals.amountRefunded,
+        paymentStatus: totals.paymentStatus,
       };
       state.sheetSyncs += 1;
       return { ok: true, outcome: "updated", orderId: input.orderId };
@@ -179,11 +199,22 @@ test("the same event twice does not double the refund", async () => {
   const again = await syncRefundEvent(event, w.deps);
   assert.equal(again.ok && again.outcome, "duplicate_event");
   assert.equal(w.order()?.amountRefunded, 5_000);
-  // Each call passed Stripe's total, never a sum of the two.
-  assert.deepEqual(
-    w.state.records.map((r) => r.amountRefunded),
-    [5_000, 5_000],
-  );
+  // The repeat is turned away before Stripe is asked again.
+  assert.equal(w.state.stripeReads, 1);
+});
+
+test("the total is read once the order is locked, so a newer refund is never overwritten", async () => {
+  const w = fakeWorld();
+  w.refund(5_000);
+  // Between finding the order and locking it, the owner refunds the rest
+  // and that refund's event is applied first.
+  w.state.onLock = () => {
+    w.state.onLock = () => {};
+    w.refund(23_299);
+  };
+  await syncRefundEvent(refundEvent(), w.deps);
+  assert.equal(w.order()?.paymentStatus, "refunded");
+  assert.equal(w.order()?.amountRefunded, TOTAL);
 });
 
 test("events out of order end in the same state", async () => {
@@ -285,9 +316,14 @@ test("Stripe unreachable: the error reaches the webhook, nothing is recorded", a
   const w = fakeWorld();
   w.refund(5_000);
   w.state.stripeDown = true;
-  await assert.rejects(syncRefundEvent(refundEvent(), w.deps));
+  const event = refundEvent();
+  await assert.rejects(syncRefundEvent(event, w.deps));
   assert.equal(w.state.records.length, 0);
   assert.equal(w.order()?.paymentStatus, "paid");
+  // Stripe's retry of the same event goes through.
+  w.state.stripeDown = false;
+  const retried = await syncRefundEvent(event, w.deps);
+  assert.equal(retried.ok && retried.outcome, "updated");
 });
 
 test("Postgres down: the error reaches the webhook for Stripe to retry", async () => {

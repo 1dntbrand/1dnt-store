@@ -6,6 +6,7 @@ import {
   type RecordRefundInput,
   type RecordRefundResult,
   type RefundedStatus,
+  type RefundTotals,
   type StoredOrder,
 } from "./order-store";
 
@@ -17,10 +18,7 @@ import {
 // and the owner's own columns there (fulfilment status, tracking) stay.
 
 /** What a confirmed refund total means for an order. */
-export type RefundState = {
-  paymentStatus: RefundedStatus;
-  amountRefunded: number;
-};
+export type RefundState = RefundTotals;
 
 /**
  * What Stripe's confirmed refund total means for an order: nothing back
@@ -75,7 +73,9 @@ export type SyncRefundResult =
  * events in any order and any number of times give the same state.
  *
  * Nothing is caught: if Stripe or Postgres fails, the webhook answers 500
- * and Stripe retries the event for up to three days.
+ * and Stripe retries the event for up to three days. Stripe is asked only
+ * for an event that can change the order: not for a duplicate, nor for an
+ * order that is not paid.
  */
 export async function syncRefundEvent(
   event: RefundEvent,
@@ -88,11 +88,13 @@ export async function syncRefundEvent(
     return { ok: false, code: "order_not_found" };
   }
 
-  const refunded = await deps.readRefunded(paymentIntentId);
+  // Read under the order's lock, not here: two events at once would
+  // otherwise race, and the older total could be written last.
   return deps.record({
     eventId,
     eventType,
     orderId: order.orderId,
-    ...refundState(order.amountTotal, refunded),
+    readTotals: async () =>
+      refundState(order.amountTotal, await deps.readRefunded(paymentIntentId)),
   });
 }
