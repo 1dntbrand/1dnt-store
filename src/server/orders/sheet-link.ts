@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import type { OrderRowPlace } from "../integrations/sheets";
+import { ORDERS_LAST_COLUMN, type OrderRowPlace } from "../integrations/sheets";
 import { SettingError } from "../setting-error";
 
 // The Telegram button under an order opens the private sheet on that
@@ -52,10 +52,11 @@ export function sheetLinkUrl(
   return url.href;
 }
 
-/** The sheet opened on the order's row, the whole row (A–M) selected. */
+/** The sheet opened on the order's row, the whole row selected. */
 export function sheetUrlAt(sheetUrl: string, place: OrderRowPlace): string {
   const url = new URL(sheetUrl);
-  url.hash = `gid=${place.sheetId}&range=A${place.row}:M${place.row}`;
+  const { row, sheetId } = place;
+  url.hash = `gid=${sheetId}&range=A${row}:${ORDERS_LAST_COLUMN}${row}`;
   return url.href;
 }
 

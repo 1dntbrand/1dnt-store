@@ -166,6 +166,10 @@ export const writeRestockRequest = async (value: RestockRequest) => {
 // Orders sheet «Заказы»
 // ---------------------------------------------------------------------------
 
+/** The last column of «Заказы» in scripts/google-orders/Code.gs: the
+ * owner's A and B, then the site's C to this one. */
+export const ORDERS_LAST_COLUMN = "N";
+
 // The site's part of a row of «Заказы», columns C–N: the order, the payment
 // state and the sums. Labels are formatted here so the script stays a thin
 // writer. The owner's columns A and B (status, tracking number) are not part

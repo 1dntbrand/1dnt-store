@@ -3,6 +3,7 @@ import { createHmac } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { createContext, runInContext } from "node:vm";
+import { ORDERS_LAST_COLUMN } from "../../../src/server/integrations/sheets";
 
 const secret = "orders-apps-script-test-secret";
 const source = readFileSync(
@@ -28,6 +29,10 @@ const header = [
   "Возвращено",
 ];
 const at = (name: string) => header.indexOf(name);
+
+test("the site's idea of the last column matches the book's header", () => {
+  assert.equal(String.fromCharCode(64 + header.length), ORDERS_LAST_COLUMN);
+});
 
 const order = {
   orderId: "ord_demo_001",
@@ -234,7 +239,7 @@ test("a later sync keeps the owner's status and tracking number", () => {
   assert.deepEqual(row.slice(at("Сумма")), [282.99, 50]);
 });
 
-test("a payload without sums, from an older site, leaves N and O alone", () => {
+test("a payload without sums, from an older site, leaves M and N alone", () => {
   const book = createOrdersBook();
   book.submit(withSums);
 
