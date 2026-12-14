@@ -2,13 +2,13 @@
 // recomputed from the order, so a retried checkout gets the same link, and
 // the result page checks it without a database lookup of tokens.
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { requireSetting } from "../setting-error";
+
 /** How long a result link works, counted from order creation. */
 export const RESULT_LINK_TTL_SECONDS = 30 * 24 * 60 * 60;
 
 export function resultTokenSecret(): string {
-  const secret = process.env.RESULT_TOKEN_SECRET;
-  if (!secret) throw new Error("RESULT_TOKEN_SECRET is not set");
-  return secret;
+  return requireSetting("RESULT_TOKEN_SECRET");
 }
 
 /**

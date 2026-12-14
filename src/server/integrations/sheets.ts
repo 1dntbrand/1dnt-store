@@ -7,7 +7,7 @@ import {
 import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
-import { SettingError } from "../setting-error";
+import { requireSetting } from "../setting-error";
 import { languageName } from "./owner-format";
 
 type RestockWritePayload = {
@@ -225,12 +225,8 @@ export const buildOrderSheetPayload = (
 /** The book's settings, named when missing: a job records "config:<NAME>"
  * and its alert says what to set, not that the book refused. */
 const requireSheetsSettings = (): void => {
-  for (const name of [
-    "GOOGLE_SHEETS_SCRIPT_URL",
-    "GOOGLE_SHEETS_SIGNING_SECRET",
-  ] as const) {
-    if (!process.env[name]) throw new SettingError(name);
-  }
+  requireSetting("GOOGLE_SHEETS_SCRIPT_URL");
+  requireSetting("GOOGLE_SHEETS_SIGNING_SECRET");
 };
 
 /** Writes the order's row. Throws a SettingError when the book's settings
