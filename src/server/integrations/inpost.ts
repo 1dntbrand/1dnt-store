@@ -61,7 +61,34 @@ function demoPoint(
 
 const demoLookup: PointLookup = async (id) => demoPoints[id] ?? null;
 
-/** Asks the InPost points API about one point. */
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null;
+
+const isTextList = (value: unknown): value is string[] =>
+  Array.isArray(value) && value.every((item) => typeof item === "string");
+
+/** Whether an answer has every field of a point this store reads. */
+export function isInpostPoint(value: unknown): value is InpostPoint {
+  return (
+    isRecord(value) &&
+    typeof value.name === "string" &&
+    typeof value.status === "string" &&
+    isTextList(value.type) &&
+    isTextList(value.functions) &&
+    isRecord(value.address) &&
+    typeof value.address.line1 === "string" &&
+    typeof value.address.line2 === "string" &&
+    isRecord(value.address_details) &&
+    typeof value.address_details.post_code === "string"
+  );
+}
+
+/**
+ * Asks the InPost points API about one point. InPost answers an unknown
+ * point with 200 and key "point_not_found". Any other answer without the
+ * fields this store reads means the API changed: that rejects like an
+ * outage, so the shopper may try again and the developer hears of it.
+ */
 export const shipxLookup: PointLookup = async (id) => {
   const response = await fetch(`${POINTS_URL}/${encodeURIComponent(id)}`, {
     signal: AbortSignal.timeout(LOOKUP_TIMEOUT_MS),
@@ -71,9 +98,12 @@ export const shipxLookup: PointLookup = async (id) => {
     throw new Error(`InPost points API replied ${response.status}`);
   }
 
-  const body = (await response.json()) as InpostPoint | { key?: string };
-  if ("key" in body && body.key === "point_not_found") return null;
-  return body as InpostPoint;
+  const body: unknown = await response.json();
+  if (isRecord(body) && body.key === "point_not_found") return null;
+  if (!isInpostPoint(body)) {
+    throw new Error("InPost points API answered in an unknown shape");
+  }
+  return body;
 };
 
 /** Applies the store's rules to a point InPost knows. null: the point

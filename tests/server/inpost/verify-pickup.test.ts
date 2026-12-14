@@ -115,6 +115,27 @@ test("shipxLookup reads point_not_found from the body of a 200 reply", async (t)
   assert.equal(await shipxLookup("NOPE123"), null);
 });
 
+test("an answer without the fields of a point rejects like an outage", async (t) => {
+  quietErrors(t);
+  for (const answer of [
+    { items: [kra01a] },
+    { ...kra01a, functions: undefined },
+    { ...kra01a, address: { line1: "Broniewskiego 1" } },
+    { ...kra01a, address_details: null },
+    [],
+  ]) {
+    const fetch = mockFetch(t, async () => Response.json(answer));
+    await assert.rejects(shipxLookup("KRA01A"), JSON.stringify(answer));
+    fetch.mock.restore();
+  }
+  // Through the whole check: the shopper is told to try again.
+  mockFetch(t, async () => Response.json({ name: "KRA01A" }));
+  assert.deepEqual(await verifyPickupPoint("KRA01A", shipxLookup), {
+    ok: false,
+    code: "pickup_unavailable",
+  });
+});
+
 test("shipxLookup rejects when InPost replies with an error status", async (t) => {
   mockFetch(t, async () => new Response("Bad gateway", { status: 502 }));
   await assert.rejects(shipxLookup("KRA01A"));
