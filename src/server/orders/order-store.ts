@@ -70,6 +70,17 @@ export type PaymentStatus =
   // An asynchronous payment method failed after Checkout completed.
   | "failed";
 
+/** The statuses of an order whose payment went through, refunded or not. */
+export const PAID_STATUSES = [
+  "paid",
+  "partially_refunded",
+  "refunded",
+] as const satisfies readonly PaymentStatus[];
+
+/** Whether the order's payment went through, whatever was refunded since. */
+export const isPaidStatus = (status: PaymentStatus): boolean =>
+  (PAID_STATUSES as readonly PaymentStatus[]).includes(status);
+
 export type TaskType = "sheets_sync" | "telegram";
 
 export type StoredOrder = {
@@ -124,39 +135,41 @@ const toStoredOrder = (row: OrderRow): StoredOrder => ({
 // Reads
 // ---------------------------------------------------------------------------
 
-export const getOrderById = async (
-  orderId: string,
-): Promise<StoredOrder | null> => {
+/** The columns an order is looked up by; each is unique. */
+type OrderKey = "order_id" | "attempt_id" | "stripe_payment_intent_id";
+
+// The column name comes from the type above, never from input.
+const selectOrderRow = async (
+  key: OrderKey,
+  value: string,
+): Promise<OrderRow | null> => {
   const result = await getPool().query<OrderRow>(
-    "SELECT * FROM orders WHERE order_id = $1",
-    [orderId],
+    `SELECT * FROM orders WHERE ${key} = $1`,
+    [value],
   );
-  const row = result.rows[0];
+  return result.rows[0] ?? null;
+};
+
+const selectOrder = async (
+  key: OrderKey,
+  value: string,
+): Promise<StoredOrder | null> => {
+  const row = await selectOrderRow(key, value);
   return row ? toStoredOrder(row) : null;
 };
+
+export const getOrderById = (orderId: string): Promise<StoredOrder | null> =>
+  selectOrder("order_id", orderId);
 
 // Refund events identify the payment, not the session (migration 003).
-export const getOrderByPaymentIntentId = async (
+export const getOrderByPaymentIntentId = (
   paymentIntentId: string,
-): Promise<StoredOrder | null> => {
-  const result = await getPool().query<OrderRow>(
-    "SELECT * FROM orders WHERE stripe_payment_intent_id = $1",
-    [paymentIntentId],
-  );
-  const row = result.rows[0];
-  return row ? toStoredOrder(row) : null;
-};
+): Promise<StoredOrder | null> =>
+  selectOrder("stripe_payment_intent_id", paymentIntentId);
 
-export const getOrderByAttemptId = async (
+export const getOrderByAttemptId = (
   attemptId: string,
-): Promise<StoredOrder | null> => {
-  const result = await getPool().query<OrderRow>(
-    "SELECT * FROM orders WHERE attempt_id = $1",
-    [attemptId],
-  );
-  const row = result.rows[0];
-  return row ? toStoredOrder(row) : null;
-};
+): Promise<StoredOrder | null> => selectOrder("attempt_id", attemptId);
 
 /** Reconciliation looks this far back; older pending orders are left. */
 export const RECONCILE_WINDOW_DAYS = 14;
@@ -226,11 +239,7 @@ export const findAttempt = async (
   attemptId: string,
   requestFingerprint: string,
 ): Promise<AttemptLookup> => {
-  const result = await getPool().query<OrderRow>(
-    "SELECT * FROM orders WHERE attempt_id = $1",
-    [attemptId],
-  );
-  const row = result.rows[0];
+  const row = await selectOrderRow("attempt_id", attemptId);
   if (!row) return { status: "none" };
   if (row.request_fingerprint !== requestFingerprint)
     return { status: "conflict" };
@@ -257,7 +266,8 @@ export const createOrReadOrder = async (
   const { snapshot, attemptId, requestFingerprint } = input;
   const result = await getPool().query<OrderRow>(
     `
-    INSERT INTO orders (order_id, attempt_id, request_fingerprint, snapshot, amount_total)
+    INSERT INTO orders
+      (order_id, attempt_id, request_fingerprint, snapshot, amount_total)
     VALUES ($1, $2, $3, $4, $5)
     ON CONFLICT (attempt_id) DO NOTHING
     RETURNING *
@@ -265,24 +275,15 @@ export const createOrReadOrder = async (
     [snapshot.orderId, attemptId, requestFingerprint, snapshot, snapshot.total],
   );
 
-  const row = result.rows[0];
+  const created = result.rows[0];
+  if (created)
+    return { ok: true, created: true, order: toStoredOrder(created) };
 
-  if (!row) {
-    const existing = await getPool().query<OrderRow>(
-      "SELECT * FROM orders WHERE attempt_id = $1",
-      [attemptId],
-    );
-
-    const existingRow = existing.rows[0];
-
-    if (existingRow.request_fingerprint === requestFingerprint) {
-      return { ok: true, created: false, order: toStoredOrder(existingRow) };
-    } else {
-      return { ok: false, code: "attempt_conflict" };
-    }
-  }
-
-  return { ok: true, created: true, order: toStoredOrder(row) };
+  // The attemptId exists: the same request repeated, or another one.
+  const existing = await selectOrderRow("attempt_id", attemptId);
+  return existing?.request_fingerprint === requestFingerprint
+    ? { ok: true, created: false, order: toStoredOrder(existing) }
+    : { ok: false, code: "attempt_conflict" };
 };
 
 // ---------------------------------------------------------------------------
@@ -298,10 +299,11 @@ export const attachStripeSession = async (
 ): Promise<boolean> => {
   const result = await getPool().query(
     `
-        UPDATE orders SET stripe_session_id = $2, updated_at = now() 
-        WHERE order_id = $1 AND payment_status = 'pending'
-        AND (stripe_session_id IS NULL OR stripe_session_id = $2)
-        `,
+    UPDATE orders SET stripe_session_id = $2, updated_at = now()
+    WHERE order_id = $1
+      AND payment_status = 'pending'
+      AND (stripe_session_id IS NULL OR stripe_session_id = $2)
+    `,
     [orderId, sessionId],
   );
   return result.rowCount === 1;
@@ -318,12 +320,57 @@ export const transitionPaymentStatus = async (input: {
   const { orderId, from, to } = input;
   const result = await getPool().query(
     `
-        UPDATE orders SET payment_status = $3, updated_at = now()
-        WHERE order_id = $1 AND payment_status = $2
-        `,
+    UPDATE orders SET payment_status = $3, updated_at = now()
+    WHERE order_id = $1 AND payment_status = $2
+    `,
     [orderId, from, to],
   );
   return result.rowCount === 1;
+};
+
+// ---------------------------------------------------------------------------
+// Stripe events: each applied once
+// ---------------------------------------------------------------------------
+
+/** Records how an event ended, in the transaction that applied it. */
+type RecordOutcome = (outcome: string) => Promise<void>;
+
+/**
+ * Starts applying a Stripe event (or our own "return:"/"reconcile:" check)
+ * inside the caller's transaction. null: it was recorded before, so this is
+ * a repeat that changes nothing.
+ */
+const startEvent = async (
+  client: pg.PoolClient,
+  event: { eventId: string; orderId: string; eventType: string },
+): Promise<RecordOutcome | null> => {
+  const inserted = await client.query(
+    `
+    INSERT INTO stripe_events (event_id, order_id, event_type, outcome)
+    VALUES ($1, $2, $3, 'processing')
+    ON CONFLICT (event_id) DO NOTHING
+    `,
+    [event.eventId, event.orderId, event.eventType],
+  );
+  if (inserted.rowCount !== 1) return null;
+  return async (outcome) => {
+    await client.query(
+      "UPDATE stripe_events SET outcome = $2 WHERE event_id = $1",
+      [event.eventId, outcome],
+    );
+  };
+};
+
+/** The order's row, locked until the transaction ends; null if none. */
+const lockOrder = async (
+  client: pg.PoolClient,
+  orderId: string,
+): Promise<OrderRow | null> => {
+  const selected = await client.query<OrderRow>(
+    "SELECT * FROM orders WHERE order_id = $1 FOR UPDATE",
+    [orderId],
+  );
+  return selected.rows[0] ?? null;
 };
 
 // ---------------------------------------------------------------------------
@@ -356,38 +403,12 @@ export type MarkOrderPaidResult =
 export const markOrderPaid = async (
   input: MarkOrderPaidInput,
 ): Promise<MarkOrderPaidResult> => {
-  return await withTransaction(async (client): Promise<MarkOrderPaidResult> => {
-    const recordOutcome = (outcome: string) =>
-      client.query(
-        "UPDATE stripe_events SET outcome = $2 WHERE event_id = $1",
-        [input.eventId, outcome],
-      );
-    const resultOrderSelect = await client.query<OrderRow>(
-      `
-        SELECT * FROM orders WHERE order_id = $1 
-        FOR UPDATE
-        `,
-      [input.orderId],
-    );
+  return withTransaction(async (client): Promise<MarkOrderPaidResult> => {
+    const row = await lockOrder(client, input.orderId);
+    if (!row) return { ok: false, code: "order_not_found" };
 
-    const row = resultOrderSelect.rows[0];
-
-    if (!row) {
-      return { ok: false, code: "order_not_found" };
-    }
-
-    const eventInsert = await client.query(
-      `
-        INSERT INTO stripe_events (event_id, order_id, event_type, outcome)
-        VALUES ($1, $2, $3, 'processing')
-        ON CONFLICT (event_id) DO NOTHING
-        `,
-      [input.eventId, input.orderId, input.eventType],
-    );
-
-    if (eventInsert.rowCount === 0) {
-      return { ok: true, outcome: "duplicate_event" };
-    }
+    const recordOutcome = await startEvent(client, input);
+    if (!recordOutcome) return { ok: true, outcome: "duplicate_event" };
 
     if (
       row.stripe_session_id !== null &&
@@ -402,26 +423,24 @@ export const markOrderPaid = async (
       return { ok: false, code: "amount_mismatch" };
     }
 
-    if (
-      ["paid", "partially_refunded", "refunded"].includes(row.payment_status)
-    ) {
+    if (isPaidStatus(row.payment_status)) {
       await recordOutcome("already_paid");
       return { ok: true, outcome: "already_paid" };
     }
 
-    if (["expired", "failed"].includes(row.payment_status)) {
+    // Expired or failed: money for an order that can no longer be paid.
+    if (row.payment_status !== "pending") {
       await recordOutcome("unexpected_state");
-      console.error("unexpected_state", input.orderId);
       return { ok: false, code: "unexpected_state" };
     }
 
     await client.query(
       `
-         UPDATE orders
-         SET payment_status = 'paid', paid_at = $2, stripe_session_id = $3,
-            stripe_payment_intent_id = $4, updated_at = now()
-        WHERE order_id = $1
-        `,
+      UPDATE orders
+      SET payment_status = 'paid', paid_at = $2, stripe_session_id = $3,
+          stripe_payment_intent_id = $4, updated_at = now()
+      WHERE order_id = $1
+      `,
       [input.orderId, input.paidAt, input.sessionId, input.paymentIntentId],
     );
 
@@ -480,35 +499,17 @@ export type RecordRefundResult =
 export const recordRefund = async (
   input: RecordRefundInput,
 ): Promise<RecordRefundResult> => {
-  return await withTransaction(async (client): Promise<RecordRefundResult> => {
-    const recordOutcome = (outcome: string) =>
-      client.query(
-        "UPDATE stripe_events SET outcome = $2 WHERE event_id = $1",
-        [input.eventId, outcome],
-      );
-    const selected = await client.query<OrderRow>(
-      "SELECT * FROM orders WHERE order_id = $1 FOR UPDATE",
-      [input.orderId],
-    );
-    const row = selected.rows[0];
+  return withTransaction(async (client): Promise<RecordRefundResult> => {
+    const row = await lockOrder(client, input.orderId);
     // It was just found by its payment: a missing row is a failure.
     if (!row) throw new Error("Refunded order not found");
 
-    const eventInsert = await client.query(
-      `
-      INSERT INTO stripe_events (event_id, order_id, event_type, outcome)
-      VALUES ($1, $2, $3, 'processing')
-      ON CONFLICT (event_id) DO NOTHING
-      `,
-      [input.eventId, input.orderId, input.eventType],
-    );
-    if (eventInsert.rowCount === 0) {
+    const recordOutcome = await startEvent(client, input);
+    if (!recordOutcome) {
       return { ok: true, outcome: "duplicate_event", orderId: input.orderId };
     }
 
-    if (
-      !["paid", "partially_refunded", "refunded"].includes(row.payment_status)
-    ) {
+    if (!isPaidStatus(row.payment_status)) {
       await recordOutcome("unexpected_state");
       return { ok: false, code: "unexpected_state", orderId: input.orderId };
     }
@@ -568,8 +569,8 @@ const enqueueTelegram = async (
 ): Promise<void> => {
   await client.query(
     `
-        INSERT INTO jobs (order_id, task_type) VALUES ($1, 'telegram')
-        ON CONFLICT (order_id, task_type) DO NOTHING
+    INSERT INTO jobs (order_id, task_type) VALUES ($1, 'telegram')
+    ON CONFLICT (order_id, task_type) DO NOTHING
     `,
     [orderId],
   );
@@ -580,15 +581,15 @@ const enqueueTelegram = async (
 // job and bumps its generation; the worker reads the order state at delivery
 // time and marks the job sent only for the generation it claimed.
 const rearmSheetsSync = `
-        ON CONFLICT (order_id, task_type)
-        DO UPDATE SET
-            status = 'pending',
-            attempts = 0,
-            next_attempt_at = now(),
-            locked_until = NULL,
-            last_error = NULL,
-            generation = jobs.generation + 1,
-            updated_at = now()
+    ON CONFLICT (order_id, task_type)
+    DO UPDATE SET
+      status = 'pending',
+      attempts = 0,
+      next_attempt_at = now(),
+      locked_until = NULL,
+      last_error = NULL,
+      generation = jobs.generation + 1,
+      updated_at = now()
 `;
 
 const requestSheetsSync = async (
@@ -597,8 +598,8 @@ const requestSheetsSync = async (
 ): Promise<void> => {
   await client.query(
     `
-        INSERT INTO jobs (order_id, task_type) VALUES ($1, 'sheets_sync')
-        ${rearmSheetsSync}
+    INSERT INTO jobs (order_id, task_type) VALUES ($1, 'sheets_sync')
+    ${rearmSheetsSync}
     `,
     [orderId],
   );
@@ -615,11 +616,11 @@ export const requestSheetsResync = async (
   client: Pick<pg.ClientBase, "query">,
 ): Promise<number> => {
   const result = await client.query(`
-        INSERT INTO jobs (order_id, task_type)
-        SELECT order_id, 'sheets_sync' FROM orders
-        WHERE payment_status IN ('paid', 'partially_refunded', 'refunded')
-          AND snapshot ? 'contact'
-        ${rearmSheetsSync}
+    INSERT INTO jobs (order_id, task_type)
+    SELECT order_id, 'sheets_sync' FROM orders
+    WHERE payment_status IN ('paid', 'partially_refunded', 'refunded')
+      AND snapshot ? 'contact'
+    ${rearmSheetsSync}
   `);
   return result.rowCount ?? 0;
 };

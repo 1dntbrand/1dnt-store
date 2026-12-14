@@ -6,6 +6,7 @@ import {
   createOrReadOrder,
   findAttempt,
   getOrderByAttemptId,
+  isPaidStatus,
   listEarlierTwins,
   transitionPaymentStatus,
   type AttemptLookup,
@@ -249,9 +250,7 @@ async function continueToPayment(
   order: StoredOrder,
   deps: StartCheckoutDeps,
 ): Promise<StartCheckoutResult> {
-  if (
-    ["paid", "partially_refunded", "refunded"].includes(order.paymentStatus)
-  ) {
+  if (isPaidStatus(order.paymentStatus)) {
     return {
       ok: false,
       code: "already_paid",
