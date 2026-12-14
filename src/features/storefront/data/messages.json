@@ -1818,10 +1818,10 @@
     "uk": "Перевіряємо оплату"
   },
   "resultPendingText": {
-    "en": "This usually takes a few seconds; a bank transfer can take a few minutes. The page updates by itself. You can close it: the order will not be lost, and the confirmation will come by email.",
-    "pl": "Zwykle trwa to kilka sekund, przelew bankowy — kilka minut. Strona odświeży się sama. Możesz ją zamknąć: zamówienie nie przepadnie, a potwierdzenie przyjdzie e-mailem.",
-    "ru": "Обычно это занимает несколько секунд, банковский перевод — несколько минут. Страница обновится сама. Её можно закрыть: заказ не потеряется, а подтверждение придёт на почту.",
-    "uk": "Зазвичай це триває кілька секунд, банківський переказ — кілька хвилин. Сторінка оновиться сама. Її можна закрити: замовлення не загубиться, а підтвердження прийде на пошту."
+    "en": "This usually takes a few seconds, sometimes up to a few minutes. The page updates by itself. You can close it: the order will not be lost, and the confirmation will come by email.",
+    "pl": "Zwykle trwa to kilka sekund, czasem do kilku minut. Strona odświeży się sama. Możesz ją zamknąć: zamówienie nie przepadnie, a potwierdzenie przyjdzie e-mailem.",
+    "ru": "Обычно это занимает несколько секунд, иногда до нескольких минут. Страница обновится сама. Её можно закрыть: заказ не потеряется, а подтверждение придёт на почту.",
+    "uk": "Зазвичай це триває кілька секунд, іноді до кількох хвилин. Сторінка оновиться сама. Її можна закрити: замовлення не загубиться, а підтвердження прийде на пошту."
   },
   "resultCheckAgain": {
     "en": "Check again",
@@ -1938,10 +1938,10 @@
     "uk": "Повернутися до магазину"
   },
   "resultPendingTextManual": {
-    "en": "This usually takes a few seconds; a bank transfer can take a few minutes. Press “Check again”. You can close the page: the order will not be lost, and the confirmation will come by email.",
-    "pl": "Zwykle trwa to kilka sekund, przelew bankowy — kilka minut. Naciśnij „Sprawdź ponownie”. Możesz zamknąć stronę: zamówienie nie przepadnie, a potwierdzenie przyjdzie e-mailem.",
-    "ru": "Обычно это занимает несколько секунд, банковский перевод — несколько минут. Нажмите «Проверить ещё раз». Страницу можно закрыть: заказ не потеряется, а подтверждение придёт на почту.",
-    "uk": "Зазвичай це триває кілька секунд, банківський переказ — кілька хвилин. Натисніть «Перевірити ще раз». Сторінку можна закрити: замовлення не загубиться, а підтвердження прийде на пошту."
+    "en": "This usually takes a few seconds, sometimes up to a few minutes. Press “Check again”. You can close the page: the order will not be lost, and the confirmation will come by email.",
+    "pl": "Zwykle trwa to kilka sekund, czasem do kilku minut. Naciśnij „Sprawdź ponownie”. Możesz zamknąć stronę: zamówienie nie przepadnie, a potwierdzenie przyjdzie e-mailem.",
+    "ru": "Обычно это занимает несколько секунд, иногда до нескольких минут. Нажмите «Проверить ещё раз». Страницу можно закрыть: заказ не потеряется, а подтверждение придёт на почту.",
+    "uk": "Зазвичай це триває кілька секунд, іноді до кількох хвилин. Натисніть «Перевірити ще раз». Сторінку можна закрити: замовлення не загубиться, а підтвердження прийде на пошту."
   },
   "errorPageTitle": {
     "en": "Something went wrong",
