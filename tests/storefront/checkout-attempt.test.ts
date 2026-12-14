@@ -156,6 +156,24 @@ test("a saved attempt is read back", () => {
   assert.ok(storage.getItem(ATTEMPT_KEY));
 });
 
+test("the order opened for an attempt is read back with it", () => {
+  const storage = memoryStorage();
+  saveAttempt(storage, { attemptId: "a1", key: "k1", orderId: "ord_1" });
+  const saved = readAttempt(storage);
+  assert.deepEqual(saved, { attemptId: "a1", key: "k1", orderId: "ord_1" });
+  // Knowing the order changes nothing about reusing the attempt.
+  assert.deepEqual(nextAttempt(saved, "k1", ids("a2")), { attemptId: "a1" });
+});
+
+test("an order id that is not text is left out", () => {
+  const storage = memoryStorage();
+  storage.setItem(
+    ATTEMPT_KEY,
+    JSON.stringify({ attemptId: "a1", key: "k1", orderId: 7 }),
+  );
+  assert.deepEqual(readAttempt(storage), { attemptId: "a1", key: "k1" });
+});
+
 test("nothing saved, broken JSON or a wrong shape reads as no attempt", () => {
   const storage = memoryStorage();
   assert.equal(readAttempt(storage), null);

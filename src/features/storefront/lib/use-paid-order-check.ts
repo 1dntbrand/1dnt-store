@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
+import { clearAttempt, readAttempt } from "./checkout-attempt";
+import { clearFormDraft } from "./checkout-form-draft";
 import {
   fetchOrderResult,
   forgetOpenOrder,
@@ -41,6 +43,13 @@ export function usePaidOrderCheck(
         if (result.status !== "paid") {
           forgetOpenOrder(localStorage, link.order);
           continue;
+        }
+        // This tab's last attempt was the paid order: the next order starts
+        // fresh, as after the result page. Otherwise the same purchase again
+        // would reuse the paid attempt and land on its result page.
+        if (readAttempt(sessionStorage)?.orderId === result.orderId) {
+          clearAttempt(sessionStorage);
+          clearFormDraft(sessionStorage);
         }
         const cleanup = settlePaidOrder(
           localStorage,

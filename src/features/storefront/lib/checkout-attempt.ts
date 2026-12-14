@@ -30,7 +30,13 @@ export type CheckoutDraft = {
   language: Language;
 };
 
-export type SavedAttempt = { attemptId: string; key: string };
+export type SavedAttempt = {
+  attemptId: string;
+  key: string;
+  /** The order the server opened for it, once known: when that order turns
+   * out paid on a later visit, the tab forgets the attempt. */
+  orderId?: string;
+};
 
 export type NextAttempt = { attemptId: string; replacesAttemptId?: string };
 
@@ -135,7 +141,15 @@ export function readAttempt(storage: Storage): SavedAttempt | null {
       typeof parsed.attemptId === "string" &&
       typeof parsed.key === "string"
     ) {
-      return { attemptId: parsed.attemptId, key: parsed.key };
+      const orderId =
+        "orderId" in parsed && typeof parsed.orderId === "string"
+          ? parsed.orderId
+          : undefined;
+      return {
+        attemptId: parsed.attemptId,
+        key: parsed.key,
+        ...(orderId ? { orderId } : {}),
+      };
     }
 
     return null;
