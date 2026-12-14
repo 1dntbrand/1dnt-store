@@ -1,3 +1,8 @@
+import { after } from "next/server";
+import {
+  isReportedCheckoutFailure,
+  reportCheckoutFailure,
+} from "@/server/alerts/failure-alerts";
 import { errorSummary } from "@/server/http/error-summary";
 import { readJsonBody } from "@/server/http/read-json-body";
 import { checkCheckoutRateLimit } from "@/server/integrations/rate-limit";
@@ -96,6 +101,13 @@ export async function POST(request: Request) {
   try {
     const result = await startCheckout(body.value);
 
+    // A failure that turns every shopper away reaches the developer's chat
+    // after the answer; a shopper's own mistake does not.
+    if (!result.ok && isReportedCheckoutFailure(result.code)) {
+      const failure = result.code;
+      after(() => reportCheckoutFailure(failure));
+    }
+
     // The result carries only codes, the checkout URL and the result link:
     // nothing internal, so it is safe to send as it is.
     return Response.json(result, {
@@ -104,6 +116,7 @@ export async function POST(request: Request) {
   } catch (error) {
     // The class and code only: a Postgres message can quote the order row.
     console.error("Checkout failed unexpectedly", errorSummary(error));
+    after(() => reportCheckoutFailure("internal_error"));
     return Response.json(
       { ok: false, code: "internal_error" },
       { status: 500 },
