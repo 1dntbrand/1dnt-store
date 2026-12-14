@@ -1,13 +1,13 @@
-import { CartItem, itemPrice } from "@/domain/commerce/catalog";
+import { type CartItem, itemPrice } from "@/domain/commerce/catalog";
 import type { CompanyDetails } from "@/domain/commerce/company";
 import { TERMS_VERSION } from "@/domain/commerce/terms";
-import { type parseCheckoutInput } from "./checkout-input";
-
-import messages from "@/features/storefront/data/messages.json";
 import {
   productTitleKey,
   variantChoiceSummary,
 } from "@/features/storefront/lib/product-options";
+import type { VerifiedPickupPoint } from "../integrations/inpost";
+import { message } from "../messages";
+import type { parseCheckoutInput } from "./checkout-input";
 
 type ParsedCheckout = Extract<
   ReturnType<typeof parseCheckoutInput>,
@@ -26,15 +26,10 @@ type OrderLine = {
 
 type BuildOrderSnapshotInput = {
   checkout: ParsedCheckout;
-  pickupPoint: {
-    id: string;
-    country: "PL";
-    // InPost point type, e.g. "parcel_locker" or "pop".
-    type: string;
-    address: string;
-  };
+  pickupPoint: VerifiedPickupPoint;
   orderId: string;
-  createdAt: string; // ISO-строка
+  /** ISO 8601. */
+  createdAt: string;
 };
 
 export type OrderSnapshot = {
@@ -62,13 +57,7 @@ export type OrderSnapshot = {
      */
     company?: CompanyDetails;
   };
-  pickupPoint: {
-    id: string;
-    country: "PL";
-    // InPost point type, e.g. "parcel_locker" or "pop".
-    type: string;
-    address: string;
-  };
+  pickupPoint: VerifiedPickupPoint;
   pricing: {
     subtotal: number;
     discount: number;
@@ -82,23 +71,13 @@ export type OrderSnapshot = {
   };
 };
 
-const dictionary: Record<
-  string,
-  Partial<Record<ParsedCheckout["language"], string>>
-> = messages;
-
-const translate = (key: string, language: string) =>
-  dictionary[key]?.[language as ParsedCheckout["language"]] ??
-  dictionary[key]?.en ??
-  key;
-
 /**
  * The chosen pickup point as the payment page shows it above the pay button:
  * Stripe has no field for it, and the shopper should see where the parcel
  * goes before paying.
  */
 export const pickupNotice = (snapshot: OrderSnapshot): string =>
-  translate("stripePickupNotice", snapshot.language)
+  message("stripePickupNotice", snapshot.language)
     .replace("{point}", snapshot.pickupPoint.id)
     .replace("{address}", snapshot.pickupPoint.address);
 
@@ -110,7 +89,7 @@ export const pickupNotice = (snapshot: OrderSnapshot): string =>
 export const invoiceNotice = (snapshot: OrderSnapshot): string | null => {
   const company = snapshot.contact.company;
   if (!company) return null;
-  return translate("stripeInvoiceNotice", snapshot.language).replace(
+  return message("stripeInvoiceNotice", snapshot.language).replace(
     "{nip}",
     company.nip,
   );
@@ -119,7 +98,7 @@ export const invoiceNotice = (snapshot: OrderSnapshot): string | null => {
 /** "Set discounts" in the shopper's language: the bag's own label, so the
  * payment page names the discount the way the bag does. */
 export const setDiscountLabel = (snapshot: OrderSnapshot): string =>
-  translate("setDiscounts", snapshot.language);
+  message("setDiscounts", snapshot.language);
 
 export const buildOrderSnapshot = (
   input: BuildOrderSnapshotInput,
@@ -131,11 +110,11 @@ export const buildOrderSnapshot = (
     const discount = checkout.pricing.discounts[item.id] ?? 0;
     const lineTotal = unitPrice * item.qty - discount;
 
-    const title = translate(productTitleKey(item), checkout.language);
+    const title = message(productTitleKey(item), checkout.language);
     const variant = variantChoiceSummary(
       item.colour,
       item.size,
-      (key) => translate(key, checkout.language),
+      (key) => message(key, checkout.language),
       checkout.language,
     );
 

@@ -1,5 +1,4 @@
 import { type ProductVariant } from "@/domain/commerce/catalog";
-import messages from "@/features/storefront/data/messages.json";
 import {
   productTitleKey,
   variantColourLabel,
@@ -7,6 +6,7 @@ import {
 import type { StoredOrder } from "@/server/orders/order-store";
 import type { RestockRequest } from "@/server/restock/restock-input";
 import { createHmac } from "node:crypto";
+import { message } from "../messages";
 import { requireSetting } from "../setting-error";
 import { languageName } from "./owner-format";
 
@@ -26,18 +26,15 @@ type SignedSheetsRequest = {
   signature: string;
 };
 
-const dictionary: Partial<
-  Record<string, Partial<Record<RestockRequest["language"], string>>>
-> = messages;
-
-const translateToRussian = (key: string): string => dictionary[key]?.ru ?? key;
+// The owner reads the book in Russian.
+const inRussian = (key: string): string => message(key, "ru");
 
 const variantLabel = (variant: ProductVariant): string => {
-  const title = translateToRussian(productTitleKey(variant));
-  const colour = variantColourLabel(variant.colour, translateToRussian);
+  const title = inRussian(productTitleKey(variant));
+  const colour = variantColourLabel(variant.colour, inRussian);
   const size =
     variant.kind === "leash"
-      ? `${variant.size.replace(".", ",")} ${messages.mUnit.ru}`
+      ? `${variant.size.replace(".", ",")} ${inRussian("mUnit")}`
       : variant.size;
 
   return [title, colour, size].join(" · ");
