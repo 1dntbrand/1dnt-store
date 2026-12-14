@@ -1,3 +1,8 @@
+import { after } from "next/server";
+import {
+  reportScheduledFailure,
+  type ScheduledPart,
+} from "@/server/alerts/failure-alerts";
 import {
   isAuthorizedSchedule,
   runScheduledTasks,
@@ -21,11 +26,13 @@ export async function GET(request: Request) {
 
   const report = await runScheduledTasks();
   // A failed part answers 500: Vercel does not retry a run, but marks it
-  // red in the schedule's history, which is where a failure gets noticed.
+  // red in the schedule's history, and the developer's chat hears of it.
   // Every part has run either way; the body holds only counts.
-  const ok = report.reconcile.ok && report.deliver.ok && report.forget.ok;
+  const parts: ScheduledPart[] = ["reconcile", "deliver", "forget"];
+  const failed = parts.filter((part) => !report[part].ok);
+  if (failed.length > 0) after(() => reportScheduledFailure(failed));
   return Response.json(report, {
-    status: ok ? 200 : 500,
+    status: failed.length === 0 ? 200 : 500,
     headers: { "Cache-Control": "no-store" },
   });
 }
