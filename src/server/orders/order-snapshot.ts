@@ -110,10 +110,10 @@ export const pickupNotice = (snapshot: OrderSnapshot): string =>
 export const invoiceNotice = (snapshot: OrderSnapshot): string | null => {
   const company = snapshot.contact.company;
   if (!company) return null;
-  // Functions, not strings: a "$&" in a typed name stays as typed.
-  return translate("stripeInvoiceNotice", snapshot.language)
-    .replace("{company}", () => company.name)
-    .replace("{nip}", () => company.nip);
+  return translate("stripeInvoiceNotice", snapshot.language).replace(
+    "{nip}",
+    company.nip,
+  );
 };
 
 /** "Set discounts" in the shopper's language: the bag's own label, so the

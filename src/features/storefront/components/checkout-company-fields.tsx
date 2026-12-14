@@ -9,9 +9,9 @@ import {
 
 /**
  * The company a VAT invoice is made out to, shown under the contacts when
- * the shopper buys as a company: NIP and name, then street and postcode
- * with town, in the contacts' own grid. The email and the name above stay
- * the order's contact; nothing is asked twice.
+ * the shopper buys as a company: its NIP, in the contacts' own grid. The
+ * email and the name above stay the order's contact; nothing is asked
+ * twice.
  */
 export function CheckoutCompanyFields({
   id,

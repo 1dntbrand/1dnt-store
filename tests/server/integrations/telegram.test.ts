@@ -345,20 +345,11 @@ test("a company buyer is marked, its NIP and name stay in the sheet", () => {
         lastName: "Nowak",
         email: "anna@example.com",
         phone: "+48512345678",
-        company: {
-          nip: "1234563218",
-          name: "Psia Szkoła Anna Nowak",
-          street: "ul. Leśna 12/4",
-          postalCity: "05-500 Piaseczno",
-        },
+        company: { nip: "1234563218" },
       },
     }),
     sheet,
   );
-  assert.ok(
-    text.endsWith("🏢 Нужна фактура на фирму: NIP и название в таблице"),
-  );
-  for (const secret of ["1234563218", "Psia", "Leśna", "Piaseczno"]) {
-    assert.ok(!text.includes(secret), secret);
-  }
+  assert.ok(text.endsWith("🏢 Нужна фактура на фирму: NIP в таблице"));
+  assert.ok(!text.includes("1234563218"));
 });

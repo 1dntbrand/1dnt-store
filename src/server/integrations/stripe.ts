@@ -149,24 +149,16 @@ export function setDiscountAmount(snapshot: OrderSnapshot): number {
 
 // Stripe's limit for custom_text messages.
 const CUSTOM_TEXT_MAX = 1200;
-// Stripe's limit for one metadata value.
-const METADATA_VALUE_MAX = 500;
-
 /**
  * What Stripe keeps about the order: its id, and for a company buyer the
- * NIP and the name, so a payment found in the Dashboard or in a payments
- * export shows who needs a VAT invoice.
+ * NIP, so a payment found in the Dashboard or in a payments export shows
+ * who needs a VAT invoice.
  */
 export function orderMetadata(order: StoredOrder): Record<string, string> {
   const company = order.snapshot.contact.company;
   return {
     orderId: order.orderId,
-    ...(company
-      ? {
-          invoiceNip: company.nip,
-          invoiceCompany: company.name.slice(0, METADATA_VALUE_MAX),
-        }
-      : {}),
+    ...(company ? { invoiceNip: company.nip } : {}),
   };
 }
 

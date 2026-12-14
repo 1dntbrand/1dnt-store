@@ -52,12 +52,7 @@ const draft: CheckoutFormDraft = {
   company: emptyCompanyValues,
 };
 
-const company = {
-  nip: "123-456-32-18",
-  companyName: "Psia Szkoła Anna Nowak",
-  companyStreet: "ul. Leśna 12/4",
-  companyPostalCity: "05-500 Piaseczno",
-};
+const company = { nip: "123-456-32-18" };
 
 test("a saved draft is read back, with or without a pickup point", () => {
   const storage = memoryStorage();
@@ -140,16 +135,35 @@ test("a draft saved before companies existed reads as buying privately", () => {
   assert.deepEqual(readFormDraft(storage), draft);
 });
 
+test("a company saved with its name and address keeps only its NIP", () => {
+  const storage = memoryStorage();
+  storage.setItem(
+    FORM_DRAFT_KEY,
+    JSON.stringify({
+      ...draft,
+      buyerType: "company",
+      company: {
+        ...company,
+        companyName: "Psia Szkoła Anna Nowak",
+        companyStreet: "ul. Leśna 12/4",
+        companyPostalCity: "05-500 Piaseczno",
+      },
+    }),
+  );
+  assert.deepEqual(readFormDraft(storage), {
+    ...draft,
+    buyerType: "company",
+    company,
+  });
+});
+
 test("a broken company part is dropped, the contacts stay", () => {
   const storage = memoryStorage();
   for (const broken of [
     { buyerType: "company", company: null },
-    { buyerType: "company", company: { ...company, nip: 5 } },
-    { buyerType: "company", company: { nip: "1234563218" } },
-    {
-      buyerType: "company",
-      company: { ...company, companyName: "x".repeat(301) },
-    },
+    { buyerType: "company", company: { nip: 5 } },
+    { buyerType: "company", company: {} },
+    { buyerType: "company", company: { nip: "x".repeat(301) } },
   ]) {
     storage.setItem(FORM_DRAFT_KEY, JSON.stringify({ ...draft, ...broken }));
     assert.deepEqual(readFormDraft(storage), {

@@ -696,12 +696,7 @@ test("an unknown session or payment status throws instead of reading as unpaid",
 
 // --- Company for a VAT invoice -------------------------------------------
 
-const company = {
-  nip: "123-456-32-18",
-  name: "Psia Szkoła Anna Nowak",
-  street: "ul. Leśna 12/4",
-  postalCity: "05-500 Piaseczno",
-};
+const company = { nip: "123-456-32-18" };
 
 test("a private purchase tells Stripe only the order", () => {
   const params = paramsOf(storedOrder([leash]));
@@ -709,34 +704,22 @@ test("a private purchase tells Stripe only the order", () => {
   assert.deepEqual(params.payment_intent_data?.metadata, { orderId: "ord_1" });
 });
 
-test("a company purchase names the NIP and the company on the payment", () => {
+test("a company purchase names the NIP on the payment", () => {
   const params = paramsOf(storedOrder([leash], { company }));
-  const expected = {
-    orderId: "ord_1",
-    invoiceNip: "1234563218",
-    invoiceCompany: "Psia Szkoła Anna Nowak",
-  };
+  const expected = { orderId: "ord_1", invoiceNip: "1234563218" };
   assert.deepEqual(params.metadata, expected);
   assert.deepEqual(params.payment_intent_data?.metadata, expected);
 });
 
-test("above the pay button a company buyer sees whom the invoice is for", () => {
+test("above the pay button a company buyer sees the NIP for the invoice", () => {
   const order = storedOrder([leash], { company });
   const message = submitMessage(paramsOf(order));
   assert.ok(message.startsWith("Dostawa do punktu InPost WAW-DEMO"), message);
-  assert.ok(
-    message.endsWith("Faktura VAT na Psia Szkoła Anna Nowak, NIP 1234563218."),
-    message,
-  );
+  assert.ok(message.endsWith("Faktura VAT na NIP 1234563218."), message);
 
-  const typed = storedOrder([leash], {
-    company: { ...company, name: "Firma $& Syn" },
-    language: "en",
-  });
+  const english = storedOrder([leash], { company, language: "en" });
   assert.ok(
-    submitMessage(paramsOf(typed)).endsWith(
-      "VAT invoice for Firma $& Syn, NIP 1234563218.",
-    ),
+    submitMessage(paramsOf(english)).endsWith("VAT invoice to NIP 1234563218."),
   );
   assert.ok(!submitMessage(paramsOf(storedOrder([leash]))).includes("VAT"));
 });

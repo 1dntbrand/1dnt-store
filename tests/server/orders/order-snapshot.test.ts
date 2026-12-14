@@ -211,12 +211,7 @@ test("a company buyer's company is kept inside the contact, a private one has no
       lastName: "Nowak",
       email: "ann@example.com",
       phone: "+48500600700",
-      company: {
-        nip: "123-456-32-18",
-        name: "Psia Szkoła Anna Nowak",
-        street: "ul. Leśna 12/4",
-        postalCity: "05-500 Piaseczno",
-      },
+      company: { nip: "123-456-32-18" },
     },
     language: "pl",
     pickupPointId: "WAW-DEMO",
@@ -227,15 +222,10 @@ test("a company buyer's company is kept inside the contact, a private one has no
   const input = { ...orderInput(), checkout: parsed.value };
   const snapshot = buildOrderSnapshot(input);
 
-  assert.deepEqual(snapshot.contact.company, {
-    nip: "1234563218",
-    name: "Psia Szkoła Anna Nowak",
-    street: "ul. Leśna 12/4",
-    postalCity: "05-500 Piaseczno",
-  });
+  assert.deepEqual(snapshot.contact.company, { nip: "1234563218" });
   // A copy: the parsed request may change, the order does not.
-  parsed.value.contact.company!.name = "Changed";
-  assert.equal(snapshot.contact.company?.name, "Psia Szkoła Anna Nowak");
+  parsed.value.contact.company!.nip = "5260250274";
+  assert.equal(snapshot.contact.company?.nip, "1234563218");
 
   assert.equal("company" in buildOrderSnapshot(orderInput()).contact, false);
 });

@@ -2924,10 +2924,9 @@ dialog::backdrop {
     min-height: 32px;
   }
 }
-/* The company's fields go on in the contacts' grid, as close as its rows:
-   the error line above already keeps them apart. NIP and name pair up,
-   then street and town, where the form has room; on a phone each field
-   takes the whole width, so a long name stays readable. */
+/* The company's NIP goes on in the contacts' grid, as close as its rows:
+   the error line above already keeps them apart. It takes one column where
+   the form has room, the whole width on a phone. */
 .checkout-form .contact-fields.company-fields {
   margin-top: 0;
 }

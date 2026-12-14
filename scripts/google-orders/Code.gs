@@ -26,9 +26,9 @@ const ORDER_COLUMNS = [
   ["Покупатель", 150],
   ["Телефон", 120],
   ["Эл. почта", 200],
-  // For a VAT invoice, empty when the shopper bought for themselves.
+  // For a VAT invoice, empty when the shopper bought for themselves. The
+  // owner's invoicing system finds the company's name and address by it.
   ["NIP", 110],
-  ["Фирма", 230],
   ["Язык", 95],
   ["Оплата", 130],
   ["Сумма", 100],
@@ -395,10 +395,10 @@ function saveRestockRequest(payload) {
 // ---------------------------------------------------------------------------
 // «Заказы»
 // ---------------------------------------------------------------------------
-// The site writes C to O: the order, the company for a VAT invoice, the
-// payment state in a word, and the sums as numbers in złoty the owner can
-// add up. A payload without the sums (from a site older than this script)
-// leaves N and O as they are; one without the company leaves its cells
+// The site writes C to N: the order, the company's NIP for a VAT invoice,
+// the payment state in a word, and the sums as numbers in złoty the owner
+// can add up. A payload without the sums (from a site older than this
+// script) leaves M and N as they are; one without the NIP leaves its cell
 // empty. The owner's A and B are never overwritten, but for «Новый» on a
 // new order.
 
@@ -462,7 +462,7 @@ function hasValidAmounts(payload) {
   return amounts.every((amount) => Number.isSafeInteger(amount) && amount >= 0);
 }
 
-// The site's cells, C to O (or to M without the sums).
+// The site's cells, C to N (or to L without the sums).
 function buildOrderCells(payload, timeZone) {
   return [
     textCell(payload.orderId),
@@ -474,7 +474,6 @@ function buildOrderCells(payload, timeZone) {
       payload.phone,
       payload.email,
       payload.nip ?? "",
-      payload.companyLabel ?? "",
       payload.languageLabel,
       payload.paymentLabel,
     ].map(textCell),
@@ -561,8 +560,7 @@ function saveOrderRow(payload) {
 // and colours the whole row by them (a value typed outside the list stays,
 // with a warning mark); «Трек-номер» keeps a typed number as text (a
 // 24-digit InPost number would otherwise turn into 6,2E+23); the sums show
-// as money; long text in «Что изготовить», «Пункт InPost» and «Фирма»
-// wraps; the site's columns warn before a hand edit, which the next sync
+// as money; long text in «Что изготовить» and «Пункт InPost» wraps; the site's columns warn before a hand edit, which the next sync
 // would overwrite.
 // «Заявки на поступление»: a filter; «Статус» offers «Ожидает» and
 // «Уведомили» and colours the row; the site's columns warn before an edit.
@@ -724,15 +722,13 @@ function buildOrdersSetup(sheet, current) {
       type: "NUMBER",
       pattern: MONEY_FORMAT,
     }),
-    ...[one("Что изготовить"), one("Пункт InPost"), one("Фирма")].map(
-      (range) => ({
-        repeatCell: {
-          range,
-          cell: { userEnteredFormat: { wrapStrategy: "WRAP" } },
-          fields: "userEnteredFormat.wrapStrategy",
-        },
-      }),
-    ),
+    ...[one("Что изготовить"), one("Пункт InPost")].map((range) => ({
+      repeatCell: {
+        range,
+        cell: { userEnteredFormat: { wrapStrategy: "WRAP" } },
+        fields: "userEnteredFormat.wrapStrategy",
+      },
+    })),
     buildFilter(sheetId, width, current),
     ...[
       headerRange(sheetId, 0, width),
