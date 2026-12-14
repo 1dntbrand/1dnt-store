@@ -1,4 +1,9 @@
-import { escapeHtml } from "../integrations/telegram";
+import {
+  alertsChat,
+  escapeHtml,
+  sendTelegramMessage,
+  type SendResult,
+} from "../integrations/telegram";
 
 // One look for every signal to the developer's chat: what broke, where
 // (one bot serves dev and prod), when, the facts as labelled fields, then
@@ -64,4 +69,33 @@ export function developerAlert(
     "<b>Что делать</b>",
     `<blockquote>${escapeHtml(alert.todo)}</blockquote>`,
   ].join("\n");
+}
+
+/** Sends a signal to the developer's chat (TELEGRAM_ALERT_CHAT_ID);
+ * rejects when the chat or the bot token is not set. */
+export async function sendToAlertsChat(text: string): Promise<SendResult> {
+  return sendTelegramMessage(text, alertsChat());
+}
+
+/**
+ * Sends a signal and never throws: whatever it is about has already
+ * happened or been recorded, and a missing chat must not turn it into an
+ * error. One that does not arrive is logged under `label` with `context`
+ * (ids and codes only), never with the error, whose text could hold the
+ * bot token. Resolves whether it arrived.
+ */
+export async function sendAlertSafely(
+  text: string,
+  label: string,
+  context: Record<string, string>,
+  send: (text: string) => Promise<SendResult> = sendToAlertsChat,
+): Promise<boolean> {
+  try {
+    const result = await send(text);
+    if (result.ok) return true;
+    console.error(label, { ...context, reason: "not_delivered" });
+  } catch {
+    console.error(label, { ...context, reason: "not_sent" });
+  }
+  return false;
 }

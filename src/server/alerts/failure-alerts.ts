@@ -1,10 +1,10 @@
+import { escapeHtml, type SendResult } from "../integrations/telegram";
 import {
-  alertsChat,
-  escapeHtml,
-  sendTelegramMessage,
-  type SendResult,
-} from "../integrations/telegram";
-import { code, developerAlert } from "./developer-alert";
+  code,
+  developerAlert,
+  sendAlertSafely,
+  sendToAlertsChat,
+} from "./developer-alert";
 
 // Failures nobody would see otherwise: checkout turning shoppers away, or a
 // part of the hourly run failing. The logs are kept for an hour on Vercel's
@@ -182,7 +182,7 @@ const sharedGate = new AlertGate();
 
 export const reportDeps: ReportDeps = {
   gate: sharedGate,
-  send: (text) => sendTelegramMessage(text, alertsChat()),
+  send: sendToAlertsChat,
   now: () => new Date(),
 };
 
@@ -195,13 +195,7 @@ async function report(
 ): Promise<void> {
   const at = deps.now();
   if (!deps.gate.record(key, at.getTime(), rule)) return;
-  try {
-    const result = await deps.send(text(at));
-    if (!result.ok) console.error("Failure alert not delivered", { key });
-  } catch {
-    // TELEGRAM_ALERT_CHAT_ID or the token is not set.
-    console.error("Failure alert not sent", { key });
-  }
+  await sendAlertSafely(text(at), "Failure alert not sent", { key }, deps.send);
 }
 
 /** Records a checkout failure and tells the developer when it is time. */
