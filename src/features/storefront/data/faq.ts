@@ -39,7 +39,10 @@ export const faqTopics = [
   {
     id: "payment",
     label: "faqPayTitle",
-    questions: [{ question: "faqPayQ", answers: ["faqPayA"] }],
+    questions: [
+      { question: "faqPayQ", answers: ["faqPayA"] },
+      { question: "faqInvoiceQ", answers: ["faqInvoiceA"] },
+    ],
   },
   {
     id: "returns",
