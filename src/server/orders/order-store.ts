@@ -761,7 +761,9 @@ export const failJob = async (
  * Removes the shopper's contact (name, email, phone, and the company for a
  * VAT invoice, kept inside it) from orders that no longer need it; the rest
  * of the snapshot stays for the records:
- * - unpaid orders (expired, failed) created before `unpaidBefore`;
+ * - unpaid orders created before `unpaidBefore`: expired, failed, and those
+ *   still pending by then (a refused payment, a payment whose end never
+ *   arrived), which reconciliation stopped checking long before;
  * - paid orders, refunded or not, paid before `paidBefore`.
  * `snapshot ? 'contact'` skips orders already cleaned, so a repeated run
  * changes nothing and the count is of real removals.
@@ -783,7 +785,8 @@ export const forgetOldContacts = async ({
     SET snapshot = snapshot - 'contact', updated_at = now()
     WHERE snapshot ? 'contact'
       AND (
-        (payment_status IN ('expired', 'failed') AND created_at < $1)
+        (payment_status IN ('pending', 'expired', 'failed')
+            AND created_at < $1)
         OR (payment_status IN ('paid', 'partially_refunded', 'refunded')
             AND paid_at < $2)
       )
