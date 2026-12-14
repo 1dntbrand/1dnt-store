@@ -36,15 +36,7 @@ export type NextAttempt = { attemptId: string; replacesAttemptId?: string };
 
 /** A form control the server can point at. */
 export type CheckoutField =
-  | "firstName"
-  | "lastName"
-  | "email"
-  | "phone"
-  | "nip"
-  | "companyName"
-  | "companyStreet"
-  | "companyPostalCity"
-  | "terms";
+  "firstName" | "lastName" | "email" | "phone" | "nip" | "terms";
 
 /** The order's result link, when the server sent one for this site. */
 type OpenOrder = { resultLink?: ResultLink };
@@ -94,14 +86,7 @@ export function checkoutRequestKey(draft: CheckoutDraft): string {
     language: draft.language,
     // Only when present, so a purchase without a company keeps its key.
     ...(draft.contact.company
-      ? {
-          company: {
-            nip: draft.contact.company.nip,
-            name: draft.contact.company.name.trim(),
-            street: draft.contact.company.street.trim(),
-            postalCity: draft.contact.company.postalCity.trim(),
-          },
-        }
+      ? { company: { nip: draft.contact.company.nip } }
       : {}),
   });
 }
@@ -198,9 +183,6 @@ const formFields: Record<string, CheckoutField> = {
   "contact.email": "email",
   "contact.phone": "phone",
   "contact.company.nip": "nip",
-  "contact.company.name": "companyName",
-  "contact.company.street": "companyStreet",
-  "contact.company.postalCity": "companyPostalCity",
   termsAccepted: "terms",
 };
 

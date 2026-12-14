@@ -242,25 +242,13 @@ test("missing book settings are named, not taken for a refusing book", async (t)
   }
 });
 
-test("a company buyer's NIP and company fill their columns, a private one's stay empty", () => {
+test("a company buyer's NIP fills its column, a private one's stays empty", () => {
   const plain = buildOrderSheetPayload(paidOrder());
   assert.equal(plain.nip, "");
-  assert.equal(plain.companyLabel, "");
 
   const payload = buildOrderSheetPayload(
-    paidOrder(
-      {},
-      {
-        nip: "PL 123-456-32-18",
-        name: "Psia Szkoła Anna Nowak",
-        street: "ul. Leśna 12/4",
-        postalCity: "05500 Piaseczno",
-      },
-    ),
+    paidOrder({}, { nip: "PL 123-456-32-18" }),
   );
   assert.equal(payload.nip, "1234563218");
-  assert.equal(
-    payload.companyLabel,
-    "Psia Szkoła Anna Nowak\nul. Leśna 12/4\n05-500 Piaseczno",
-  );
+  assert.equal("companyLabel" in payload, false);
 });

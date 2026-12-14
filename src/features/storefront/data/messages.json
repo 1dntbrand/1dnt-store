@@ -696,10 +696,10 @@
     "uk": "Ви виставляєте фактури з ПДВ?"
   },
   "faqInvoiceA": {
-    "en": "Yes. When buying for a company, choose “Company” in the order form and enter the company’s NIP, name and address before paying: we will send the VAT invoice to the email given in the order. If you buy privately and need an invoice in your name, contact us.",
-    "pl": "Tak. Kupując na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP, nazwę i adres firmy: fakturę VAT wyślemy na e-mail podany w zamówieniu. Jeśli kupujesz prywatnie i potrzebujesz faktury na swoje imię i nazwisko, napisz do nas.",
-    "ru": "Да. Если покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP, название и адрес фирмы: фактуру с НДС пришлём на почту, указанную в заказе. Если покупаете как частное лицо и нужна фактура на ваше имя, напишите нам.",
-    "uk": "Так. Якщо купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP, назву й адресу фірми: фактуру з ПДВ надішлемо на пошту, вказану в замовленні. Якщо купуєте як приватна особа й потрібна фактура на ваше ім’я, напишіть нам."
+    "en": "Yes. When buying for a company, choose “Company” in the order form and enter the company’s NIP before paying: we will send the VAT invoice to the email given in the order. If you buy privately and need an invoice in your name, or the NIP was not entered before paying, email us within 3 months of the end of the month of purchase.",
+    "pl": "Tak. Kupując na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP: fakturę VAT wyślemy na e-mail podany w zamówieniu. Jeśli kupujesz prywatnie i potrzebujesz faktury na swoje imię i nazwisko albo NIP nie został podany przed płatnością, napisz do nas w ciągu 3 miesięcy od końca miesiąca zakupu.",
+    "ru": "Да. Если покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP: фактуру с НДС пришлём на почту, указанную в заказе. Если покупаете как частное лицо и нужна фактура на ваше имя или NIP не был указан до оплаты, напишите нам в течение 3 месяцев после окончания месяца покупки.",
+    "uk": "Так. Якщо купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP: фактуру з ПДВ надішлемо на пошту, вказану в замовленні. Якщо купуєте як приватна особа й потрібна фактура на ваше ім’я або NIP не було вказано до оплати, напишіть нам протягом 3 місяців після закінчення місяця покупки."
   },
   "faqReturnTitle": {
     "en": "Returns",
@@ -1031,24 +1031,6 @@
     "ru": "NIP",
     "uk": "NIP"
   },
-  "companyName": {
-    "en": "Company name",
-    "pl": "Nazwa firmy",
-    "ru": "Название фирмы",
-    "uk": "Назва фірми"
-  },
-  "companyStreet": {
-    "en": "Street and number",
-    "pl": "Ulica i numer",
-    "ru": "Улица и номер",
-    "uk": "Вулиця і номер"
-  },
-  "companyPostalCity": {
-    "en": "Postcode and town",
-    "pl": "Kod pocztowy i miasto",
-    "ru": "Индекс и город",
-    "uk": "Індекс і місто"
-  },
   "firstName": {
     "en": "First name",
     "pl": "Imię",
@@ -1284,10 +1266,10 @@
     "uk": "Доставка до пункту InPost {point}: {address}."
   },
   "stripeInvoiceNotice": {
-    "en": "VAT invoice for {company}, NIP {nip}.",
-    "pl": "Faktura VAT na {company}, NIP {nip}.",
-    "ru": "Фактура с НДС на {company}, NIP {nip}.",
-    "uk": "Фактура з ПДВ на {company}, NIP {nip}."
+    "en": "VAT invoice to NIP {nip}.",
+    "pl": "Faktura VAT na NIP {nip}.",
+    "ru": "Фактура с НДС на NIP {nip}.",
+    "uk": "Фактура з ПДВ на NIP {nip}."
   },
   "requiredField": {
     "en": "Please fill in this field.",
@@ -1318,18 +1300,6 @@
     "pl": "Ten NIP się nie zgadza. Sprawdź cyfry.",
     "ru": "Этот NIP не сходится. Проверьте цифры.",
     "uk": "Цей NIP не сходиться. Перевірте цифри."
-  },
-  "validCompanyText": {
-    "en": "Enter at least 2 characters.",
-    "pl": "Wpisz co najmniej 2 znaki.",
-    "ru": "Введите не меньше 2 символов.",
-    "uk": "Введіть щонайменше 2 символи."
-  },
-  "validPostalCity": {
-    "en": "Enter the postcode and town, e.g. 00-001 Warszawa.",
-    "pl": "Wpisz kod pocztowy i miasto, np. 00-001 Warszawa.",
-    "ru": "Введите индекс и город, например 00-001 Warszawa.",
-    "uk": "Введіть індекс і місто, наприклад 00-001 Warszawa."
   },
   "validPhone": {
     "en": "Enter a valid phone number for the selected country.",

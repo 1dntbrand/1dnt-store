@@ -1,12 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  companyNameMaxLength,
   compactNip,
-  isCompanyText,
   isNipChecksum,
   parseNip,
-  parsePostalCity,
 } from "../../../src/domain/commerce/company";
 
 test("a NIP is ten digits whose last one is the check digit", () => {
@@ -58,41 +55,5 @@ test("a wrong or foreign tax number is not a NIP", () => {
     `${" ".repeat(20)}1234563218`,
   ]) {
     assert.equal(parseNip(typed), null, typed);
-  }
-});
-
-test("a company line needs two characters after trimming and fits its limit", () => {
-  assert.equal(isCompanyText(" AB ", companyNameMaxLength), true);
-  assert.equal(isCompanyText(" A ", companyNameMaxLength), false);
-  assert.equal(isCompanyText("", companyNameMaxLength), false);
-  assert.equal(isCompanyText("a".repeat(200), companyNameMaxLength), true);
-  assert.equal(isCompanyText("a".repeat(201), companyNameMaxLength), false);
-});
-
-test("postcode and town are tidied into one line", () => {
-  const cases: [string, string][] = [
-    ["05-500 Piaseczno", "05-500 Piaseczno"],
-    ["05500 Piaseczno", "05-500 Piaseczno"],
-    [" 05-500,  Piaseczno ", "05-500 Piaseczno"],
-    ["00-503   Warszawa  Śródmieście", "00-503 Warszawa Śródmieście"],
-    ["43-300 Bielsko-Biała", "43-300 Bielsko-Biała"],
-  ];
-  for (const [typed, expected] of cases) {
-    assert.equal(parsePostalCity(typed), expected, typed);
-  }
-});
-
-test("a line without a Polish postcode or a town is refused", () => {
-  for (const typed of [
-    "",
-    "Piaseczno",
-    "Piaseczno 05-500",
-    "05-500",
-    "05-500 12",
-    "5-500 Piaseczno",
-    "05-5000 Piaseczno",
-    `05-500 ${"a".repeat(100)}`,
-  ]) {
-    assert.equal(parsePostalCity(typed), null, typed);
   }
 });

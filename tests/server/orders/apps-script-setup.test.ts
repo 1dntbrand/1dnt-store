@@ -25,7 +25,6 @@ const orderHeader = [
   "Телефон",
   "Эл. почта",
   "NIP",
-  "Фирма",
   "Язык",
   "Оплата",
   "Сумма",
@@ -301,7 +300,7 @@ test("every status colours its whole row", () => {
     '=$A2="Отменён"',
   ]);
   const orders = rulesOf(ORDERS);
-  assert.equal(orders[0].ranges[0].endColumnIndex, 15);
+  assert.equal(orders[0].ranges[0].endColumnIndex, 14);
   assert.deepEqual(orders[0].booleanRule.format, {
     backgroundColor: { red: 1, green: 242 / 255, blue: 204 / 255 },
   });
@@ -390,7 +389,7 @@ test("the owner's filter keeps its conditions and covers the whole table", () =>
           sheetId: book.id(ORDERS),
           startRowIndex: 0,
           startColumnIndex: 0,
-          endColumnIndex: 15,
+          endColumnIndex: 14,
         },
         filterSpecs,
       },
@@ -433,7 +432,7 @@ test("freezes, sizes and formats the sheets, and guards the site's columns", () 
     forSheet(requests, "updateDimensionProperties", book.id(name)).map(
       (update) => (update.properties as { pixelSize: number }).pixelSize,
     );
-  assert.equal(widths(ORDERS).length, 15);
+  assert.equal(widths(ORDERS).length, 14);
   assert.equal(widths(RESTOCK).length, 5);
   assert.equal(widths(SUMMARY).length, 2);
 
@@ -452,12 +451,12 @@ test("freezes, sizes and formats the sheets, and guards the site's columns", () 
       )
       .map(({ cell }) => cell.userEnteredFormat);
   // Text sits at the top of every cell.
-  assert.deepEqual(formatOf(0, 15), [{ verticalAlignment: "TOP" }]);
+  assert.deepEqual(formatOf(0, 14), [{ verticalAlignment: "TOP" }]);
   // A typed tracking number stays text, all its digits kept.
   assert.deepEqual(formatOf(1, 2), [
     { numberFormat: { type: "TEXT", pattern: "@" } },
   ]);
-  assert.deepEqual(formatOf(13, 15), [
+  assert.deepEqual(formatOf(12, 14), [
     {
       numberFormat: {
         type: "NUMBER",
@@ -465,10 +464,9 @@ test("freezes, sizes and formats the sheets, and guards the site's columns", () 
       },
     },
   ]);
-  // «Что изготовить», «Пункт InPost» and «Фирма» wrap.
+  // «Что изготовить» and «Пункт InPost» wrap.
   assert.deepEqual(formatOf(4, 5), [{ wrapStrategy: "WRAP" }]);
   assert.deepEqual(formatOf(5, 6), [{ wrapStrategy: "WRAP" }]);
-  assert.deepEqual(formatOf(10, 11), [{ wrapStrategy: "WRAP" }]);
 
   const guarded = (
     ofKind(requests, "addProtectedRange") as {
@@ -490,9 +488,9 @@ test("freezes, sizes and formats the sheets, and guards the site's columns", () 
     ];
   });
   assert.deepEqual(guarded, [
-    // The header and the site's C–O; the owner's A and B stay free.
-    [book.id(ORDERS), 0, 1, 0, 15, SITE_NOTE],
-    [book.id(ORDERS), 1, null, 2, 15, SITE_NOTE],
+    // The header and the site's C–N; the owner's A and B stay free.
+    [book.id(ORDERS), 0, 1, 0, 14, SITE_NOTE],
+    [book.id(ORDERS), 1, null, 2, 14, SITE_NOTE],
     // The header and B–E; «Статус» in A is the owner's.
     [book.id(RESTOCK), 0, 1, 0, 5, SITE_NOTE],
     [book.id(RESTOCK), 1, null, 1, 5, SITE_NOTE],
@@ -529,11 +527,11 @@ test("«Итоги» gets its labels and formulas over «Заказы»", () => 
   assert.equal(book.formulas.length, 1);
   const [formulas] = book.formulas;
   assert.equal(formulas[0], "=COUNTA('Заказы'!C2:C)");
-  assert.equal(formulas[1], "=SUM('Заказы'!N2:N)");
-  assert.equal(formulas[2], "=SUM('Заказы'!O2:O)");
+  assert.equal(formulas[1], "=SUM('Заказы'!M2:M)");
+  assert.equal(formulas[2], "=SUM('Заказы'!N2:N)");
   assert.equal(
     formulas[5],
-    "=SUMIFS('Заказы'!N2:N,'Заказы'!D2:D,\">=\"&EOMONTH(TODAY(),-1)+1," +
+    "=SUMIFS('Заказы'!M2:M,'Заказы'!D2:D,\">=\"&EOMONTH(TODAY(),-1)+1," +
       "'Заказы'!D2:D,\"<\"&EOMONTH(TODAY(),0)+1)",
   );
   assert.equal(formulas[9], "=COUNTIF('Заказы'!A2:A,\"Новый\")");

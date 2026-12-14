@@ -185,26 +185,34 @@ test("accepts a long email the checkout form accepts", () => {
 
 // --- Company for a VAT invoice --------------------------------------------
 
-const company = {
-  nip: " PL 123-456-32-18 ",
-  name: " Psia Szkoła Anna Nowak ",
-  street: " ul. Leśna 12/4 ",
-  postalCity: " 05500   Piaseczno ",
-};
+const company = { nip: " PL 123-456-32-18 " };
 
-test("a company is tidied: NIP as ten digits, texts trimmed, postcode with a dash", () => {
+test("a company is its NIP, kept as ten digits", () => {
   const result = parseCheckoutInput({
     ...checkout,
     contact: { ...checkout.contact, company },
   });
 
   assert.ok(result.ok);
-  assert.deepEqual(result.value.contact.company, {
-    nip: "1234563218",
-    name: "Psia Szkoła Anna Nowak",
-    street: "ul. Leśna 12/4",
-    postalCity: "05-500 Piaseczno",
+  assert.deepEqual(result.value.contact.company, { nip: "1234563218" });
+});
+
+test("a company name and address from an older form are dropped", () => {
+  const result = parseCheckoutInput({
+    ...checkout,
+    contact: {
+      ...checkout.contact,
+      company: {
+        ...company,
+        name: "Psia Szkoła Anna Nowak",
+        street: "ul. Leśna 12/4",
+        postalCity: "05-500 Piaseczno",
+      },
+    },
   });
+
+  assert.ok(result.ok);
+  assert.deepEqual(result.value.contact.company, { nip: "1234563218" });
 });
 
 test("a purchase for oneself has no company at all", () => {
@@ -219,11 +227,7 @@ test("returns the field path for an invalid company field", () => {
     [{ ...company, nip: "1111111111" }, "contact.company.nip"],
     [{ ...company, nip: "DE123456789" }, "contact.company.nip"],
     [{ ...company, nip: "1".repeat(21) }, "contact.company.nip"],
-    [{ ...company, name: " A " }, "contact.company.name"],
-    [{ ...company, name: "a".repeat(201) }, "contact.company.name"],
-    [{ ...company, street: "" }, "contact.company.street"],
-    [{ ...company, postalCity: "Piaseczno" }, "contact.company.postalCity"],
-    [{ nip: company.nip }, "contact.company.name"],
+    [{}, "contact.company.nip"],
   ] as const;
 
   for (const [invalid, field] of cases) {

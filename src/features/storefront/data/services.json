@@ -276,7 +276,7 @@
               ]
             },
             "Payments are handled by an external payment provider. We never receive your card details.",
-            "VAT invoice: if you buy for a company, choose “Company” in the order form and enter the company’s NIP, name and address before paying. We issue the VAT invoice to these details and send it to the email given in the order. If you buy privately and need an invoice in your name, without a NIP, ask us by email."
+            "VAT invoice: if you buy for a company, choose “Company” in the order form and enter the company’s NIP before paying. We issue the VAT invoice to the company with this NIP and send it to the email given in the order. If you buy privately and need an invoice in your name, or the NIP was not entered before paying, email us within 3 months of the end of the month of purchase."
           ]
         },
         {
@@ -347,7 +347,7 @@
               "list": [
                 "Orders: first and last name, email, phone, InPost point and the order itself. Needed to perform the contract: make and send the order and contact you (Art. 6(1)(b) GDPR).",
                 "Sales records are kept because tax and accounting rules require it (Art. 6(1)(c) GDPR).",
-                "VAT invoice for a company: the company’s NIP, name and address. Needed to issue the invoice, as tax rules require (Art. 6(1)(c) GDPR).",
+                "VAT invoice for a company: the company’s NIP. We take the company’s name and address for the invoice from the REGON register (GUS) by its NIP. Needed to issue the invoice, as tax rules require (Art. 6(1)(c) GDPR).",
                 "Restock alerts: email, product and language. Used only to tell you when the variant is back, with your consent (Art. 6(1)(a) GDPR).",
                 "Protecting the form from abuse: your IP address is used briefly to limit how often requests can be sent (Art. 6(1)(f) GDPR)."
               ]
@@ -423,7 +423,7 @@
         {
           "title": "Order form",
           "blocks": [
-            "What you enter in the order form — first and last name, email, phone, InPost point and, when buying for a company, its NIP, name and address — is saved only in this browser tab, so you don’t have to type it again after returning from the payment page. It is removed when you close the tab or pay for the order."
+            "What you enter in the order form — first and last name, email, phone, InPost point and, when buying for a company, its NIP — is saved only in this browser tab, so you don’t have to type it again after returning from the payment page. It is removed when you close the tab or pay for the order."
           ]
         },
         {
@@ -831,7 +831,7 @@
               ]
             },
             "Платёж обрабатывает внешний платёжный оператор. Данные карты мы не получаем.",
-            "Фактура с НДС: если вы покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP, название и адрес фирмы. Фактуру с НДС выставим на эти данные и пришлём на почту, указанную в заказе. Если вы покупаете как частное лицо и вам нужна фактура на ваше имя без NIP, напишите нам на почту."
+            "Фактура с НДС: если вы покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP. Фактуру с НДС выставим на фирму с этим NIP и пришлём на почту, указанную в заказе. Если вы покупаете как частное лицо и вам нужна фактура на ваше имя или NIP не был указан до оплаты, напишите нам на почту в течение 3 месяцев после окончания месяца покупки."
           ]
         },
         {
@@ -907,7 +907,7 @@
               "list": [
                 "Заказ: имя, фамилия, почта, телефон, пункт InPost и состав заказа. Нужны, чтобы выполнить договор: изготовить и отправить заказ и связаться с вами (ст. 6(1)(b) RODO).",
                 "Документы о продаже храним, потому что этого требуют налоговые и бухгалтерские правила (ст. 6(1)(c) RODO).",
-                "Фактура с НДС на фирму: NIP, название и адрес фирмы. Нужны, чтобы выставить фактуру, как требуют налоговые правила (ст. 6(1)(c) RODO).",
+                "Фактура с НДС на фирму: NIP. Название и адрес фирмы для фактуры берём по NIP из реестра REGON (GUS). Нужны, чтобы выставить фактуру, как требуют налоговые правила (ст. 6(1)(c) RODO).",
                 "Уведомление о поступлении: почта, изделие и язык. Используем только чтобы написать, когда вариант появится, с вашего согласия (ст. 6(1)(a) RODO).",
                 "Защита формы от злоупотреблений: IP-адрес ненадолго используется для ограничения частоты запросов (ст. 6(1)(f) RODO)."
               ]
@@ -983,7 +983,7 @@
         {
           "title": "Форма заказа",
           "blocks": [
-            "Данные из формы заказа — имя, фамилия, почта, телефон, пункт InPost, а при покупке на фирму и её NIP, название и адрес — сохраняются только в этой вкладке браузера, чтобы не вводить их заново после возврата со страницы оплаты. Они удаляются, когда вы закрываете вкладку или оплачиваете заказ."
+            "Данные из формы заказа — имя, фамилия, почта, телефон, пункт InPost, а при покупке на фирму и её NIP — сохраняются только в этой вкладке браузера, чтобы не вводить их заново после возврата со страницы оплаты. Они удаляются, когда вы закрываете вкладку или оплачиваете заказ."
           ]
         },
         {
@@ -1385,7 +1385,7 @@
               ]
             },
             "Płatności obsługuje zewnętrzny operator płatności. Nie otrzymujemy danych Twojej karty.",
-            "Faktura VAT: jeśli kupujesz na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP, nazwę i adres firmy. Fakturę VAT wystawimy na te dane i wyślemy na e-mail podany w zamówieniu. Jeśli kupujesz prywatnie i potrzebujesz faktury na swoje imię i nazwisko, bez NIP, napisz do nas e-mailem."
+            "Faktura VAT: jeśli kupujesz na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP. Fakturę VAT wystawimy na firmę o tym numerze NIP i wyślemy na e-mail podany w zamówieniu. Jeśli kupujesz prywatnie i potrzebujesz faktury na swoje imię i nazwisko albo NIP nie został podany przed płatnością, napisz do nas e-mailem w ciągu 3 miesięcy od końca miesiąca zakupu."
           ]
         },
         {
@@ -1456,7 +1456,7 @@
               "list": [
                 "Zamówienie: imię, nazwisko, e-mail, telefon, punkt InPost i skład zamówienia. Potrzebne do wykonania umowy: wykonania i wysłania zamówienia oraz kontaktu z Tobą (art. 6 ust. 1 lit. b RODO).",
                 "Dokumenty sprzedaży przechowujemy, bo wymagają tego przepisy podatkowe i rachunkowe (art. 6 ust. 1 lit. c RODO).",
-                "Faktura VAT na firmę: NIP, nazwa i adres firmy. Potrzebne, by wystawić fakturę, czego wymagają przepisy podatkowe (art. 6 ust. 1 lit. c RODO).",
+                "Faktura VAT na firmę: NIP. Nazwę i adres firmy do faktury pobieramy na podstawie NIP z rejestru REGON (GUS). Potrzebne, by wystawić fakturę, czego wymagają przepisy podatkowe (art. 6 ust. 1 lit. c RODO).",
                 "Powiadomienie o dostępności: e-mail, produkt i język. Używamy ich tylko, by napisać, gdy wariant wróci, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO).",
                 "Ochrona formularza przed nadużyciami: adres IP jest krótko używany do ograniczenia liczby zapytań (art. 6 ust. 1 lit. f RODO)."
               ]
@@ -1532,7 +1532,7 @@
         {
           "title": "Formularz zamówienia",
           "blocks": [
-            "Dane wpisane w formularzu zamówienia — imię, nazwisko, e-mail, telefon, punkt InPost, a przy zakupie na firmę także NIP, nazwa i adres firmy — są zapisane tylko w tej karcie przeglądarki, aby nie trzeba było wpisywać ich ponownie po powrocie ze strony płatności. Znikają po zamknięciu karty i po opłaceniu zamówienia."
+            "Dane wpisane w formularzu zamówienia — imię, nazwisko, e-mail, telefon, punkt InPost, a przy zakupie na firmę także NIP — są zapisane tylko w tej karcie przeglądarki, aby nie trzeba było wpisywać ich ponownie po powrocie ze strony płatności. Znikają po zamknięciu karty i po opłaceniu zamówienia."
           ]
         },
         {
@@ -1934,7 +1934,7 @@
               ]
             },
             "Платіж обробляє зовнішній платіжний оператор. Дані картки ми не отримуємо.",
-            "Фактура з ПДВ: якщо ви купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP, назву й адресу фірми. Фактуру з ПДВ виставимо на ці дані й надішлемо на пошту, вказану в замовленні. Якщо ви купуєте як приватна особа й потрібна фактура на ваше ім’я без NIP, напишіть нам на пошту."
+            "Фактура з ПДВ: якщо ви купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP. Фактуру з ПДВ виставимо на фірму з цим NIP і надішлемо на пошту, вказану в замовленні. Якщо ви купуєте як приватна особа й потрібна фактура на ваше ім’я або NIP не було вказано до оплати, напишіть нам на пошту протягом 3 місяців після закінчення місяця покупки."
           ]
         },
         {
@@ -2007,7 +2007,7 @@
               "list": [
                 "Замовлення: ім’я, прізвище, пошта, телефон, пункт InPost і склад замовлення. Потрібні, щоб виконати договір: виготовити й надіслати замовлення та зв’язатися з вами (ст. 6(1)(b) GDPR).",
                 "Документи про продаж зберігаємо, бо цього вимагають податкові й бухгалтерські правила (ст. 6(1)(c) GDPR).",
-                "Фактура з ПДВ на фірму: NIP, назва й адреса фірми. Потрібні, щоб виставити фактуру, як вимагають податкові правила (ст. 6(1)(c) GDPR).",
+                "Фактура з ПДВ на фірму: NIP. Назву й адресу фірми для фактури беремо за NIP із реєстру REGON (GUS). Потрібні, щоб виставити фактуру, як вимагають податкові правила (ст. 6(1)(c) GDPR).",
                 "Сповіщення про надходження: пошта, виріб і мова. Використовуємо лише, щоб написати, коли варіант з’явиться, за вашою згодою (ст. 6(1)(a) GDPR).",
                 "Захист форми від зловживань: IP-адреса ненадовго використовується для обмеження частоти запитів (ст. 6(1)(f) GDPR)."
               ]
@@ -2083,7 +2083,7 @@
         {
           "title": "Форма замовлення",
           "blocks": [
-            "Дані з форми замовлення — ім’я, прізвище, пошта, телефон, пункт InPost, а під час купівлі на фірму також її NIP, назва й адреса — зберігаються лише в цій вкладці браузера, щоб не вводити їх знову після повернення зі сторінки оплати. Вони видаляються, коли ви закриваєте вкладку або оплачуєте замовлення."
+            "Дані з форми замовлення — ім’я, прізвище, пошта, телефон, пункт InPost, а під час купівлі на фірму також її NIP — зберігаються лише в цій вкладці браузера, щоб не вводити їх знову після повернення зі сторінки оплати. Вони видаляються, коли ви закриваєте вкладку або оплачуєте замовлення."
           ]
         },
         {

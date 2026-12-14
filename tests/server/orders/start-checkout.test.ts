@@ -760,12 +760,7 @@ test("a failure finding the other tabs does not stop the new checkout", async (t
   assert.ok(errors.mock.callCount() > 0);
 });
 
-const company = {
-  nip: "123-456-32-18",
-  name: "Psia Szkoła Anna Nowak",
-  street: "ul. Leśna 12/4",
-  postalCity: "05-500 Piaseczno",
-};
+const company = { nip: "123-456-32-18" };
 const withCompany = (fields: Partial<typeof company> = {}) => ({
   contact: { ...request().contact, company: { ...company, ...fields } },
 });
@@ -791,20 +786,10 @@ test("a purchase for oneself keeps the fingerprint it had before companies", () 
   );
 });
 
-test("the company is part of the request: another NIP or name is another request", () => {
+test("the company is part of the request: another NIP is another request", () => {
   const base = fingerprintOf(withCompany());
   assert.notEqual(base, fingerprintOf());
   assert.notEqual(fingerprintOf(withCompany({ nip: "5213641211" })), base);
-  assert.notEqual(fingerprintOf(withCompany({ name: "Inna firma" })), base);
-  assert.notEqual(
-    fingerprintOf(withCompany({ postalCity: "00-503 Warszawa" })),
-    base,
-  );
-  // The same company typed differently is the same request.
-  assert.equal(
-    fingerprintOf(
-      withCompany({ nip: "PL1234563218", postalCity: "05500 Piaseczno" }),
-    ),
-    base,
-  );
+  // The same NIP typed differently is the same request.
+  assert.equal(fingerprintOf(withCompany({ nip: "PL1234563218" })), base);
 });

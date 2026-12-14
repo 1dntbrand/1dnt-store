@@ -225,7 +225,7 @@ export function Checkout({
   // Enter in a text field goes on to the next one, as the "Next" key on a
   // phone keyboard promises, instead of submitting a half-filled form and
   // marking every field still ahead as missing. From the last one (the
-  // phone, or the company's town) it goes on to the pickup point while none
+  // phone, or the company's NIP) it goes on to the pickup point while none
   // is chosen; after that Enter submits.
   function moveOnEnter(event: KeyboardEvent<HTMLFormElement>) {
     if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
