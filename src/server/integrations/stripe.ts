@@ -1,6 +1,7 @@
 import Stripe from "stripe";
 import { variantPhoto } from "@/features/storefront/data/product-photos";
 import {
+  invoiceNotice,
   pickupNotice,
   setDiscountLabel,
   type OrderSnapshot,
@@ -148,6 +149,34 @@ export function setDiscountAmount(snapshot: OrderSnapshot): number {
 
 // Stripe's limit for custom_text messages.
 const CUSTOM_TEXT_MAX = 1200;
+// Stripe's limit for one metadata value.
+const METADATA_VALUE_MAX = 500;
+
+/**
+ * What Stripe keeps about the order: its id, and for a company buyer the
+ * NIP and the name, so a payment found in the Dashboard or in a payments
+ * export shows who needs a VAT invoice.
+ */
+export function orderMetadata(order: StoredOrder): Record<string, string> {
+  const company = order.snapshot.contact.company;
+  return {
+    orderId: order.orderId,
+    ...(company
+      ? {
+          invoiceNip: company.nip,
+          invoiceCompany: company.name.slice(0, METADATA_VALUE_MAX),
+        }
+      : {}),
+  };
+}
+
+/** The line above the pay button: the pickup point, then the invoice. */
+function submitMessage(snapshot: OrderSnapshot): string {
+  return [pickupNotice(snapshot), invoiceNotice(snapshot)]
+    .filter((line) => line !== null)
+    .join(" ")
+    .slice(0, CUSTOM_TEXT_MAX);
+}
 
 /** InPost's own names; orders stored before the point type was kept have
  * none and read as plain "InPost". */
@@ -205,13 +234,11 @@ export function buildCheckoutParams(
         },
       ],
       custom_text: {
-        submit: {
-          message: pickupNotice(order.snapshot).slice(0, CUSTOM_TEXT_MAX),
-        },
+        submit: { message: submitMessage(order.snapshot) },
       },
       client_reference_id: order.orderId,
-      metadata: { orderId: order.orderId },
-      payment_intent_data: { metadata: { orderId: order.orderId } },
+      metadata: orderMetadata(order),
+      payment_intent_data: { metadata: orderMetadata(order) },
       customer_email: order.snapshot.contact.email,
       // Stripe doesn't have Ukrainian language,
       // "auto" picks language from user's browser settings

@@ -166,7 +166,7 @@ export const writeRestockRequest = async (value: RestockRequest) => {
 // Orders sheet «Заказы»
 // ---------------------------------------------------------------------------
 
-// The site's part of a row of «Заказы», columns C–M: the order, the payment
+// The site's part of a row of «Заказы», columns C–O: the order, the payment
 // state and the sums. Labels are formatted here so the script stays a thin
 // writer. The owner's columns A and B (status, tracking number) are not part
 // of the payload.
@@ -177,6 +177,11 @@ export type OrderSheetPayload = {
   customerName: string;
   phone: string;
   email: string;
+  // For a VAT invoice: the company's NIP (ten digits, to copy into the
+  // invoicing system), and its name and address on three lines («Фирма»).
+  // Empty when the shopper bought for themselves.
+  nip: string;
+  companyLabel: string;
   // The shopper's site language, so the owner can reply in it.
   languageLabel: string;
   pickupPointLabel: string;
@@ -195,6 +200,7 @@ export const buildOrderSheetPayload = (
 ): OrderSheetPayload => {
   const { snapshot, orderId, paidAt } = order;
   if (!paidAt) throw new Error(`Order ${orderId} has no payment date`);
+  const company = snapshot.contact.company;
 
   return {
     orderId,
@@ -205,6 +211,10 @@ export const buildOrderSheetPayload = (
     customerName: `${snapshot.contact.firstName} ${snapshot.contact.lastName}`,
     phone: snapshot.contact.phone,
     email: snapshot.contact.email,
+    nip: company?.nip ?? "",
+    companyLabel: company
+      ? [company.name, company.street, company.postalCity].join("\n")
+      : "",
     languageLabel: languageName(snapshot.language),
     pickupPointLabel: `${snapshot.pickupPoint.id} · ${snapshot.pickupPoint.address}`,
     paymentLabel: paymentLabel(order),

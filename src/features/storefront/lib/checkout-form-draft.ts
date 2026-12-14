@@ -1,3 +1,8 @@
+import {
+  emptyCompanyValues,
+  type BuyerType,
+  type CompanyValues,
+} from "./checkout-company";
 import type { PickupPoint } from "./inpost-geowidget";
 
 // What the shopper typed into the checkout, kept for this browser tab only.
@@ -14,9 +19,18 @@ export type CheckoutFormDraft = {
   /** ISO country of the phone field, e.g. "PL". */
   phoneCountry: string;
   pickupPoint: PickupPoint | null;
+  /** Buying for themselves or for a company. A draft saved before
+   * companies existed reads as "person". */
+  buyerType: BuyerType;
+  /** Kept while the shopper buys for themselves too, so switching back to
+   * the company brings back what was typed. */
+  company: CompanyValues;
 };
 
 const textFields = ["firstName", "lastName", "email", "phone"] as const;
+const companyTextFields = Object.keys(
+  emptyCompanyValues,
+) as (keyof CompanyValues)[];
 // Generous limits: a draft is only a convenience, the form checks the rest.
 const MAX_TEXT = 300;
 
@@ -68,7 +82,19 @@ export function readFormDraft(storage: Storage): CheckoutFormDraft | null {
     const pickupPoint = readPickupPoint(parsed.pickupPoint);
     if (pickupPoint === undefined) return null;
 
-    return { values, phoneCountry, pickupPoint };
+    // The company part is optional: a broken one is dropped, not the draft.
+    const buyerType: BuyerType =
+      parsed.buyerType === "company" ? "company" : "person";
+    const savedCompany = parsed.company;
+    const company =
+      isRecord(savedCompany) &&
+      companyTextFields.every((name) => isText(savedCompany[name]))
+        ? (Object.fromEntries(
+            companyTextFields.map((name) => [name, savedCompany[name]]),
+          ) as CompanyValues)
+        : emptyCompanyValues;
+
+    return { values, phoneCountry, pickupPoint, buyerType, company };
   } catch {
     // Blocked storage or broken JSON: start with an empty form.
     return null;

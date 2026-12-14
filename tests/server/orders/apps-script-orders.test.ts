@@ -10,7 +10,7 @@ const source = readFileSync(
   "utf8",
 );
 
-// The owner's A–B, then the site's C–M.
+// The owner's A–B, then the site's C–O.
 const header = [
   "Статус заказа",
   "Трек-номер",
@@ -21,6 +21,8 @@ const header = [
   "Покупатель",
   "Телефон",
   "Эл. почта",
+  "NIP",
+  "Фирма",
   "Язык",
   "Оплата",
   "Сумма",
@@ -36,6 +38,8 @@ const order = {
   customerName: "Anna Nowak",
   phone: "+48 500 000 000",
   email: "anna@example.com",
+  nip: "1234563218",
+  companyLabel: "Psia Szkoła Anna Nowak\nul. Leśna 12/4\n05-500 Piaseczno",
   languageLabel: "Польский",
   pickupPointLabel: "WAW-DEMO · Adres testowy",
   paymentLabel: "Оплачено",
@@ -171,10 +175,24 @@ test("creates a row: «Новый» in A, the site's columns from C", () => {
     order.customerName,
     order.phone,
     order.email,
+    order.nip,
+    order.companyLabel,
     order.languageLabel,
     order.paymentLabel,
   ]);
   assert.deepEqual(row.slice(at("Сумма")), [282.99, 0]);
+});
+
+test("a payload without the company, from an older site, leaves its cells empty", () => {
+  const book = createOrdersBook();
+  const { nip, companyLabel, ...older } = withSums;
+  assert.ok(nip && companyLabel);
+
+  assert.deepEqual(book.submit(older), { ok: true, status: "created" });
+  const row = book.state.rows[1];
+  assert.equal(row[at("NIP")], "");
+  assert.equal(row[at("Фирма")], "");
+  assert.equal(row[at("Язык")], order.languageLabel);
 });
 
 test("writes the site's columns in one request, the sums with money format", () => {
@@ -220,7 +238,7 @@ test("a later sync keeps the owner's status and tracking number", () => {
   assert.deepEqual(row.slice(at("Сумма")), [282.99, 50]);
 });
 
-test("a payload without sums, from an older site, leaves L and M alone", () => {
+test("a payload without sums, from an older site, leaves N and O alone", () => {
   const book = createOrdersBook();
   book.submit(withSums);
 

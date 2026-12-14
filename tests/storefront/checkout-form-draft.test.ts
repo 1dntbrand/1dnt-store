@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { emptyCompanyValues } from "../../src/features/storefront/lib/checkout-company";
 import {
   FORM_DRAFT_KEY,
   clearFormDraft,
@@ -47,6 +48,15 @@ const draft: CheckoutFormDraft = {
     address: "Marszałkowska 1, 00-001 Warszawa",
     description: "Przy wejściu",
   },
+  buyerType: "person",
+  company: emptyCompanyValues,
+};
+
+const company = {
+  nip: "123-456-32-18",
+  companyName: "Psia Szkoła Anna Nowak",
+  companyStreet: "ul. Leśna 12/4",
+  companyPostalCity: "05-500 Piaseczno",
 };
 
 test("a saved draft is read back, with or without a pickup point", () => {
@@ -105,4 +115,52 @@ test("a blocked storage never throws", () => {
   assert.equal(readFormDraft(storage), null);
   assert.doesNotThrow(() => saveFormDraft(storage, draft));
   assert.doesNotThrow(() => clearFormDraft(storage));
+});
+
+test("the buyer type and the company come back, kept while buying privately too", () => {
+  const storage = memoryStorage();
+  saveFormDraft(storage, { ...draft, buyerType: "company", company });
+  assert.deepEqual(readFormDraft(storage), {
+    ...draft,
+    buyerType: "company",
+    company,
+  });
+
+  saveFormDraft(storage, { ...draft, buyerType: "person", company });
+  assert.deepEqual(readFormDraft(storage), { ...draft, company });
+});
+
+test("a draft saved before companies existed reads as buying privately", () => {
+  const storage = memoryStorage();
+  const { values, phoneCountry, pickupPoint } = draft;
+  storage.setItem(
+    FORM_DRAFT_KEY,
+    JSON.stringify({ values, phoneCountry, pickupPoint }),
+  );
+  assert.deepEqual(readFormDraft(storage), draft);
+});
+
+test("a broken company part is dropped, the contacts stay", () => {
+  const storage = memoryStorage();
+  for (const broken of [
+    { buyerType: "company", company: null },
+    { buyerType: "company", company: { ...company, nip: 5 } },
+    { buyerType: "company", company: { nip: "1234563218" } },
+    {
+      buyerType: "company",
+      company: { ...company, companyName: "x".repeat(301) },
+    },
+  ]) {
+    storage.setItem(FORM_DRAFT_KEY, JSON.stringify({ ...draft, ...broken }));
+    assert.deepEqual(readFormDraft(storage), {
+      ...draft,
+      buyerType: "company",
+      company: emptyCompanyValues,
+    });
+  }
+  storage.setItem(
+    FORM_DRAFT_KEY,
+    JSON.stringify({ ...draft, buyerType: "firm", company }),
+  );
+  assert.deepEqual(readFormDraft(storage), { ...draft, company });
 });

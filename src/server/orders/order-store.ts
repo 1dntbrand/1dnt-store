@@ -754,8 +754,9 @@ export const failJob = async (
 };
 
 /**
- * Removes the shopper's contact (name, email, phone) from orders that no
- * longer need it; the rest of the snapshot stays for the records:
+ * Removes the shopper's contact (name, email, phone, and the company for a
+ * VAT invoice, kept inside it) from orders that no longer need it; the rest
+ * of the snapshot stays for the records:
  * - unpaid orders (expired, failed) created before `unpaidBefore`;
  * - paid orders, refunded or not, paid before `paidBefore`.
  * `snapshot ? 'contact'` skips orders already cleaned, so a repeated run

@@ -318,6 +318,10 @@ test("a field error points at that form control", () => {
     "contact.lastName": "lastName",
     "contact.email": "email",
     "contact.phone": "phone",
+    "contact.company.nip": "nip",
+    "contact.company.name": "companyName",
+    "contact.company.street": "companyStreet",
+    "contact.company.postalCity": "companyPostalCity",
     termsAccepted: "terms",
   } as const;
   for (const [field, control] of Object.entries(cases)) {
@@ -365,4 +369,44 @@ test("an answer that is not JSON: 5xx is retried, anything else is an error", ()
   assert.deepEqual(act(502, "Bad gateway"), { type: "retry" });
   assert.deepEqual(act(404, null), { type: "error" });
   assert.deepEqual(act(200, null), { type: "error" });
+});
+
+const company = {
+  nip: "1234563218",
+  name: "Psia Szkoła Anna Nowak",
+  street: "ul. Leśna 12/4",
+  postalCity: "05-500 Piaseczno",
+};
+const withCompany = (fields: Partial<typeof company> = {}) =>
+  keyOf({
+    contact: { ...draft().contact, company: { ...company, ...fields } },
+  });
+
+test("a purchase for oneself keeps the key it had before companies", () => {
+  assert.equal(
+    keyOf(),
+    JSON.stringify({
+      items: [
+        { id: "base/collar/khaki/S", qty: 1 },
+        { id: "base/leash/black/1.5", qty: 1 },
+      ],
+      firstName: "Anna",
+      lastName: "Nowak",
+      email: "anna@example.com",
+      phone: "+48512345678",
+      pickupPointId: "WAW-DEMO",
+      language: "pl",
+    }),
+  );
+});
+
+test("buying as a company, or for another company, changes the key", () => {
+  const base = withCompany();
+  assert.notEqual(base, keyOf());
+  assert.notEqual(withCompany({ nip: "5213641211" }), base);
+  assert.notEqual(withCompany({ name: "Inna firma" }), base);
+  assert.notEqual(withCompany({ street: "ul. Polna 1" }), base);
+  assert.notEqual(withCompany({ postalCity: "00-503 Warszawa" }), base);
+  // Spaces around the company's texts are the same data.
+  assert.equal(withCompany({ name: " Psia Szkoła Anna Nowak " }), base);
 });

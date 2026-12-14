@@ -2852,6 +2852,99 @@ dialog::backdrop {
   }
 }
 
+/* Who buys: for themselves or for a company. In a narrow form the choice
+   takes its own row under the title, two halves a finger can hit. Where
+   the form has room it shares the title's row and is no taller than the
+   title, so the checkout keeps its height (it fits a 1280 by 720 window). */
+.contact-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+.buyer-switch {
+  display: flex;
+  flex: 1 1 100%;
+  gap: var(--space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.buyer-switch label {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--control-radius);
+  color: var(--muted);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    border-color var(--control-transition),
+    color var(--control-transition);
+}
+/* The real radio lies over its label, unseen: it takes the tap, the arrow
+   keys and the screen reader's "1 of 2". */
+.buyer-switch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.buyer-switch label:has(input:checked) {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  color: var(--ink);
+}
+.buyer-switch label:has(input:focus-visible) {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+@media (hover: hover) {
+  .buyer-switch label:hover {
+    border-color: var(--control-line);
+    color: var(--ink);
+  }
+}
+@container checkout-form (min-width: 500px) {
+  .buyer-switch {
+    flex: none;
+    /* 32px of buttons in the title's 25px line. */
+    margin-block: -4px;
+  }
+  .buyer-switch label {
+    flex: none;
+    min-height: 32px;
+  }
+}
+/* The company's fields go on in the contacts' grid, as close as its rows:
+   the error line above already keeps them apart. NIP and name pair up,
+   then street and town, where the form has room; on a phone each field
+   takes the whole width, so a long name stays readable. */
+.checkout-form .contact-fields.company-fields {
+  margin-top: 0;
+}
+.company-fields > label {
+  grid-column: 1 / -1;
+}
+@container checkout-form (min-width: 500px) {
+  .company-fields > label {
+    grid-column: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .company-fields {
+    animation: state-in var(--motion-base) var(--ease-out) both;
+  }
+}
+
 .checkout-phone-control {
   position: relative;
 }

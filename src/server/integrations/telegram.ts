@@ -77,17 +77,22 @@ export type TelegramMessage = {
 /**
  * The message about a paid order, in Russian for the owner; no I/O. It names
  * the shopper's language, in which the owner writes to them; the contacts
- * stay in the private sheet: a button under the message opens it.
+ * stay in the private sheet: a button under the message opens it. A company
+ * buyer is marked, but its NIP and name stay in the sheet too: a sole
+ * trader's NIP is personal data.
  */
 export function orderMessage(
   order: OrderSnapshot,
   sheetUrl: string,
 ): TelegramMessage {
+  const invoiceLine = order.contact.company
+    ? "\n🏢 Нужна фактура на фирму: NIP и название в таблице"
+    : "";
   return {
     text: `🧾 <b>Новый заказ ${escapeHtml(order.orderId)}</b> — ${zloty(order.total)}
 ${order.items.map((item) => `• ${escapeHtml(item.title)} · ${escapeHtml(item.variant)} × ${item.qty}`).join("\n")}
 📦 InPost ${escapeHtml(order.pickupPoint.id)}: ${escapeHtml(order.pickupPoint.address)}
-🌐 Язык: ${escapeHtml(languageName(order.language))}`,
+🌐 Язык: ${escapeHtml(languageName(order.language))}${invoiceLine}`,
     button: { text: "Контакты покупателя в таблице заказов", url: sheetUrl },
   };
 }

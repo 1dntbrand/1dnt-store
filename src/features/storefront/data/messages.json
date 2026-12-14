@@ -989,6 +989,54 @@
     "ru": "Оформление без регистрации. На эту почту придут сведения о заказе.",
     "uk": "Оформлення без реєстрації. На цю пошту надійдуть відомості про замовлення."
   },
+  "guestCheckoutCompany": {
+    "en": "Order as a guest. We will send the VAT invoice and order updates to your email.",
+    "pl": "Zamów bez rejestracji. Fakturę VAT i informacje o zamówieniu wyślemy na Twój e-mail.",
+    "ru": "Оформление без регистрации. Фактура с НДС и сведения о заказе придут на эту почту.",
+    "uk": "Оформлення без реєстрації. Фактура з ПДВ і відомості про замовлення надійдуть на цю пошту."
+  },
+  "buyerType": {
+    "en": "Buying as",
+    "pl": "Kupuję jako",
+    "ru": "Покупаю как",
+    "uk": "Купую як"
+  },
+  "buyerPerson": {
+    "en": "Individual",
+    "pl": "Osoba prywatna",
+    "ru": "Частное лицо",
+    "uk": "Приватна особа"
+  },
+  "buyerCompany": {
+    "en": "Company",
+    "pl": "Firma",
+    "ru": "Фирма",
+    "uk": "Фірма"
+  },
+  "nip": {
+    "en": "NIP (Polish tax number)",
+    "pl": "NIP",
+    "ru": "NIP",
+    "uk": "NIP"
+  },
+  "companyName": {
+    "en": "Company name",
+    "pl": "Nazwa firmy",
+    "ru": "Название фирмы",
+    "uk": "Назва фірми"
+  },
+  "companyStreet": {
+    "en": "Street and number",
+    "pl": "Ulica i numer",
+    "ru": "Улица и номер",
+    "uk": "Вулиця і номер"
+  },
+  "companyPostalCity": {
+    "en": "Postcode and town",
+    "pl": "Kod pocztowy i miasto",
+    "ru": "Индекс и город",
+    "uk": "Індекс і місто"
+  },
   "firstName": {
     "en": "First name",
     "pl": "Imię",
@@ -1223,6 +1271,12 @@
     "ru": "Доставка в пункт InPost {point}: {address}.",
     "uk": "Доставка до пункту InPost {point}: {address}."
   },
+  "stripeInvoiceNotice": {
+    "en": "VAT invoice for {company}, NIP {nip}.",
+    "pl": "Faktura VAT na {company}, NIP {nip}.",
+    "ru": "Фактура с НДС на {company}, NIP {nip}.",
+    "uk": "Фактура з ПДВ на {company}, NIP {nip}."
+  },
   "requiredField": {
     "en": "Please fill in this field.",
     "pl": "Uzupełnij to pole.",
@@ -1240,6 +1294,30 @@
     "pl": "Wpisz co najmniej 2 litery.",
     "ru": "Введите не меньше 2 букв.",
     "uk": "Введіть щонайменше 2 літери."
+  },
+  "validNip": {
+    "en": "A NIP has 10 digits.",
+    "pl": "NIP ma 10 cyfr.",
+    "ru": "В NIP 10 цифр.",
+    "uk": "NIP має 10 цифр."
+  },
+  "nipChecksum": {
+    "en": "This NIP does not add up. Check the digits.",
+    "pl": "Ten NIP się nie zgadza. Sprawdź cyfry.",
+    "ru": "Этот NIP не сходится. Проверьте цифры.",
+    "uk": "Цей NIP не сходиться. Перевірте цифри."
+  },
+  "validCompanyText": {
+    "en": "Enter at least 2 characters.",
+    "pl": "Wpisz co najmniej 2 znaki.",
+    "ru": "Введите не меньше 2 символов.",
+    "uk": "Введіть щонайменше 2 символи."
+  },
+  "validPostalCity": {
+    "en": "Enter the postcode and town, e.g. 00-001 Warszawa.",
+    "pl": "Wpisz kod pocztowy i miasto, np. 00-001 Warszawa.",
+    "ru": "Введите индекс и город, например 00-001 Warszawa.",
+    "uk": "Введіть індекс і місто, наприклад 00-001 Warszawa."
   },
   "validPhone": {
     "en": "Enter a valid phone number for the selected country.",
