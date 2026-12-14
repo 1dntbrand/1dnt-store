@@ -22,7 +22,8 @@ export type QuoteCartResult =
 const MAX_CART_ROWS = 99;
 
 export const quoteCart = (input: unknown): QuoteCartResult => {
-  const qtyArray = new Map<string, CartItem>();
+  // Rows of the same variant are added up into one line.
+  const linesByVariant = new Map<string, CartItem>();
   if (
     !Array.isArray(input) ||
     input.length === 0 ||
@@ -46,8 +47,8 @@ export const quoteCart = (input: unknown): QuoteCartResult => {
 
     const key = variantKey(row);
 
-    const totalQty = (qtyArray.get(key)?.qty ?? 0) + qty;
-    qtyArray.set(key, {
+    const totalQty = (linesByVariant.get(key)?.qty ?? 0) + qty;
+    linesByVariant.set(key, {
       id: key,
       qty: totalQty,
       collection: row.collection,
@@ -57,7 +58,7 @@ export const quoteCart = (input: unknown): QuoteCartResult => {
     });
   }
 
-  const items = [...qtyArray.values()];
+  const items = [...linesByVariant.values()];
   for (const item of items) {
     const limit = variantLimit(item);
     if (limit === 0) return { ok: false, code: "out_of_stock" };

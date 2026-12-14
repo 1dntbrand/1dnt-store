@@ -30,7 +30,7 @@ const companySchema = z.object({
 });
 
 export const parseCheckoutInput = (input: unknown) => {
-  const contractSchema = z.object({
+  const contactSchema = z.object({
     // The checkout form checks the same rules (src/domain/commerce/contact.ts).
     firstName: z.string().trim().refine(isContactName),
     lastName: z.string().trim().refine(isContactName),
@@ -55,7 +55,7 @@ export const parseCheckoutInput = (input: unknown) => {
 
   const checkoutSchema = z.object({
     attemptId: z.uuid(),
-    contact: contractSchema,
+    contact: contactSchema,
     language: z.enum(["pl", "en", "ru", "uk"]),
     items: z.unknown(),
     pickupPointId: z.string().trim().min(1).max(99),

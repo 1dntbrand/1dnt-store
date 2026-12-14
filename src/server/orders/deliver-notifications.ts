@@ -314,40 +314,28 @@ export async function deliverJob(
   deps: DeliverDeps = deliverDeps,
 ): Promise<JobOutcome> {
   const result = await attemptDelivery(job, deps);
+
   if (result.ok) {
     const sent = await deps.markSent(job, result.resultId);
-
-    if (sent) {
-      return "sent";
-    } else {
-      return "superseded";
-    }
-  } else if (!result.retry || job.attempts >= MAX_ATTEMPTS) {
-    const fail = await deps.fail(job, result.error);
-
-    if (!fail) {
-      return "superseded";
-    } else {
-      await alertSafely(deps, failedJobAlert(job, result.error, deps.now()));
-      return "failed";
-    }
-  } else {
-    // Now plus the pause, both in milliseconds.
-    const nextAttemptAt = new Date(
-      deps.now().getTime() +
-        retryDelayMs(job.attempts, result.retryAfterSeconds),
-    );
-    const rescheduled = await deps.reschedule(job, {
-      error: result.error,
-      nextAttemptAt,
-    });
-
-    if (rescheduled) {
-      return "retry";
-    } else {
-      return "superseded";
-    }
+    return sent ? "sent" : "superseded";
   }
+
+  if (!result.retry || job.attempts >= MAX_ATTEMPTS) {
+    const failed = await deps.fail(job, result.error);
+    if (!failed) return "superseded";
+    await alertSafely(deps, failedJobAlert(job, result.error, deps.now()));
+    return "failed";
+  }
+
+  // Now plus the pause, both in milliseconds.
+  const nextAttemptAt = new Date(
+    deps.now().getTime() + retryDelayMs(job.attempts, result.retryAfterSeconds),
+  );
+  const rescheduled = await deps.reschedule(job, {
+    error: result.error,
+    nextAttemptAt,
+  });
+  return rescheduled ? "retry" : "superseded";
 }
 
 /**

@@ -113,17 +113,10 @@ export async function getOrderResult(
     return notFound;
   }
   const now = deps.now();
-  const valid =
-    deps.secret === undefined
-      ? verifyResultToken(orderId, Number(expiresText), token, now)
-      : verifyResultToken(
-          orderId,
-          Number(expiresText),
-          token,
-          now,
-          deps.secret,
-        );
-  if (!valid) return notFound;
+  // Without a secret of its own (tests pass one), the token is checked
+  // against RESULT_TOKEN_SECRET.
+  if (!verifyResultToken(orderId, Number(expiresText), token, now, deps.secret))
+    return notFound;
 
   let order = await deps.readOrder(orderId);
   if (!order) return notFound;
