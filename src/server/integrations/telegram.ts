@@ -1,5 +1,5 @@
 import type { OrderSnapshot } from "../orders/order-snapshot";
-import { SettingError } from "../setting-error";
+import { requireSetting, SettingError } from "../setting-error";
 import { languageName, zloty } from "./owner-format";
 
 // Telegram messages to the owner about paid orders, sent and
@@ -32,11 +32,7 @@ export const TELEGRAM_API = "https://api.telegram.org";
 export const SEND_TIMEOUT_MS = 10_000;
 
 function chatFrom(tokenName: string, chatName: string): TelegramChat {
-  const token = process.env[tokenName];
-  const chatId = process.env[chatName];
-  if (!token) throw new SettingError(tokenName);
-  if (!chatId) throw new SettingError(chatName);
-  return { token, chatId };
+  return { token: requireSetting(tokenName), chatId: requireSetting(chatName) };
 }
 
 /** The owner's chat (a test chat outside Production). */
@@ -49,8 +45,7 @@ export const alertsChat = (): TelegramChat =>
 
 /** The private sheet with the contacts, linked from every message. */
 export function ordersSheetUrl(): string {
-  const url = process.env.ORDERS_SHEET_URL;
-  if (!url) throw new SettingError("ORDERS_SHEET_URL");
+  const url = requireSetting("ORDERS_SHEET_URL");
   // The whole link from the browser: a bare spreadsheet id would make a
   // link Telegram cannot open.
   if (!url.startsWith("https://")) {

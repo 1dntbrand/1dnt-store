@@ -13,3 +13,12 @@ export class SettingError extends Error {
     this.name = "SettingError";
   }
 }
+
+/** The value of a required environment variable, or a SettingError that
+ * names it. Read when used, not on import: the build and the tests run
+ * without most of them. */
+export function requireSetting(name: string): string {
+  const value = process.env[name];
+  if (!value) throw new SettingError(name);
+  return value;
+}

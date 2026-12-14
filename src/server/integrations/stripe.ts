@@ -8,6 +8,7 @@ import {
 } from "../orders/order-snapshot";
 import type { StoredOrder } from "../orders/order-store";
 import { resultLink } from "../orders/result-token";
+import { requireSetting } from "../setting-error";
 
 // Stripe Checkout (hosted page) for a stored order. Everything sent to
 // Stripe is derived from the stored order, so a retry sends the same
@@ -65,11 +66,12 @@ let client: Stripe | undefined;
 /** Server-only Stripe client, created on first use. */
 export function getStripe(): Stripe {
   if (!client) {
-    const key = process.env.STRIPE_SECRET_KEY;
-    if (!key) throw new Error("STRIPE_SECRET_KEY is not set");
     // The shopper waits on these calls. The default is 80 s per try; with
     // the SDK's two retries a stuck request would hold checkout for minutes.
-    client = new Stripe(key, { timeout: 20_000, maxNetworkRetries: 2 });
+    client = new Stripe(requireSetting("STRIPE_SECRET_KEY"), {
+      timeout: 20_000,
+      maxNetworkRetries: 2,
+    });
   }
   return client;
 }
@@ -92,8 +94,7 @@ export function assetsOrigin(): string | null {
 
 /** Return links built on the server from APP_URL, never from the request. */
 export function returnUrls(order: StoredOrder): ReturnUrls {
-  const appUrl = process.env.APP_URL;
-  if (!appUrl) throw new Error("APP_URL is not set");
+  const appUrl = requireSetting("APP_URL");
   return {
     success: resultLink(order, appUrl),
     // The cart stays in the browser; the storefront reopens the checkout.
@@ -480,9 +481,11 @@ export function constructWebhookEvent(
   rawBody: string,
   signature: string,
 ): Stripe.Event {
-  const secret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!secret) throw new Error("STRIPE_WEBHOOK_SECRET is not set");
-  return getStripe().webhooks.constructEvent(rawBody, signature, secret);
+  return getStripe().webhooks.constructEvent(
+    rawBody,
+    signature,
+    requireSetting("STRIPE_WEBHOOK_SECRET"),
+  );
 }
 
 /**

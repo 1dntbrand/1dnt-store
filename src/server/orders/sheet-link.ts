@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { ORDERS_LAST_COLUMN, type OrderRowPlace } from "../integrations/sheets";
-import { SettingError } from "../setting-error";
+import { requireSetting } from "../setting-error";
 
 // The Telegram button under an order opens the private sheet on that
 // order's row. The row is looked up when the button is tapped, not when the
@@ -12,18 +12,12 @@ import { SettingError } from "../setting-error";
 /** The route the button opens. */
 export const SHEET_LINK_PATH = "/api/orders/sheet";
 
-const setting = (name: string): string => {
-  const value = process.env[name];
-  if (!value) throw new SettingError(name);
-  return value;
-};
-
 /** The link's signature: an HMAC of the order id with the server secret,
  * kept apart from result-page tokens by its own prefix. It does not
  * expire: the owner may open an order months later. */
 export function signSheetLink(
   orderId: string,
-  secret: string = setting("RESULT_TOKEN_SECRET"),
+  secret: string = requireSetting("RESULT_TOKEN_SECRET"),
 ): string {
   return createHmac("sha256", secret)
     .update(`sheet-link.${orderId}`, "utf8")
@@ -33,7 +27,7 @@ export function signSheetLink(
 export function verifySheetLink(
   orderId: string,
   signature: string,
-  secret: string = setting("RESULT_TOKEN_SECRET"),
+  secret: string = requireSetting("RESULT_TOKEN_SECRET"),
 ): boolean {
   const expected = Buffer.from(signSheetLink(orderId, secret));
   const given = Buffer.from(signature);
@@ -43,7 +37,7 @@ export function verifySheetLink(
 /** The button's URL: {APP_URL}/api/orders/sheet?order=…&sig=… */
 export function sheetLinkUrl(
   orderId: string,
-  appUrl: string = setting("APP_URL"),
+  appUrl: string = requireSetting("APP_URL"),
   secret?: string,
 ): string {
   const url = new URL(SHEET_LINK_PATH, appUrl);
