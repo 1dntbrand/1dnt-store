@@ -5,6 +5,7 @@ import { privatePageMetadata } from "@/features/seo/metadata";
 import { StorefrontProvider } from "@/features/storefront/storefront-context";
 import { CheckoutResultView } from "@/features/storefront/components/checkout-result";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
+import { clientKeyOf } from "@/server/integrations/rate-limit";
 import {
   getOrderResult,
   resultDepsFor,
@@ -33,7 +34,7 @@ export default async function CheckoutResultPage({
     expires: one(query.expires),
     token: one(query.token),
   };
-  const clientKey = (await headers()).get("x-vercel-forwarded-for");
+  const clientKey = clientKeyOf(await headers());
   const [result, language] = await Promise.all([
     getOrderResult(link, resultDepsFor(clientKey)),
     requestLanguage(),

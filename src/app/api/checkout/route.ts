@@ -5,7 +5,12 @@ import {
 } from "@/server/alerts/failure-alerts";
 import { errorSummary } from "@/server/http/error-summary";
 import { readJsonBody } from "@/server/http/read-json-body";
-import { checkCheckoutRateLimit } from "@/server/integrations/rate-limit";
+import {
+  checkCheckoutRateLimit,
+  checkClientLimit,
+  clientKeyOf,
+  rateLimitsApply,
+} from "@/server/integrations/rate-limit";
 import {
   startCheckout,
   type StartCheckoutResult,
@@ -16,10 +21,6 @@ import {
 // large bodies.
 const MAX_BODY_BYTES = 16 * 1024;
 
-// Redis is provisioned for Production only. Decide by environment, not by
-// missing variables.
-const rateLimitApplies = () => process.env.VERCEL_ENV === "production";
-
 /**
  * 429 when this client is over the limit, otherwise null. The limit fails
  * open: a Redis outage or a missing setting must not stop every sale, and
@@ -29,24 +30,20 @@ const rateLimitApplies = () => process.env.VERCEL_ENV === "production";
 const limitCheckoutRequest = async (
   request: Request,
 ): Promise<Response | null> => {
-  const clientKey = request.headers.get("x-vercel-forwarded-for");
-
-  if (!clientKey) {
-    console.error("Checkout rate limit skipped", { reason: "no_client" });
-    return null;
-  }
-
-  try {
-    if (await checkCheckoutRateLimit(clientKey)) return null;
-
+  const verdict = await checkClientLimit(
+    checkCheckoutRateLimit,
+    clientKeyOf(request.headers),
+  );
+  if (verdict.status === "over") {
     return Response.json({ ok: false, code: "rate_limited" }, { status: 429 });
-  } catch (error) {
-    console.error("Checkout rate limit skipped", {
-      reason: "unavailable",
-      ...errorSummary(error),
-    });
-    return null;
   }
+  if (verdict.status === "unknown") {
+    console.error("Checkout rate limit skipped", {
+      reason: verdict.reason,
+      ...(verdict.reason === "unavailable" ? errorSummary(verdict.error) : {}),
+    });
+  }
+  return null;
 };
 
 type FailureCode = Extract<StartCheckoutResult, { ok: false }>["code"];
@@ -86,9 +83,8 @@ const statusFor = (code: FailureCode): number => {
 };
 
 export async function POST(request: Request) {
-  if (rateLimitApplies()) {
+  if (rateLimitsApply()) {
     const limitResponse = await limitCheckoutRequest(request);
-
     if (limitResponse) return limitResponse;
   }
 

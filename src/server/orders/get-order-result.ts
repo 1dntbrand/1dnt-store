@@ -9,7 +9,11 @@ import {
   type PaymentEvent,
 } from "./confirm-payment";
 import { deliverOrderJobsSafely } from "./deliver-notifications";
-import { checkResultRateLimit } from "../integrations/rate-limit";
+import {
+  checkClientLimit,
+  checkResultRateLimit,
+  rateLimitsApply,
+} from "../integrations/rate-limit";
 import { errorSummary } from "../http/error-summary";
 import { getOrderById, type StoredOrder } from "./order-store";
 import { alertPaymentRejected, reportsRejection } from "./payment-alerts";
@@ -77,16 +81,15 @@ export const resultDeps: ResultDeps = {
  * be kept waiting by a Redis outage.
  */
 export function resultDepsFor(clientKey: string | null): ResultDeps {
-  if (process.env.VERCEL_ENV !== "production" || !clientKey) return resultDeps;
+  if (!rateLimitsApply()) return resultDeps;
   return {
     ...resultDeps,
     mayAskStripe: async () => {
-      try {
-        return await checkResultRateLimit(clientKey);
-      } catch (error) {
-        console.error("Result rate limit skipped", errorSummary(error));
-        return true;
+      const verdict = await checkClientLimit(checkResultRateLimit, clientKey);
+      if (verdict.status === "unknown" && verdict.reason === "unavailable") {
+        console.error("Result rate limit skipped", errorSummary(verdict.error));
       }
+      return verdict.status !== "over";
     },
   };
 }

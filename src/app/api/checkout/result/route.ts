@@ -1,3 +1,4 @@
+import { clientKeyOf } from "@/server/integrations/rate-limit";
 import {
   getOrderResult,
   resultDepsFor,
@@ -13,7 +14,7 @@ export async function GET(request: Request) {
         expires: params.get("expires"),
         token: params.get("token"),
       },
-      resultDepsFor(request.headers.get("x-vercel-forwarded-for")),
+      resultDepsFor(clientKeyOf(request.headers)),
     );
     return Response.json(result, {
       status: result.status === "not_found" ? 404 : 200,
