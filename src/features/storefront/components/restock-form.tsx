@@ -57,6 +57,8 @@ function RestockRequest({ variant }: { variant: ProductVariant }) {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...variant, email, language }),
+        // The server waits for the order book up to 15 s.
+        signal: AbortSignal.timeout(30_000),
       });
       const result = await response.json().catch(() => null);
 

@@ -45,6 +45,11 @@ export type CheckoutStatus =
 // pressed Stop or the network dropped. Stripe opens well within it.
 const LEAVE_TIMEOUT_MS = 20_000;
 
+// The answer takes a few seconds; past this something hangs, and the
+// shopper may try again: the same attempt brings back the same order and
+// the same payment page, even if the server finished meanwhile.
+const ANSWER_TIMEOUT_MS = 45_000;
+
 /** A control the request can send the shopper back to. */
 export type CheckoutFocusTarget = CheckoutField | "pickup";
 
@@ -166,9 +171,11 @@ export function useCheckoutRequest({
             ...newAttempt,
             termsAccepted: true,
           }),
+          signal: AbortSignal.timeout(ANSWER_TIMEOUT_MS),
         });
       } catch {
-        // No network: the same attempt can be sent again.
+        // No network or no answer in time: the same attempt can be sent
+        // again.
         setStatus({
           kind: "message",
           message: "checkoutTemporaryError",
