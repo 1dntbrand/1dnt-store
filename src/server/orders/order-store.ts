@@ -17,6 +17,10 @@ const getPool = (): pg.Pool => {
     pool = new pg.Pool({
       connectionString: databaseUrl("DATABASE_URL"),
       max: 5,
+      // pg waits for a connection forever by default: a hung connection
+      // would hold a shopper until Vercel stops the function. Neon wakes
+      // from sleep in a few seconds.
+      connectionTimeoutMillis: 10_000,
     });
     pool.on("error", (error) => {
       console.error("Postgres pool error", errorSummary(error));

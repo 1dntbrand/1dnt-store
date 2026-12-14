@@ -81,10 +81,14 @@ export function forgetOpenOrder(storage: Storage, orderId: string): void {
   if (rest.length !== links.length) writeAll(storage, rest);
 }
 
+// The server may ask Stripe and wait for the database; past this the
+// answer is treated as missing and asked for again later.
+const ANSWER_TIMEOUT_MS = 20_000;
+
 /**
  * Asks where an order stands. The server confirms a payment Stripe has
  * finished but not yet reported. null when the answer is not a result
- * (offline, the database down): ask again later.
+ * (offline, the database down, no answer in time): ask again later.
  */
 export async function fetchOrderResult(
   link: ResultLink,
@@ -93,6 +97,7 @@ export async function fetchOrderResult(
     const query = new URLSearchParams(link).toString();
     const response = await fetch(`/api/checkout/result?${query}`, {
       cache: "no-store",
+      signal: AbortSignal.timeout(ANSWER_TIMEOUT_MS),
     });
     const body: unknown = await response.json().catch(() => null);
     return isOrderResult(body) ? body : null;
