@@ -164,6 +164,12 @@
             "We can make a piece to your measurements or wishes. Email us at 1dntbrand@gmail.com with what you need and we will agree the details, price and timing. We start once everything is agreed and paid.",
             "The 14-day right to return does not apply to custom pieces. If one is faulty or differs from what we agreed, you can still make a complaint."
           ]
+        },
+        {
+          "title": "Buying for a company",
+          "blocks": [
+            "The right of withdrawal and the complaint rules above apply to private customers and to sole traders for whom the purchase is not of a professional nature. Other businesses, such as companies, have no right of withdrawal, and warranty liability for defects (rękojmia) is excluded for them."
+          ]
         }
       ],
       [
@@ -270,7 +276,7 @@
               ]
             },
             "Payments are handled by an external payment provider. We never receive your card details.",
-            "VAT invoice: if you buy for a company, choose “Company” in the order form and enter the company’s NIP, name and address before paying. We issue the VAT invoice to these details and send it to the email given in the order."
+            "VAT invoice: if you buy for a company, choose “Company” in the order form and enter the company’s NIP, name and address before paying. We issue the VAT invoice to these details and send it to the email given in the order. If you buy privately and need an invoice in your name, without a NIP, ask us by email."
           ]
         },
         {
@@ -294,7 +300,7 @@
         {
           "title": "Withdrawal and complaints",
           "blocks": [
-            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. We are liable for defects and lack of conformity for 2 years. Returns, complaints and custom orders are described under Returns & complaints. The same rights apply to a sole trader who buys a product not directly related to their business, where it is not of a professional nature to them."
+            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. We are liable for defects and lack of conformity for 2 years. Returns, complaints and custom orders are described under Returns & complaints. The same rights apply to a sole trader who buys a product directly related to their business, where the purchase is not of a professional nature to them, judged in particular by the business activity entered in CEIDG. Other businesses, such as companies, have no right of withdrawal, and warranty liability for defects (rękojmia) is excluded for them."
           ]
         },
         {
@@ -707,6 +713,12 @@
             "Можем сделать изделие по вашим меркам или пожеланиям. Напишите на 1dntbrand@gmail.com, что вам нужно, и мы согласуем детали, цену и срок. Начинаем работу после согласования и оплаты.",
             "Право вернуть изделие в течение 14 дней на индивидуальные заказы не распространяется. Если такое изделие с дефектом или отличается от согласованного, претензию можно подать как обычно."
           ]
+        },
+        {
+          "title": "Покупка на фирму",
+          "blocks": [
+            "Право на отказ от покупки и описанные выше правила рекламаций действуют для частных покупателей и для индивидуальных предпринимателей, для которых покупка не носит профессионального характера. У других фирм, например у spółek, права на отказ нет, а ответственность за дефекты (rękojmia) для них исключена."
+          ]
         }
       ],
       [
@@ -819,7 +831,7 @@
               ]
             },
             "Платёж обрабатывает внешний платёжный оператор. Данные карты мы не получаем.",
-            "Фактура с НДС: если вы покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP, название и адрес фирмы. Фактуру с НДС выставим на эти данные и пришлём на почту, указанную в заказе."
+            "Фактура с НДС: если вы покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP, название и адрес фирмы. Фактуру с НДС выставим на эти данные и пришлём на почту, указанную в заказе. Если вы покупаете как частное лицо и вам нужна фактура на ваше имя без NIP, напишите нам на почту."
           ]
         },
         {
@@ -843,7 +855,7 @@
         {
           "title": "Отказ от покупки и рекламации",
           "blocks": [
-            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. За дефекты и несоответствие договору мы отвечаем 2 года. Порядок возврата, рекламаций и условия индивидуальных заказов описаны в разделе «Возвраты и претензии». Те же права есть у индивидуального предпринимателя, если он покупает изделие не для своей профессиональной деятельности."
+            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. За дефекты и несоответствие договору мы отвечаем 2 года. Порядок возврата, рекламаций и условия индивидуальных заказов описаны в разделе «Возвраты и претензии». Те же права есть у индивидуального предпринимателя, который покупает изделие для своей деятельности, если покупка не носит для него профессионального характера — это определяется прежде всего видом деятельности, указанным в CEIDG. У других фирм, например у spółek, права на отказ от покупки нет, а ответственность за дефекты (rękojmia) для них исключена."
           ]
         },
         {
@@ -1258,6 +1270,12 @@
             "Możemy wykonać produkt według Twoich wymiarów lub życzeń. Napisz na 1dntbrand@gmail.com, czego potrzebujesz, a ustalimy szczegóły, cenę i termin. Pracę zaczynamy po uzgodnieniu wszystkiego i opłaceniu.",
             "Prawo do odstąpienia od umowy w ciągu 14 dni nie obejmuje produktów wykonanych indywidualnie. Jeśli taki produkt jest wadliwy lub niezgodny z ustaleniami, możesz złożyć reklamację."
           ]
+        },
+        {
+          "title": "Zakupy na firmę",
+          "blocks": [
+            "Prawo odstąpienia od umowy i opisane wyżej zasady reklamacji dotyczą klientów prywatnych oraz osób prowadzących jednoosobową działalność, dla których zakup nie ma charakteru zawodowego. Innym firmom, na przykład spółkom, prawo odstąpienia nie przysługuje, a odpowiedzialność z tytułu rękojmi za wady jest wyłączona."
+          ]
         }
       ],
       [
@@ -1367,7 +1385,7 @@
               ]
             },
             "Płatności obsługuje zewnętrzny operator płatności. Nie otrzymujemy danych Twojej karty.",
-            "Faktura VAT: jeśli kupujesz na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP, nazwę i adres firmy. Fakturę VAT wystawimy na te dane i wyślemy na e-mail podany w zamówieniu."
+            "Faktura VAT: jeśli kupujesz na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP, nazwę i adres firmy. Fakturę VAT wystawimy na te dane i wyślemy na e-mail podany w zamówieniu. Jeśli kupujesz prywatnie i potrzebujesz faktury na swoje imię i nazwisko, bez NIP, napisz do nas e-mailem."
           ]
         },
         {
@@ -1391,7 +1409,7 @@
         {
           "title": "Odstąpienie od umowy i reklamacje",
           "blocks": [
-            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania produktu, bez podania przyczyny. Odpowiadamy za wady i niezgodność z umową przez 2 lata. Zasady zwrotów, reklamacji i zamówień indywidualnych opisuje sekcja Zwroty i reklamacje. Te same prawa przysługują osobie prowadzącej jednoosobową działalność gospodarczą, jeśli kupuje produkt niezwiązany bezpośrednio z jej działalnością i nie ma on dla niej charakteru zawodowego."
+            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania produktu, bez podania przyczyny. Odpowiadamy za wady i niezgodność z umową przez 2 lata. Zasady zwrotów, reklamacji i zamówień indywidualnych opisuje sekcja Zwroty i reklamacje. Te same prawa przysługują osobie fizycznej prowadzącej działalność gospodarczą, która kupuje produkt bezpośrednio związany z tą działalnością, jeśli zakup nie ma dla niej charakteru zawodowego, wynikającego zwłaszcza z przedmiotu działalności wpisanego do CEIDG. Innym firmom, na przykład spółkom, prawo odstąpienia nie przysługuje, a odpowiedzialność z tytułu rękojmi za wady jest wyłączona."
           ]
         },
         {
@@ -1801,6 +1819,12 @@
             "Можемо зробити виріб за вашими мірками чи побажаннями. Напишіть на 1dntbrand@gmail.com, що вам потрібно, і ми узгодимо деталі, ціну та строк. Починаємо роботу після узгодження й оплати.",
             "Право повернути виріб протягом 14 днів на індивідуальні замовлення не поширюється. Якщо такий виріб має дефект або відрізняється від узгодженого, претензію можна подати як завжди."
           ]
+        },
+        {
+          "title": "Купівля на фірму",
+          "blocks": [
+            "Право відмовитися від покупки та описані вище правила рекламацій діють для приватних покупців і для фізичних осіб-підприємців, для яких покупка не має професійного характеру. Інші фірми, наприклад spółki, не мають права на відмову, а відповідальність за дефекти (rękojmia) для них виключена."
+          ]
         }
       ],
       [
@@ -1910,7 +1934,7 @@
               ]
             },
             "Платіж обробляє зовнішній платіжний оператор. Дані картки ми не отримуємо.",
-            "Фактура з ПДВ: якщо ви купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP, назву й адресу фірми. Фактуру з ПДВ виставимо на ці дані й надішлемо на пошту, вказану в замовленні."
+            "Фактура з ПДВ: якщо ви купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP, назву й адресу фірми. Фактуру з ПДВ виставимо на ці дані й надішлемо на пошту, вказану в замовленні. Якщо ви купуєте як приватна особа й потрібна фактура на ваше ім’я без NIP, напишіть нам на пошту."
           ]
         },
         {
@@ -1934,7 +1958,7 @@
         {
           "title": "Відмова від покупки та рекламації",
           "blocks": [
-            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. За дефекти й невідповідність договору ми відповідаємо 2 роки. Порядок повернення, рекламацій та умови індивідуальних замовлень описано в розділі «Повернення та претензії». Ті самі права має фізична особа-підприємець, якщо купує виріб не для своєї професійної діяльності."
+            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. За дефекти й невідповідність договору ми відповідаємо 2 роки. Порядок повернення, рекламацій та умови індивідуальних замовлень описано в розділі «Повернення та претензії». Ті самі права має фізична особа-підприємець, яка купує виріб для своєї діяльності, якщо покупка не має для неї професійного характеру — це визначається передусім видом діяльності, зазначеним у CEIDG. Інші фірми, наприклад spółki, не мають права відмовитися від покупки, а відповідальність за дефекти (rękojmia) для них виключена."
           ]
         },
         {

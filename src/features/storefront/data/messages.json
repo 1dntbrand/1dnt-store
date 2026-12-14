@@ -689,6 +689,18 @@
     "ru": "Банковские карты, BLIK, Apple Pay, Google Pay, Revolut Pay и Link на странице оплаты Stripe. Apple Pay и Google Pay появляются на устройствах, которые их поддерживают.",
     "uk": "Банківські картки, BLIK, Apple Pay, Google Pay, Revolut Pay і Link на сторінці оплати Stripe. Apple Pay і Google Pay з’являються на пристроях, які їх підтримують."
   },
+  "faqInvoiceQ": {
+    "en": "Do you issue VAT invoices?",
+    "pl": "Czy wystawiacie faktury VAT?",
+    "ru": "Вы выставляете фактуры с НДС?",
+    "uk": "Ви виставляєте фактури з ПДВ?"
+  },
+  "faqInvoiceA": {
+    "en": "Yes. When buying for a company, choose “Company” in the order form and enter the company’s NIP, name and address before paying: we will send the VAT invoice to the email given in the order. If you buy privately and need an invoice in your name, contact us.",
+    "pl": "Tak. Kupując na firmę, wybierz w formularzu zamówienia „Firma” i przed płatnością podaj NIP, nazwę i adres firmy: fakturę VAT wyślemy na e-mail podany w zamówieniu. Jeśli kupujesz prywatnie i potrzebujesz faktury na swoje imię i nazwisko, napisz do nas.",
+    "ru": "Да. Если покупаете на фирму, выберите в форме заказа «Фирма» и до оплаты укажите NIP, название и адрес фирмы: фактуру с НДС пришлём на почту, указанную в заказе. Если покупаете как частное лицо и нужна фактура на ваше имя, напишите нам.",
+    "uk": "Так. Якщо купуєте на фірму, оберіть у формі замовлення «Фірма» і до оплати вкажіть NIP, назву й адресу фірми: фактуру з ПДВ надішлемо на пошту, вказану в замовленні. Якщо купуєте як приватна особа й потрібна фактура на ваше ім’я, напишіть нам."
+  },
   "faqReturnTitle": {
     "en": "Returns",
     "pl": "Zwroty",
@@ -726,10 +738,10 @@
     "uk": "Чи можна повернути виріб?"
   },
   "faqReturnA": {
-    "en": "Yes. Within 14 days of receiving the accessory, let us know you are withdrawing, no reason needed, then send it back within 14 days. You can try it on as you would in a shop.",
-    "pl": "Tak. W ciągu 14 dni od otrzymania poinformuj nas o odstąpieniu, bez podawania przyczyny, i odeślij produkt w ciągu kolejnych 14 dni. Możesz go przymierzyć tak jak w sklepie.",
-    "ru": "Да. В течение 14 дней после получения сообщите нам об отказе, без объяснения причин, и отправьте изделие обратно в течение следующих 14 дней. Примерить его можно, как в магазине.",
-    "uk": "Так. Протягом 14 днів після отримання повідомте нас про відмову, без пояснення причин, і надішліть виріб назад протягом наступних 14 днів. Приміряти його можна, як у магазині."
+    "en": "Yes. Within 14 days of receiving the accessory, let us know you are withdrawing, no reason needed, then send it back within 14 days. You can try it on as you would in a shop. This right belongs to private customers and to sole traders for whom the purchase is not of a professional nature; other businesses do not have it.",
+    "pl": "Tak. W ciągu 14 dni od otrzymania poinformuj nas o odstąpieniu, bez podawania przyczyny, i odeślij produkt w ciągu kolejnych 14 dni. Możesz go przymierzyć tak jak w sklepie. To prawo mają klienci prywatni i osoby prowadzące jednoosobową działalność, dla których zakup nie ma charakteru zawodowego; inne firmy go nie mają.",
+    "ru": "Да. В течение 14 дней после получения сообщите нам об отказе, без объяснения причин, и отправьте изделие обратно в течение следующих 14 дней. Примерить его можно, как в магазине. Это право есть у частных покупателей и у индивидуальных предпринимателей, для которых покупка не носит профессионального характера; у других фирм его нет.",
+    "uk": "Так. Протягом 14 днів після отримання повідомте нас про відмову, без пояснення причин, і надішліть виріб назад протягом наступних 14 днів. Приміряти його можна, як у магазині. Це право мають приватні покупці та фізичні особи-підприємці, для яких покупка не має професійного характеру; інші фірми його не мають."
   },
   "faqReturnNote": {
     "en": "The return address and steps are in Returns & complaints.",
