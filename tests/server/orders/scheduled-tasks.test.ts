@@ -7,6 +7,7 @@ import {
   runScheduledTasks,
   type ScheduledDeps,
 } from "../../../src/server/orders/scheduled-tasks";
+import { RECONCILE_WINDOW_DAYS } from "../../../src/server/orders/order-store";
 
 const secret = "s3cr3t-0123456789abcdef0123456789abcdef";
 const now = new Date("2026-12-08T10:00:00.000Z");
@@ -120,4 +121,10 @@ test("one part failing does not stop the others", async (t) => {
   const logged = JSON.stringify(errors.mock.calls.map((c) => c.arguments));
   assert.ok(!logged.includes("sk_test_123"), logged);
   assert.ok(!logged.includes("Connection terminated"), logged);
+});
+
+test("an unpaid order's contacts outlive the days it may still turn paid", () => {
+  // Reconciliation asks Stripe about a pending order this long; forgetting
+  // its contacts earlier could leave a paid order without them.
+  assert.ok(UNPAID_CONTACT_DAYS > RECONCILE_WINDOW_DAYS + 1);
 });

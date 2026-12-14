@@ -10,7 +10,9 @@ import { forgetOldContacts } from "./order-store";
 // pending orders ended (a lost webhook), and forgets old contacts. The route
 // only checks who is calling and runs this.
 
-/** Contacts of unpaid orders are kept this long after the order. */
+/** Contacts of unpaid orders are kept this long after the order: past the
+ * days reconciliation still asks Stripe about a pending one
+ * (RECONCILE_WINDOW_DAYS), so none of them can turn paid any more. */
 export const UNPAID_CONTACT_DAYS = 30;
 /** Contacts of paid orders are kept this long after payment: the
  * complaint period. The privacy policy says the same. */
