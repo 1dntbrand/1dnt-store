@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { connection } from "next/server";
 import { privatePageMetadata } from "@/features/seo/metadata";
 import { StorefrontProvider } from "@/features/storefront/storefront-context";
 import { CheckoutResultView } from "@/features/storefront/components/checkout-result";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
-import { getOrderResult } from "@/server/orders/get-order-result";
+import {
+  getOrderResult,
+  resultDepsFor,
+} from "@/server/orders/get-order-result";
 
 // Stripe returns here after payment with a signed link. The
 // page reads the order per request and never gets indexed.
@@ -29,8 +33,9 @@ export default async function CheckoutResultPage({
     expires: one(query.expires),
     token: one(query.token),
   };
+  const clientKey = (await headers()).get("x-vercel-forwarded-for");
   const [result, language] = await Promise.all([
-    getOrderResult(link),
+    getOrderResult(link, resultDepsFor(clientKey)),
     requestLanguage(),
   ]);
   return (
