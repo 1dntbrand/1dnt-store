@@ -1,4 +1,5 @@
 "use client";
+import type { ReactNode } from "react";
 import type { CountryCode } from "libphonenumber-js/max";
 import {
   contactEmailMaxLength,
@@ -11,10 +12,15 @@ import {
   type ContactField,
   type ContactValues,
 } from "../lib/checkout-contact";
+import type { BuyerType } from "../lib/checkout-company";
 import type { PhoneField } from "../lib/phone-input";
 import { CheckoutPhone } from "./checkout-phone";
 
-/** The contact section: four fields, each with its error line. */
+/**
+ * The contact section: who buys (for themselves or for a company), four
+ * fields, each with its error line, and under them the company's fields
+ * when there are any (children).
+ */
 export function CheckoutContactFields({
   id,
   values,
@@ -24,6 +30,9 @@ export function CheckoutContactFields({
   errorShown,
   onLeave,
   pointChosen,
+  buyerType,
+  onBuyerTypeChange,
+  children,
 }: {
   /** The form's useId, so labels and error lines stay unique. */
   id: string;
@@ -34,14 +43,41 @@ export function CheckoutContactFields({
   /** Whether a field's error is shown now (left or submitted, and invalid). */
   errorShown: (name: ContactField) => boolean;
   onLeave: (name: ContactField) => void;
-  /** With a point chosen, Enter in the phone submits ("go"). */
+  /** With a point chosen, Enter in the phone submits ("go"), unless the
+   * company's fields follow it. */
   pointChosen: boolean;
+  buyerType: BuyerType;
+  onBuyerTypeChange: (type: BuyerType) => void;
+  /** The company's fields, shown under the contacts. */
+  children?: ReactNode;
 }) {
   const t = useStorefront((state) => state.t);
   return (
     <section aria-labelledby="contactTitle">
-      <h3 id="contactTitle">{t("contactDetails")}</h3>
-      <p className="field-hint">{t("guestCheckout")}</p>
+      {/* The choice shares the title's row where the form has room for
+          both, so the form is no taller for it; on a phone it takes its
+          own row under the title. */}
+      <div className="contact-head">
+        <h3 id="contactTitle">{t("contactDetails")}</h3>
+        <fieldset className="buyer-switch">
+          <legend className="sr-only">{t("buyerType")}</legend>
+          {(["person", "company"] as const).map((type) => (
+            <label key={type}>
+              <input
+                type="radio"
+                name="buyerType"
+                value={type}
+                checked={buyerType === type}
+                onChange={() => onBuyerTypeChange(type)}
+              />
+              {t(type === "person" ? "buyerPerson" : "buyerCompany")}
+            </label>
+          ))}
+        </fieldset>
+      </div>
+      <p className="field-hint">
+        {t(buyerType === "company" ? "guestCheckoutCompany" : "guestCheckout")}
+      </p>
       <div className="contact-fields">
         {contactFields.map((field) =>
           field.name === "phone" ? (
@@ -51,7 +87,9 @@ export function CheckoutContactFields({
               country={phoneCountry}
               value={values.phone}
               invalid={errorShown("phone")}
-              enterKeyHint={pointChosen ? "go" : "next"}
+              enterKeyHint={
+                pointChosen && buyerType === "person" ? "go" : "next"
+              }
               onLeave={() => onLeave("phone")}
               onChange={onPhoneChange}
             />
@@ -103,6 +141,7 @@ export function CheckoutContactFields({
           ),
         )}
       </div>
+      {children}
     </section>
   );
 }

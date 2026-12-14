@@ -182,3 +182,58 @@ test("accepts a long email the checkout form accepts", () => {
   });
   assert.equal(result.ok && result.value.contact.email, email);
 });
+
+// --- Company for a VAT invoice --------------------------------------------
+
+const company = {
+  nip: " PL 123-456-32-18 ",
+  name: " Psia Szkoła Anna Nowak ",
+  street: " ul. Leśna 12/4 ",
+  postalCity: " 05500   Piaseczno ",
+};
+
+test("a company is tidied: NIP as ten digits, texts trimmed, postcode with a dash", () => {
+  const result = parseCheckoutInput({
+    ...checkout,
+    contact: { ...checkout.contact, company },
+  });
+
+  assert.ok(result.ok);
+  assert.deepEqual(result.value.contact.company, {
+    nip: "1234563218",
+    name: "Psia Szkoła Anna Nowak",
+    street: "ul. Leśna 12/4",
+    postalCity: "05-500 Piaseczno",
+  });
+});
+
+test("a purchase for oneself has no company at all", () => {
+  const result = parseCheckoutInput(checkout);
+  assert.ok(result.ok);
+  assert.equal("company" in result.value.contact, false);
+});
+
+test("returns the field path for an invalid company field", () => {
+  const cases = [
+    [{ ...company, nip: "123-456-32-19" }, "contact.company.nip"],
+    [{ ...company, nip: "1111111111" }, "contact.company.nip"],
+    [{ ...company, nip: "DE123456789" }, "contact.company.nip"],
+    [{ ...company, nip: "1".repeat(21) }, "contact.company.nip"],
+    [{ ...company, name: " A " }, "contact.company.name"],
+    [{ ...company, name: "a".repeat(201) }, "contact.company.name"],
+    [{ ...company, street: "" }, "contact.company.street"],
+    [{ ...company, postalCity: "Piaseczno" }, "contact.company.postalCity"],
+    [{ nip: company.nip }, "contact.company.name"],
+  ] as const;
+
+  for (const [invalid, field] of cases) {
+    assert.deepEqual(
+      parseCheckoutInput({
+        ...checkout,
+        contact: { ...checkout.contact, company: invalid },
+      }),
+      { ok: false, code: "invalid_input", field },
+      field,
+    );
+  }
+});

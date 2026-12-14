@@ -25,11 +25,21 @@ import {
   type ContactValues,
 } from "../lib/checkout-contact";
 import {
+  companyDetails,
+  companyFields,
+  emptyCompanyValues,
+  isCompanyFieldInvalid,
+  type BuyerType,
+  type CompanyField,
+  type CompanyValues,
+} from "../lib/checkout-company";
+import {
   useCheckoutRequest,
   type CheckoutFocusTarget,
 } from "../lib/use-checkout-request";
 import { useCompactLayout, useFoldedSummary } from "../lib/use-compact-layout";
 import { CheckoutContactFields } from "./checkout-contact-fields";
+import { CheckoutCompanyFields } from "./checkout-company-fields";
 import { CheckoutStatusArea } from "./checkout-status";
 import { CheckoutSummary } from "./checkout-summary";
 import { lineIcon } from "./icons";
@@ -37,6 +47,12 @@ import { CheckoutSteps } from "./checkout-steps";
 import { SwapLabel } from "./swap-label";
 import { PaymentMarks } from "./payment-marks";
 import { scrollBehavior } from "../lib/motion";
+
+/** A text field of the form: a contact, or the company's for an invoice. */
+type FormField = ContactField | CompanyField;
+
+const isCompanyField = (name: FormField): name is CompanyField =>
+  companyFields.some((field) => field.name === name);
 
 export function Checkout({
   returnedFromPayment = false,
@@ -79,13 +95,22 @@ export function Checkout({
   const [pickupPoint, setPickupPoint] = useState<PickupPoint | null>(
     () => restored?.pickupPoint ?? null,
   );
+  const [buyerType, setBuyerType] = useState<BuyerType>(
+    () => restored?.buyerType ?? "person",
+  );
+  // Kept when the shopper switches back to buying for themselves; sent
+  // only while "company" is chosen.
+  const [company, setCompany] = useState<CompanyValues>(
+    () => restored?.company ?? emptyCompanyValues,
+  );
+  const asCompany = buyerType === "company";
   // Polish consumer law: the store terms are accepted before the order.
   const [accepted, setAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   // Show a field's error once the shopper has left it, not while typing.
   // Passing through an empty field (or closing the checkout from it) is
   // not a mistake yet: "required" waits for the submit.
-  const [touched, setTouched] = useState<ReadonlySet<ContactField>>(
+  const [touched, setTouched] = useState<ReadonlySet<FormField>>(
     () => new Set(),
   );
   // Left: closed, or replaced by a dialog that does not lead back here. The
@@ -112,8 +137,14 @@ export function Checkout({
   }
   // Every change is kept for this tab, so a return from Stripe keeps it.
   useEffect(() => {
-    saveFormDraft(sessionStorage, { values, phoneCountry, pickupPoint });
-  }, [values, phoneCountry, pickupPoint]);
+    saveFormDraft(sessionStorage, {
+      values,
+      phoneCountry,
+      pickupPoint,
+      buyerType,
+      company,
+    });
+  }, [values, phoneCountry, pickupPoint, buyerType, company]);
 
   const form = useRef<HTMLFormElement>(null);
   const pickup = useRef<HTMLButtonElement>(null);
@@ -122,14 +153,21 @@ export function Checkout({
   const id = useId();
   const phone = parseContactPhone(values.phone, phoneCountry);
 
-  const invalid = (name: ContactField) =>
-    isContactFieldInvalid(name, values, phone);
-  const errorShown = (name: ContactField) =>
+  const invalid = (name: FormField) =>
+    isCompanyField(name)
+      ? isCompanyFieldInvalid(name, company)
+      : isContactFieldInvalid(name, values, phone);
+  const errorShown = (name: FormField) =>
     (submitted || touched.has(name)) && invalid(name);
-  const leave = (name: ContactField) => {
-    if (values[name].trim())
-      setTouched((current) => new Set(current).add(name));
+  const leave = (name: FormField) => {
+    const value = isCompanyField(name) ? company[name] : values[name];
+    if (value.trim()) setTouched((current) => new Set(current).add(name));
   };
+  // The text fields in the order the shopper meets them.
+  const formFields: FormField[] = [
+    ...contactFields.map((field) => field.name),
+    ...(asCompany ? companyFields.map((field) => field.name) : []),
+  ];
   function focus(target: CheckoutFocusTarget) {
     if (target === "pickup") pickup.current?.focus();
     else if (target === "terms") consent.current?.focus();
@@ -143,7 +181,11 @@ export function Checkout({
   // incomplete: the raw text keeps two different numbers apart in the key.
   const draftNow = (): CheckoutDraft => ({
     items: cart,
-    contact: { ...values, phone: phone?.number ?? values.phone },
+    contact: {
+      ...values,
+      phone: phone?.number ?? values.phone,
+      ...(asCompany ? { company: companyDetails(company) } : {}),
+    },
     pickupPointId: pickupPoint?.id ?? "",
     language: isLanguage(language) ? language : "en",
   });
@@ -165,8 +207,8 @@ export function Checkout({
     event.preventDefault();
     if (busy) return;
     setSubmitted(true);
-    const firstInvalid = contactFields.find((field) => invalid(field.name));
-    if (firstInvalid) return focus(firstInvalid.name);
+    const firstInvalid = formFields.find((name) => invalid(name));
+    if (firstInvalid) return focus(firstInvalid);
     if (!pickupPoint) return focus("pickup");
     if (!accepted) return focus("terms");
     // The button carries the progress: focus goes to it, so a phone closes
@@ -180,19 +222,20 @@ export function Checkout({
     // outcome itself.
     void sendCheckout();
   }
-  // Enter in a contact field goes on to the next one, as the "Next" key on a
+  // Enter in a text field goes on to the next one, as the "Next" key on a
   // phone keyboard promises, instead of submitting a half-filled form and
-  // marking every field still ahead as missing. From the phone it goes on to
-  // the pickup point while none is chosen; after that Enter submits.
+  // marking every field still ahead as missing. From the last one (the
+  // phone, or the company's town) it goes on to the pickup point while none
+  // is chosen; after that Enter submits.
   function moveOnEnter(event: KeyboardEvent<HTMLFormElement>) {
     if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
     const name = (event.target as HTMLElement).getAttribute("name");
-    const index = contactFields.findIndex((field) => field.name === name);
+    const index = formFields.findIndex((field) => field === name);
     if (index === -1) return;
-    const next = contactFields[index + 1];
+    const next = formFields[index + 1];
     if (next) {
       event.preventDefault();
-      focus(next.name);
+      focus(next);
     } else if (!pickupPoint) {
       event.preventDefault();
       focus("pickup");
@@ -248,7 +291,25 @@ export function Checkout({
               errorShown={errorShown}
               onLeave={leave}
               pointChosen={pickupPoint !== null}
-            />
+              buyerType={buyerType}
+              onBuyerTypeChange={(type) => {
+                if (!busy) setBuyerType(type);
+              }}
+            >
+              {asCompany && (
+                <CheckoutCompanyFields
+                  id={id}
+                  values={company}
+                  onValueChange={(name, value) => {
+                    if (!busy)
+                      setCompany((current) => ({ ...current, [name]: value }));
+                  }}
+                  errorShown={errorShown}
+                  onLeave={leave}
+                  pointChosen={pickupPoint !== null}
+                />
+              )}
+            </CheckoutContactFields>
             <section
               className="delivery-section"
               aria-labelledby="deliveryTitle"

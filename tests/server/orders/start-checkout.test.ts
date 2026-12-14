@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { parseCheckoutInput } from "../../../src/server/orders/checkout-input";
 import type { StoredOrder } from "../../../src/server/orders/order-store";
@@ -757,4 +758,53 @@ test("a failure finding the other tabs does not stop the new checkout", async (t
   assert.equal((await startCheckout(otherTab(), w.deps)).ok, true);
   assert.equal(w.order()?.paymentStatus, "pending");
   assert.ok(errors.mock.callCount() > 0);
+});
+
+const company = {
+  nip: "123-456-32-18",
+  name: "Psia Szkoła Anna Nowak",
+  street: "ul. Leśna 12/4",
+  postalCity: "05-500 Piaseczno",
+};
+const withCompany = (fields: Partial<typeof company> = {}) => ({
+  contact: { ...request().contact, company: { ...company, ...fields } },
+});
+
+test("a purchase for oneself keeps the fingerprint it had before companies", () => {
+  const before = {
+    firstName: "Anna",
+    lastName: "Nowak",
+    email: "ann@example.com",
+    phone: "+48500600700",
+    language: "pl",
+    pickupPointId: "KRA01A",
+    items: [collar, leash]
+      .map((item) => ({
+        key: `${item.collection}/${item.kind}/${item.colour}/${item.size}`,
+        qty: item.qty,
+      }))
+      .sort((a, b) => a.key.localeCompare(b.key)),
+  };
+  assert.equal(
+    fingerprintOf(),
+    createHash("sha256").update(JSON.stringify(before)).digest("hex"),
+  );
+});
+
+test("the company is part of the request: another NIP or name is another request", () => {
+  const base = fingerprintOf(withCompany());
+  assert.notEqual(base, fingerprintOf());
+  assert.notEqual(fingerprintOf(withCompany({ nip: "5213641211" })), base);
+  assert.notEqual(fingerprintOf(withCompany({ name: "Inna firma" })), base);
+  assert.notEqual(
+    fingerprintOf(withCompany({ postalCity: "00-503 Warszawa" })),
+    base,
+  );
+  // The same company typed differently is the same request.
+  assert.equal(
+    fingerprintOf(
+      withCompany({ nip: "PL1234563218", postalCity: "05500 Piaseczno" }),
+    ),
+    base,
+  );
 });

@@ -333,3 +333,32 @@ test("a missing or unusable setting is named, without its value", (t) => {
   delete process.env.TELEGRAM_BOT_TOKEN;
   assert.throws(ordersChat, { setting: "TELEGRAM_BOT_TOKEN" });
 });
+
+test("a company buyer is marked, its NIP and name stay in the sheet", () => {
+  const plain = orderMessage(order(), sheet).text;
+  assert.ok(!plain.includes("фактура"), plain);
+
+  const { text } = orderMessage(
+    order({
+      contact: {
+        firstName: "Anna",
+        lastName: "Nowak",
+        email: "anna@example.com",
+        phone: "+48512345678",
+        company: {
+          nip: "1234563218",
+          name: "Psia Szkoła Anna Nowak",
+          street: "ul. Leśna 12/4",
+          postalCity: "05-500 Piaseczno",
+        },
+      },
+    }),
+    sheet,
+  );
+  assert.ok(
+    text.endsWith("🏢 Нужна фактура на фирму: NIP и название в таблице"),
+  );
+  for (const secret of ["1234563218", "Psia", "Leśna", "Piaseczno"]) {
+    assert.ok(!text.includes(secret), secret);
+  }
+});

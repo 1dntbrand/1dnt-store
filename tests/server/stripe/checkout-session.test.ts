@@ -50,7 +50,11 @@ const leash = {
 
 function storedOrder(
   items: unknown[],
-  { language = "pl", orderId = "ord_1" } = {},
+  {
+    language = "pl",
+    orderId = "ord_1",
+    company,
+  }: { language?: string; orderId?: string; company?: object } = {},
 ): StoredOrder {
   const parsed = parseCheckoutInput({
     attemptId: "72d9de90-b0da-4db1-b26a-cc9ae987c450",
@@ -59,6 +63,7 @@ function storedOrder(
       lastName: "Nowak",
       email: "ann@example.com",
       phone: "+48500600700",
+      ...(company ? { company } : {}),
     },
     language,
     pickupPointId: "WAW-DEMO",
@@ -687,4 +692,51 @@ test("an unknown session or payment status throws instead of reading as unpaid",
   assert.throws(() =>
     toPaymentSession(stripeSession({ payment_status: "pending" })),
   );
+});
+
+// --- Company for a VAT invoice -------------------------------------------
+
+const company = {
+  nip: "123-456-32-18",
+  name: "Psia Szkoła Anna Nowak",
+  street: "ul. Leśna 12/4",
+  postalCity: "05-500 Piaseczno",
+};
+
+test("a private purchase tells Stripe only the order", () => {
+  const params = paramsOf(storedOrder([leash]));
+  assert.deepEqual(params.metadata, { orderId: "ord_1" });
+  assert.deepEqual(params.payment_intent_data?.metadata, { orderId: "ord_1" });
+});
+
+test("a company purchase names the NIP and the company on the payment", () => {
+  const params = paramsOf(storedOrder([leash], { company }));
+  const expected = {
+    orderId: "ord_1",
+    invoiceNip: "1234563218",
+    invoiceCompany: "Psia Szkoła Anna Nowak",
+  };
+  assert.deepEqual(params.metadata, expected);
+  assert.deepEqual(params.payment_intent_data?.metadata, expected);
+});
+
+test("above the pay button a company buyer sees whom the invoice is for", () => {
+  const order = storedOrder([leash], { company });
+  const message = submitMessage(paramsOf(order));
+  assert.ok(message.startsWith("Dostawa do punktu InPost WAW-DEMO"), message);
+  assert.ok(
+    message.endsWith("Faktura VAT na Psia Szkoła Anna Nowak, NIP 1234563218."),
+    message,
+  );
+
+  const typed = storedOrder([leash], {
+    company: { ...company, name: "Firma $& Syn" },
+    language: "en",
+  });
+  assert.ok(
+    submitMessage(paramsOf(typed)).endsWith(
+      "VAT invoice for Firma $& Syn, NIP 1234563218.",
+    ),
+  );
+  assert.ok(!submitMessage(paramsOf(storedOrder([leash]))).includes("VAT"));
 });

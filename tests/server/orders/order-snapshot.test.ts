@@ -202,3 +202,40 @@ test("adds delivery to the order total below the free delivery threshold", () =>
     snapshot.total,
   );
 });
+
+test("a company buyer's company is kept inside the contact, a private one has none", () => {
+  const parsed = parseCheckoutInput({
+    attemptId: "72d9de90-b0da-4db1-b26a-cc9ae987c450",
+    contact: {
+      firstName: "Anna",
+      lastName: "Nowak",
+      email: "ann@example.com",
+      phone: "+48500600700",
+      company: {
+        nip: "123-456-32-18",
+        name: "Psia Szkoła Anna Nowak",
+        street: "ul. Leśna 12/4",
+        postalCity: "05-500 Piaseczno",
+      },
+    },
+    language: "pl",
+    pickupPointId: "WAW-DEMO",
+    termsAccepted: true,
+    items: [collar],
+  });
+  assert.ok(parsed.ok);
+  const input = { ...orderInput(), checkout: parsed.value };
+  const snapshot = buildOrderSnapshot(input);
+
+  assert.deepEqual(snapshot.contact.company, {
+    nip: "1234563218",
+    name: "Psia Szkoła Anna Nowak",
+    street: "ul. Leśna 12/4",
+    postalCity: "05-500 Piaseczno",
+  });
+  // A copy: the parsed request may change, the order does not.
+  parsed.value.contact.company!.name = "Changed";
+  assert.equal(snapshot.contact.company?.name, "Psia Szkoła Anna Nowak");
+
+  assert.equal("company" in buildOrderSnapshot(orderInput()).contact, false);
+});

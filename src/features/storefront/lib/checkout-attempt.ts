@@ -1,4 +1,5 @@
 import type { CartItem } from "@/domain/commerce/catalog";
+import type { CompanyDetails } from "@/domain/commerce/company";
 import type { ResultLink } from "@/domain/commerce/order-result";
 import type { Language } from "./catalog";
 import { resultLinkFrom } from "./open-orders";
@@ -22,6 +23,8 @@ export type CheckoutDraft = {
     email: string;
     /** Normalized international number, e.g. "+48512345678". */
     phone: string;
+    /** Only when the shopper buys as a company. */
+    company?: CompanyDetails;
   };
   pickupPointId: string;
   language: Language;
@@ -33,7 +36,15 @@ export type NextAttempt = { attemptId: string; replacesAttemptId?: string };
 
 /** A form control the server can point at. */
 export type CheckoutField =
-  "firstName" | "lastName" | "email" | "phone" | "terms";
+  | "firstName"
+  | "lastName"
+  | "email"
+  | "phone"
+  | "nip"
+  | "companyName"
+  | "companyStreet"
+  | "companyPostalCity"
+  | "terms";
 
 /** The order's result link, when the server sent one for this site. */
 type OpenOrder = { resultLink?: ResultLink };
@@ -81,6 +92,17 @@ export function checkoutRequestKey(draft: CheckoutDraft): string {
     phone: draft.contact.phone,
     pickupPointId: draft.pickupPointId,
     language: draft.language,
+    // Only when present, so a purchase without a company keeps its key.
+    ...(draft.contact.company
+      ? {
+          company: {
+            nip: draft.contact.company.nip,
+            name: draft.contact.company.name.trim(),
+            street: draft.contact.company.street.trim(),
+            postalCity: draft.contact.company.postalCity.trim(),
+          },
+        }
+      : {}),
   });
 }
 
@@ -175,6 +197,10 @@ const formFields: Record<string, CheckoutField> = {
   "contact.lastName": "lastName",
   "contact.email": "email",
   "contact.phone": "phone",
+  "contact.company.nip": "nip",
+  "contact.company.name": "companyName",
+  "contact.company.street": "companyStreet",
+  "contact.company.postalCity": "companyPostalCity",
   termsAccepted: "terms",
 };
 

@@ -1,4 +1,5 @@
 import { CartItem, itemPrice } from "@/domain/commerce/catalog";
+import type { CompanyDetails } from "@/domain/commerce/company";
 import { TERMS_VERSION } from "@/domain/commerce/terms";
 import { type parseCheckoutInput } from "./checkout-input";
 
@@ -53,6 +54,13 @@ export type OrderSnapshot = {
     lastName: string;
     email: string;
     phone: string;
+    /**
+     * The company a VAT invoice is made out to, when the shopper buys as
+     * one. Kept inside the contact on purpose: it is forgotten with the
+     * contact (forgetOldContacts), as the NIP of a sole trader is
+     * personal data too. The invoice itself lives in the seller's books.
+     */
+    company?: CompanyDetails;
   };
   pickupPoint: {
     id: string;
@@ -93,6 +101,20 @@ export const pickupNotice = (snapshot: OrderSnapshot): string =>
   translate("stripePickupNotice", snapshot.language)
     .replace("{point}", snapshot.pickupPoint.id)
     .replace("{address}", snapshot.pickupPoint.address);
+
+/**
+ * Who the VAT invoice is made out to, shown with the pickup point above the
+ * pay button, so a company buyer checks the NIP before paying; null when
+ * the shopper buys for themselves.
+ */
+export const invoiceNotice = (snapshot: OrderSnapshot): string | null => {
+  const company = snapshot.contact.company;
+  if (!company) return null;
+  // Functions, not strings: a "$&" in a typed name stays as typed.
+  return translate("stripeInvoiceNotice", snapshot.language)
+    .replace("{company}", () => company.name)
+    .replace("{nip}", () => company.nip);
+};
 
 /** "Set discounts" in the shopper's language: the bag's own label, so the
  * payment page names the discount the way the bag does. */
@@ -141,6 +163,9 @@ export const buildOrderSnapshot = (
       lastName: checkout.contact.lastName,
       email: checkout.contact.email,
       phone: checkout.contact.phone,
+      ...(checkout.contact.company
+        ? { company: { ...checkout.contact.company } }
+        : {}),
     },
     pickupPoint: { ...input.pickupPoint },
     pricing: {

@@ -125,7 +125,8 @@ export const checkoutDeps: StartCheckoutDeps = {
 
 /**
  * A hash of what the shopper asked for. The same request repeated gives the
- * same value; a changed cart, contact or pickup point gives another.
+ * same value; a changed cart, contact, company or pickup point gives
+ * another.
  */
 export function requestFingerprint(checkout: ParsedCheckout): string {
   const items = checkout.items
@@ -140,6 +141,9 @@ export function requestFingerprint(checkout: ParsedCheckout): string {
     language: checkout.language,
     pickupPointId: checkout.pickupPointId,
     items,
+    // Only when present: a purchase without a company keeps the value it
+    // had before companies existed, so its attempts still match.
+    ...(checkout.contact.company ? { company: checkout.contact.company } : {}),
   };
 
   return createHash("sha256").update(JSON.stringify(data)).digest("hex");
