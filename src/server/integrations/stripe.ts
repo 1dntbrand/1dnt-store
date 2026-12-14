@@ -186,8 +186,8 @@ export function buildCheckoutParams(
   now: Date = new Date(),
   imageOrigin: string | null = null,
 ): BuildCheckoutResult {
-  const linesItems = buildLineItems(order.snapshot, imageOrigin);
-  const goodsAmount = linesItems.reduce(
+  const lineItems = buildLineItems(order.snapshot, imageOrigin);
+  const goodsAmount = lineItems.reduce(
     (sum, line) =>
       sum + (line.price_data?.unit_amount ?? 0) * (line.quantity ?? 0),
     0,
@@ -213,7 +213,7 @@ export function buildCheckoutParams(
     ok: true,
     params: {
       mode: "payment",
-      line_items: linesItems,
+      line_items: lineItems,
       shipping_options: [
         {
           shipping_rate_data: {
@@ -344,33 +344,47 @@ export type CheckoutSessionState = {
 
 const knownStatuses = ["open", "complete", "expired"] as const;
 
+/** The value if it is one of `values`; undefined for anything else. */
+const known = <T extends string>(
+  values: readonly T[],
+  value: string | null,
+): T | undefined => values.find((candidate) => candidate === value);
+
 const sessionState = (
   session: Stripe.Checkout.Session,
 ): CheckoutSessionState => {
-  const status = knownStatuses.find((known) => known === session.status);
+  const status = known(knownStatuses, session.status);
   if (status) return { id: session.id, url: session.url, status };
   // A status this code does not know must not read as "no session": that
   // could open a second payment.
   throw new Error(`Unexpected Checkout Session status: ${session.status}`);
 };
 
-/** Reads a session by id; null when Stripe does not know it. Other errors
+/** Stripe does not know the object asked for. */
+const isMissing = (error: unknown): boolean =>
+  error instanceof Stripe.errors.StripeInvalidRequestError &&
+  error.code === "resource_missing";
+
+/** A session by id; null when Stripe does not know it. Other errors
  * reject, so the caller can tell "no session" from "Stripe unreachable". */
+async function retrieveSession(
+  sessionId: string,
+): Promise<Stripe.Checkout.Session | null> {
+  try {
+    return await getStripe().checkout.sessions.retrieve(sessionId);
+  } catch (error) {
+    if (isMissing(error)) return null;
+    throw error;
+  }
+}
+
+/** What checkout needs to know about a session; null when Stripe does not
+ * know it, rejects when Stripe cannot be reached. */
 export async function retrieveCheckoutSession(
   sessionId: string,
 ): Promise<CheckoutSessionState | null> {
-  try {
-    return sessionState(
-      await getStripe().checkout.sessions.retrieve(sessionId),
-    );
-  } catch (error) {
-    if (
-      error instanceof Stripe.errors.StripeInvalidRequestError &&
-      error.code === "resource_missing"
-    )
-      return null;
-    throw error;
-  }
+  const session = await retrieveSession(sessionId);
+  return session ? sessionState(session) : null;
 }
 
 // Stripe cannot search sessions by metadata, so this lists the sessions
@@ -425,10 +439,8 @@ const knownPaymentStatuses = ["paid", "unpaid", "no_payment_required"] as const;
 export function toPaymentSession(
   session: Stripe.Checkout.Session,
 ): PaymentSession {
-  const status = knownStatuses.find((known) => known === session.status);
-  const paymentStatus = knownPaymentStatuses.find(
-    (known) => known === session.payment_status,
-  );
+  const status = known(knownStatuses, session.status);
+  const paymentStatus = known(knownPaymentStatuses, session.payment_status);
   if (!status || !paymentStatus) {
     throw new Error(
       `Unexpected Checkout Session state: ${session.status}/${session.payment_status}`,
@@ -450,18 +462,8 @@ export function toPaymentSession(
 export async function readPaymentSession(
   sessionId: string,
 ): Promise<PaymentSession | null> {
-  try {
-    return toPaymentSession(
-      await getStripe().checkout.sessions.retrieve(sessionId),
-    );
-  } catch (error) {
-    if (
-      error instanceof Stripe.errors.StripeInvalidRequestError &&
-      error.code === "resource_missing"
-    )
-      return null;
-    throw error;
-  }
+  const session = await retrieveSession(sessionId);
+  return session ? toPaymentSession(session) : null;
 }
 
 /** The session of an order whose session id was never stored. */
