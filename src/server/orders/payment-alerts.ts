@@ -1,10 +1,10 @@
+import { escapeHtml, type SendResult } from "../integrations/telegram";
 import {
-  alertsChat,
-  escapeHtml,
-  sendTelegramMessage,
-  type SendResult,
-} from "../integrations/telegram";
-import { code, developerAlert } from "../alerts/developer-alert";
+  code,
+  developerAlert,
+  sendAlertSafely,
+  sendToAlertsChat,
+} from "../alerts/developer-alert";
 import type { ApplyResult } from "./confirm-payment";
 
 // A payment Stripe reports as made that our store refused to confirm: the
@@ -87,16 +87,12 @@ export async function alertPaymentRejected(
   orderId: string,
   code: PaymentRejection,
   source: ConfirmationSource,
-  send: (text: string) => Promise<SendResult> = (text) =>
-    sendTelegramMessage(text, alertsChat()),
+  send: (text: string) => Promise<SendResult> = sendToAlertsChat,
 ): Promise<void> {
-  try {
-    const result = await send(paymentRejectedAlert(orderId, code, source));
-    if (!result.ok) {
-      console.error("Payment alert not delivered", { orderId, code });
-    }
-  } catch {
-    // TELEGRAM_ALERT_CHAT_ID or the token is not set.
-    console.error("Payment alert not sent", { orderId, code });
-  }
+  await sendAlertSafely(
+    paymentRejectedAlert(orderId, code, source),
+    "Payment alert not sent",
+    { orderId, code },
+    send,
+  );
 }

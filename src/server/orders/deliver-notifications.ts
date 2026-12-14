@@ -1,5 +1,4 @@
 import {
-  alertsChat,
   escapeHtml,
   orderMessage,
   ordersChat,
@@ -8,7 +7,12 @@ import {
   type SendResult,
   type TelegramMessage,
 } from "../integrations/telegram";
-import { code, developerAlert } from "../alerts/developer-alert";
+import {
+  code,
+  developerAlert,
+  sendAlertSafely,
+  sendToAlertsChat,
+} from "../alerts/developer-alert";
 import { errorSummary } from "../http/error-summary";
 import { sheetLinkUrl } from "./sheet-link";
 import { SettingError } from "../setting-error";
@@ -95,7 +99,7 @@ export const deliverDeps: DeliverDeps = {
   fail: failJob,
   sendOrderMessage: (message) => sendTelegramMessage(message, ordersChat()),
   writeSheetRow: writeOrderRow,
-  alertDeveloper: (text) => sendTelegramMessage(text, alertsChat()),
+  alertDeveloper: sendToAlertsChat,
   sheetUrl: (orderId) => {
     // The sheet itself must be set: the link ends up there.
     ordersSheetUrl();
@@ -291,18 +295,6 @@ function exceptionCode(summary: { name: string; code?: string }): string {
 }
 
 /**
- * Tells the developer and never throws: the failure is already recorded,
- * and a missing alerts chat must not turn it into an error.
- */
-async function alertSafely(deps: DeliverDeps, text: string): Promise<void> {
-  try {
-    await deps.alertDeveloper(text);
-  } catch {
-    // Nothing to do: the job is visible as failed in the table.
-  }
-}
-
-/**
  * Delivers one claimed job and records how it went: sent, retried later,
  * or failed with one signal to the developer. A record that finds the job
  * re-armed meanwhile (false) means a newer generation will be delivered:
@@ -323,7 +315,13 @@ export async function deliverJob(
   if (!result.retry || job.attempts >= MAX_ATTEMPTS) {
     const failed = await deps.fail(job, result.error);
     if (!failed) return "superseded";
-    await alertSafely(deps, failedJobAlert(job, result.error, deps.now()));
+    // The job is recorded as failed either way: visible in the table.
+    await sendAlertSafely(
+      failedJobAlert(job, result.error, deps.now()),
+      "Job alert not sent",
+      { jobId: job.jobId, orderId: job.orderId },
+      deps.alertDeveloper,
+    );
     return "failed";
   }
 

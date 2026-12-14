@@ -150,7 +150,13 @@ test("a signal that cannot be sent is logged, never thrown", async (t) => {
     ),
   );
   assert.deepEqual(
-    errors.mock.calls.map((call) => call.arguments[0]),
-    ["Failure alert not sent", "Failure alert not delivered"],
+    errors.mock.calls.map((call) => call.arguments),
+    [
+      [
+        "Failure alert not sent",
+        { key: "checkout:internal_error", reason: "not_sent" },
+      ],
+      ["Failure alert not sent", { key: "schedule", reason: "not_delivered" }],
+    ],
   );
 });
