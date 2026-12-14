@@ -274,3 +274,34 @@ test("only a pending order with a session asks Stripe", async () => {
     assert.equal(w.asked.length > 0, expectAsk, start.paymentStatus);
   }
 });
+
+test("over the visitor's limit, Stripe is not asked and the page shows what the store knows", async () => {
+  const w = world(order("pending"), { confirmTo: "paid" });
+  let checks = 0;
+  const limited: ResultDeps = {
+    ...w.deps,
+    mayAskStripe: async () => {
+      checks += 1;
+      return false;
+    },
+  };
+  assert.equal((await getOrderResult(link(), limited)).status, "pending");
+  assert.equal(checks, 1);
+  assert.deepEqual(w.asked, []);
+  assert.equal(w.confirmed.length, 0);
+});
+
+test("the limit is counted only when Stripe would be asked", async () => {
+  for (const start of [order("paid"), order("pending", null)]) {
+    const w = world(start);
+    let checks = 0;
+    await getOrderResult(link(), {
+      ...w.deps,
+      mayAskStripe: async () => {
+        checks += 1;
+        return true;
+      },
+    });
+    assert.equal(checks, 0, start.paymentStatus);
+  }
+});

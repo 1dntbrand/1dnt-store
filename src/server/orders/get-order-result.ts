@@ -9,6 +9,8 @@ import {
   type PaymentEvent,
 } from "./confirm-payment";
 import { deliverOrderJobsSafely } from "./deliver-notifications";
+import { checkResultRateLimit } from "../integrations/rate-limit";
+import { errorSummary } from "../http/error-summary";
 import { getOrderById, type StoredOrder } from "./order-store";
 import { alertPaymentRejected, reportsRejection } from "./payment-alerts";
 import { verifyResultToken } from "./result-token";
@@ -34,6 +36,9 @@ export type ResultDeps = {
   /** The webhook's own path. Rejects when Postgres fails. */
   confirm: (event: PaymentEvent) => Promise<ApplyResult>;
   now: () => Date;
+  /** Whether this visitor may make us ask Stripe now; asked only for an
+   * order still pending. Left out: always. */
+  mayAskStripe?: () => Promise<boolean>;
   /** Tests pass one; the page uses RESULT_TOKEN_SECRET. */
   secret?: string;
 };
@@ -63,6 +68,28 @@ export const resultDeps: ResultDeps = {
   },
   now: () => new Date(),
 };
+
+/**
+ * The result deps for one visitor: in Production, the Stripe check counts
+ * against their limit (checkResultRateLimit). Over it, the page shows what
+ * the store knows, and the webhook or the next check moves it on. If the
+ * limit cannot be checked, Stripe is asked all the same: a shopper must not
+ * be kept waiting by a Redis outage.
+ */
+export function resultDepsFor(clientKey: string | null): ResultDeps {
+  if (process.env.VERCEL_ENV !== "production" || !clientKey) return resultDeps;
+  return {
+    ...resultDeps,
+    mayAskStripe: async () => {
+      try {
+        return await checkResultRateLimit(clientKey);
+      } catch (error) {
+        console.error("Result rate limit skipped", errorSummary(error));
+        return true;
+      }
+    },
+  };
+}
 
 const notFound: OrderResult = { status: "not_found" };
 
@@ -99,7 +126,11 @@ export async function getOrderResult(
   if (!order) return notFound;
 
   // Confirmation on return: the webhook may be late or lost.
-  if (order.paymentStatus === "pending" && order.stripeSessionId) {
+  if (
+    order.paymentStatus === "pending" &&
+    order.stripeSessionId &&
+    (await (deps.mayAskStripe?.() ?? true))
+  ) {
     try {
       const session = await deps.readSession(order.stripeSessionId);
       if (session && session.status !== "open") {

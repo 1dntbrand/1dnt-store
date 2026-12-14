@@ -33,3 +33,11 @@ export const checkRestockRateLimit = (clientKey: string) =>
 // check, so Redis gets two seconds, not the default five.
 export const checkCheckoutRateLimit = (clientKey: string) =>
   checkRateLimit("checkout", 10, clientKey, 2_000);
+
+// How often one client may make the result page ask Stripe about a payment
+// still being confirmed. The page asks about a dozen times in its first
+// minutes, and a returning visitor checks a few open orders; a script
+// hammering its own pending order would spend the Stripe request limit the
+// whole store shares.
+export const checkResultRateLimit = (clientKey: string) =>
+  checkRateLimit("result", 30, clientKey, 2_000);
