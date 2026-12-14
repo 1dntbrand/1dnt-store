@@ -204,6 +204,11 @@ export function useCheckoutRequest({
         action.resultLink
       ) {
         rememberOpenOrder(localStorage, action.resultLink);
+        saveAttempt(sessionStorage, {
+          attemptId: newAttempt.attemptId,
+          key,
+          orderId: action.resultLink.order,
+        });
       }
 
       switch (action.type) {
