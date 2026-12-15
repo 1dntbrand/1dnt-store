@@ -17,9 +17,6 @@ import {
 // same state. The sheet row is rewritten in the same transaction (a job),
 // and the owner's own columns there (fulfilment status, tracking) stay.
 
-/** What a confirmed refund total means for an order. */
-export type RefundState = RefundTotals;
-
 /**
  * What Stripe's confirmed refund total means for an order: nothing back
  * is "paid" again (a refund that failed is no longer counted), part of the
@@ -30,7 +27,7 @@ export type RefundState = RefundTotals;
 export function refundState(
   amountTotal: number,
   refunded: number,
-): RefundState {
+): RefundTotals {
   const paymentStatus: RefundedStatus =
     refunded <= 0
       ? "paid"
