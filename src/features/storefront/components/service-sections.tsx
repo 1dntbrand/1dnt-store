@@ -21,8 +21,9 @@ function Text({ text }: { text: string }) {
     );
 }
 
-/** A phone number such as "+48 780 030 239": digits, spaces, leading +. */
-const PHONE = /^\+?\d[\d ]{6,}\d$/;
+/** A phone number such as "+48 780 030 239". The leading + tells it from
+ * the seller's register numbers (NIP, REGON, KRS, BDO). */
+const PHONE = /^\+\d[\d ]{6,}\d$/;
 
 function PhoneLink({ number }: { number: string }) {
   return (
