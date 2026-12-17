@@ -25,9 +25,14 @@
                   "Registered address",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Correspondence address",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
-                ["KRS", "0000442857"]
+                ["KRS", "0000442857"],
+                ["BDO", "000460502"]
               ]
             }
           ]
@@ -161,7 +166,7 @@
         {
           "title": "Custom orders",
           "blocks": [
-            "We can make a piece to your measurements or wishes. Email us at 1dntbrand@gmail.com with what you need and we will agree the details, price and timing. We start once everything is agreed and paid.",
+            "We can make a piece to your measurements or wishes. Email us at 1dntbrand@gmail.com with what you need and we will agree the details, price and timing. Once everything is agreed, we email you a Stripe payment link. We start when it is paid.",
             "The 14-day right to return does not apply to custom pieces. If one is faulty or differs from what we agreed, you can still make a complaint."
           ]
         },
@@ -222,9 +227,14 @@
                   "Registered address",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Correspondence address",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
                 ["KRS", "0000442857"],
+                ["BDO", "000460502"],
                 ["Email", "1dntbrand@gmail.com"],
                 ["Phone", "+48 780 030 239"]
               ]
@@ -237,7 +247,7 @@
             {
               "steps": [
                 "Choose your pieces and add them to the bag.",
-                "Enter your name, email and phone and choose an InPost point.",
+                "Enter your first and last name, email and phone and choose an InPost point.",
                 "Accept the store terms and press “Order and pay”.",
                 "Pay on the payment provider’s secure page."
               ]
@@ -349,7 +359,7 @@
                 "Sales records are kept because tax and accounting rules require it (Art. 6(1)(c) GDPR).",
                 "VAT invoice for a company: the company’s NIP, which you send us by email. We take the company’s name and address for the invoice from the REGON register (GUS) by its NIP. Needed to issue the invoice, as tax rules require (Art. 6(1)(c) GDPR).",
                 "Restock alerts: email, product and language. Used only to tell you when the variant is back, with your consent (Art. 6(1)(a) GDPR).",
-                "Protecting the form from abuse: your IP address is used briefly to limit how often requests can be sent (Art. 6(1)(f) GDPR)."
+                "Protecting the forms and the order page from abuse: your IP address is used briefly to limit how often requests can be sent (Art. 6(1)(f) GDPR)."
               ]
             },
             "Without the order details we cannot take the order. We make no automated decisions and do not use your data for advertising."
@@ -417,7 +427,7 @@
         {
           "title": "Browser storage",
           "blocks": [
-            "Your bag and product choices are saved in your browser. The bag is kept for 7 days after it last changed. While an order is being paid, its number and the link to its order page are saved too, so the paid items can leave the bag even if you close the tab; they are removed once the payment is settled. Clearing this site’s data removes all of it."
+            "Your bag and product choices are saved in your browser. The bag is kept for 7 days after it last changed. While an order is being paid, its number and the link to its order page are saved too, so the paid items can leave the bag even if you close the tab; the link is removed once the payment is settled, while the numbers of your latest paid orders stay in the browser so the bag is not changed twice. Clearing this site’s data removes all of it."
           ]
         },
         {
@@ -509,7 +519,7 @@
             "A custom order is an order for an item made to the buyer’s individual specification or adapted to their personal needs.",
             "To place a custom order, the buyer should contact 1DNT by email at 1dntbrand@gmail.com and describe what they would like.",
             "The item’s characteristics, price and production time are agreed individually.",
-            "Production starts once all details of the order have been finally agreed and payment has been received.",
+            "Production starts once all details of the order have been finally agreed and payment has been received. We email the buyer a Stripe payment link.",
             "The price of a custom item may differ from the price of the standard item shown on the website.",
             "The 14-day right of withdrawal does not apply to items made to the buyer’s individual specification or adapted to their personal needs.",
             "The buyer nevertheless retains the statutory right to make a complaint if the item is defective or does not conform to the agreed terms of the order."
@@ -577,9 +587,14 @@
                   "Юридический адрес",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Адрес для писем",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
-                ["KRS", "0000442857"]
+                ["KRS", "0000442857"],
+                ["BDO", "000460502"]
               ]
             }
           ]
@@ -710,7 +725,7 @@
         {
           "title": "Индивидуальные заказы",
           "blocks": [
-            "Можем сделать изделие по вашим меркам или пожеланиям. Напишите на 1dntbrand@gmail.com, что вам нужно, и мы согласуем детали, цену и срок. Начинаем работу после согласования и оплаты.",
+            "Можем сделать изделие по вашим меркам или пожеланиям. Напишите на 1dntbrand@gmail.com, что вам нужно, и мы согласуем детали, цену и срок. Когда всё согласуем, пришлём на почту ссылку на оплату Stripe. Начинаем работу после оплаты.",
             "Право вернуть изделие в течение 14 дней на индивидуальные заказы не распространяется. Если такое изделие с дефектом или отличается от согласованного, претензию можно подать как обычно."
           ]
         },
@@ -777,9 +792,14 @@
                   "Юридический адрес",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Адрес для писем",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
                 ["KRS", "0000442857"],
+                ["BDO", "000460502"],
                 ["Почта", "1dntbrand@gmail.com"],
                 ["Телефон", "+48 780 030 239"]
               ]
@@ -792,7 +812,7 @@
             {
               "steps": [
                 "Выберите изделия и добавьте их в корзину.",
-                "Укажите имя, почту и телефон и выберите пункт InPost.",
+                "Укажите имя, фамилию, почту и телефон и выберите пункт InPost.",
                 "Примите условия магазина и нажмите «Заказать и оплатить».",
                 "Оплатите заказ на защищённой странице платёжного оператора."
               ]
@@ -909,7 +929,7 @@
                 "Документы о продаже храним, потому что этого требуют налоговые и бухгалтерские правила (ст. 6(1)(c) RODO).",
                 "Фактура с НДС на фирму: NIP, который вы присылаете по почте. Название и адрес фирмы для фактуры берём по NIP из реестра REGON (GUS). Нужны, чтобы выставить фактуру, как требуют налоговые правила (ст. 6(1)(c) RODO).",
                 "Уведомление о поступлении: почта, изделие и язык. Используем только чтобы написать, когда вариант появится, с вашего согласия (ст. 6(1)(a) RODO).",
-                "Защита формы от злоупотреблений: IP-адрес ненадолго используется для ограничения частоты запросов (ст. 6(1)(f) RODO)."
+                "Защита форм и страницы заказа от злоупотреблений: IP-адрес ненадолго используется для ограничения частоты запросов (ст. 6(1)(f) RODO)."
               ]
             },
             "Без данных для заказа оформить его нельзя. Мы не принимаем автоматизированных решений и не используем данные для рекламы."
@@ -977,7 +997,7 @@
         {
           "title": "Хранение в браузере",
           "blocks": [
-            "Корзина и выбор изделий сохраняются в вашем браузере. Корзина хранится 7 дней после последнего изменения. Пока заказ оплачивается, сохраняются также его номер и ссылка на страницу заказа — чтобы оплаченные изделия ушли из корзины, даже если вы закроете вкладку; после завершения оплаты они удаляются. Если очистить данные сайта, всё это удалится."
+            "Корзина и выбор изделий сохраняются в вашем браузере. Корзина хранится 7 дней после последнего изменения. Пока заказ оплачивается, сохраняются также его номер и ссылка на страницу заказа — чтобы оплаченные изделия ушли из корзины, даже если вы закроете вкладку; после завершения оплаты ссылка удаляется, а номера последних оплаченных заказов остаются в браузере, чтобы не менять корзину повторно. Если очистить данные сайта, всё это удалится."
           ]
         },
         {
@@ -1069,7 +1089,7 @@
             "Индивидуальным заказом считается заказ, предусматривающий изготовление изделия по индивидуальной спецификации покупателя или его адаптацию под персональные потребности.",
             "Для оформления индивидуального заказа покупателю необходимо связаться с 1DNT по электронной почте: 1dntbrand@gmail.com и описать свои пожелания.",
             "Характеристики изделия, стоимость и сроки изготовления согласовываются индивидуально.",
-            "Изготовление начинается после окончательного согласования всех деталей заказа и получения оплаты.",
+            "Изготовление начинается после окончательного согласования всех деталей заказа и получения оплаты. Ссылку на оплату Stripe отправляем покупателю на почту.",
             "Стоимость индивидуального изделия может отличаться от стоимости стандартного изделия, представленного на сайте.",
             "Право на отказ от покупки в течение 14 календарных дней не распространяется на изделия, изготовленные по индивидуальной спецификации покупателя или адаптированные под его персональные потребности.",
             "При этом покупатель сохраняет законное право на рекламацию в случае дефекта или несоответствия изделия согласованным условиям заказа."
@@ -1134,9 +1154,14 @@
                   "Adres rejestrowy",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Adres do korespondencji",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
-                ["KRS", "0000442857"]
+                ["KRS", "0000442857"],
+                ["BDO", "000460502"]
               ]
             }
           ]
@@ -1267,7 +1292,7 @@
         {
           "title": "Zamówienia indywidualne",
           "blocks": [
-            "Możemy wykonać produkt według Twoich wymiarów lub życzeń. Napisz na 1dntbrand@gmail.com, czego potrzebujesz, a ustalimy szczegóły, cenę i termin. Pracę zaczynamy po uzgodnieniu wszystkiego i opłaceniu.",
+            "Możemy wykonać produkt według Twoich wymiarów lub życzeń. Napisz na 1dntbrand@gmail.com, czego potrzebujesz, a ustalimy szczegóły, cenę i termin. Gdy wszystko uzgodnimy, wyślemy Ci e-mailem link do płatności Stripe. Pracę zaczynamy po opłaceniu.",
             "Prawo do odstąpienia od umowy w ciągu 14 dni nie obejmuje produktów wykonanych indywidualnie. Jeśli taki produkt jest wadliwy lub niezgodny z ustaleniami, możesz złożyć reklamację."
           ]
         },
@@ -1331,9 +1356,14 @@
                   "Adres rejestrowy",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Adres do korespondencji",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
                 ["KRS", "0000442857"],
+                ["BDO", "000460502"],
                 ["E-mail", "1dntbrand@gmail.com"],
                 ["Telefon", "+48 780 030 239"]
               ]
@@ -1346,7 +1376,7 @@
             {
               "steps": [
                 "Wybierz produkty i dodaj je do koszyka.",
-                "Podaj imię, e-mail i telefon oraz wybierz punkt InPost.",
+                "Podaj imię, nazwisko, e-mail i telefon oraz wybierz punkt InPost.",
                 "Zaakceptuj regulamin i naciśnij „Zamawiam i płacę”.",
                 "Zapłać na bezpiecznej stronie operatora płatności."
               ]
@@ -1458,7 +1488,7 @@
                 "Dokumenty sprzedaży przechowujemy, bo wymagają tego przepisy podatkowe i rachunkowe (art. 6 ust. 1 lit. c RODO).",
                 "Faktura VAT na firmę: NIP przesłany do nas e-mailem. Nazwę i adres firmy do faktury pobieramy na podstawie NIP z rejestru REGON (GUS). Potrzebne, by wystawić fakturę, czego wymagają przepisy podatkowe (art. 6 ust. 1 lit. c RODO).",
                 "Powiadomienie o dostępności: e-mail, produkt i język. Używamy ich tylko, by napisać, gdy wariant wróci, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO).",
-                "Ochrona formularza przed nadużyciami: adres IP jest krótko używany do ograniczenia liczby zapytań (art. 6 ust. 1 lit. f RODO)."
+                "Ochrona formularzy i strony zamówienia przed nadużyciami: adres IP jest krótko używany do ograniczenia liczby zapytań (art. 6 ust. 1 lit. f RODO)."
               ]
             },
             "Bez danych do zamówienia nie możemy go przyjąć. Nie podejmujemy zautomatyzowanych decyzji i nie używamy danych do reklamy."
@@ -1526,7 +1556,7 @@
         {
           "title": "Pamięć przeglądarki",
           "blocks": [
-            "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Koszyk jest przechowywany przez 7 dni od ostatniej zmiany. Na czas płatności zapisujemy też numer zamówienia i link do jego strony, aby opłacone produkty zniknęły z koszyka nawet po zamknięciu karty; usuwamy je po zakończeniu płatności. Wyczyszczenie danych strony usuwa to wszystko."
+            "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Koszyk jest przechowywany przez 7 dni od ostatniej zmiany. Na czas płatności zapisujemy też numer zamówienia i link do jego strony, aby opłacone produkty zniknęły z koszyka nawet po zamknięciu karty; link usuwamy po zakończeniu płatności, a numery ostatnich opłaconych zamówień pozostają w przeglądarce, aby nie zmieniać koszyka drugi raz. Wyczyszczenie danych strony usuwa to wszystko."
           ]
         },
         {
@@ -1618,7 +1648,7 @@
             "Zamówieniem indywidualnym jest zamówienie obejmujące wykonanie produktu według indywidualnej specyfikacji kupującego lub dostosowanie go do zindywidualizowanych potrzeb kupującego.",
             "Aby złożyć zamówienie indywidualne, kupujący powinien skontaktować się z 1DNT drogą elektroniczną na adres: 1dntbrand@gmail.com i opisać swoje oczekiwania.",
             "Cechy produktu, cena i termin wykonania są ustalane indywidualnie.",
-            "Wykonanie rozpoczyna się po ostatecznym uzgodnieniu wszystkich szczegółów zamówienia i otrzymaniu płatności.",
+            "Wykonanie rozpoczyna się po ostatecznym uzgodnieniu wszystkich szczegółów zamówienia i otrzymaniu płatności. Link do płatności Stripe przesyłamy kupującemu e-mailem.",
             "Cena produktu indywidualnego może różnić się od ceny produktu standardowego prezentowanego na stronie.",
             "Prawo odstąpienia od umowy w terminie 14 dni kalendarzowych nie przysługuje w odniesieniu do produktów wykonanych według indywidualnej specyfikacji kupującego lub dostosowanych do jego zindywidualizowanych potrzeb.",
             "Kupujący zachowuje przy tym ustawowe prawo do reklamacji w przypadku wady lub niezgodności produktu z uzgodnionymi warunkami zamówienia."
@@ -1683,9 +1713,14 @@
                   "Юридична адреса",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Адреса для кореспонденції",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
-                ["KRS", "0000442857"]
+                ["KRS", "0000442857"],
+                ["BDO", "000460502"]
               ]
             }
           ]
@@ -1816,7 +1851,7 @@
         {
           "title": "Індивідуальні замовлення",
           "blocks": [
-            "Можемо зробити виріб за вашими мірками чи побажаннями. Напишіть на 1dntbrand@gmail.com, що вам потрібно, і ми узгодимо деталі, ціну та строк. Починаємо роботу після узгодження й оплати.",
+            "Можемо зробити виріб за вашими мірками чи побажаннями. Напишіть на 1dntbrand@gmail.com, що вам потрібно, і ми узгодимо деталі, ціну та строк. Коли все узгодимо, надішлемо на пошту посилання на оплату Stripe. Починаємо роботу після оплати.",
             "Право повернути виріб протягом 14 днів на індивідуальні замовлення не поширюється. Якщо такий виріб має дефект або відрізняється від узгодженого, претензію можна подати як завжди."
           ]
         },
@@ -1880,9 +1915,14 @@
                   "Юридична адреса",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
                 ],
+                [
+                  "Адреса для кореспонденції",
+                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
+                ],
                 ["NIP", "5213641211"],
                 ["REGON", "146433467"],
                 ["KRS", "0000442857"],
+                ["BDO", "000460502"],
                 ["Пошта", "1dntbrand@gmail.com"],
                 ["Телефон", "+48 780 030 239"]
               ]
@@ -1895,7 +1935,7 @@
             {
               "steps": [
                 "Виберіть вироби й додайте їх до кошика.",
-                "Вкажіть ім’я, пошту й телефон і виберіть пункт InPost.",
+                "Вкажіть ім’я, прізвище, пошту й телефон і виберіть пункт InPost.",
                 "Прийміть умови магазину й натисніть «Замовити й оплатити».",
                 "Оплатіть замовлення на захищеній сторінці платіжного оператора."
               ]
@@ -2009,7 +2049,7 @@
                 "Документи про продаж зберігаємо, бо цього вимагають податкові й бухгалтерські правила (ст. 6(1)(c) GDPR).",
                 "Фактура з ПДВ на фірму: NIP, який ви надсилаєте поштою. Назву й адресу фірми для фактури беремо за NIP із реєстру REGON (GUS). Потрібні, щоб виставити фактуру, як вимагають податкові правила (ст. 6(1)(c) GDPR).",
                 "Сповіщення про надходження: пошта, виріб і мова. Використовуємо лише, щоб написати, коли варіант з’явиться, за вашою згодою (ст. 6(1)(a) GDPR).",
-                "Захист форми від зловживань: IP-адреса ненадовго використовується для обмеження частоти запитів (ст. 6(1)(f) GDPR)."
+                "Захист форм і сторінки замовлення від зловживань: IP-адреса ненадовго використовується для обмеження частоти запитів (ст. 6(1)(f) GDPR)."
               ]
             },
             "Без даних для замовлення оформити його не можна. Ми не ухвалюємо автоматизованих рішень і не використовуємо дані для реклами."
@@ -2077,7 +2117,7 @@
         {
           "title": "Зберігання в браузері",
           "blocks": [
-            "Кошик і вибір виробів зберігаються у вашому браузері. Кошик зберігається 7 днів після останньої зміни. Поки замовлення оплачується, зберігаються також його номер і посилання на сторінку замовлення — щоб оплачені вироби зникли з кошика, навіть якщо ви закриєте вкладку; після завершення оплати вони видаляються. Якщо очистити дані сайту, усе це видалиться."
+            "Кошик і вибір виробів зберігаються у вашому браузері. Кошик зберігається 7 днів після останньої зміни. Поки замовлення оплачується, зберігаються також його номер і посилання на сторінку замовлення — щоб оплачені вироби зникли з кошика, навіть якщо ви закриєте вкладку; після завершення оплати посилання видаляється, а номери останніх оплачених замовлень залишаються в браузері, щоб не змінювати кошик повторно. Якщо очистити дані сайту, усе це видалиться."
           ]
         },
         {
@@ -2169,7 +2209,7 @@
             "Індивідуальним замовленням вважається замовлення, що передбачає виготовлення виробу за індивідуальною специфікацією покупця або його адаптацію під персональні потреби.",
             "Для оформлення індивідуального замовлення покупцеві необхідно зв’язатися з 1DNT електронною поштою: 1dntbrand@gmail.com і описати свої побажання.",
             "Характеристики виробу, вартість і строки виготовлення узгоджуються індивідуально.",
-            "Виготовлення починається після остаточного узгодження всіх деталей замовлення та отримання оплати.",
+            "Виготовлення починається після остаточного узгодження всіх деталей замовлення та отримання оплати. Посилання на оплату Stripe надсилаємо покупцеві на пошту.",
             "Вартість індивідуального виробу може відрізнятися від вартості стандартного виробу, представленого на сайті.",
             "Право на відмову від покупки протягом 14 календарних днів не поширюється на вироби, виготовлені за індивідуальною специфікацією покупця або адаптовані під його персональні потреби.",
             "При цьому покупець зберігає законне право на рекламацію в разі дефекту або невідповідності виробу узгодженим умовам замовлення."
