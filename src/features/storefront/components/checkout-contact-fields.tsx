@@ -12,13 +12,13 @@ import {
   type ContactField,
   type ContactValues,
 } from "../lib/checkout-contact";
-import type { BuyerType } from "../lib/checkout-company";
+import { companyPurchases, type BuyerType } from "../lib/checkout-company";
 import type { PhoneField } from "../lib/phone-input";
 import { CheckoutPhone } from "./checkout-phone";
 
 /**
- * The contact section: who buys (for themselves or for a company), four
- * fields, each with its error line, and under them the company's fields
+ * The contact section: who buys (for themselves or for a company, while
+ * companyPurchases is on), four fields, each with its error line, and under them the company's fields
  * when there are any (children).
  */
 export function CheckoutContactFields({
@@ -59,21 +59,23 @@ export function CheckoutContactFields({
           own row under the title. */}
       <div className="contact-head">
         <h3 id="contactTitle">{t("contactDetails")}</h3>
-        <fieldset className="buyer-switch">
-          <legend className="sr-only">{t("buyerType")}</legend>
-          {(["person", "company"] as const).map((type) => (
-            <label key={type}>
-              <input
-                type="radio"
-                name="buyerType"
-                value={type}
-                checked={buyerType === type}
-                onChange={() => onBuyerTypeChange(type)}
-              />
-              {t(type === "person" ? "buyerPerson" : "buyerCompany")}
-            </label>
-          ))}
-        </fieldset>
+        {companyPurchases && (
+          <fieldset className="buyer-switch">
+            <legend className="sr-only">{t("buyerType")}</legend>
+            {(["person", "company"] as const).map((type) => (
+              <label key={type}>
+                <input
+                  type="radio"
+                  name="buyerType"
+                  value={type}
+                  checked={buyerType === type}
+                  onChange={() => onBuyerTypeChange(type)}
+                />
+                {t(type === "person" ? "buyerPerson" : "buyerCompany")}
+              </label>
+            ))}
+          </fieldset>
+        )}
       </div>
       <p className="field-hint">
         {t(buyerType === "company" ? "guestCheckoutCompany" : "guestCheckout")}

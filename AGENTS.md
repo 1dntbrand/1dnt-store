@@ -32,6 +32,7 @@ CI runs all of these on every push. Use Node 26 locally, in CI and on Vercel.
 | Delivery price | `src/domain/commerce/shipping.ts` |
 | Store texts in all four languages | `src/features/storefront/data/messages.json` |
 | Customer care, terms, privacy, seller details | `src/features/storefront/data/services.json` |
+| Buying as a company (the NIP field in the checkout), off for now | `companyPurchases` in `src/features/storefront/lib/checkout-company.ts` |
 | Version of the accepted terms | `TERMS_VERSION` in `src/domain/commerce/terms.ts` |
 | Product photos | `public/assets/products/` + `src/features/storefront/data/product-photos.ts` (`scripts/media/import-product-photos.mjs`) |
 | Search and link previews: domain, titles, share image, contacts | `src/config/seo.config.ts` (see `SEO_GUIDE.md`) |
