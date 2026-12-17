@@ -10,6 +10,15 @@ import {
 // (src/domain/commerce/company.ts). Only the NIP: the seller takes the
 // name and address from the REGON register by it.
 
+/**
+ * Whether the checkout offers to buy as a company and asks for its NIP.
+ * Off for now, by the owner's decision (17 December 2026). The server, the
+ * orders sheet and Telegram still understand a NIP, so this alone brings the
+ * fields back; the store texts then need the "Firma" choice again (terms,
+ * privacy, browser storage, the invoice FAQ), with a new TERMS_VERSION.
+ */
+export const companyPurchases: boolean = false;
+
 export type BuyerType = "person" | "company";
 
 export type CompanyField = "nip";

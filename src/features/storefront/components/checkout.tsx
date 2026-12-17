@@ -27,6 +27,7 @@ import {
 import {
   companyDetails,
   companyFields,
+  companyPurchases,
   emptyCompanyValues,
   isCompanyFieldInvalid,
   type BuyerType,
@@ -103,7 +104,8 @@ export function Checkout({
   const [company, setCompany] = useState<CompanyValues>(
     () => restored?.company ?? emptyCompanyValues,
   );
-  const asCompany = buyerType === "company";
+  // A draft saved while companies were offered may still say "company".
+  const asCompany = companyPurchases && buyerType === "company";
   // Polish consumer law: the store terms are accepted before the order.
   const [accepted, setAccepted] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -291,7 +293,7 @@ export function Checkout({
               errorShown={errorShown}
               onLeave={leave}
               pointChosen={pickupPoint !== null}
-              buyerType={buyerType}
+              buyerType={asCompany ? "company" : "person"}
               onBuyerTypeChange={(type) => {
                 if (!busy) setBuyerType(type);
               }}
