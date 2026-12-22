@@ -63,9 +63,9 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip build files, images and the files search engines and AI assistants
-  // read, which stay valid while the store is closed.
+  // Skip build files, images, the PDFs shoppers download and the files search
+  // engines and AI assistants read, which stay valid while the store is closed.
   matcher: [
-    "/((?!_next/static|_next/image|assets/|icon\\.png|apple-icon\\.png|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
+    "/((?!_next/static|_next/image|assets/|forms/|documents/|icon\\.png|apple-icon\\.png|favicon\\.ico|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
   ],
 };

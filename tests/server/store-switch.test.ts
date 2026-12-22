@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import services from "../../src/features/storefront/data/services.json";
+import { config as proxyConfig } from "../../src/proxy";
 import {
   leadsNowhere,
   staysOpenWhenClosed,
@@ -64,4 +66,13 @@ test("an unknown first segment leads nowhere; languages and app folders do", () 
     "/checkout/result",
   ])
     assert.equal(leadsNowhere(path), false, path);
+});
+
+test("the PDFs shoppers download never reach the proxy, pages do", () => {
+  const matcher = new RegExp(`^${proxyConfig.matcher[0]}$`);
+  const files = JSON.stringify(services).match(/\/[\w/-]+\.pdf/g) ?? [];
+  assert.ok(files.length > 0);
+  for (const file of new Set(files)) assert.doesNotMatch(file, matcher, file);
+  for (const page of ["/pl", "/de", "/checkout/result", "/api/checkout"])
+    assert.match(page, matcher, page);
 });
