@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { connection } from "next/server";
 import { privatePageMetadata } from "@/features/seo/metadata";
+import { VisitStatistics } from "@/features/statistics/visit-statistics";
 import { StorefrontProvider } from "@/features/storefront/storefront-context";
 import { CheckoutResultView } from "@/features/storefront/components/checkout-result";
 import { requestLanguage } from "@/features/storefront/lib/request-language";
@@ -42,6 +43,7 @@ export default async function CheckoutResultPage({
   return (
     <StorefrontProvider initialLanguage={language}>
       <CheckoutResultView initial={result} link={link} />
+      {process.env.VERCEL && <VisitStatistics />}
     </StorefrontProvider>
   );
 }

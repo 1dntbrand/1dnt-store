@@ -8,6 +8,7 @@ import {
   webPageSchema,
   websiteSchema,
 } from "@/features/seo/schema";
+import { VisitStatistics } from "@/features/statistics/visit-statistics";
 import { Storefront } from "@/features/storefront/storefront";
 import type { Language } from "@/features/storefront/lib/catalog";
 import { isLanguage } from "@/features/storefront/lib/language";
@@ -49,6 +50,8 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
           ) as Record<Language, string>
         }
       />
+      {/* Vercel serves its script only on its own deployments. */}
+      {process.env.VERCEL && <VisitStatistics />}
     </>
   );
 }

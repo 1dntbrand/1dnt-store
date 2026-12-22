@@ -41,6 +41,31 @@ export function whenClosed(
   return publicPaths().includes(page) ? "placeholder" : "not-found";
 }
 
+/**
+ * Where Vercel serves the visit statistics from: /_vercel/insights and a
+ * folder it names anew at every build and passes in this variable. Vercel
+ * answers there, not the app, so the proxy must let these paths through.
+ */
+export function statisticsFolders(
+  config = process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG,
+): string[] {
+  const folders = new Set(["/_vercel/insights/"]);
+  try {
+    const { analytics } = JSON.parse(config || "{}") as {
+      analytics?: Record<string, unknown>;
+    };
+    for (const path of Object.values(analytics ?? {})) {
+      const folder =
+        typeof path === "string" ? /^\/?([\w-]+)\/./.exec(path)?.[1] : null;
+      if (folder && !isLanguage(folder) && !nonLanguageRoots.includes(folder))
+        folders.add(`/${folder}/`);
+    }
+  } catch {
+    // An unreadable value costs only the statistics, never the store.
+  }
+  return [...folders];
+}
+
 /** Top-level folders of the app that are not a language. */
 const nonLanguageRoots = ["api", "checkout", "_next", "_vercel"];
 

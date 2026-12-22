@@ -4,6 +4,7 @@ import services from "../../src/features/storefront/data/services.json";
 import { config as proxyConfig } from "../../src/proxy";
 import {
   leadsNowhere,
+  statisticsFolders,
   staysOpenWhenClosed,
   whenClosed,
 } from "../../src/server/store-switch";
@@ -66,6 +67,23 @@ test("an unknown first segment leads nowhere; languages and app folders do", () 
     "/checkout/result",
   ])
     assert.equal(leadsNowhere(path), false, path);
+});
+
+test("the visit statistics pass, from the folder Vercel names at the build", () => {
+  const config = (path: string) =>
+    JSON.stringify({
+      analytics: {
+        scriptSrc: `${path}/script.js`,
+        viewEndpoint: `${path}/view`,
+      },
+    });
+  assert.deepEqual(statisticsFolders(config("/a1b2c3")), [
+    "/_vercel/insights/",
+    "/a1b2c3/",
+  ]);
+  // Never a folder of the store itself, whatever the variable says.
+  for (const value of [undefined, "", "{", "{}", config("/api"), config("/pl")])
+    assert.deepEqual(statisticsFolders(value), ["/_vercel/insights/"]);
 });
 
 test("the PDFs shoppers download never reach the proxy, pages do", () => {

@@ -4,7 +4,14 @@ import {
   languageCookie,
   pickLanguage,
 } from "@/features/storefront/lib/language";
-import { leadsNowhere, notFoundPath, whenClosed } from "@/server/store-switch";
+import {
+  leadsNowhere,
+  notFoundPath,
+  statisticsFolders,
+  whenClosed,
+} from "@/server/store-switch";
+
+const statistics = statisticsFolders();
 
 /**
  * "/" has no page of its own: it sends the visitor to their language
@@ -18,6 +25,9 @@ import { leadsNowhere, notFoundPath, whenClosed } from "@/server/store-switch";
  */
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (statistics.some((folder) => pathname.startsWith(folder)))
+    return NextResponse.next();
+
   if (pathname === "/") {
     const language = pickLanguage(
       request.cookies.get(languageCookie)?.value,
