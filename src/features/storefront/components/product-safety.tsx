@@ -1,6 +1,6 @@
 "use client";
 import { useStorefront } from "../storefront-context";
-import { serviceIds } from "../store";
+import { serviceIds } from "../lib/service-text";
 import { Disclosure } from "./disclosure";
 import { ServiceSections } from "./service-sections";
 

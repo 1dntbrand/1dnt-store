@@ -20,7 +20,7 @@
           "blocks": [
             {
               "rows": [
-                ["Name", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                ["Name", "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"],
                 [
                   "Registered address",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
@@ -175,6 +175,18 @@
           "blocks": [
             "The right of withdrawal and the complaint rules above apply to private customers and to sole traders for whom the purchase is not of a professional nature. Other businesses, such as companies, have no right of withdrawal, and warranty liability for defects (rękojmia) is excluded for them."
           ]
+        },
+        {
+          "title": "Full rules",
+          "blocks": [
+            "The full rules are in the store terms: complaints in § 4, withdrawal from the contract in § 11, refunds in § 12.",
+            {
+              "page": {
+                "label": "Open the store terms",
+                "id": "terms"
+              }
+            }
+          ]
         }
       ],
       [
@@ -184,7 +196,10 @@
             {
               "rows": [
                 ["Brand", "1DNT"],
-                ["Run by", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                [
+                  "Run by",
+                  "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"
+                ],
                 ["Address", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["Email", "1dntbrand@gmail.com"]
               ]
@@ -216,28 +231,11 @@
       ],
       [
         {
-          "title": "General",
+          "title": "About these terms",
           "blocks": [
-            "These terms apply to purchases on 1dnt.eu. By placing an order you accept them. These terms are published in several languages. If they differ, the Polish version prevails.",
+            "The store terms (Regulamin) apply to purchases on 1dnt.eu. By placing an order you accept them. They refer to information given in the store: it is collected here, and the full text is below.",
             {
-              "rows": [
-                ["Brand", "1DNT (ONE IDENTITY)"],
-                ["Name", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
-                [
-                  "Registered address",
-                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
-                ],
-                [
-                  "Correspondence address",
-                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
-                ],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["BDO", "000460502"],
-                ["Email", "1dntbrand@gmail.com"],
-                ["Phone", "+48 780 030 239"]
-              ]
+              "rows": [["In force from", "15 January 2027"]]
             }
           ]
         },
@@ -252,24 +250,7 @@
                 "Pay on the payment provider’s secure page."
               ]
             },
-            "The sales contract is concluded when the payment is confirmed — you will see this on the order page. We then email you an order confirmation with its contents, price, delivery, these terms and the withdrawal form, no later than delivery of the product."
-          ]
-        },
-        {
-          "title": "Electronic services",
-          "blocks": [
-            "On 1dnt.eu we provide the following electronic services free of charge:",
-            {
-              "list": [
-                "browsing the catalogue and product information",
-                "the bag, saved in your browser",
-                "the order form",
-                "an email alert when a product is back in stock"
-              ]
-            },
-            "The agreement for a service starts when you begin to use it and ends when you leave the page, place the order or, for the alert, once it is sent or you withdraw your consent. You can stop using any service at any time.",
-            "To use the services you need a browser with JavaScript turned on and a working email address. No account is needed. Unlawful content must not be sent through the forms.",
-            "Send complaints about the electronic services to 1dntbrand@gmail.com. We reply within 14 days."
+            "The sales contract is concluded when we confirm the order (§ 3, clause 5 of the terms). We email you the confirmation with the order’s contents, price, delivery, these terms and the withdrawal form, no later than delivery of the product."
           ]
         },
         {
@@ -304,62 +285,41 @@
         {
           "title": "Making and delivery",
           "blocks": [
-            "We make each piece by hand after payment, within 1–3 working days. InPost then delivers the order to your chosen point in Poland within 3–7 working days."
+            "We make each piece by hand after payment, within 1–3 working days. InPost then delivers the order to your chosen point in Poland within 3–7 working days.",
+            "These are the times referred to in § 3, clause 6 of the terms: they apply instead of the general 30 working days."
           ]
         },
         {
-          "title": "Withdrawal and complaints",
+          "title": "Electronic services",
           "blocks": [
-            "You can withdraw from a purchase within 14 days of receiving it, without giving a reason. We are liable for defects and lack of conformity for 2 years. Returns, complaints and custom orders are described under Returns & complaints. The same rights apply to a sole trader who buys a product directly related to their business, where the purchase is not of a professional nature to them, judged in particular by the business activity entered in CEIDG. Other businesses, such as companies, have no right of withdrawal, and warranty liability for defects (rękojmia) is excluded for them."
-          ]
-        },
-        {
-          "title": "Disputes",
-          "blocks": [
-            "If we cannot agree, you can turn free of charge to your district or municipal consumer ombudsman (rzecznik konsumentów) or the regional Trade Inspection (Inspekcja Handlowa). This is optional and does not affect your right to go to court.",
-            "The contract is governed by Polish law. This does not take away the protection given by the mandatory laws of your EU country of residence."
-          ]
-        },
-        {
-          "title": "Personal data",
-          "blocks": ["How we handle your data is described under Privacy."]
-        },
-        {
-          "title": "Changes to these terms",
-          "blocks": [
-            "An order is governed by the terms in force when it was placed.",
+            "On 1dnt.eu we provide the following electronic services free of charge:",
             {
-              "rows": [["In force from", null]]
-            }
+              "list": [
+                "browsing the catalogue and product information",
+                "the bag, saved in your browser",
+                "the order form",
+                "an email alert when a product is back in stock"
+              ]
+            },
+            "The agreement for a service starts when you begin to use it and ends when you leave the page, place the order or, for the alert, once it is sent or you withdraw your consent. You can stop using any service at any time.",
+            "To use the services you need a browser with JavaScript turned on and a working email address. No account is needed. Unlawful content must not be sent through the forms.",
+            "Send complaints about the electronic services to 1dntbrand@gmail.com. We reply within 14 days."
           ]
         }
       ],
       [
         {
-          "title": "Data controller",
-          "blocks": [
-            {
-              "rows": [
-                ["Name", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
-                ["Address", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["Email", "1dntbrand@gmail.com"]
-              ]
-            }
-          ]
-        },
-        {
           "title": "What data we use and why",
           "blocks": [
+            "This is how the 1DNT store uses data day to day. The full privacy policy is below.",
             {
               "list": [
                 "Orders: first and last name, email, phone, InPost point and the order itself. Needed to perform the contract: make and send the order and contact you (Art. 6(1)(b) GDPR).",
                 "Sales records are kept because tax and accounting rules require it (Art. 6(1)(c) GDPR).",
                 "VAT invoice for a company: the company’s NIP, which you send us by email. We take the company’s name and address for the invoice from the REGON register (GUS) by its NIP. Needed to issue the invoice, as tax rules require (Art. 6(1)(c) GDPR).",
                 "Restock alerts: email, product and language. Used only to tell you when the variant is back, with your consent (Art. 6(1)(a) GDPR).",
-                "Protecting the forms and the order page from abuse: your IP address is used briefly to limit how often requests can be sent (Art. 6(1)(f) GDPR)."
+                "Protecting the forms and the order page from abuse: your IP address is used briefly to limit how often requests can be sent (Art. 6(1)(f) GDPR).",
+                "Visit statistics: the page address, the page a visitor came from, country, region and city, device type, system and browser. No cookies, name, email or order number. Needed to see how the store works and improve it (Art. 6(1)(f) GDPR)."
               ]
             },
             "Without the order details we cannot take the order. We make no automated decisions and do not use your data for advertising."
@@ -377,7 +337,7 @@
                 ["InPost", "Delivery to your chosen point"],
                 [
                   "IT service providers",
-                  "Website hosting, order storage and the tools the seller uses to handle orders"
+                  "Website hosting, visit statistics, order storage and the tools the seller uses to handle orders"
                 ]
               ]
             },
@@ -401,45 +361,36 @@
                 [
                   "Restock alerts",
                   "Until the alert is sent or you withdraw consent"
+                ],
+                [
+                  "Visit statistics",
+                  "Vercel tells visitors apart for 24 hours at most. After that only statistics not linked to a particular person remain"
                 ]
               ]
             }
           ]
         },
         {
-          "title": "Your rights",
+          "title": "Contact about your data",
           "blocks": [
             {
-              "list": [
-                "access your data and get a copy",
-                "have it corrected",
-                "have it erased or its use restricted",
-                "move it to another service",
-                "object to its use",
-                "withdraw consent at any time"
+              "rows": [
+                ["Questions and your rights", "rodo@twojstartup.pl"],
+                ["Withdrawing consent", "1dntbrand@gmail.com"],
+                [
+                  "Complaints",
+                  "Prezes Urzędu Ochrony Danych Osobowych\nul. Stanisława Moniuszki 1A\n00-014 Warszawa"
+                ]
               ]
-            },
-            "To use these rights, email 1dntbrand@gmail.com. You can also complain to the President of the Personal Data Protection Office (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
+            }
           ]
         }
       ],
       [
         {
-          "title": "Browser storage",
+          "title": "What the store uses",
           "blocks": [
-            "Your bag and product choices are saved in your browser. The bag is kept for 7 days after it last changed. While an order is being paid, its number and the link to its order page are saved too, so the paid items can leave the bag even if you close the tab; the link is removed once the payment is settled, while the numbers of your latest paid orders stay in the browser so the bag is not changed twice. Clearing this site’s data removes all of it."
-          ]
-        },
-        {
-          "title": "Order form",
-          "blocks": [
-            "What you enter in the order form — first and last name, email, phone and InPost point — is saved only in this browser tab, so you don’t have to type it again after returning from the payment page. It is removed when you close the tab or pay for the order."
-          ]
-        },
-        {
-          "title": "InPost map",
-          "blocks": [
-            "The pickup point map comes from InPost and loads only when you open the point selection. InPost’s privacy policy describes how the map handles data."
+            "The cookie policy below describes every type of file websites may use. The 1DNT store currently uses only what is listed here."
           ]
         },
         {
@@ -457,105 +408,71 @@
           ]
         },
         {
-          "title": "Analytics and advertising",
-          "blocks": ["The store uses no analytics or advertising trackers."]
+          "title": "Browser storage",
+          "blocks": [
+            "Your bag and product choices are saved in your browser. The bag is kept for 7 days after it last changed. While an order is being paid, its number and the link to its order page are saved too, so the paid items can leave the bag even if you close the tab; the link is removed once the payment is settled, while the numbers of your latest paid orders stay in the browser so the bag is not changed twice. Clearing this site’s data removes all of it."
+          ]
+        },
+        {
+          "title": "Order form",
+          "blocks": [
+            "What you enter in the order form — first and last name, email, phone and InPost point — is saved only in this browser tab, so you don’t have to type it again after returning from the payment page. It is removed when you close the tab or pay for the order."
+          ]
+        },
+        {
+          "title": "Visit statistics",
+          "blocks": [
+            "Visits are counted by Vercel Web Analytics. It saves no cookies or other data in your browser. It receives the page address without parameters, the page a visitor came from, country, region and city, device type, system and browser. It tells visitors apart by a hash made from the browser’s request, for 24 hours at most."
+          ]
+        },
+        {
+          "title": "InPost map",
+          "blocks": [
+            "The pickup point map comes from InPost and loads only when you open the point selection. InPost’s privacy policy describes how the map handles data."
+          ]
+        },
+        {
+          "title": "YouTube video",
+          "blocks": [
+            "The video about the Fidlock buckle comes from YouTube and loads only when you press play. From then on YouTube (Google) may save data in your browser under its own rules."
+          ]
+        },
+        {
+          "title": "Advertising and social media",
+          "blocks": [
+            "The store uses no marketing cookies and no social media cookies."
+          ]
         }
       ]
     ],
     "safetyTitle": "Safety information",
     "safetyMore": "All safety information",
-    "returnsPolicy": {
-      "title": "Full terms",
-      "sections": [
-        {
-          "title": "1. Returns",
-          "blocks": [
-            "The buyer may withdraw from the purchase of a standard item within 14 calendar days of receiving it, without giving a reason.",
-            "To withdraw, the buyer may notify 1DNT in any form, for example by email at 1dntbrand@gmail.com.",
-            "For convenience and faster processing, we recommend completing the official 1DNT return form and sending it to that email address.",
-            {
-              "download": {
-                "label": "Download the return form (PDF)",
-                "href": "/forms/1dnt-return-form.pdf"
-              }
-            },
-            "After notifying us of the withdrawal, the buyer must send the item back within 14 calendar days.",
-            "The cost of sending the items back is paid by the buyer.",
-            "The buyer is liable for any decrease in the value of the item resulting from using it beyond what is necessary to establish its characteristics, properties and functioning."
-          ]
-        },
-        {
-          "title": "2. Refunds",
-          "blocks": [
-            "Refunds are made without undue delay and no later than 14 calendar days from receipt of the buyer’s notice of withdrawal.",
-            "1DNT may withhold the refund until it has received the returned item or the buyer has provided proof of having actually sent it back, whichever comes first.",
-            "If the buyer withdraws from the contract for the entire order, they are refunded the full price of the items purchased and the cost of the original delivery.",
-            "The cost of sending the items back is paid by the buyer.",
-            "Refunds are made using the same payment method that was used for the order, unless otherwise agreed with the buyer."
-          ]
-        },
-        {
-          "title": "3. Complaints",
-          "blocks": [
-            "If a defect is found or the item does not conform to the contract, the buyer has the right to make a complaint.",
-            "To make a complaint, email 1DNT at 1dntbrand@gmail.com, stating the order number and describing the problem.",
-            "For convenience and faster handling, we recommend completing the official 1DNT complaint form and sending it to that email address.",
-            {
-              "download": {
-                "label": "Download the complaint form (PDF)",
-                "href": "/forms/1dnt-complaint-form.pdf"
-              }
-            },
-            "If needed, the buyer may attach photos or videos showing the defect or lack of conformity.",
-            "We respond to a complaint within 14 calendar days of receiving it.",
-            "If the item does not conform to the contract, the buyer has the right to request a repair, a replacement or a proportionate price reduction, or to withdraw from the contract in the cases provided for by applicable law.",
-            "The seller is liable for any lack of conformity of the item with the contract that appears within two years of the item being delivered to the buyer, in accordance with applicable law.",
-            "Costs related to a justified complaint, including necessary transport, repair or replacement of the item, are borne by the seller."
-          ]
-        },
-        {
-          "title": "4. Custom orders",
-          "blocks": [
-            "A custom order is an order for an item made to the buyer’s individual specification or adapted to their personal needs.",
-            "To place a custom order, the buyer should contact 1DNT by email at 1dntbrand@gmail.com and describe what they would like.",
-            "The item’s characteristics, price and production time are agreed individually.",
-            "Production starts once all details of the order have been finally agreed and payment has been received. We email the buyer a Stripe payment link.",
-            "The price of a custom item may differ from the price of the standard item shown on the website.",
-            "The 14-day right of withdrawal does not apply to items made to the buyer’s individual specification or adapted to their personal needs.",
-            "The buyer nevertheless retains the statutory right to make a complaint if the item is defective or does not conform to the agreed terms of the order."
-          ]
-        },
-        {
-          "title": "5. Production & delivery",
-          "blocks": [
-            "All 1DNT items are made by hand after the order is placed.",
-            {
-              "list": [
-                "Production time: 1–3 working days from confirmation and payment of the order.",
-                "Delivery time: 3–7 working days from handing the order to the carrier.",
-                "Total estimated production and delivery time: 4–10 working days."
-              ]
-            },
-            "Production times for custom orders are agreed separately.",
-            "Delivery times may vary depending on the carrier."
-          ]
-        },
-        {
-          "title": "6. Contact & return address",
-          "blocks": [
-            {
-              "rows": [
-                ["Email", "1dntbrand@gmail.com"],
-                ["Phone", "+48 780 030 239"]
-              ]
-            },
-            "Address for sending items back:",
-            {
-              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
-            }
-          ]
+    "documents": {
+      "note": "This is a translation. The document is available in several languages; if they differ, the Polish version prevails.",
+      "loading": "Loading the document…",
+      "error": "The text could not be loaded. Download the PDF or try again.",
+      "retry": "Try again",
+      "terms": {
+        "title": "1DNT online store terms",
+        "download": {
+          "label": "Download the terms (PDF, in Polish)",
+          "href": "/documents/1dnt-regulamin.pdf"
         }
-      ]
+      },
+      "privacy": {
+        "title": "1DNT online store privacy policy",
+        "download": {
+          "label": "Download the privacy policy (PDF, in Polish)",
+          "href": "/documents/1dnt-polityka-prywatnosci.pdf"
+        }
+      },
+      "cookies": {
+        "title": "Cookie policy",
+        "download": {
+          "label": "Download the cookie policy (PDF, in Polish)",
+          "href": "/documents/1dnt-polityka-cookies.pdf"
+        }
+      }
     }
   },
   "ru": {
@@ -581,7 +498,7 @@
               "rows": [
                 [
                   "Название",
-                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
+                  "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"
                 ],
                 [
                   "Юридический адрес",
@@ -734,6 +651,18 @@
           "blocks": [
             "Право на отказ от покупки и описанные выше правила рекламаций действуют для частных покупателей и для индивидуальных предпринимателей, для которых покупка не носит профессионального характера. У других фирм, например у spółek, права на отказ нет, а ответственность за дефекты (rękojmia) для них исключена."
           ]
+        },
+        {
+          "title": "Полные правила",
+          "blocks": [
+            "Полные правила — в условиях магазина: рекламации в § 4, отказ от договора в § 11, возврат денег в § 12.",
+            {
+              "page": {
+                "label": "Открыть условия магазина",
+                "id": "terms"
+              }
+            }
+          ]
         }
       ],
       [
@@ -745,7 +674,7 @@
                 ["Бренд", "1DNT"],
                 [
                   "Под управлением",
-                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
+                  "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"
                 ],
                 ["Адрес", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["Почта", "1dntbrand@gmail.com"]
@@ -778,31 +707,11 @@
       ],
       [
         {
-          "title": "Общие положения",
+          "title": "Об условиях",
           "blocks": [
-            "Эти условия действуют для покупок на сайте 1dnt.eu. Оформляя заказ, вы их принимаете. Условия опубликованы на нескольких языках. При расхождениях действует польская версия.",
+            "Условия магазина (Regulamin) действуют для покупок на сайте 1dnt.eu. Оформляя заказ, вы их принимаете. Условия ссылаются на сведения, указанные в магазине: мы собрали их здесь, а полный текст — ниже.",
             {
-              "rows": [
-                ["Бренд", "1DNT (ONE IDENTITY)"],
-                [
-                  "Название",
-                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
-                ],
-                [
-                  "Юридический адрес",
-                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
-                ],
-                [
-                  "Адрес для писем",
-                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
-                ],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["BDO", "000460502"],
-                ["Почта", "1dntbrand@gmail.com"],
-                ["Телефон", "+48 780 030 239"]
-              ]
+              "rows": [["Действуют с", "15 января 2027 г."]]
             }
           ]
         },
@@ -817,24 +726,7 @@
                 "Оплатите заказ на защищённой странице платёжного оператора."
               ]
             },
-            "Договор купли-продажи заключается в момент подтверждения оплаты — это видно на странице заказа. После этого мы отправим на вашу почту подтверждение заказа с его составом, ценой, доставкой, этими условиями и формой отказа от договора — не позднее доставки изделия."
-          ]
-        },
-        {
-          "title": "Электронные услуги",
-          "blocks": [
-            "На сайте 1dnt.eu мы бесплатно оказываем такие электронные услуги:",
-            {
-              "list": [
-                "просмотр каталога и описаний изделий",
-                "корзина, которая хранится в вашем браузере",
-                "форма заказа",
-                "уведомление на почту, когда изделие снова появится"
-              ]
-            },
-            "Договор об услуге заключается, когда вы начинаете ею пользоваться, и заканчивается, когда вы уходите со страницы, оформляете заказ или — для уведомления — после его отправки или отзыва согласия. Отказаться от любой услуги можно в любой момент.",
-            "Для пользования услугами нужен браузер с включённым JavaScript и действующий адрес почты. Регистрироваться не нужно. Через формы нельзя передавать противоправное содержимое.",
-            "Жалобы на работу электронных услуг присылайте на 1dntbrand@gmail.com. Ответим в течение 14 дней."
+            "Договор купли-продажи заключается, когда мы подтверждаем заказ (§ 3 п. 5 условий). Подтверждение пришлём на вашу почту вместе с составом заказа, ценой, доставкой, условиями и формой отказа от договора — не позднее доставки изделия."
           ]
         },
         {
@@ -869,67 +761,41 @@
         {
           "title": "Изготовление и доставка",
           "blocks": [
-            "Изделия делаем вручную после оплаты, за 1–3 рабочих дня. Затем InPost доставляет заказ в выбранный пункт по Польше за 3–7 рабочих дней."
+            "Изделия делаем вручную после оплаты, за 1–3 рабочих дня. Затем InPost доставляет заказ в выбранный пункт по Польше за 3–7 рабочих дней.",
+            "Это сроки, о которых говорит § 3 п. 6 условий: они действуют вместо общих 30 рабочих дней."
           ]
         },
         {
-          "title": "Отказ от покупки и рекламации",
+          "title": "Электронные услуги",
           "blocks": [
-            "Вы можете отказаться от покупки в течение 14 дней после получения, без объяснения причин. За дефекты и несоответствие договору мы отвечаем 2 года. Порядок возврата, рекламаций и условия индивидуальных заказов описаны в разделе «Возвраты и претензии». Те же права есть у индивидуального предпринимателя, который покупает изделие для своей деятельности, если покупка не носит для него профессионального характера — это определяется прежде всего видом деятельности, указанным в CEIDG. У других фирм, например у spółek, права на отказ от покупки нет, а ответственность за дефекты (rękojmia) для них исключена."
-          ]
-        },
-        {
-          "title": "Решение споров",
-          "blocks": [
-            "Если договориться не получится, вы можете бесплатно обратиться к районному или городскому уполномоченному по правам потребителей (rzecznik konsumentów) или в воеводскую Торговую инспекцию (Inspekcja Handlowa). Это не обязательно и не лишает вас права обратиться в суд.",
-            "К договору применяется польское право. Это не лишает вас защиты, которую дают обязательные нормы страны вашего проживания в ЕС."
-          ]
-        },
-        {
-          "title": "Персональные данные",
-          "blocks": [
-            "Как мы обрабатываем данные, описано в разделе «Конфиденциальность»."
-          ]
-        },
-        {
-          "title": "Изменения условий",
-          "blocks": [
-            "К заказу применяются условия, которые действовали, когда вы его оформили.",
+            "На сайте 1dnt.eu мы бесплатно оказываем такие электронные услуги:",
             {
-              "rows": [["Действуют с", null]]
-            }
+              "list": [
+                "просмотр каталога и описаний изделий",
+                "корзина, которая хранится в вашем браузере",
+                "форма заказа",
+                "уведомление на почту, когда изделие снова появится"
+              ]
+            },
+            "Договор об услуге заключается, когда вы начинаете ею пользоваться, и заканчивается, когда вы уходите со страницы, оформляете заказ или — для уведомления — после его отправки или отзыва согласия. Отказаться от любой услуги можно в любой момент.",
+            "Для пользования услугами нужен браузер с включённым JavaScript и действующий адрес почты. Регистрироваться не нужно. Через формы нельзя передавать противоправное содержимое.",
+            "Жалобы на работу электронных услуг присылайте на 1dntbrand@gmail.com. Ответим в течение 14 дней."
           ]
         }
       ],
       [
         {
-          "title": "Ответственный за данные",
-          "blocks": [
-            {
-              "rows": [
-                [
-                  "Название",
-                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
-                ],
-                ["Адрес", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["Почта", "1dntbrand@gmail.com"]
-              ]
-            }
-          ]
-        },
-        {
           "title": "Какие данные и зачем",
           "blocks": [
+            "Так магазин 1DNT использует данные в повседневной работе. Полная политика конфиденциальности — ниже.",
             {
               "list": [
                 "Заказ: имя, фамилия, почта, телефон, пункт InPost и состав заказа. Нужны, чтобы выполнить договор: изготовить и отправить заказ и связаться с вами (ст. 6(1)(b) RODO).",
                 "Документы о продаже храним, потому что этого требуют налоговые и бухгалтерские правила (ст. 6(1)(c) RODO).",
                 "Фактура с НДС на фирму: NIP, который вы присылаете по почте. Название и адрес фирмы для фактуры берём по NIP из реестра REGON (GUS). Нужны, чтобы выставить фактуру, как требуют налоговые правила (ст. 6(1)(c) RODO).",
                 "Уведомление о поступлении: почта, изделие и язык. Используем только чтобы написать, когда вариант появится, с вашего согласия (ст. 6(1)(a) RODO).",
-                "Защита форм и страницы заказа от злоупотреблений: IP-адрес ненадолго используется для ограничения частоты запросов (ст. 6(1)(f) RODO)."
+                "Защита форм и страницы заказа от злоупотреблений: IP-адрес ненадолго используется для ограничения частоты запросов (ст. 6(1)(f) RODO).",
+                "Статистика посещений: адрес страницы, страница, с которой пришёл посетитель, страна, регион и город, тип устройства, система и браузер. Без cookies, имени, почты и номера заказа. Нужна, чтобы понимать, как работает магазин, и улучшать его (ст. 6(1)(f) RODO)."
               ]
             },
             "Без данных для заказа оформить его нельзя. Мы не принимаем автоматизированных решений и не используем данные для рекламы."
@@ -947,7 +813,7 @@
                 ["InPost", "Доставка в выбранный пункт"],
                 [
                   "IT-подрядчики",
-                  "Хостинг сайта, хранение заказов и инструменты, с которыми продавец обрабатывает заказы"
+                  "Хостинг сайта, статистика посещений, хранение заказов и инструменты, с которыми продавец обрабатывает заказы"
                 ]
               ]
             },
@@ -971,45 +837,36 @@
                 [
                   "Уведомление о поступлении",
                   "До отправки уведомления или отзыва согласия"
+                ],
+                [
+                  "Статистика посещений",
+                  "Vercel отличает посетителей друг от друга не дольше 24 часов. Дальше остаётся статистика без связи с конкретным человеком"
                 ]
               ]
             }
           ]
         },
         {
-          "title": "Ваши права",
+          "title": "Контакты по вопросам данных",
           "blocks": [
             {
-              "list": [
-                "получить доступ к своим данным и их копию",
-                "исправить их",
-                "потребовать удаления или ограничения обработки",
-                "перенести данные к другому сервису",
-                "возразить против обработки",
-                "в любой момент отозвать согласие"
+              "rows": [
+                ["Вопросы и ваши права", "rodo@twojstartup.pl"],
+                ["Отзыв согласия", "1dntbrand@gmail.com"],
+                [
+                  "Жалоба",
+                  "Prezes Urzędu Ochrony Danych Osobowych\nul. Stanisława Moniuszki 1A\n00-014 Warszawa"
+                ]
               ]
-            },
-            "Чтобы воспользоваться правами, напишите на 1dntbrand@gmail.com. Вы также можете подать жалобу Председателю Управления по защите персональных данных (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
+            }
           ]
         }
       ],
       [
         {
-          "title": "Хранение в браузере",
+          "title": "Что работает в магазине",
           "blocks": [
-            "Корзина и выбор изделий сохраняются в вашем браузере. Корзина хранится 7 дней после последнего изменения. Пока заказ оплачивается, сохраняются также его номер и ссылка на страницу заказа — чтобы оплаченные изделия ушли из корзины, даже если вы закроете вкладку; после завершения оплаты ссылка удаляется, а номера последних оплаченных заказов остаются в браузере, чтобы не менять корзину повторно. Если очистить данные сайта, всё это удалится."
-          ]
-        },
-        {
-          "title": "Форма заказа",
-          "blocks": [
-            "Данные из формы заказа — имя, фамилия, почта, телефон и пункт InPost — сохраняются только в этой вкладке браузера, чтобы не вводить их заново после возврата со страницы оплаты. Они удаляются, когда вы закрываете вкладку или оплачиваете заказ."
-          ]
-        },
-        {
-          "title": "Карта InPost",
-          "blocks": [
-            "Карта пунктов выдачи предоставлена InPost и загружается, только когда вы открываете выбор пункта. Как карта обрабатывает данные, описано в политике конфиденциальности InPost."
+            "Политика cookies ниже описывает все виды файлов, которые могут использовать сайты. В магазине 1DNT сейчас работает только то, что перечислено здесь."
           ]
         },
         {
@@ -1027,105 +884,71 @@
           ]
         },
         {
-          "title": "Аналитика и реклама",
-          "blocks": ["Аналитики и рекламных трекеров на сайте нет."]
+          "title": "Хранение в браузере",
+          "blocks": [
+            "Корзина и выбор изделий сохраняются в вашем браузере. Корзина хранится 7 дней после последнего изменения. Пока заказ оплачивается, сохраняются также его номер и ссылка на страницу заказа — чтобы оплаченные изделия ушли из корзины, даже если вы закроете вкладку; после завершения оплаты ссылка удаляется, а номера последних оплаченных заказов остаются в браузере, чтобы не менять корзину повторно. Если очистить данные сайта, всё это удалится."
+          ]
+        },
+        {
+          "title": "Форма заказа",
+          "blocks": [
+            "Данные из формы заказа — имя, фамилия, почта, телефон и пункт InPost — сохраняются только в этой вкладке браузера, чтобы не вводить их заново после возврата со страницы оплаты. Они удаляются, когда вы закрываете вкладку или оплачиваете заказ."
+          ]
+        },
+        {
+          "title": "Статистика посещений",
+          "blocks": [
+            "Посещения считает Vercel Web Analytics. Он не сохраняет в вашем браузере ни cookies, ни других данных. Он получает адрес страницы без параметров, страницу, с которой пришёл посетитель, страну, регион и город, тип устройства, систему и браузер. Посетителей он отличает по хешу, созданному из запроса браузера, не дольше 24 часов."
+          ]
+        },
+        {
+          "title": "Карта InPost",
+          "blocks": [
+            "Карта пунктов выдачи предоставлена InPost и загружается, только когда вы открываете выбор пункта. Как карта обрабатывает данные, описано в политике конфиденциальности InPost."
+          ]
+        },
+        {
+          "title": "Видео с YouTube",
+          "blocks": [
+            "Видео о застёжке Fidlock размещено на YouTube и загружается, только когда вы нажимаете «воспроизвести». С этого момента YouTube (Google) может сохранять данные в вашем браузере по своим правилам."
+          ]
+        },
+        {
+          "title": "Реклама и соцсети",
+          "blocks": [
+            "Магазин не использует ни маркетинговые cookies, ни cookies социальных сетей."
+          ]
         }
       ]
     ],
     "safetyTitle": "Информация о безопасности",
     "safetyMore": "Вся информация о безопасности",
-    "returnsPolicy": {
-      "title": "Полный текст условий",
-      "sections": [
-        {
-          "title": "1. Возврат товара",
-          "blocks": [
-            "Покупатель имеет право отказаться от приобретённого стандартного товара в течение 14 календарных дней с момента его получения без объяснения причины.",
-            "Чтобы отказаться от покупки, покупатель может уведомить 1DNT в любой форме, например по электронной почте: 1dntbrand@gmail.com.",
-            "Для удобства и оперативной обработки возврата рекомендуем заполнить официальную форму возврата 1DNT и направить её на указанный электронный адрес.",
-            {
-              "download": {
-                "label": "Скачать форму возврата (PDF)",
-                "href": "/forms/1dnt-return-form.pdf"
-              }
-            },
-            "После уведомления об отказе от покупки покупатель должен отправить изделие обратно не позднее 14 календарных дней.",
-            "Расходы на обратную отправку изделий оплачивает покупатель.",
-            "Покупатель несёт ответственность за уменьшение стоимости изделия вследствие его использования сверх необходимого для проверки его характеристик, свойств и функциональности."
-          ]
-        },
-        {
-          "title": "2. Возврат денежных средств",
-          "blocks": [
-            "Возврат денежных средств осуществляется без неоправданной задержки, не позднее 14 календарных дней с момента получения заявления покупателя об отказе от покупки.",
-            "1DNT оставляет за собой право приостановить возврат денежных средств до момента получения возвращённого изделия либо предоставления покупателем подтверждения его фактической обратной отправки, в зависимости от того, какое из этих событий наступит раньше.",
-            "При отказе от договора в отношении всего заказа покупателю возвращается полная стоимость приобретённых изделий, а также стоимость первоначальной доставки.",
-            "Расходы на обратную отправку изделий оплачивает покупатель.",
-            "Возврат денежных средств осуществляется тем же способом оплаты, который использовался при оформлении заказа, если иное не согласовано с покупателем."
-          ]
-        },
-        {
-          "title": "3. Рекламации",
-          "blocks": [
-            "В случае обнаружения дефекта или несоответствия изделия условиям договора покупатель имеет право подать рекламацию.",
-            "Для оформления рекламации необходимо обратиться на электронную почту 1DNT: 1dntbrand@gmail.com, указав номер заказа и описав возникшую проблему.",
-            "Для удобства и оперативного рассмотрения обращения рекомендуем заполнить официальную форму рекламации 1DNT и направить её на указанный электронный адрес.",
-            {
-              "download": {
-                "label": "Скачать форму рекламации (PDF)",
-                "href": "/forms/1dnt-complaint-form.pdf"
-              }
-            },
-            "При необходимости покупатель может приложить фотографии или видеоматериалы, демонстрирующие выявленный дефект или несоответствие изделия.",
-            "Срок предоставления ответа на рекламацию составляет 14 календарных дней с момента её получения.",
-            "В случае несоответствия изделия условиям договора покупатель имеет право потребовать ремонта, замены изделия, соразмерного уменьшения его стоимости либо отказаться от договора в случаях, предусмотренных действующим законодательством.",
-            "Ответственность продавца распространяется на несоответствия изделия условиям договора, выявленные в течение двух лет с момента передачи изделия покупателю, в соответствии с действующим законодательством.",
-            "Расходы, связанные с обоснованной рекламацией, включая необходимую транспортировку, ремонт или замену изделия, несёт продавец."
-          ]
-        },
-        {
-          "title": "4. Индивидуальные заказы",
-          "blocks": [
-            "Индивидуальным заказом считается заказ, предусматривающий изготовление изделия по индивидуальной спецификации покупателя или его адаптацию под персональные потребности.",
-            "Для оформления индивидуального заказа покупателю необходимо связаться с 1DNT по электронной почте: 1dntbrand@gmail.com и описать свои пожелания.",
-            "Характеристики изделия, стоимость и сроки изготовления согласовываются индивидуально.",
-            "Изготовление начинается после окончательного согласования всех деталей заказа и получения оплаты. Ссылку на оплату Stripe отправляем покупателю на почту.",
-            "Стоимость индивидуального изделия может отличаться от стоимости стандартного изделия, представленного на сайте.",
-            "Право на отказ от покупки в течение 14 календарных дней не распространяется на изделия, изготовленные по индивидуальной спецификации покупателя или адаптированные под его персональные потребности.",
-            "При этом покупатель сохраняет законное право на рекламацию в случае дефекта или несоответствия изделия согласованным условиям заказа."
-          ]
-        },
-        {
-          "title": "5. Сроки изготовления и доставки",
-          "blocks": [
-            "Все изделия 1DNT изготавливаются вручную после оформления заказа.",
-            {
-              "list": [
-                "Срок изготовления — 1–3 рабочих дня с момента подтверждения и оплаты заказа.",
-                "Срок доставки — 3–7 рабочих дней с момента передачи заказа перевозчику.",
-                "Общий ориентировочный срок изготовления и доставки — 4–10 рабочих дней."
-              ]
-            },
-            "Сроки изготовления индивидуальных заказов согласовываются отдельно.",
-            "Сроки доставки могут варьироваться в зависимости от перевозчика."
-          ]
-        },
-        {
-          "title": "6. Контактные данные и адрес возврата",
-          "blocks": [
-            {
-              "rows": [
-                ["Почта", "1dntbrand@gmail.com"],
-                ["Телефон", "+48 780 030 239"]
-              ]
-            },
-            "Адрес для обратной отправки изделий:",
-            {
-              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
-            }
-          ]
+    "documents": {
+      "note": "Это перевод. Документ доступен на нескольких языках; при расхождениях действует польская версия.",
+      "loading": "Загружаем документ…",
+      "error": "Не удалось загрузить текст. Скачайте документ в PDF или попробуйте ещё раз.",
+      "retry": "Попробовать ещё раз",
+      "terms": {
+        "title": "Условия интернет-магазина 1DNT",
+        "download": {
+          "label": "Скачать условия (PDF на польском)",
+          "href": "/documents/1dnt-regulamin.pdf"
         }
-      ]
+      },
+      "privacy": {
+        "title": "Политика конфиденциальности интернет-магазина 1DNT",
+        "download": {
+          "label": "Скачать политику конфиденциальности (PDF на польском)",
+          "href": "/documents/1dnt-polityka-prywatnosci.pdf"
+        }
+      },
+      "cookies": {
+        "title": "Политика cookies",
+        "download": {
+          "label": "Скачать политику cookies (PDF на польском)",
+          "href": "/documents/1dnt-polityka-cookies.pdf"
+        }
+      }
     }
   },
   "pl": {
@@ -1149,7 +972,7 @@
           "blocks": [
             {
               "rows": [
-                ["Nazwa", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                ["Nazwa", "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"],
                 [
                   "Adres rejestrowy",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
@@ -1301,6 +1124,18 @@
           "blocks": [
             "Prawo odstąpienia od umowy i opisane wyżej zasady reklamacji dotyczą klientów prywatnych oraz osób prowadzących jednoosobową działalność, dla których zakup nie ma charakteru zawodowego. Innym firmom, na przykład spółkom, prawo odstąpienia nie przysługuje, a odpowiedzialność z tytułu rękojmi za wady jest wyłączona."
           ]
+        },
+        {
+          "title": "Pełne zasady",
+          "blocks": [
+            "Pełne zasady opisuje regulamin sklepu: reklamacje w § 4, odstąpienie od umowy w § 11, zwrot pieniędzy w § 12.",
+            {
+              "page": {
+                "label": "Otwórz regulamin",
+                "id": "terms"
+              }
+            }
+          ]
         }
       ],
       [
@@ -1312,7 +1147,7 @@
                 ["Marka", "1DNT"],
                 [
                   "Prowadzona przez",
-                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
+                  "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"
                 ],
                 ["Adres", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["E-mail", "1dntbrand@gmail.com"]
@@ -1345,28 +1180,11 @@
       ],
       [
         {
-          "title": "Postanowienia ogólne",
+          "title": "O regulaminie",
           "blocks": [
-            "Regulamin dotyczy zakupów w sklepie 1dnt.eu. Składając zamówienie, akceptujesz go. Regulamin jest dostępny w kilku językach. W razie rozbieżności rozstrzyga wersja polska.",
+            "Regulamin dotyczy zakupów w sklepie 1dnt.eu. Składając zamówienie, akceptujesz go. Regulamin odsyła do informacji podanych w sklepie: zebraliśmy je tutaj, a pełny tekst jest niżej.",
             {
-              "rows": [
-                ["Marka", "1DNT (ONE IDENTITY)"],
-                ["Nazwa", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
-                [
-                  "Adres rejestrowy",
-                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
-                ],
-                [
-                  "Adres do korespondencji",
-                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
-                ],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["BDO", "000460502"],
-                ["E-mail", "1dntbrand@gmail.com"],
-                ["Telefon", "+48 780 030 239"]
-              ]
+              "rows": [["Obowiązuje od", "15 stycznia 2027 r."]]
             }
           ]
         },
@@ -1381,24 +1199,7 @@
                 "Zapłać na bezpiecznej stronie operatora płatności."
               ]
             },
-            "Umowa sprzedaży zostaje zawarta z chwilą potwierdzenia płatności — zobaczysz to na stronie zamówienia. Następnie wyślemy na Twój e-mail potwierdzenie zamówienia z jego treścią, ceną, dostawą, tym regulaminem i formularzem odstąpienia od umowy, najpóźniej przed dostarczeniem produktu."
-          ]
-        },
-        {
-          "title": "Usługi elektroniczne",
-          "blocks": [
-            "Na stronie 1dnt.eu świadczymy bezpłatnie następujące usługi elektroniczne:",
-            {
-              "list": [
-                "przeglądanie katalogu i informacji o produktach",
-                "koszyk zapisany w Twojej przeglądarce",
-                "formularz zamówienia",
-                "powiadomienie e-mailem o ponownej dostępności produktu"
-              ]
-            },
-            "Umowa o świadczenie usługi zostaje zawarta, gdy zaczynasz z niej korzystać, i kończy się, gdy opuszczasz stronę, składasz zamówienie albo — w przypadku powiadomienia — po jego wysłaniu lub wycofaniu zgody. Z każdej usługi możesz zrezygnować w dowolnym momencie.",
-            "Do korzystania z usług potrzebna jest przeglądarka z włączonym JavaScript i działający adres e-mail. Rejestracja nie jest wymagana. Przez formularze nie wolno przekazywać treści o charakterze bezprawnym.",
-            "Reklamacje dotyczące działania usług elektronicznych wyślij na 1dntbrand@gmail.com. Odpowiemy w ciągu 14 dni."
+            "Umowa sprzedaży zostaje zawarta, gdy potwierdzimy zamówienie (§ 3 ust. 5 regulaminu). Potwierdzenie wyślemy na Twój e-mail razem z treścią zamówienia, ceną, dostawą, regulaminem i formularzem odstąpienia od umowy, najpóźniej przed dostarczeniem produktu."
           ]
         },
         {
@@ -1433,62 +1234,41 @@
         {
           "title": "Wykonanie i dostawa",
           "blocks": [
-            "Produkty wykonujemy ręcznie po płatności, w ciągu 1–3 dni roboczych. Następnie InPost dostarcza zamówienie do wybranego punktu w Polsce w ciągu 3–7 dni roboczych."
+            "Produkty wykonujemy ręcznie po płatności, w ciągu 1–3 dni roboczych. Następnie InPost dostarcza zamówienie do wybranego punktu w Polsce w ciągu 3–7 dni roboczych.",
+            "To terminy, o których mowa w § 3 ust. 6 regulaminu: obowiązują zamiast ogólnych 30 dni roboczych."
           ]
         },
         {
-          "title": "Odstąpienie od umowy i reklamacje",
+          "title": "Usługi elektroniczne",
           "blocks": [
-            "Możesz odstąpić od umowy w ciągu 14 dni od otrzymania produktu, bez podania przyczyny. Odpowiadamy za wady i niezgodność z umową przez 2 lata. Zasady zwrotów, reklamacji i zamówień indywidualnych opisuje sekcja Zwroty i reklamacje. Te same prawa przysługują osobie fizycznej prowadzącej działalność gospodarczą, która kupuje produkt bezpośrednio związany z tą działalnością, jeśli zakup nie ma dla niej charakteru zawodowego, wynikającego zwłaszcza z przedmiotu działalności wpisanego do CEIDG. Innym firmom, na przykład spółkom, prawo odstąpienia nie przysługuje, a odpowiedzialność z tytułu rękojmi za wady jest wyłączona."
-          ]
-        },
-        {
-          "title": "Rozwiązywanie sporów",
-          "blocks": [
-            "Jeśli nie dojdziemy do porozumienia, możesz bezpłatnie zwrócić się do powiatowego lub miejskiego rzecznika konsumentów albo do wojewódzkiego inspektoratu Inspekcji Handlowej. Jest to dobrowolne i nie ogranicza prawa do drogi sądowej.",
-            "Do umowy stosuje się prawo polskie. Nie pozbawia to ochrony, jaką dają bezwzględnie obowiązujące przepisy kraju Twojego zamieszkania w UE."
-          ]
-        },
-        {
-          "title": "Dane osobowe",
-          "blocks": ["Zasady przetwarzania danych opisuje sekcja Prywatność."]
-        },
-        {
-          "title": "Zmiany regulaminu",
-          "blocks": [
-            "Do zamówienia stosuje się regulamin obowiązujący w chwili jego złożenia.",
+            "Na stronie 1dnt.eu świadczymy bezpłatnie następujące usługi elektroniczne:",
             {
-              "rows": [["Obowiązuje od", null]]
-            }
+              "list": [
+                "przeglądanie katalogu i informacji o produktach",
+                "koszyk zapisany w Twojej przeglądarce",
+                "formularz zamówienia",
+                "powiadomienie e-mailem o ponownej dostępności produktu"
+              ]
+            },
+            "Umowa o świadczenie usługi zostaje zawarta, gdy zaczynasz z niej korzystać, i kończy się, gdy opuszczasz stronę, składasz zamówienie albo — w przypadku powiadomienia — po jego wysłaniu lub wycofaniu zgody. Z każdej usługi możesz zrezygnować w dowolnym momencie.",
+            "Do korzystania z usług potrzebna jest przeglądarka z włączonym JavaScript i działający adres e-mail. Rejestracja nie jest wymagana. Przez formularze nie wolno przekazywać treści o charakterze bezprawnym.",
+            "Reklamacje dotyczące działania usług elektronicznych wyślij na 1dntbrand@gmail.com. Odpowiemy w ciągu 14 dni."
           ]
         }
       ],
       [
         {
-          "title": "Administrator danych",
-          "blocks": [
-            {
-              "rows": [
-                ["Nazwa", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
-                ["Adres", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["E-mail", "1dntbrand@gmail.com"]
-              ]
-            }
-          ]
-        },
-        {
           "title": "Jakie dane i w jakim celu",
           "blocks": [
+            "Tak sklep 1DNT korzysta z danych na co dzień. Pełna polityka prywatności jest niżej.",
             {
               "list": [
                 "Zamówienie: imię, nazwisko, e-mail, telefon, punkt InPost i skład zamówienia. Potrzebne do wykonania umowy: wykonania i wysłania zamówienia oraz kontaktu z Tobą (art. 6 ust. 1 lit. b RODO).",
                 "Dokumenty sprzedaży przechowujemy, bo wymagają tego przepisy podatkowe i rachunkowe (art. 6 ust. 1 lit. c RODO).",
                 "Faktura VAT na firmę: NIP przesłany do nas e-mailem. Nazwę i adres firmy do faktury pobieramy na podstawie NIP z rejestru REGON (GUS). Potrzebne, by wystawić fakturę, czego wymagają przepisy podatkowe (art. 6 ust. 1 lit. c RODO).",
                 "Powiadomienie o dostępności: e-mail, produkt i język. Używamy ich tylko, by napisać, gdy wariant wróci, na podstawie Twojej zgody (art. 6 ust. 1 lit. a RODO).",
-                "Ochrona formularzy i strony zamówienia przed nadużyciami: adres IP jest krótko używany do ograniczenia liczby zapytań (art. 6 ust. 1 lit. f RODO)."
+                "Ochrona formularzy i strony zamówienia przed nadużyciami: adres IP jest krótko używany do ograniczenia liczby zapytań (art. 6 ust. 1 lit. f RODO).",
+                "Statystyki odwiedzin: adres strony, strona, z której ktoś przyszedł, kraj, region i miasto, typ urządzenia, system i przeglądarka. Bez plików cookies, imienia, e-maila i numeru zamówienia. Potrzebne, by wiedzieć, jak działa sklep, i go poprawiać (art. 6 ust. 1 lit. f RODO)."
               ]
             },
             "Bez danych do zamówienia nie możemy go przyjąć. Nie podejmujemy zautomatyzowanych decyzji i nie używamy danych do reklamy."
@@ -1506,7 +1286,7 @@
                 ["InPost", "Dostawa do wybranego punktu"],
                 [
                   "Dostawcy usług IT",
-                  "Hosting strony, przechowywanie zamówień i narzędzia, w których sprzedawca obsługuje zamówienia"
+                  "Hosting strony, statystyki odwiedzin, przechowywanie zamówień i narzędzia, w których sprzedawca obsługuje zamówienia"
                 ]
               ]
             },
@@ -1530,45 +1310,36 @@
                 [
                   "Powiadomienie o dostępności",
                   "Do wysłania powiadomienia lub wycofania zgody"
+                ],
+                [
+                  "Statystyki odwiedzin",
+                  "Vercel odróżnia odwiedzających najwyżej przez 24 godziny. Potem zostają statystyki bez powiązania z konkretną osobą"
                 ]
               ]
             }
           ]
         },
         {
-          "title": "Twoje prawa",
+          "title": "Kontakt w sprawie danych",
           "blocks": [
             {
-              "list": [
-                "dostęp do danych i otrzymanie ich kopii",
-                "sprostowanie danych",
-                "usunięcie lub ograniczenie przetwarzania",
-                "przeniesienie danych",
-                "sprzeciw wobec przetwarzania",
-                "wycofanie zgody w dowolnym momencie"
+              "rows": [
+                ["Pytania i Twoje prawa", "rodo@twojstartup.pl"],
+                ["Wycofanie zgody", "1dntbrand@gmail.com"],
+                [
+                  "Skarga",
+                  "Prezes Urzędu Ochrony Danych Osobowych\nul. Stanisława Moniuszki 1A\n00-014 Warszawa"
+                ]
               ]
-            },
-            "Aby skorzystać z tych praw, napisz na 1dntbrand@gmail.com. Możesz też złożyć skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa)."
+            }
           ]
         }
       ],
       [
         {
-          "title": "Pamięć przeglądarki",
+          "title": "Co działa w sklepie",
           "blocks": [
-            "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Koszyk jest przechowywany przez 7 dni od ostatniej zmiany. Na czas płatności zapisujemy też numer zamówienia i link do jego strony, aby opłacone produkty zniknęły z koszyka nawet po zamknięciu karty; link usuwamy po zakończeniu płatności, a numery ostatnich opłaconych zamówień pozostają w przeglądarce, aby nie zmieniać koszyka drugi raz. Wyczyszczenie danych strony usuwa to wszystko."
-          ]
-        },
-        {
-          "title": "Formularz zamówienia",
-          "blocks": [
-            "Dane wpisane w formularzu zamówienia — imię, nazwisko, e-mail, telefon i punkt InPost — są zapisane tylko w tej karcie przeglądarki, aby nie trzeba było wpisywać ich ponownie po powrocie ze strony płatności. Znikają po zamknięciu karty i po opłaceniu zamówienia."
-          ]
-        },
-        {
-          "title": "Mapa InPost",
-          "blocks": [
-            "Mapa punktów odbioru pochodzi od InPost i ładuje się dopiero, gdy otworzysz wybór punktu. Zasady przetwarzania danych przez mapę opisuje polityka prywatności InPost."
+            "Polityka cookies niżej opisuje wszystkie rodzaje plików, z jakich mogą korzystać strony internetowe. W sklepie 1DNT działa teraz tylko to, co wymieniamy tutaj."
           ]
         },
         {
@@ -1586,105 +1357,71 @@
           ]
         },
         {
-          "title": "Analityka i reklama",
-          "blocks": ["Sklep nie używa narzędzi analitycznych ani reklamowych."]
+          "title": "Pamięć przeglądarki",
+          "blocks": [
+            "Koszyk i wybrane produkty są zapisane w Twojej przeglądarce. Koszyk jest przechowywany przez 7 dni od ostatniej zmiany. Na czas płatności zapisujemy też numer zamówienia i link do jego strony, aby opłacone produkty zniknęły z koszyka nawet po zamknięciu karty; link usuwamy po zakończeniu płatności, a numery ostatnich opłaconych zamówień pozostają w przeglądarce, aby nie zmieniać koszyka drugi raz. Wyczyszczenie danych strony usuwa to wszystko."
+          ]
+        },
+        {
+          "title": "Formularz zamówienia",
+          "blocks": [
+            "Dane wpisane w formularzu zamówienia — imię, nazwisko, e-mail, telefon i punkt InPost — są zapisane tylko w tej karcie przeglądarki, aby nie trzeba było wpisywać ich ponownie po powrocie ze strony płatności. Znikają po zamknięciu karty i po opłaceniu zamówienia."
+          ]
+        },
+        {
+          "title": "Statystyki odwiedzin",
+          "blocks": [
+            "Odwiedziny liczy Vercel Web Analytics. Nie zapisuje plików cookies ani innych danych w Twojej przeglądarce. Otrzymuje adres strony bez parametrów, stronę, z której ktoś przyszedł, kraj, region i miasto, typ urządzenia, system i przeglądarkę. Odwiedzających odróżnia po skrócie utworzonym z zapytania przeglądarki, najwyżej przez 24 godziny."
+          ]
+        },
+        {
+          "title": "Mapa InPost",
+          "blocks": [
+            "Mapa punktów odbioru pochodzi od InPost i ładuje się dopiero, gdy otworzysz wybór punktu. Zasady przetwarzania danych przez mapę opisuje polityka prywatności InPost."
+          ]
+        },
+        {
+          "title": "Film z YouTube",
+          "blocks": [
+            "Film o zapięciu Fidlock pochodzi z YouTube i ładuje się dopiero, gdy naciśniesz odtwarzanie. Od tej chwili YouTube (Google) może zapisywać dane w Twojej przeglądarce według własnych zasad."
+          ]
+        },
+        {
+          "title": "Reklama i media społecznościowe",
+          "blocks": [
+            "Sklep nie używa marketingowych plików cookies ani plików cookies portali społecznościowych."
+          ]
         }
       ]
     ],
     "safetyTitle": "Informacje o bezpieczeństwie",
     "safetyMore": "Wszystkie informacje o bezpieczeństwie",
-    "returnsPolicy": {
-      "title": "Pełna treść warunków",
-      "sections": [
-        {
-          "title": "1. Zwrot towaru",
-          "blocks": [
-            "Kupujący ma prawo odstąpić od umowy zakupu produktu standardowego w terminie 14 dni kalendarzowych od jego otrzymania, bez podawania przyczyny.",
-            "Aby odstąpić od umowy, kupujący może złożyć oświadczenie w dowolnej formie, na przykład e-mailem na adres: 1dntbrand@gmail.com.",
-            "Dla wygody i sprawnej obsługi zwrotu zalecamy wypełnienie oficjalnego formularza zwrotu 1DNT i przesłanie go na wskazany adres e-mail.",
-            {
-              "download": {
-                "label": "Pobierz formularz zwrotu (PDF)",
-                "href": "/forms/1dnt-return-form.pdf"
-              }
-            },
-            "Po powiadomieniu o odstąpieniu od umowy kupujący powinien odesłać produkt nie później niż w ciągu 14 dni kalendarzowych.",
-            "Koszty odesłania produktów ponosi kupujący.",
-            "Kupujący ponosi odpowiedzialność za zmniejszenie wartości produktu będące wynikiem korzystania z niego w sposób wykraczający poza konieczny do stwierdzenia jego charakteru, cech i funkcjonowania."
-          ]
-        },
-        {
-          "title": "2. Zwrot płatności",
-          "blocks": [
-            "Zwrot płatności następuje niezwłocznie, nie później niż w ciągu 14 dni kalendarzowych od otrzymania oświadczenia kupującego o odstąpieniu od umowy.",
-            "1DNT może wstrzymać się ze zwrotem płatności do chwili otrzymania zwracanego produktu lub dostarczenia przez kupującego dowodu jego odesłania, w zależności od tego, które zdarzenie nastąpi wcześniej.",
-            "W przypadku odstąpienia od umowy w odniesieniu do całego zamówienia kupującemu zwracana jest pełna cena zakupionych produktów oraz koszt pierwotnej dostawy.",
-            "Koszty odesłania produktów ponosi kupujący.",
-            "Zwrot płatności następuje przy użyciu tego samego sposobu płatności, którego użyto przy składaniu zamówienia, chyba że uzgodniono z kupującym inaczej."
-          ]
-        },
-        {
-          "title": "3. Reklamacje",
-          "blocks": [
-            "W przypadku stwierdzenia wady lub niezgodności produktu z umową kupujący ma prawo złożyć reklamację.",
-            "Aby złożyć reklamację, należy napisać do 1DNT na adres e-mail: 1dntbrand@gmail.com, podając numer zamówienia i opisując problem.",
-            "Dla wygody i sprawnego rozpatrzenia zgłoszenia zalecamy wypełnienie oficjalnego formularza reklamacji 1DNT i przesłanie go na wskazany adres e-mail.",
-            {
-              "download": {
-                "label": "Pobierz formularz reklamacji (PDF)",
-                "href": "/forms/1dnt-complaint-form.pdf"
-              }
-            },
-            "W razie potrzeby kupujący może dołączyć zdjęcia lub nagrania wideo przedstawiające stwierdzoną wadę lub niezgodność produktu.",
-            "Odpowiedź na reklamację udzielana jest w terminie 14 dni kalendarzowych od jej otrzymania.",
-            "W przypadku niezgodności produktu z umową kupujący ma prawo żądać naprawy lub wymiany produktu, proporcjonalnego obniżenia ceny albo odstąpić od umowy w przypadkach przewidzianych obowiązującymi przepisami.",
-            "Sprzedawca odpowiada za niezgodność produktu z umową ujawnioną w ciągu dwóch lat od wydania produktu kupującemu, zgodnie z obowiązującymi przepisami.",
-            "Koszty związane z uzasadnioną reklamacją, w tym niezbędnego transportu, naprawy lub wymiany produktu, ponosi sprzedawca."
-          ]
-        },
-        {
-          "title": "4. Zamówienia indywidualne",
-          "blocks": [
-            "Zamówieniem indywidualnym jest zamówienie obejmujące wykonanie produktu według indywidualnej specyfikacji kupującego lub dostosowanie go do zindywidualizowanych potrzeb kupującego.",
-            "Aby złożyć zamówienie indywidualne, kupujący powinien skontaktować się z 1DNT drogą elektroniczną na adres: 1dntbrand@gmail.com i opisać swoje oczekiwania.",
-            "Cechy produktu, cena i termin wykonania są ustalane indywidualnie.",
-            "Wykonanie rozpoczyna się po ostatecznym uzgodnieniu wszystkich szczegółów zamówienia i otrzymaniu płatności. Link do płatności Stripe przesyłamy kupującemu e-mailem.",
-            "Cena produktu indywidualnego może różnić się od ceny produktu standardowego prezentowanego na stronie.",
-            "Prawo odstąpienia od umowy w terminie 14 dni kalendarzowych nie przysługuje w odniesieniu do produktów wykonanych według indywidualnej specyfikacji kupującego lub dostosowanych do jego zindywidualizowanych potrzeb.",
-            "Kupujący zachowuje przy tym ustawowe prawo do reklamacji w przypadku wady lub niezgodności produktu z uzgodnionymi warunkami zamówienia."
-          ]
-        },
-        {
-          "title": "5. Terminy wykonania i dostawy",
-          "blocks": [
-            "Wszystkie produkty 1DNT są wykonywane ręcznie po złożeniu zamówienia.",
-            {
-              "list": [
-                "Czas wykonania — 1–3 dni robocze od potwierdzenia i opłacenia zamówienia.",
-                "Czas dostawy — 3–7 dni roboczych od przekazania zamówienia przewoźnikowi.",
-                "Łączny orientacyjny czas wykonania i dostawy — 4–10 dni roboczych."
-              ]
-            },
-            "Terminy wykonania zamówień indywidualnych są ustalane osobno.",
-            "Czas dostawy może się różnić w zależności od przewoźnika."
-          ]
-        },
-        {
-          "title": "6. Kontakt i adres do zwrotów",
-          "blocks": [
-            {
-              "rows": [
-                ["E-mail", "1dntbrand@gmail.com"],
-                ["Telefon", "+48 780 030 239"]
-              ]
-            },
-            "Adres do odsyłania produktów:",
-            {
-              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
-            }
-          ]
+    "documents": {
+      "note": "Dokument jest dostępny w kilku językach. W razie rozbieżności rozstrzyga wersja polska.",
+      "loading": "Wczytujemy dokument…",
+      "error": "Nie udało się wczytać tekstu. Pobierz dokument w PDF albo spróbuj ponownie.",
+      "retry": "Spróbuj ponownie",
+      "terms": {
+        "title": "Regulamin sklepu internetowego 1DNT",
+        "download": {
+          "label": "Pobierz regulamin (PDF)",
+          "href": "/documents/1dnt-regulamin.pdf"
         }
-      ]
+      },
+      "privacy": {
+        "title": "Polityka prywatności sklepu internetowego 1DNT",
+        "download": {
+          "label": "Pobierz politykę prywatności (PDF)",
+          "href": "/documents/1dnt-polityka-prywatnosci.pdf"
+        }
+      },
+      "cookies": {
+        "title": "Polityka cookies",
+        "download": {
+          "label": "Pobierz politykę cookies (PDF)",
+          "href": "/documents/1dnt-polityka-cookies.pdf"
+        }
+      }
     }
   },
   "uk": {
@@ -1708,7 +1445,7 @@
           "blocks": [
             {
               "rows": [
-                ["Назва", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
+                ["Назва", "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"],
                 [
                   "Юридична адреса",
                   "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
@@ -1860,6 +1597,18 @@
           "blocks": [
             "Право відмовитися від покупки та описані вище правила рекламацій діють для приватних покупців і для фізичних осіб-підприємців, для яких покупка не має професійного характеру. Інші фірми, наприклад spółki, не мають права на відмову, а відповідальність за дефекти (rękojmia) для них виключена."
           ]
+        },
+        {
+          "title": "Повні правила",
+          "blocks": [
+            "Повні правила — в умовах магазину: рекламації в § 4, відмова від договору в § 11, повернення грошей у § 12.",
+            {
+              "page": {
+                "label": "Відкрити умови магазину",
+                "id": "terms"
+              }
+            }
+          ]
         }
       ],
       [
@@ -1871,7 +1620,7 @@
                 ["Бренд", "1DNT"],
                 [
                   "Під управлінням",
-                  "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"
+                  "Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”"
                 ],
                 ["Адреса", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
                 ["Пошта", "1dntbrand@gmail.com"]
@@ -1904,28 +1653,11 @@
       ],
       [
         {
-          "title": "Загальні положення",
+          "title": "Про умови",
           "blocks": [
-            "Ці умови діють для покупок на сайті 1dnt.eu. Оформлюючи замовлення, ви їх приймаєте. Умови опубліковані кількома мовами. У разі розбіжностей діє польська версія.",
+            "Умови магазину (Regulamin) діють для покупок на сайті 1dnt.eu. Оформлюючи замовлення, ви їх приймаєте. Умови посилаються на відомості, вказані в магазині: ми зібрали їх тут, а повний текст — нижче.",
             {
-              "rows": [
-                ["Бренд", "1DNT (ONE IDENTITY)"],
-                ["Назва", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
-                [
-                  "Юридична адреса",
-                  "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"
-                ],
-                [
-                  "Адреса для кореспонденції",
-                  "Atlas Tower, Al. Jerozolimskie 123a, 18 piętro\n02-017 Warszawa"
-                ],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["BDO", "000460502"],
-                ["Пошта", "1dntbrand@gmail.com"],
-                ["Телефон", "+48 780 030 239"]
-              ]
+              "rows": [["Діють з", "15 січня 2027 р."]]
             }
           ]
         },
@@ -1940,24 +1672,7 @@
                 "Оплатіть замовлення на захищеній сторінці платіжного оператора."
               ]
             },
-            "Договір купівлі-продажу укладається в момент підтвердження оплати — це видно на сторінці замовлення. Після цього ми надішлемо на вашу пошту підтвердження замовлення з його складом, ціною, доставкою, цими умовами та формою відмови від договору — не пізніше доставки виробу."
-          ]
-        },
-        {
-          "title": "Електронні послуги",
-          "blocks": [
-            "На сайті 1dnt.eu ми безкоштовно надаємо такі електронні послуги:",
-            {
-              "list": [
-                "перегляд каталогу та описів виробів",
-                "кошик, що зберігається у вашому браузері",
-                "форма замовлення",
-                "сповіщення на пошту, коли виріб знову з’явиться"
-              ]
-            },
-            "Договір про послугу укладається, коли ви починаєте нею користуватися, і завершується, коли ви залишаєте сторінку, оформлюєте замовлення або — для сповіщення — після його надсилання чи відкликання згоди. Відмовитися від будь-якої послуги можна будь-коли.",
-            "Для користування послугами потрібен браузер з увімкненим JavaScript і дійсна адреса пошти. Реєстрація не потрібна. Через форми не можна передавати протиправний вміст.",
-            "Скарги на роботу електронних послуг надсилайте на 1dntbrand@gmail.com. Відповімо протягом 14 днів."
+            "Договір купівлі-продажу укладається, коли ми підтверджуємо замовлення (§ 3 п. 5 умов). Підтвердження надішлемо на вашу пошту разом зі складом замовлення, ціною, доставкою, умовами та формою відмови від договору — не пізніше доставки виробу."
           ]
         },
         {
@@ -1992,64 +1707,41 @@
         {
           "title": "Виготовлення та доставка",
           "blocks": [
-            "Вироби робимо вручну після оплати, за 1–3 робочі дні. Потім InPost доставляє замовлення до вибраного пункту в Польщі за 3–7 робочих днів."
+            "Вироби робимо вручну після оплати, за 1–3 робочі дні. Потім InPost доставляє замовлення до вибраного пункту в Польщі за 3–7 робочих днів.",
+            "Це строки, про які йдеться в § 3 п. 6 умов: вони діють замість загальних 30 робочих днів."
           ]
         },
         {
-          "title": "Відмова від покупки та рекламації",
+          "title": "Електронні послуги",
           "blocks": [
-            "Ви можете відмовитися від покупки протягом 14 днів після отримання, без пояснення причин. За дефекти й невідповідність договору ми відповідаємо 2 роки. Порядок повернення, рекламацій та умови індивідуальних замовлень описано в розділі «Повернення та претензії». Ті самі права має фізична особа-підприємець, яка купує виріб для своєї діяльності, якщо покупка не має для неї професійного характеру — це визначається передусім видом діяльності, зазначеним у CEIDG. Інші фірми, наприклад spółki, не мають права відмовитися від покупки, а відповідальність за дефекти (rękojmia) для них виключена."
-          ]
-        },
-        {
-          "title": "Вирішення спорів",
-          "blocks": [
-            "Якщо домовитися не вдасться, ви можете безкоштовно звернутися до районного чи міського уповноваженого з прав споживачів (rzecznik konsumentów) або до воєводської Торговельної інспекції (Inspekcja Handlowa). Це не обов’язково й не позбавляє права звернутися до суду.",
-            "До договору застосовується польське право. Це не позбавляє вас захисту, який дають обов’язкові норми країни вашого проживання в ЄС."
-          ]
-        },
-        {
-          "title": "Персональні дані",
-          "blocks": [
-            "Як ми обробляємо дані, описано в розділі «Конфіденційність»."
-          ]
-        },
-        {
-          "title": "Зміни умов",
-          "blocks": [
-            "До замовлення застосовуються умови, що діяли, коли ви його оформили.",
+            "На сайті 1dnt.eu ми безкоштовно надаємо такі електронні послуги:",
             {
-              "rows": [["Діють з", null]]
-            }
+              "list": [
+                "перегляд каталогу та описів виробів",
+                "кошик, що зберігається у вашому браузері",
+                "форма замовлення",
+                "сповіщення на пошту, коли виріб знову з’явиться"
+              ]
+            },
+            "Договір про послугу укладається, коли ви починаєте нею користуватися, і завершується, коли ви залишаєте сторінку, оформлюєте замовлення або — для сповіщення — після його надсилання чи відкликання згоди. Відмовитися від будь-якої послуги можна будь-коли.",
+            "Для користування послугами потрібен браузер з увімкненим JavaScript і дійсна адреса пошти. Реєстрація не потрібна. Через форми не можна передавати протиправний вміст.",
+            "Скарги на роботу електронних послуг надсилайте на 1dntbrand@gmail.com. Відповімо протягом 14 днів."
           ]
         }
       ],
       [
         {
-          "title": "Відповідальний за дані",
-          "blocks": [
-            {
-              "rows": [
-                ["Назва", "Fundacja Rozwoju Przedsiębiorczości „TwójStartUp”"],
-                ["Адреса", "ul. Żurawia 6/12 lok. 766\n00-503 Warszawa"],
-                ["NIP", "5213641211"],
-                ["REGON", "146433467"],
-                ["KRS", "0000442857"],
-                ["Пошта", "1dntbrand@gmail.com"]
-              ]
-            }
-          ]
-        },
-        {
           "title": "Які дані та навіщо",
           "blocks": [
+            "Так магазин 1DNT використовує дані в щоденній роботі. Повна політика конфіденційності — нижче.",
             {
               "list": [
                 "Замовлення: ім’я, прізвище, пошта, телефон, пункт InPost і склад замовлення. Потрібні, щоб виконати договір: виготовити й надіслати замовлення та зв’язатися з вами (ст. 6(1)(b) GDPR).",
                 "Документи про продаж зберігаємо, бо цього вимагають податкові й бухгалтерські правила (ст. 6(1)(c) GDPR).",
                 "Фактура з ПДВ на фірму: NIP, який ви надсилаєте поштою. Назву й адресу фірми для фактури беремо за NIP із реєстру REGON (GUS). Потрібні, щоб виставити фактуру, як вимагають податкові правила (ст. 6(1)(c) GDPR).",
                 "Сповіщення про надходження: пошта, виріб і мова. Використовуємо лише, щоб написати, коли варіант з’явиться, за вашою згодою (ст. 6(1)(a) GDPR).",
-                "Захист форм і сторінки замовлення від зловживань: IP-адреса ненадовго використовується для обмеження частоти запитів (ст. 6(1)(f) GDPR)."
+                "Захист форм і сторінки замовлення від зловживань: IP-адреса ненадовго використовується для обмеження частоти запитів (ст. 6(1)(f) GDPR).",
+                "Статистика відвідувань: адреса сторінки, сторінка, з якої прийшов відвідувач, країна, регіон і місто, тип пристрою, система та браузер. Без cookies, імені, пошти й номера замовлення. Потрібна, щоб розуміти, як працює магазин, і покращувати його (ст. 6(1)(f) GDPR)."
               ]
             },
             "Без даних для замовлення оформити його не можна. Ми не ухвалюємо автоматизованих рішень і не використовуємо дані для реклами."
@@ -2067,7 +1759,7 @@
                 ["InPost", "Доставка до вибраного пункту"],
                 [
                   "IT-підрядники",
-                  "Хостинг сайту, зберігання замовлень та інструменти, у яких продавець обробляє замовлення"
+                  "Хостинг сайту, статистика відвідувань, зберігання замовлень та інструменти, у яких продавець обробляє замовлення"
                 ]
               ]
             },
@@ -2091,45 +1783,36 @@
                 [
                   "Сповіщення про надходження",
                   "До надсилання сповіщення або відкликання згоди"
+                ],
+                [
+                  "Статистика відвідувань",
+                  "Vercel відрізняє відвідувачів одне від одного не довше 24 годин. Далі лишається статистика без зв’язку з конкретною людиною"
                 ]
               ]
             }
           ]
         },
         {
-          "title": "Ваші права",
+          "title": "Контакти щодо даних",
           "blocks": [
             {
-              "list": [
-                "отримати доступ до своїх даних і їх копію",
-                "виправити їх",
-                "вимагати видалення або обмеження обробки",
-                "перенести дані до іншого сервісу",
-                "заперечити проти обробки",
-                "будь-коли відкликати згоду"
+              "rows": [
+                ["Запитання та ваші права", "rodo@twojstartup.pl"],
+                ["Відкликання згоди", "1dntbrand@gmail.com"],
+                [
+                  "Скарга",
+                  "Prezes Urzędu Ochrony Danych Osobowych\nul. Stanisława Moniuszki 1A\n00-014 Warszawa"
+                ]
               ]
-            },
-            "Щоб скористатися правами, напишіть на 1dntbrand@gmail.com. Ви також можете подати скаргу Голові Управління із захисту персональних даних Польщі (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
+            }
           ]
         }
       ],
       [
         {
-          "title": "Зберігання в браузері",
+          "title": "Що працює в магазині",
           "blocks": [
-            "Кошик і вибір виробів зберігаються у вашому браузері. Кошик зберігається 7 днів після останньої зміни. Поки замовлення оплачується, зберігаються також його номер і посилання на сторінку замовлення — щоб оплачені вироби зникли з кошика, навіть якщо ви закриєте вкладку; після завершення оплати посилання видаляється, а номери останніх оплачених замовлень залишаються в браузері, щоб не змінювати кошик повторно. Якщо очистити дані сайту, усе це видалиться."
-          ]
-        },
-        {
-          "title": "Форма замовлення",
-          "blocks": [
-            "Дані з форми замовлення — ім’я, прізвище, пошта, телефон і пункт InPost — зберігаються лише в цій вкладці браузера, щоб не вводити їх знову після повернення зі сторінки оплати. Вони видаляються, коли ви закриваєте вкладку або оплачуєте замовлення."
-          ]
-        },
-        {
-          "title": "Карта InPost",
-          "blocks": [
-            "Карта пунктів видачі надана InPost і завантажується лише тоді, коли ви відкриваєте вибір пункту. Як карта обробляє дані, описано в політиці конфіденційності InPost."
+            "Політика cookies нижче описує всі види файлів, які можуть використовувати сайти. У магазині 1DNT зараз працює лише те, що перелічено тут."
           ]
         },
         {
@@ -2147,105 +1830,71 @@
           ]
         },
         {
-          "title": "Аналітика й реклама",
-          "blocks": ["Аналітики та рекламних трекерів на сайті немає."]
+          "title": "Зберігання в браузері",
+          "blocks": [
+            "Кошик і вибір виробів зберігаються у вашому браузері. Кошик зберігається 7 днів після останньої зміни. Поки замовлення оплачується, зберігаються також його номер і посилання на сторінку замовлення — щоб оплачені вироби зникли з кошика, навіть якщо ви закриєте вкладку; після завершення оплати посилання видаляється, а номери останніх оплачених замовлень залишаються в браузері, щоб не змінювати кошик повторно. Якщо очистити дані сайту, усе це видалиться."
+          ]
+        },
+        {
+          "title": "Форма замовлення",
+          "blocks": [
+            "Дані з форми замовлення — ім’я, прізвище, пошта, телефон і пункт InPost — зберігаються лише в цій вкладці браузера, щоб не вводити їх знову після повернення зі сторінки оплати. Вони видаляються, коли ви закриваєте вкладку або оплачуєте замовлення."
+          ]
+        },
+        {
+          "title": "Статистика відвідувань",
+          "blocks": [
+            "Відвідування рахує Vercel Web Analytics. Він не зберігає у вашому браузері ні cookies, ні інших даних. Він отримує адресу сторінки без параметрів, сторінку, з якої прийшов відвідувач, країну, регіон і місто, тип пристрою, систему та браузер. Відвідувачів він відрізняє за хешем, створеним із запиту браузера, не довше 24 годин."
+          ]
+        },
+        {
+          "title": "Карта InPost",
+          "blocks": [
+            "Карта пунктів видачі надана InPost і завантажується лише тоді, коли ви відкриваєте вибір пункту. Як карта обробляє дані, описано в політиці конфіденційності InPost."
+          ]
+        },
+        {
+          "title": "Відео з YouTube",
+          "blocks": [
+            "Відео про застібку Fidlock розміщене на YouTube і завантажується лише тоді, коли ви натискаєте «відтворити». Відтоді YouTube (Google) може зберігати дані у вашому браузері за власними правилами."
+          ]
+        },
+        {
+          "title": "Реклама та соцмережі",
+          "blocks": [
+            "Магазин не використовує ні маркетингових cookies, ні cookies соціальних мереж."
+          ]
         }
       ]
     ],
     "safetyTitle": "Інформація про безпеку",
     "safetyMore": "Уся інформація про безпеку",
-    "returnsPolicy": {
-      "title": "Повний текст умов",
-      "sections": [
-        {
-          "title": "1. Повернення товару",
-          "blocks": [
-            "Покупець має право відмовитися від придбаного стандартного товару протягом 14 календарних днів з моменту його отримання без пояснення причини.",
-            "Щоб відмовитися від покупки, покупець може повідомити 1DNT у будь-якій формі, наприклад електронною поштою: 1dntbrand@gmail.com.",
-            "Для зручності та оперативного опрацювання повернення радимо заповнити офіційну форму повернення 1DNT і надіслати її на вказану електронну адресу.",
-            {
-              "download": {
-                "label": "Завантажити форму повернення (PDF)",
-                "href": "/forms/1dnt-return-form.pdf"
-              }
-            },
-            "Після повідомлення про відмову від покупки покупець має надіслати виріб назад не пізніше ніж через 14 календарних днів.",
-            "Витрати на зворотне відправлення виробів оплачує покупець.",
-            "Покупець несе відповідальність за зменшення вартості виробу внаслідок його використання понад необхідне для перевірки його характеристик, властивостей і функціональності."
-          ]
-        },
-        {
-          "title": "2. Повернення коштів",
-          "blocks": [
-            "Повернення коштів здійснюється без невиправданої затримки, не пізніше ніж через 14 календарних днів з моменту отримання заяви покупця про відмову від покупки.",
-            "1DNT залишає за собою право призупинити повернення коштів до моменту отримання поверненого виробу або надання покупцем підтвердження його фактичного зворотного відправлення, залежно від того, яка з цих подій настане раніше.",
-            "У разі відмови від договору щодо всього замовлення покупцеві повертається повна вартість придбаних виробів, а також вартість первинної доставки.",
-            "Витрати на зворотне відправлення виробів оплачує покупець.",
-            "Повернення коштів здійснюється тим самим способом оплати, який використовувався під час оформлення замовлення, якщо інше не узгоджено з покупцем."
-          ]
-        },
-        {
-          "title": "3. Рекламації",
-          "blocks": [
-            "У разі виявлення дефекту або невідповідності виробу умовам договору покупець має право подати рекламацію.",
-            "Для оформлення рекламації необхідно звернутися на електронну пошту 1DNT: 1dntbrand@gmail.com, вказавши номер замовлення та описавши проблему.",
-            "Для зручності та оперативного розгляду звернення радимо заповнити офіційну форму рекламації 1DNT і надіслати її на вказану електронну адресу.",
-            {
-              "download": {
-                "label": "Завантажити форму рекламації (PDF)",
-                "href": "/forms/1dnt-complaint-form.pdf"
-              }
-            },
-            "За потреби покупець може додати фотографії або відеоматеріали, що демонструють виявлений дефект або невідповідність виробу.",
-            "Строк надання відповіді на рекламацію становить 14 календарних днів з моменту її отримання.",
-            "У разі невідповідності виробу умовам договору покупець має право вимагати ремонту, заміни виробу, пропорційного зменшення його вартості або відмовитися від договору у випадках, передбачених чинним законодавством.",
-            "Відповідальність продавця поширюється на невідповідності виробу умовам договору, виявлені протягом двох років з моменту передачі виробу покупцеві, відповідно до чинного законодавства.",
-            "Витрати, пов’язані з обґрунтованою рекламацією, зокрема необхідне транспортування, ремонт або заміну виробу, несе продавець."
-          ]
-        },
-        {
-          "title": "4. Індивідуальні замовлення",
-          "blocks": [
-            "Індивідуальним замовленням вважається замовлення, що передбачає виготовлення виробу за індивідуальною специфікацією покупця або його адаптацію під персональні потреби.",
-            "Для оформлення індивідуального замовлення покупцеві необхідно зв’язатися з 1DNT електронною поштою: 1dntbrand@gmail.com і описати свої побажання.",
-            "Характеристики виробу, вартість і строки виготовлення узгоджуються індивідуально.",
-            "Виготовлення починається після остаточного узгодження всіх деталей замовлення та отримання оплати. Посилання на оплату Stripe надсилаємо покупцеві на пошту.",
-            "Вартість індивідуального виробу може відрізнятися від вартості стандартного виробу, представленого на сайті.",
-            "Право на відмову від покупки протягом 14 календарних днів не поширюється на вироби, виготовлені за індивідуальною специфікацією покупця або адаптовані під його персональні потреби.",
-            "При цьому покупець зберігає законне право на рекламацію в разі дефекту або невідповідності виробу узгодженим умовам замовлення."
-          ]
-        },
-        {
-          "title": "5. Строки виготовлення та доставки",
-          "blocks": [
-            "Усі вироби 1DNT виготовляються вручну після оформлення замовлення.",
-            {
-              "list": [
-                "Строк виготовлення — 1–3 робочі дні з моменту підтвердження та оплати замовлення.",
-                "Строк доставки — 3–7 робочих днів з моменту передачі замовлення перевізнику.",
-                "Загальний орієнтовний строк виготовлення та доставки — 4–10 робочих днів."
-              ]
-            },
-            "Строки виготовлення індивідуальних замовлень узгоджуються окремо.",
-            "Строки доставки можуть змінюватися залежно від перевізника."
-          ]
-        },
-        {
-          "title": "6. Контакти та адреса для повернення",
-          "blocks": [
-            {
-              "rows": [
-                ["Пошта", "1dntbrand@gmail.com"],
-                ["Телефон", "+48 780 030 239"]
-              ]
-            },
-            "Адреса для зворотного відправлення виробів:",
-            {
-              "address": "1DNT\nul. Nowa 17D/13\n05-500 Stara Iwiczna\nPoland"
-            }
-          ]
+    "documents": {
+      "note": "Це переклад. Документ доступний кількома мовами; у разі розбіжностей діє польська версія.",
+      "loading": "Завантажуємо документ…",
+      "error": "Не вдалося завантажити текст. Завантажте документ у PDF або спробуйте ще раз.",
+      "retry": "Спробувати ще раз",
+      "terms": {
+        "title": "Умови інтернет-магазину 1DNT",
+        "download": {
+          "label": "Завантажити умови (PDF польською)",
+          "href": "/documents/1dnt-regulamin.pdf"
         }
-      ]
+      },
+      "privacy": {
+        "title": "Політика конфіденційності інтернет-магазину 1DNT",
+        "download": {
+          "label": "Завантажити політику конфіденційності (PDF польською)",
+          "href": "/documents/1dnt-polityka-prywatnosci.pdf"
+        }
+      },
+      "cookies": {
+        "title": "Політика cookies",
+        "download": {
+          "label": "Завантажити політику cookies (PDF польською)",
+          "href": "/documents/1dnt-polityka-cookies.pdf"
+        }
+      }
     }
   }
 }

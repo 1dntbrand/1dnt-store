@@ -14,6 +14,16 @@ test("a customer-care page opened from checkout closes back to checkout", () => 
   assert.equal(state().activeDialog, null);
 });
 
+test("a page opened from another one still closes back to checkout", () => {
+  const store = createStorefrontStore();
+  store.getState().openService("returns", "checkoutPanel");
+  store
+    .getState()
+    .openService("terms", store.getState().serviceReturn ?? undefined);
+  store.getState().closeDialog();
+  assert.equal(store.getState().activeDialog, "checkoutPanel");
+});
+
 test("a customer-care page opened from the page simply closes", () => {
   const store = createStorefrontStore();
   store.getState().openService("returns");

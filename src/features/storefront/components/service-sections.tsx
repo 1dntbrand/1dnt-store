@@ -1,8 +1,13 @@
-import type { ServiceBlock, ServiceSection } from "../lib/service-text";
+import type {
+  ServiceBlock,
+  ServiceClauses,
+  ServiceSection,
+} from "../lib/service-text";
+import { ServicePageLink } from "./service-page-link";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 /** The same address inside a sentence; the capture keeps it in split(). */
-const EMAIL_IN_TEXT = /([^\s@]+@[^\s@]+\.[a-z]{2,})/i;
+const EMAIL_IN_TEXT = /([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,})/i;
 
 function MailLink({ address }: { address: string }) {
   return (
@@ -38,6 +43,20 @@ function Value({ value, pending }: { value: string | null; pending: string }) {
   if (EMAIL.test(value)) return <MailLink address={value} />;
   if (PHONE.test(value)) return <PhoneLink number={value} />;
   return value;
+}
+
+function Clauses({ clauses }: { clauses: ServiceClauses }) {
+  const List = clauses.style === "bullet" ? "ul" : "ol";
+  return (
+    <List className="service-clauses" data-style={clauses.style}>
+      {clauses.items.map((item, index) => (
+        <li key={index}>
+          <Text text={typeof item === "string" ? item : item.text} />
+          {typeof item === "object" && <Clauses clauses={item.clauses} />}
+        </li>
+      ))}
+    </List>
+  );
 }
 
 function Block({ block, pending }: { block: ServiceBlock; pending: string }) {
@@ -88,7 +107,21 @@ function Block({ block, pending }: { block: ServiceBlock; pending: string }) {
         </a>
       </p>
     );
+  if ("page" in block) return <ServicePageLink {...block.page} />;
+  if ("clauses" in block) return <Clauses clauses={block.clauses} />;
   return <address className="service-address">{block.address}</address>;
+}
+
+export function ServiceBlocks({
+  blocks,
+  pending,
+}: {
+  blocks: ServiceBlock[];
+  pending: string;
+}) {
+  return blocks.map((block, index) => (
+    <Block key={index} block={block} pending={pending} />
+  ));
 }
 
 export function ServiceSections({
@@ -103,9 +136,7 @@ export function ServiceSections({
   return sections.map(({ title, blocks }) => (
     <section key={title} className="service-section">
       <Heading>{title}</Heading>
-      {blocks.map((block, index) => (
-        <Block key={index} block={block} pending={pending} />
-      ))}
+      <ServiceBlocks blocks={blocks} pending={pending} />
     </section>
   ));
 }

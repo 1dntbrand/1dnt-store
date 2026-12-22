@@ -1,0 +1,810 @@
+{
+  "terms": [
+    {
+      "title": "§ 1 General provisions",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "The 1DNT website available at https://1dnt.eu (the “Website”) is run by: Fundacja Rozwoju Przedsiębiorczości „Twój StartUp”, with its registered office in Warsaw, ul. Żurawia 6/12 lok. 766, 00-503 Warszawa, address for correspondence: Atlas Tower, Al. Jerozolimskie 123a, 18th floor, 02-017 Warszawa, entered in the Register of Entrepreneurs of the National Court Register kept by the District Court for the Capital City of Warsaw in Warsaw, XII Commercial Division of the National Court Register, under KRS number 0000442857, NIP: 521-364-12-11, REGON: 146433467, BDO: 000460502.",
+              "These Terms cover activities carried out for Fundacja Rozwoju Przedsiębiorczości „Twój StartUp” by the organised part of its enterprise named 1DNT, operating at the Branch of Fundacja Rozwoju Przedsiębiorczości „Twój StartUp” and represented by Nadzeya Kashkan (email: 1dntbrand@gmail.com, tel.: +48 780 030 239). The person named in this clause is appointed by Fundacja Rozwoju Przedsiębiorczości „Twój StartUp” as the contact for carrying out these Terms.",
+              {
+                "text": "These Terms set out in particular:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "the rules for using the Website;",
+                    "the conditions for ordering Products available on the Website;",
+                    "the time and rules for fulfilling orders;",
+                    "the conditions and forms of payment;",
+                    "the Customer’s rights to withdraw from the contract;",
+                    "the rules for submitting and handling complaints;",
+                    "the special rights of a Customer who is a consumer."
+                  ]
+                }
+              },
+              "StartUp sells and provides Services through the Website using means of distance communication. Contracts concluded by the Customer with StartUp through the Website are distance contracts within the meaning of the Act of 30 May 2014 on consumer rights.",
+              "The Customer may and must use the Website in line with its purpose, the principles of social coexistence and good practice.",
+              "Browsing the Website does not require registration, and a Customer placing orders for Products does not need to register an account.",
+              "These Terms are available free of charge on the Website, in a form that allows them to be obtained, reproduced and saved.",
+              "The Customer must read these Terms. The Website may be used only after reading and accepting these Terms.",
+              "A Customer may be a person with full legal capacity.",
+              {
+                "text": "The terms used here mean:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "StartUp – Fundacja Rozwoju Przedsiębiorczości „Twój StartUp” with its registered office in Warsaw, ul. Żurawia 6/12 lok. 766, 00-503 Warszawa, correspondence address: Atlas Tower, Aleje Jerozolimskie 123A, 18th floor, 02-017 Warszawa, entered in the Register of Entrepreneurs of the National Court Register kept by the District Court for the Capital City of Warsaw in Warsaw, XII Commercial Division of the National Court Register, under number: 0000442857, NIP: 521-364-12-11, REGON: 146-433-467, BDO: 000460502;",
+                    "Customer – a person using the Website who buys Goods or Services provided by StartUp through the Website;",
+                    "Consumer – a natural person entering into a legal transaction with a business that is not directly related to that person’s business or professional activity;",
+                    "Services – services provided by StartUp and offered to Customers through the Website, excluding Digital Services;",
+                    "Digital Service – a digital service within the meaning of Art. 2(5a) of the Act of 30 May 2014 on consumer rights, provided by StartUp and offered to Customers through the Website;",
+                    "Goods – movable items sold by StartUp to Customers through the Website;",
+                    "Products – Goods, Services or Digital Services;",
+                    "Website – the website at https://1dnt.eu, through which StartUp provides services to the Customer by electronic means, offers Products to Customers and makes it possible to conclude contracts;",
+                    "Contract – a contract concluded between StartUp and the Customer through the Website;",
+                    "Account – the Customer’s individual account on the Website that, after logging in, allows them to use Services and Digital Services and to conclude Contracts;",
+                    "working days – all days except Saturdays, Sundays and public holidays;",
+                    "Terms – these terms."
+                  ]
+                }
+              },
+              "If there is a justified suspicion that the Customer has given false information, StartUp may refuse to perform the Contract and will notify the Customer of this.",
+              "If the Customer gives incorrect or inaccurate information, in particular an incorrect or inaccurate address, StartUp is not liable, to the fullest extent permitted by law, for non-delivery or delayed delivery of the Goods or for not performing the Service or Digital Service.",
+              "Information on the Website, in particular announcements, advertisements and price lists, is not an offer within the meaning of Art. 66 of the Act of 23 April 1964 – Civil Code. It is an invitation to conclude a Contract, as described in Art. 71 of the Civil Code.",
+              {
+                "text": "Directly before a Customer who is a Consumer places an order, StartUp must give them, in a clear and visible way, information in particular about:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "the main features of what is being provided, taking into account its subject and the way of communicating with the Customer,",
+                    "the total price or remuneration including taxes or, where the nature of what is being provided does not reasonably allow it to be calculated in advance, the way it will be calculated, as well as charges for transport, delivery, postal services and other costs or, where the amount of these charges cannot be determined, the obligation to pay them;",
+                    "the right to withdraw from the contract or the absence of that right,",
+                    "the duration of the contract or the way and grounds for terminating it, if it is concluded for an indefinite period or is to be extended automatically;",
+                    "the minimum duration of the Customer’s obligations under the contract."
+                  ]
+                }
+              },
+              "If StartUp allows Customers to place individual (custom) orders, Customers may place them by email to StartUp’s address given on the Website. StartUp then prepares a quote and sends it to the email address given by the Customer.",
+              "An individual (custom) order is completed within 30 days of concluding the Contract, unless StartUp informed the Customer of a different time no later than before the order was placed.",
+              "The Website serves Customers in Poland, unless StartUp’s offer on the Website states otherwise."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 2 Technical requirements for using the Website",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              {
+                "text": "To browse the Website you need:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "a device with internet access,",
+                    "a web browser that can accept cookies, for example the current version of Internet Explorer, Microsoft Edge, Google Chrome, Mozilla Firefox, Opera or Safari;",
+                    "to accept the necessary cookies.",
+                    "JavaScript turned on;",
+                    "browser storage (localStorage and sessionStorage) turned on, which the bag and the order form need in order to work."
+                  ]
+                }
+              },
+              "To use the functions of the Website, in particular to register on it or to order Products, you need an active email account.",
+              "The Website uses cookies so that the Services can be provided correctly and to ensure security. Blocking cookies, or using external applications to block them, may cause the Website to work incorrectly and may prevent the Service from being provided correctly, for which StartUp is not liable."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 3 Sale of Goods – conditions and time of order fulfilment",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "Through the Website, StartUp concludes contracts for the sale of Goods with Customers. Under a sales contract StartUp undertakes to transfer ownership of the Goods to the Customer and hand them over, and the Customer undertakes to collect the Goods and pay StartUp the price.",
+              "To place an order, the Customer selects the Goods they are interested in by using the “Add to bag” command or equivalent wording on the page of the given Goods, and then gives their details and chooses the delivery and payment method.",
+              {
+                "text": "The bag allows the Customer to:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "add and remove Goods and change their quantity;",
+                    "give the address to which the Goods are to be delivered and the details needed to issue an invoice;",
+                    "choose the delivery method;",
+                    "choose the payment method;",
+                    "add a discount code (if applicable)."
+                  ]
+                }
+              },
+              "The Customer places an order by confirming it with the button marked “order with obligation to pay” or other equivalent wording.",
+              "Placing and confirming an order obliges the Customer to pay the price of the Goods and the delivery costs. The sales contract between StartUp and the Customer is concluded when StartUp confirms the order.",
+              "The purchased Goods are shipped within 30 working days of the payment being confirmed on StartUp’s bank account, unless these Terms provide otherwise or StartUp informed the Customer of a different time directly before they placed the order.",
+              "Goods bought on the Website are sent to the address given by the Customer.",
+              "Orders can be placed through the Website 24 (twenty-four) hours a day, 7 (seven) days a week. Orders placed on Saturdays, Sundays or public holidays are processed on the next working day.",
+              {
+                "text": "If only part of an order can be fulfilled, StartUp may, before confirming the order, offer the Customer:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "to cancel the whole order (if the Customer chooses this option, StartUp is released from the obligation to fulfil the order);",
+                    "to cancel the part of the order that cannot be fulfilled within the set time (if the Customer chooses this option, the order is fulfilled in part and StartUp is released from the obligation to fulfil the rest);",
+                    "a substitute agreed with the Customer. Once confirmed by the Customer, an order for a substitute is treated as final;",
+                    "to split the order and set a new time for the part that cannot be fulfilled within the original time (if the Customer chooses this option, the Goods in the order are sent in several separate parcels and the Customer bears the additional costs of splitting the order into several shipments)."
+                  ]
+                }
+              },
+              "If the Goods ordered by the Customer are unavailable or the order cannot be fulfilled for other reasons, StartUp informs the Customer by email within 7 (seven) days of concluding the Contract.",
+              "If Goods that cannot be delivered in full or in part were paid for in advance, StartUp refunds the amount paid (or the difference) to the Customer within 14 (fourteen) days of concluding the Contract, under the rules set out in detail in these Terms.",
+              "StartUp may state on the Website, for given Goods, the number of working days within which the parcel with the purchased Goods will be dispatched. This is the time from the confirmation of the order to the dispatch of the ordered Goods. The time given takes into account the time needed to complete all the ordered Goods."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 4 Liability for lack of conformity of the Goods with the Contract",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              {
+                "text": "The provisions of this section of the Terms, in accordance with Chapter 5a of the Act of 30 May 2014 on consumer rights, apply to StartUp’s liability for lack of conformity of the Goods with a Contract concluded with:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "a Consumer, or",
+                    "a natural person concluding a contract directly related to their business activity, where the content of the contract shows that it is not of a professional nature for that person, resulting in particular from the subject of their business activity as made available under the provisions on the Central Register and Information on Economic Activity (CEIDG)."
+                  ]
+                }
+              },
+              "StartUp undertakes that the Goods offered are free from physical and legal defects.",
+              "The Customer has the right to submit a complaint if the Goods do not conform to the Contract.",
+              "The Customer submits a complaint in written or documentary form to StartUp’s email address.",
+              {
+                "text": "A complaint about defective Goods may contain one of these requests:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": ["repair of the Goods;", "replacement of the Goods."]
+                }
+              },
+              {
+                "text": "If the goods do not conform to the contract, the Customer may make a statement on a price reduction or on withdrawal from the contract when:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "StartUp refused to bring the goods into conformity with the contract in accordance with Art. 43d(2) of the Act of 30 May 2014 on consumer rights;",
+                    "StartUp did not bring the goods into conformity with the contract in accordance with Art. 43d(4)–(6) of the Act of 30 May 2014 on consumer rights;",
+                    "the lack of conformity of the goods with the contract continues although StartUp tried to bring the goods into conformity with the contract;",
+                    "the lack of conformity of the goods with the contract is significant enough to justify a price reduction or withdrawal from the contract without first using the remedies set out in Art. 43d of the Act of 30 May 2014 on consumer rights;",
+                    "it is clear from StartUp’s statement or the circumstances that it will not bring the goods into conformity with the contract within a reasonable time or without excessive inconvenience to the consumer."
+                  ]
+                }
+              },
+              "A complaint about defects in the Goods is handled within 14 (fourteen) days of its receipt.",
+              "If StartUp does not reply to the complaint in time, the complaint is considered accepted.",
+              "StartUp informs the Customer of the outcome of the complaint on paper or another durable medium.",
+              "If a complaint about the Goods is accepted, StartUp – depending on the Customer’s request – repairs the Goods, replaces the Goods, reduces the price or refunds the whole amount paid by the Customer because of their withdrawal from the Contract.",
+              "StartUp refunds the amount due to the Customer by the same payment method the Customer used, unless the Customer has expressly agreed to another method of refund that involves no costs for them. StartUp issues the Customer with an appropriate correction of the proof of purchase (a corrective VAT invoice or a corrective specification).",
+              "StartUp’s liability is limited to the value of the Goods covered by the Contract. StartUp’s liability for damage caused by non-performance or improper performance of a Digital Service or by failure to supply digital content does not include lost profits.",
+              "In matters not covered by these Terms, the rights and obligations of the Customer and StartUp where the goods are found to be defective or StartUp has not performed / has improperly performed the Contract are governed by the relevant generally applicable law, in particular the Act on consumer rights and the Civil Code.",
+              {
+                "text": "StartUp’s liability for defects in Goods, Services and Digital Services is excluded for contracts concluded with a Customer who is not:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "a Consumer;",
+                    "a natural person concluding with StartUp a contract directly related to their business activity, where the content of the contract shows that it is not of a professional nature for that person, resulting in particular from the subject of their business activity as made available under the provisions on the Central Register and Information on Economic Activity (CEIDG)."
+                  ]
+                }
+              },
+              "Goods offered by StartUp may be covered by a manufacturer’s guarantee. The guarantee is used on the terms set out in the guarantee statement. StartUp does not give its own guarantee for the Goods offered."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 5 Provision of Services",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "StartUp provides Customers with Services whose type, scope and detailed description are given on the Website.",
+              "Services are provided in the way stated on the Website, in particular on the page of the given Service.",
+              "StartUp publishes on the Website information on how the Customer can order Services. To place an order, the Customer selects the Services they are interested in and then enters the details needed to conclude the Contract and perform the Service, including the way the Service is to be performed (if applicable) and the payment method.",
+              "If an order on the Website is placed with a button or a similar function, it is marked in an easily legible way with the words “order with obligation to pay” or other equivalent unambiguous wording.",
+              "Placing and confirming an order obliges the Customer to pay the remuneration for the Services and any additional costs. The contract for the provision of services between StartUp and the Customer is concluded when StartUp confirms the order.",
+              "The Customer is informed of the start and end dates of the Services before the Contract is concluded, in particular through the Website.",
+              {
+                "text": "If, at the Customer’s express request, performance of the Service is to begin before the end of the period for withdrawing from an off-premises contract, StartUp requires the Customer to make a statement:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "containing such an express request on a durable medium;",
+                    "that they acknowledge the information on losing the right to withdraw from the contract once it has been fully performed by StartUp."
+                  ]
+                }
+              },
+              "If the Customer does not agree to performance of the Service beginning before the end of the period for withdrawing from the Contract, the service is provided after the end of the period for the Customer’s withdrawal from the contract, unless StartUp does not offer Customers on the Website the option of concluding Contracts without such consent.",
+              "The Customer may terminate a Contract for the provision of Services, in written or documentary form, with 1 month’s notice effective at the end of a calendar month.",
+              {
+                "text": "StartUp may terminate a Contract for the provision of Services, in written or documentary form, with 1 month’s notice effective at the end of a calendar month, for important reasons. The parties consider the following to be important reasons:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "the closure, or StartUp’s decision on the closure, of the organised part of StartUp’s enterprise named in § 1;",
+                    "a significant change, or StartUp’s decision on a significant change, in the business of the organised part of StartUp’s enterprise named in § 1;",
+                    "a significant reorganisation of StartUp’s enterprise;",
+                    "a failure or difficulties (in particular technical ones) not caused by StartUp that prevent or significantly hinder the provision of Services to the Customer;",
+                    "the Customer’s delay in paying remuneration to StartUp;",
+                    "a significant breach of the Contract or these Terms by the Customer."
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 6 Liability for lack of conformity of the Service with the Contract",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "A complaint about Services not provided in line with the Contract should contain a request that depends on the nature of the Service.",
+              "A complaint about lack of conformity of the Service with the Contract is handled within 14 (fourteen) days of its receipt.",
+              "If StartUp does not reply to the complaint in time, the complaint is considered accepted.",
+              "StartUp informs the Customer of the outcome of the complaint on paper or another durable medium.",
+              "If a complaint about a Service is accepted, StartUp performs the Service correctly, refunds all or part of the remuneration received to the Customer or provides the Customer with other performance, depending on the type of Service and the circumstances.",
+              "StartUp’s liability is limited to the value of the Service not performed or improperly performed. StartUp’s liability for damage caused by non-performance or improper performance of a Service does not include lost profits.",
+              {
+                "text": "StartUp’s liability for defects in Services, and for non-performance / improper performance of a contract concluded with the Customer, is excluded for contracts concluded with a Customer who is not:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "a Consumer;",
+                    "a natural person concluding with StartUp a contract directly related to their business activity, where the content of the contract shows that it is not of a professional nature for that person, resulting in particular from the subject of their business activity as made available under the provisions on the Central Register and Information on Economic Activity (CEIDG)."
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 7 Contracts for the supply of digital content or a digital service",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              {
+                "text": "The provisions of this section and the next section of the Terms, in accordance with Chapter 5b of the Act of 30 May 2014 on consumer rights, apply to Contracts for the supply of digital content or a Digital Service concluded with:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "a Consumer, or",
+                    "a natural person concluding a contract directly related to their business activity, where the content of the contract shows that it is not of a professional nature for that person, resulting in particular from the subject of their business activity as made available under the provisions on the Central Register and Information on Economic Activity (CEIDG)."
+                  ]
+                }
+              },
+              "StartUp publishes on the Website information on how the Customer can order Digital Services. To place an order, the Customer in particular selects the Digital Services they are interested in and then enters the details needed to conclude the Contract and perform the Digital Service, including the way the Service is to be performed (if applicable) and the payment method.",
+              "If an order on the Website is placed with a button or a similar function, it is marked in an easily legible way with the words “order with obligation to pay” or other equivalent unambiguous wording.",
+              "Placing and confirming an order obliges the Customer to pay the remuneration for the Digital Services and any additional costs. The contract for the provision of Digital Services with the Customer is concluded when StartUp confirms the order.",
+              "StartUp supplies the digital content or digital service to the Customer without delay after the Contract is concluded, unless the parties have agreed otherwise, in particular where a different time is stated on the Website on the page of the given Digital Service. This provision does not apply if the contract provides for the supply of digital content on a tangible medium. If the Customer does not agree to performance before the end of the period for withdrawing from the Contract, the service is supplied after the end of that period.",
+              "StartUp informs the Customer that giving the consent referred to in the previous clause results in the loss of the Customer’s right to withdraw from the contract.",
+              "StartUp may, for important reasons, make a change to the digital content or digital service that is not necessary to keep it in conformity with the Contract. Important reasons include in particular an important interest of the Customer or StartUp. StartUp informs the Customer of the change in a clear and understandable way. If the change significantly and negatively affects the Customer’s access to or use of the digital content or digital service, StartUp must inform the Customer, suitably in advance and on a durable medium, of the nature and date of the change and of the right to terminate the contract without notice. The Customer may terminate the contract without notice within 30 days of the date of the change.",
+              "The Customer may terminate a Contract for the supply of digital content or Digital Services, in written or documentary form, with 1 month’s notice effective at the end of a calendar month.",
+              {
+                "text": "StartUp may terminate a Contract for the supply of digital content or Digital Services, in written or documentary form, with 1 month’s notice effective at the end of a calendar month, for important reasons. The parties consider the following to be important reasons:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "the closure, or StartUp’s decision on the closure, of the organised part of StartUp’s enterprise named in § 1;",
+                    "a significant change, or StartUp’s decision on a significant change, in the business of the organised part of StartUp’s enterprise named in § 1;",
+                    "a significant reorganisation of StartUp’s enterprise;",
+                    "a failure or significant difficulties (in particular technical ones) in the operation of the Website not caused by StartUp;",
+                    "the Customer’s delay in paying remuneration to StartUp;",
+                    "a significant breach of the Contract or these Terms by the Customer."
+                  ]
+                }
+              },
+              "In matters not covered by this section, the provisions of Chapter 5b of the Act on consumer rights apply."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 8 Liability for lack of conformity of digital content or a digital service with the Contract",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "If StartUp has not supplied the digital content or digital service, the Customer calls on it to do so. If StartUp does not supply the digital content or digital service without delay or within an additional period expressly agreed by the parties, the Customer may withdraw from the contract. This provision does not apply if the contract provides for the supply of digital content on a tangible medium.",
+              {
+                "text": "StartUp is liable for lack of conformity with the contract of digital content or a digital service supplied:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "once or in parts, where it existed at the time of supply and became apparent within two years of that time;",
+                    "continuously, where it occurred or became apparent during the time in which they were to be supplied under the contract."
+                  ]
+                }
+              },
+              "If the digital content or digital service does not conform to the contract, the Customer may demand that it be brought into conformity with the contract.",
+              "StartUp may refuse to bring the digital content or digital service into conformity with the contract if doing so is impossible or would require excessive costs for StartUp.",
+              {
+                "text": "If the digital content or digital service does not conform to the contract, the Customer may make a statement on a price reduction or on withdrawal from the contract when:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "bringing the digital content or digital service into conformity with the contract is impossible or requires excessive costs under Art. 43m(2) and (3) of the Act on consumer rights;",
+                    "StartUp did not bring the digital content or digital service into conformity with the contract in accordance with Art. 43m(4) of the Act on consumer rights;",
+                    "the lack of conformity of the digital content or digital service with the contract continues although StartUp tried to bring the digital content or digital service into conformity with the contract;",
+                    "the lack of conformity of the digital content or digital service with the contract is significant enough to justify a price reduction or withdrawal from the contract without first using the remedy set out in Art. 43m of the Act on consumer rights;",
+                    "it is clear from StartUp’s statement or the circumstances that it will not bring the digital content or digital service into conformity with the contract within a reasonable time or without excessive inconvenience to the Customer."
+                  ]
+                }
+              },
+              "The reduced price must be in the same proportion to the contract price as the value of the non-conforming digital content or digital service is to the value of the conforming digital content or digital service. If the contract provides that the digital content or digital service is supplied in parts or continuously, the price reduction must take into account the time during which the digital content or digital service did not conform to the contract.",
+              "The Customer may not withdraw from the contract if the digital content or digital service is supplied in return for payment of a price and its lack of conformity with the contract is insignificant.",
+              "If the Customer withdraws from the contract, StartUp may demand the return of the tangible medium on which it supplied the digital content within 14 days of receiving the Customer’s statement of withdrawal from the contract. The Customer returns the medium without delay.",
+              "If the Customer withdraws from the contract, StartUp must refund the price only in the part corresponding to the digital content or digital service that does not conform to the contract and the digital content or digital service that no longer has to be supplied because of the withdrawal from the contract.",
+              "StartUp refunds the price by the same payment method the Customer used, unless the Customer has expressly agreed to another method of refund that involves no costs for them.",
+              "StartUp’s liability is limited to the value of the digital content or Digital Service that was to be supplied. StartUp’s liability for damage caused by non-performance or improper performance of a Digital Service or by failure to supply digital content does not include lost profits.",
+              "A complaint about lack of conformity of a Digital Service with the Contract is handled within 14 (fourteen) days of its receipt.",
+              "If StartUp does not reply to the complaint in time, the complaint is considered accepted.",
+              "StartUp informs the Customer of the outcome of the complaint on paper or another durable medium.",
+              {
+                "text": "StartUp’s liability for lack of conformity of digital content or a Digital Service with the contract, and for non-performance / improper performance of a Contract concluded with the Customer, is excluded for contracts concluded with a Customer who is not:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "a Consumer;",
+                    "a natural person concluding with StartUp a contract directly related to their business activity, where the content of the contract shows that it is not of a professional nature for that person, resulting in particular from the subject of their business activity as made available under the provisions on the Central Register and Information on Economic Activity (CEIDG)."
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 9 Product prices and delivery cost",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "Prices shown with the Products offered on the Website are gross prices, which means they include value added tax (VAT). Prices are given in Polish currency (złoty – PLN).",
+              "The price shown with a given Product does not include shipping costs.",
+              "Shipping costs are paid by the Customer, unless StartUp’s offer on the Website states otherwise.",
+              "The total amount the Customer must pay for the chosen Product consists of the price of the Product and the delivery cost.",
+              {
+                "text": "If StartUp has not specified otherwise on the Website on the page of the given Product or while the Customer places the order, Products are delivered as follows:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "Goods – sent to the address given by the Customer or collected in person at StartUp’s premises;",
+                    "Digital Services – to the email address given by the Customer;",
+                    "other Services – in the way stated on the Website on the page of the given Service or while the Customer places the order, resulting in particular from the type of Service."
+                  ]
+                }
+              },
+              "On the Website, no later than when the Customer begins to place an order, StartUp clearly provides legible information on restrictions on the delivery of the Product."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 10 Payment methods",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "On the Website, no later than when the Customer begins to place an order, StartUp clearly provides legible information on the accepted payment methods.",
+              {
+                "text": "If StartUp has not specified a different payment method on the Website – on the page of the given Product or while the Customer places the order – the Customer pays in one of these ways:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "by transfer through one of the electronic payment systems accepted by StartUp that allow quick payment for the order;",
+                    "by ordinary bank transfer to the account indicated by StartUp."
+                  ]
+                }
+              },
+              "To use one of the electronic payment systems, the Customer must accept the terms and conditions of that electronic payment system. The list of electronic payment systems available on the Website is shown when the order is being completed.",
+              "If the contract is withdrawn from, the money is refunded in the same way in which the Customer paid, unless the Customer has expressly agreed to another method of refund that involves no costs for them.",
+              "StartUp does not allow Customers to pay in cash."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 11 Right to withdraw from the contract",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "The provisions of this section apply to a Customer who is a Consumer or to a natural person concluding with StartUp a contract directly related to their business activity, where the content of the contract shows that it is not of a professional nature for that person, resulting in particular from the subject of their business activity as made available under the provisions on the Central Register and Information on Economic Activity (CEIDG).",
+              "The Customer referred to in clause 1 has the right to withdraw from the Contract without giving a reason and without bearing costs, unless generally applicable law or these Terms provide otherwise. A Contract from which the Customer referred to in clause 1 has withdrawn is considered not concluded.",
+              "To withdraw from the contract it is enough to make a statement of withdrawal from the contract and send it to StartUp within 14 (fourteen) days.",
+              {
+                "text": "The period for withdrawing from the contract begins:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    {
+                      "text": "for a Contract under which StartUp hands over Goods and is obliged to transfer their ownership – when the Customer, or a third party indicated by them other than the carrier, takes possession of the Goods, and for a Contract that:",
+                      "clauses": {
+                        "style": "bullet",
+                        "items": [
+                          "covers many Goods delivered separately, in batches or in parts – when possession is taken of the last of the Goods, or of the last batch or part,",
+                          "consists in regular delivery of Goods for a fixed period – when possession is taken of the first of the Goods;"
+                        ]
+                      }
+                    },
+                    "for other Contracts – on the day the Contract is concluded."
+                  ]
+                }
+              },
+              {
+                "text": "To meet the withdrawal deadline it is enough to:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "send a written statement to StartUp’s address given in these Terms or on the Website, or",
+                    "send a statement in documentary form to StartUp’s email address given in these Terms or on the Website."
+                  ]
+                }
+              },
+              "StartUp promptly sends the Customer, on a durable medium, confirmation that it has received a statement of withdrawal from the contract submitted electronically.",
+              "If the Customer withdraws from the contract, they must return the purchased Product without delay, no later than 14 (fourteen) days after withdrawing from the contract, unless StartUp has offered to collect the Goods itself. To meet the deadline it is enough to send the Goods back before it ends. The Customer bears the costs of returning the Goods.",
+              "If the Customer withdraws from the contract, StartUp must refund to the Customer the amount paid for the Product and the costs of shipping to the Customer no later than 14 (fourteen) days after receiving the statement of withdrawal from the contract. However, if the Customer chose a method of delivery other than the cheapest one offered on the Website for the given order, StartUp does not have to refund the additional costs borne by the Customer.",
+              "StartUp refunds the payment by the same method the Customer used, unless the Customer agrees with StartUp on another method of refund that involves no costs for them.",
+              "StartUp may withhold the refund of payments received from the Customer until it receives the Product back or the Customer provides proof of sending it back, whichever happens first.",
+              "If the Customer sent a statement of withdrawal from the contract before receiving StartUp’s confirmation of the order, the order is cancelled.",
+              "The Customer is liable for any decrease in the value of the Goods resulting from using them beyond what is necessary to establish their nature, characteristics and functioning.",
+              {
+                "text": "The Customer does not have the right to withdraw from the contract in the cases set out in the Act of 30 May 2014 on consumer rights, in particular for contracts:",
+                "clauses": {
+                  "style": "alpha-paren",
+                  "items": [
+                    "for the provision of services for which the consumer must pay a price, if the business has fully performed the service with the express and prior consent of the consumer, who was informed before performance began that they would lose the right to withdraw from the contract once the business had performed it, and acknowledged this;",
+                    "in which the price or remuneration depends on fluctuations in the financial market that the business does not control and that may occur before the end of the withdrawal period;",
+                    "in which the subject is non-prefabricated goods made to the consumer’s specifications or serving to meet their individual needs;",
+                    "in which the subject is goods that spoil quickly or have a short use-by date;",
+                    "in which the subject is goods delivered in sealed packaging that cannot be returned after the packaging is opened for health protection or hygiene reasons, if the packaging was opened after delivery;",
+                    "in which the subject is goods that after delivery, due to their nature, become inseparably joined with other items;",
+                    "in which the subject is alcoholic beverages whose price was agreed when the sales contract was concluded, which can be delivered only after 30 days and whose value depends on market fluctuations that the business does not control;",
+                    "in which the consumer expressly asked the business to come to them to carry out urgent repair or maintenance; if the business additionally provides services other than those requested by the consumer, or supplies goods other than spare parts necessary for the repair or maintenance, the consumer has the right to withdraw from the contract in respect of the additional services or goods;",
+                    "in which the subject is audio or visual recordings or computer programs delivered in sealed packaging, if the packaging was opened after delivery;",
+                    "for the supply of newspapers, periodicals or magazines, except for a subscription contract;",
+                    "concluded at a public auction;",
+                    "for the provision of accommodation services other than for residential purposes, transport of goods, car rental, catering, or services related to leisure, entertainment, sports or cultural events, if the contract specifies the day or period of service;",
+                    "for the supply of digital content not supplied on a tangible medium for which the consumer must pay a price, if the business began performance with the express and prior consent of the consumer, who was informed before performance began that they would lose the right to withdraw from the contract once the business had performed it, and acknowledged this, and the business gave the consumer the confirmation referred to in Art. 15(1) and (2) or Art. 21(1) of the Act on consumer rights.",
+                    "for the provision of services for which the consumer must pay a price, where the consumer expressly asked the business to come to them to carry out a repair and the service has already been fully performed with the express and prior consent of the consumer."
+                  ]
+                }
+              },
+              "StartUp also corrects the proofs of purchase previously given to the Customer (a corrective VAT invoice or a corrective specification)."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 12 Refund of the amount paid by the Customer",
+      "blocks": [
+        "StartUp refunds the money within 14 (fourteen) calendar days, by the same payment methods the Customer used to pay, unless the Customer has expressly agreed to another method of refund that involves no costs for them, in the case of:",
+        {
+          "clauses": {
+            "style": "alpha-paren",
+            "items": [
+              "withdrawal from the contract in full or in part (in which case the corresponding part of the price is refunded) where the order was paid for before it was fulfilled;",
+              "acceptance of a complaint where the damaged Goods cannot be repaired or replaced with new ones or the Service / Digital Service cannot be provided in line with the contract;",
+              "recognition of the right to demand a reduction in the price of the Product."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 13 Newsletter",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "The Customer may consent to receiving commercial information, including commercial information by electronic means, by ticking the relevant option in the registration form or through the Website. If they give such consent, the Customer receives StartUp’s newsletter (the Newsletter) at the email address they provided.",
+              "The Customer may unsubscribe from the Newsletter at any time by notifying StartUp."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 14 StartUp’s contact details",
+      "blocks": [
+        "The Customer can contact StartUp:",
+        {
+          "clauses": {
+            "style": "decimal-paren",
+            "items": [
+              "by phone at: +48 780 030 239;",
+              "by email at: 1dntbrand@gmail.com."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "§ 15 Final provisions",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "StartUp informs the Customer that using services provided by electronic means involves risks resulting from the public nature of the internet, in particular the possibility of the Customer’s transmitted data being obtained or modified by unauthorised third parties. To minimise this risk, the Customer should take appropriate security measures, in particular use antivirus programs, have up-to-date versions of web browsers and the operating system, and not use open access points.",
+              "To the fullest extent permitted by law, StartUp is not liable for mail server administrators blocking messages sent to the email address given by the Customer, or for the deletion and blocking of emails by software installed on the computer used by the Customer.",
+              "StartUp is not liable for the devices and infrastructure used by the Customer, including faulty operation of public ICT networks causing, for example, no access or disrupted access to the Website.",
+              "StartUp informs the Customer that how Products are displayed in the Customer’s ICT system while using the Website depends on a number of factors, including the type of display panel, its proportions, resolution and backlighting, the technologies used, the condition of the control electronics and the settings. Differences between the image available in the Customer’s ICT system and the actual appearance of the Product cannot be grounds for a complaint.",
+              "StartUp informs the Customer that all trademarks (logos, logotypes, brand names, etc.), graphic materials and photographs published on the Website are legally protected and are used by StartUp only for information purposes.",
+              "To the fullest extent permitted by law, StartUp is not liable for disruptions, including interruptions, in the operation of the Website caused by force majeure, unlawful acts of third parties or incompatibility of the Website with the Customer’s technical infrastructure.",
+              "StartUp reserves the right to temporarily suspend the operation of the Website, in particular to carry out maintenance, development or modernisation work.",
+              "All names of Products offered on the Website are used for identification purposes and may be protected or reserved under the Industrial Property Law.",
+              "StartUp points out that the Website contains content protected by intellectual property law, in particular works protected by copyright (the content published on the Website, graphic layout, graphics, photographs, etc.). Customers and visitors to the Website undertake to respect the intellectual property rights (including copyright and industrial property rights such as rights resulting from the registration of trademarks) belonging to StartUp and third parties. The Customer or visitor to the Website bears sole responsibility for failing to comply with this clause.",
+              "The Customer may not place on the Website content that is unlawful, contrary to applicable law, immoral or infringing the interests of third parties, and may not publish links to pornographic or obscene materials or materials that offend the dignity of others.",
+              "The Customer must refrain from any activity that could affect the proper functioning of the Website, in particular from any interference with the way the Website or its technical elements work.",
+              "StartUp undertakes to inform registered Customers of the Website of every change to these Terms by sending an email to the address given during registration; after receiving this information the Customer may delete the Account at any time. A change to these Terms does not affect Contracts concluded before the change takes effect.",
+              {
+                "text": "In matters not covered by these Terms, the applicable provisions of Polish law apply, in particular:",
+                "clauses": {
+                  "style": "decimal-paren",
+                  "items": [
+                    "the Act of 23 April 1964 – Civil Code;",
+                    "the Act of 30 May 2014 on consumer rights;",
+                    "the Act of 18 July 2002 on the provision of services by electronic means."
+                  ]
+                }
+              },
+              "Disputes related to Contracts concluded on the basis of these Terms are resolved by the court with local jurisdiction over StartUp. This provision does not apply to Contracts concluded with a Consumer.",
+              "A given method of out-of-court dispute resolution can be used only with the consent of both the Customer and StartUp. Detailed procedures for out-of-court dispute resolution are available on the website of the Office of Competition and Consumer Protection: www.uokik.gov.pl, on the websites of the Voivodeship Inspectorates of Trade Inspection and from district (municipal) consumer ombudsmen.",
+              "These Terms are in force from: 15 January 2027."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "WITHDRAWAL FORM TEMPLATE",
+      "blocks": [
+        "(complete and return this form only if you wish to withdraw from the contract)",
+        "………………………………………………\n(First and last name of the person submitting the form)",
+        "………………………………………………\n………………………………………………\n(address of the person submitting the form)",
+        "Fundacja Rozwoju Przedsiębiorczości “Twój StartUp”\nAtlas Tower, Al. Jerozolimskie 123a, 18th floor,\n02-017 Warszawa",
+        "Address for correspondence:\n1DNT, ul. Nowa 17D/13, 05-500 Stara Iwiczna, email: 1dntbrand@gmail.com",
+        "WITHDRAWAL FROM THE CONTRACT",
+        "I, the undersigned, hereby withdraw from the following contract:",
+        {
+          "clauses": {
+            "style": "decimal",
+            "items": [
+              "Date of concluding the contract ………………………………………………",
+              "Contract / order number ………………………………………………",
+              "Subject of the contract ………………………………………………"
+            ]
+          }
+        },
+        "……………………………\nCustomer’s signature",
+        "Date: …………………………."
+      ]
+    },
+    {
+      "title": "COMPLAINT TEMPLATE",
+      "blocks": [
+        "(complete and return this form only if you wish to submit a complaint)",
+        "………………………………………………\n(First and last name of the person submitting the form)",
+        "………………………………………………\n………………………………………………\n(address of the person submitting the form)",
+        "Fundacja Rozwoju Przedsiębiorczości “Twój StartUp”\nAtlas Tower, Al. Jerozolimskie 123a, 18th floor,\n02-017 Warszawa",
+        "Address for correspondence:\n1DNT, ul. Nowa 17D/13, 05-500 Stara Iwiczna, email: 1dntbrand@gmail.com",
+        "COMPLAINT",
+        "I, the undersigned, hereby submit a complaint about the contract / order dated …………………… no. ……………………, the subject of which was ………………………………………………",
+        "Reason for the complaint: ………………………………………………\n(describe the reason for the complaint)",
+        "In view of the above, I request ………………………………………………",
+        "……………………………\nCustomer’s signature",
+        "Date: …………………………."
+      ]
+    }
+  ],
+  "privacy": [
+    {
+      "title": "1. Who is the controller of your data?",
+      "blocks": [
+        "The controller of your personal data is FUNDACJA ROZWOJU PRZEDSIĘBIORCZOŚCI „TWÓJ STARTUP” with its registered office in Warsaw (registered address: ul. Żurawia 6/12, lok. 766, 00-503 Warszawa).",
+        "This privacy policy covers the Foundation’s services provided through the organised part of its enterprise 1DNT, contact details: phone number +48 780 030 239, email address: 1dntbrand@gmail.com, run by Nadzeya Kashkan"
+      ]
+    },
+    {
+      "title": "2. Why do we process your data?",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "upper-alpha",
+            "items": [
+              "In connection with services provided through the 1DNT online store (https://1dnt.eu), consisting in the sale of handmade dog collars, leashes and harnesses, i.e. in order to conclude or perform a contract (Art. 6(1)(b) of the Regulation). Your data will be stored until the contract is performed",
+              {
+                "text": "To meet all legal obligations we have in connection with our cooperation (Art. 6(1)(c) of the Regulation); this purpose is related to legal obligations to keep certain documents for the time set by law, e.g.:",
+                "clauses": {
+                  "style": "bullet",
+                  "items": [
+                    "the Act of 29.09.1994 on accounting (Journal of Laws 2017, item 1858);",
+                    "the Act of 29 August 1997 – Tax Ordinance (Journal of Laws 1997 No. 137, item 926);",
+                    "the Act of 1 March 2018 on counteracting money laundering and terrorist financing (Journal of Laws 2018, item 723)."
+                  ]
+                }
+              },
+              "To establish, pursue or defend against possible claims, which is our legitimate interest (basis: Art. 6(1)(f) of the Regulation). The data will be processed until the claims become time-barred",
+              "If you give consent, your data will be processed within the limits and for the purpose stated in that consent (basis: Art. 6(1)(a)). The data will be processed until the consent is withdrawn"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "3. What data is processed?",
+      "blocks": [
+        "To conclude a contract we need the data in the contract / order form (if you do not provide it, we will not conclude the contract / fulfil the order). We may also ask for optional data that does not affect the conclusion of the contract (if we do not receive it, we will not be able to, e.g., call your contact number).",
+        "During the contract, while providing services, we come into possession of other data about you. Your personal data reaches us as a result of the operation of the services you use."
+      ]
+    },
+    {
+      "title": "4. Who will the data be shared with?",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "upper-alpha",
+            "items": [
+              "Public authorities, to the extent that they do not receive data in a specific proceeding under the law, e.g. in connection with counteracting money laundering;",
+              "Entities that process your personal data on behalf of the Foundation under a data processing agreement concluded with the Foundation (processors). These include: the Foundation’s Beneficiaries, IT specialists, archiving companies, hosting companies;",
+              "External data controllers (a parallel controller with whom data is shared, e.g. legal advisers and attorneys, courier or postal companies, entities that buy receivables if you do not pay our invoices on time),",
+              {
+                "text": "Entities outside the EEA, but only where necessary and with an appropriate level of protection ensured, above all by:",
+                "clauses": {
+                  "style": "alpha",
+                  "items": [
+                    "Cooperating with entities in countries for which the European Commission has issued a relevant decision;",
+                    "Using standard contractual clauses issued by the European Commission."
+                  ]
+                }
+              }
+            ]
+          }
+        },
+        "The controller always gives notice of an intention to transfer personal data outside the EEA when the data is collected."
+      ]
+    },
+    {
+      "title": "5. Is the data profiled?",
+      "blocks": [
+        "Your data will not be subject to profiling, i.e. automated analysis of your data to prepare predictions about your preferences or future behaviour (in marketing profiling, for example, profiling means determining which offer may interest you most based on your previous choices)."
+      ]
+    },
+    {
+      "title": "6. What rights do you have?",
+      "blocks": [
+        {
+          "clauses": {
+            "style": "upper-alpha",
+            "items": [
+              "The right to access the personal data we process (Art. 15 of the Regulation),",
+              "The right to rectify the personal data entrusted to us, including having it corrected (Art. 16 of the Regulation),",
+              "The right to have personal data erased from our systems, the “right to be forgotten” – if you believe there are no grounds for us to process your data, you can demand that we erase it (Art. 17 of the Regulation),",
+              "The right to restrict the processing of personal data – you can demand that we restrict the processing of personal data solely to storing it or performing activities agreed with you, if we hold incorrect data about you or process it without grounds; or you do not want us to erase it because you need it to establish, pursue or defend claims; or for the time of an objection you have made to the processing of data (Art. 18 of the Regulation),",
+              "The right to data portability – you have the right to receive from us, in a structured, commonly used, machine-readable format (e.g. “.csv”), the personal data about you that we hold on the basis of a contract or consent. This right applies when we hold the data in electronic form; if we hold the data only on paper, you will not be able to use this right. You can ask us to send this data directly to another entity (Art. 20 of the Regulation),",
+              "The right to withdraw consent to the processing of personal data – you have the right at any time to withdraw consent to the processing of personal data that we process on the basis of consent – Art. 7(3) of the Regulation. Withdrawing consent does not affect the lawfulness of processing carried out on the basis of consent before it was withdrawn. Consent is withdrawn by sending an email to: 1dntbrand@gmail.com",
+              "The right to object – you can object to the processing of your data if the basis for using it is our legitimate interest – Art. 21 of the Regulation. In that case, after considering your request, we will no longer be able to process the personal data covered by the objection on that basis, unless we demonstrate legitimate grounds for the processing that are considered to override your interests, rights and freedoms",
+              "If you believe that the processing of personal data infringes the Regulation, you have the right to lodge a complaint with the supervisory authority, i.e. the President of the Personal Data Protection Office"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "7. Contact",
+      "blocks": [
+        "If you need more information about personal data protection or want to use your rights, please contact us at: rodo@twojstartup.pl"
+      ]
+    }
+  ],
+  "cookies": [
+    {
+      "title": "Cookie policy",
+      "blocks": [
+        "Cookies are text files created automatically by web browsers when you visit or use websites. They are sent by a website and saved on the user’s device. With their help the controller receives information that allows it, among other things, to make the website work properly, ensure security and improve how it works."
+      ]
+    },
+    {
+      "title": "Data controller",
+      "blocks": [
+        "The controller of personal data is FUNDACJA ROZWOJU PRZEDSIĘBIORCZOŚCI „TWÓJ STARTUP” with its registered office in Warsaw (registered address: ul. Żurawia 6/12, lok. 766, 00-503 Warszawa), entered in the Register of Entrepreneurs of the National Court Register by the District Court for the Capital City of Warsaw in Warsaw, XII Commercial Division of the KRS under number 0000442857; NIP: 5213641211; REGON: 146433467, contact details: phone number (+48 780 030 239), email address: (1dntbrand@gmail.com) in connection with the organised part of the enterprise named (1DNT) run by (Nadzeya Kashkan)."
+      ]
+    },
+    {
+      "title": "Types of cookies",
+      "blocks": [
+        "On our websites we use the following types of cookies:",
+        "Necessary/Technical: These files are necessary for the website to work properly. They are installed in particular to remember login sessions or the completion of forms, and to remember whether you have been informed about the use of cookies.",
+        "Functional: They remember your choices and adapt the platform to them, e.g. they allow the email address last used to log in to the platform to be filled in automatically.",
+        "Analytical: They allow us to check the number of visits and traffic sources. With their help we can establish which pages are popular and which are not. We use them to study statistics and improve the performance of our pages.",
+        "Marketing – They allow the advertising content displayed to be matched to the user’s interests, not only on our portal but also outside it. They may be installed by advertising partners. Information from these cookies and activity on other websites is used to build a profile of the user’s interests.",
+        "Social media cookies: These are cookies installed by our partners to match the advertising content displayed on social media. They are used to build a profile of the user’s interests. As a result, the content displayed is matched to the user’s individual needs."
+      ]
+    },
+    {
+      "title": "How long cookies are stored",
+      "blocks": [
+        "Session cookies – are stored on the device used until you leave the website, e.g. by closing the web browser.",
+        "Persistent cookies – remain until they are deleted manually or the time set in the browser expires."
+      ]
+    },
+    {
+      "title": "Type of data collected",
+      "blocks": [
+        "This includes:",
+        {
+          "clauses": {
+            "style": "bullet",
+            "items": [
+              "the IP address of the device used by the user",
+              "the type of device",
+              "the time spent on the website",
+              "the actions taken on the website",
+              "the location from which the connection is made"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "How to withdraw consent",
+      "blocks": [
+        "Some cookies are downloaded by the web browser when you enter the website. To block cookies from being downloaded, use the method available in your web browser:",
+        {
+          "clauses": {
+            "style": "bullet",
+            "items": ["Firefox", "Chrome", "Microsoft Edge", "Safari"]
+          }
+        },
+        "If cookies cannot be saved/read, the website may work incompletely and incorrectly, but it will still be possible to use it."
+      ]
+    },
+    {
+      "title": "Contact",
+      "blocks": [
+        "If you have questions about the processing of personal data or want to use your rights, you can contact us at the addresses given in the “Data controller” section",
+        "Information about us and your rights is also available at: (https://1dnt.eu)",
+        "If personal data protection rules are infringed, you have the right to lodge a complaint with the President of the Personal Data Protection Office at https://uodo.gov.pl/"
+      ]
+    }
+  ]
+}

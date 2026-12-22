@@ -1,7 +1,7 @@
 "use client";
 
 import { brandLinks } from "../data/brand";
-import { serviceIds } from "../store";
+import { serviceIds } from "../lib/service-text";
 import { useStorefront } from "../storefront-context";
 import { InstagramIcon } from "./instagram-icon";
 

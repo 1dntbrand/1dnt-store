@@ -31,7 +31,9 @@ CI runs all of these on every push. Use Node 26 locally, in CI and on Vercel.
 | Set discounts | `src/domain/commerce/catalog.ts` |
 | Delivery price | `src/domain/commerce/shipping.ts` |
 | Store texts in all four languages | `src/features/storefront/data/messages.json` |
-| Customer care, terms, privacy, seller details | `src/features/storefront/data/services.json` |
+| Customer care, seller details, short facts above the documents | `src/features/storefront/data/services.json` |
+| Terms, privacy policy, cookie policy, word for word (Polish is binding, the rest are translations) | `src/features/storefront/data/documents/` + the same documents as PDF in `public/documents/` |
+| Visit statistics (Vercel Web Analytics) | `src/features/statistics/`; what they collect is described in `services.json`, change both together |
 | Buying as a company (the NIP field in the checkout), off for now | `companyPurchases` in `src/features/storefront/lib/checkout-company.ts` |
 | Version of the accepted terms | `TERMS_VERSION` in `src/domain/commerce/terms.ts` |
 | Product photos | `public/assets/products/` + `src/features/storefront/data/product-photos.ts` (`scripts/media/import-product-photos.mjs`) |
@@ -47,8 +49,8 @@ Store pages live in `src/app/[lang]/` (`/pl`, `/en`, `/ru`, `/uk`); the payment 
 - Money is integer grosze everywhere (`15000` = 150,00 zł). The server recomputes every price, discount and total from `src/domain/commerce`; it never trusts amounts from the browser.
 - Product data (prices, colours, sizes, stock) lives only in `src/domain/commerce/products.ts`; rules (discounts, cart, availability checks) in the rest of `src/domain/commerce`. Reuse them in the storefront and in server code. That folder stays free of Next.js, React and server imports (ESLint enforces it).
 - Keep payment, delivery and storage adapters on the server. The storefront calls them only through HTTP routes in `src/app/api/` (ESLint enforces it).
-- Every text exists in all four languages (`en`, `pl`, `ru`, `uk`); tests check that `services.json` has the same structure in each.
-- When the terms text in `services.json` changes, change `TERMS_VERSION` too: each order stores the version the shopper accepted.
+- Every text exists in all four languages (`en`, `pl`, `ru`, `uk`); tests check that `services.json` and the documents have the same structure in each.
+- When the terms text in `data/documents/` changes, change its PDF and `TERMS_VERSION` too: each order stores the version the shopper accepted.
 - Database changes go into a new file in `migrations/` and only add (tables, columns, constraints); never edit an applied migration. Apply them to the production database (`npm run db:migrate:main`, reads `.env.main`) before merging into `main`.
 - Never commit secrets or `.env*` files other than `.env.example`.
 - Paths in `staysOpenWhenClosed` (`src/server/store-switch.ts`) finish orders already paid; keep them reachable when the store is closed.

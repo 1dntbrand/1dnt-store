@@ -15,7 +15,11 @@ import serviceData from "./data/services.json";
 import { languages, type Language } from "./lib/catalog";
 import { rememberLanguage } from "./lib/language";
 import { variantChoiceSummary } from "./lib/product-options";
-import type { ServiceText } from "./lib/service-text";
+import {
+  serviceIds,
+  type ServiceId,
+  type ServiceText,
+} from "./lib/service-text";
 import {
   defaultBundleExtras,
   defaultCategories,
@@ -55,16 +59,6 @@ function fillServiceText<T>(value: T, values: Placeholders): T {
     ) as T;
   return value;
 }
-export const serviceIds = [
-  "contact",
-  "delivery",
-  "returns",
-  "safety",
-  "terms",
-  "privacy",
-  "cookies",
-] as const;
-export type ServiceId = (typeof serviceIds)[number];
 const languageHelpers = Object.fromEntries(
   languages.map((language) => {
     const formatter = new Intl.NumberFormat(

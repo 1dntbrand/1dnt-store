@@ -2083,12 +2083,41 @@ dialog::backdrop {
   color: var(--muted);
   font-style: italic;
 }
-/* The full returns policy, folded under the short version. */
-.service-policy {
-  margin-top: var(--space-5);
-  border-block: 1px solid var(--line);
+/* A legal document, word for word, under the store's own short facts. */
+.service-section p {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
-.service-policy > .disclosure-summary {
+.service-page-link {
+  justify-self: start;
+}
+.service-document {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--ink);
+}
+.service-document > .service-section:first-child {
+  margin-bottom: var(--space-4);
+}
+.service-document h3 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+.service-document .btn {
+  justify-self: start;
+}
+.service-document h4 {
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+/* The terms: every section folds, its title is the table of contents. */
+.service-clause {
+  border-top: 1px solid var(--line);
+}
+.service-clause:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.service-clause > .disclosure-summary {
   display: flex;
   min-height: 48px;
   align-items: center;
@@ -2097,27 +2126,55 @@ dialog::backdrop {
   padding-block: var(--space-3);
   font-size: var(--text-md);
   font-weight: 500;
+  text-align: start;
 }
-.service-policy > .disclosure-summary::after {
+.service-clause > .disclosure-summary::after {
   content: "+";
   flex-shrink: 0;
   font-size: var(--text-lg);
   font-weight: 400;
   line-height: 1;
 }
-.service-policy > .disclosure-summary[aria-expanded="true"]::after {
+.service-clause > .disclosure-summary[aria-expanded="true"]::after {
   content: "−";
 }
-.service-policy .service-section {
-  padding-bottom: var(--space-4);
+.service-clause .service-section {
+  padding-bottom: var(--space-5);
 }
-/* Room under the open heading, so its focus ring clears the first section. */
-.service-policy .service-section:first-child {
-  margin-top: var(--space-3);
+/* Numbered as in the document: other clauses refer to these numbers. */
+@counter-style decimal-paren {
+  system: extends decimal;
+  suffix: ") ";
 }
-.service-policy h4 {
-  font-size: var(--text-sm);
-  font-weight: 500;
+@counter-style alpha-paren {
+  system: extends lower-alpha;
+  suffix: ") ";
+}
+.service-clauses {
+  display: grid;
+  gap: var(--space-3);
+  padding-left: 1.75em;
+  overflow-wrap: anywhere;
+  list-style: decimal;
+}
+.service-clauses[data-style="decimal-paren"] {
+  list-style: decimal-paren;
+}
+.service-clauses[data-style="alpha"] {
+  list-style: lower-alpha;
+}
+.service-clauses[data-style="alpha-paren"] {
+  list-style: alpha-paren;
+}
+.service-clauses[data-style="upper-alpha"] {
+  list-style: upper-alpha;
+}
+.service-clauses[data-style="bullet"] {
+  list-style: disc;
+}
+.service-clauses .service-clauses {
+  gap: var(--space-2);
+  margin: var(--space-2) 0 0;
 }
 
 /* Cart contents and shared order summary. */
