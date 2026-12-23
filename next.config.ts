@@ -49,6 +49,8 @@ const nextConfig: NextConfig = {
   // (src/app/[lang] for the store, src/app/(service) for the payment
   // result), so no single layout can frame it.
   experimental: { globalNotFound: true },
+  // 75 for every picture; 90 is for the photo of the coming-soon page.
+  images: { qualities: [75, 90] },
   async headers() {
     return [
       { source: "/:path*", headers: securityHeaders },
