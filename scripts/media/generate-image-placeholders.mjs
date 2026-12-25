@@ -10,10 +10,11 @@ const output = join(
   "src/features/storefront/data/image-placeholders.json",
 );
 
-// Guide drawings are line art on paper; they need no blurred preview.
+// Guide drawings, the link-preview image and the coming-soon photo are shown
+// without a blurred preview.
 const files = (await readdir(assets, { recursive: true }))
   .filter((name) => /\.(webp|jpe?g|png)$/i.test(name))
-  .filter((name) => !name.startsWith("guides"))
+  .filter((name) => !/^(guides|og|coming-soon)\//.test(name))
   .sort();
 
 const placeholders = {};

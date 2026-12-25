@@ -26,7 +26,6 @@ const adjustments = {
   dscf5761: { rotate: -90 },
   dscf5823: { left: 0.21 },
   dscf5854: { left: 0.12 },
-  dscf6195: { left: 0.17 },
 };
 
 const files = (await readdir(source, { recursive: true }))
