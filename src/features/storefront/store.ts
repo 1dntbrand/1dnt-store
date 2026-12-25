@@ -29,6 +29,7 @@ import {
   saveCartAndLanguage,
   saveSelection,
   validField,
+  withMadeLengths,
   type Category,
   type FieldName,
   type Snapshot,
@@ -203,7 +204,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
     function updateField(name: FieldName, value: string) {
       if (get().fields[name] === value || !validField(name, value))
         return false;
-      const fields = { ...get().fields, [name]: value };
+      const fields = withMadeLengths({ ...get().fields, [name]: value });
       set({ fields });
       saveSelection(get());
       return true;

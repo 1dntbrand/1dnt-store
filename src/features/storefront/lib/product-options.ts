@@ -8,7 +8,7 @@ import type { FieldName } from "./storage";
 import { variantLimit } from "@/domain/commerce/availability";
 import {
   variantColours,
-  variantPrices,
+  variantSizes,
   type ProductKind,
   type ProductVariant,
 } from "@/domain/commerce/catalog";
@@ -107,14 +107,11 @@ export function variantChoiceSummary(
   return `${variantColourLabel(colour, t)} · ${length}`;
 }
 
-export function variantSizeOptions({
-  collection,
-  kind,
-}: Pick<ProductVariant, "collection" | "kind">) {
-  const sizes = productOptions[kind].sizes;
-  if (collection === "base") return sizes;
-  return sizes.filter(({ value }) =>
-    Object.hasOwn(variantPrices(collection, kind), value),
+/** The sizes the variant's colour is made in. */
+export function variantSizeOptions(variant: Omit<ProductVariant, "size">) {
+  const made = variantSizes(variant);
+  return productOptions[variant.kind].sizes.filter(({ value }) =>
+    made.includes(value),
   );
 }
 

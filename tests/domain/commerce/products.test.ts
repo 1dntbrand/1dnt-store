@@ -6,12 +6,14 @@ import {
 } from "../../../src/domain/commerce/availability";
 import {
   collections,
+  isProductVariant,
   itemPrice,
   variantColours,
   variantPrices,
+  variantSizes,
   type ProductKind,
 } from "../../../src/domain/commerce/catalog";
-import { products } from "../../../src/domain/commerce/products";
+import { products, type Product } from "../../../src/domain/commerce/products";
 
 const kinds: ProductKind[] = ["collar", "leash", "harness"];
 
@@ -117,5 +119,33 @@ test("every product lists colours and priced sizes", () => {
           Number.isInteger(price) && price > 0,
           `${collection}/${kind}`,
         );
+    }
+});
+
+test("two-colour leashes are made in 2.5 m only", () => {
+  const leash = { collection: "base", kind: "leash" } as const;
+  for (const colour of ["khaki-orange", "black-orange"]) {
+    assert.deepEqual(variantSizes({ ...leash, colour }), ["2.5"]);
+    const short = { ...leash, colour, size: "1.5" };
+    assert.equal(isProductVariant(short), false);
+    assert.equal(variantInStock(short), false);
+    const long = { ...leash, colour, size: "2.5" };
+    assert.equal(isProductVariant(long), true);
+    assert.equal(variantLimit(long), 99);
+  }
+  assert.deepEqual(variantSizes({ ...leash, colour: "khaki" }), ["1.5", "2.5"]);
+});
+
+test("colours limited to some sizes name real colours and sizes", () => {
+  for (const collection of collections)
+    for (const kind of kinds) {
+      const product: Product = products[collection][kind];
+      for (const [colour, sizes] of Object.entries(
+        product.sizesByColour ?? {},
+      )) {
+        assert.ok(colour in product.colours, `${collection}/${kind}/${colour}`);
+        assert.ok(sizes.length > 0);
+        for (const size of sizes) assert.ok(size in product.sizes, size);
+      }
     }
 });

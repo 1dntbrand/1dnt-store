@@ -1,10 +1,8 @@
 "use client";
 import { useState } from "react";
+import { variantSizes } from "@/domain/commerce/catalog";
 import { useStorefront } from "../storefront-context";
 import { GuideDialog, GuideSection } from "./guide-dialog";
-
-const sizes = ["1.5", "2.5"] as const;
-type LeashSize = (typeof sizes)[number];
 
 function LeashFigure({
   src,
@@ -45,24 +43,24 @@ function LeashFigure({
 }
 
 export function LeashGuide() {
-  const { t, metres, centimetres, guideSize, applyGuideSize } = useStorefront(
-    (state) => ({
+  const { t, metres, centimetres, colour, guideSize, applyGuideSize } =
+    useStorefront((state) => ({
       t: state.t,
       metres: state.metres,
       centimetres: state.centimetres,
+      colour: state.fields.leashColour,
       guideSize: state.guideSize,
       applyGuideSize: state.applyGuideSize,
-    }),
-  );
-  const opened = (sizes as readonly string[]).includes(guideSize)
-    ? (guideSize as LeashSize)
-    : "1.5";
-  const [shownFor, setShownFor] = useState<{ from: string; size: LeashSize }>({
-    from: guideSize,
-    size: opened,
-  });
+    }));
+  // Only the lengths the chosen colour is made in can be picked here.
+  const sizes = variantSizes({ collection: "base", kind: "leash", colour });
+  const opened = sizes.includes(guideSize) ? guideSize : sizes[0];
+  const [shownFor, setShownFor] = useState({ from: guideSize, size: opened });
   // Reopening the guide from another selection starts on that selection.
-  const shown = shownFor.from === guideSize ? shownFor.size : opened;
+  const shown =
+    shownFor.from === guideSize && sizes.includes(shownFor.size)
+      ? shownFor.size
+      : opened;
 
   return (
     <GuideDialog id="leashSizeGuide" title={t("leashGuideTitle")}>
@@ -70,6 +68,9 @@ export function LeashGuide() {
         className="leash-size-switch"
         role="group"
         aria-label={t("lengthLabel")}
+        style={{
+          gridTemplateColumns: `repeat(${sizes.length}, minmax(0, 1fr))`,
+        }}
       >
         {sizes.map((size) => (
           <button

@@ -10,6 +10,8 @@
 //   when it is back. Set it to `true` again to sell it.
 // - To sell out one size of one colour only, add "colour/size" to `soldOut`,
 //   e.g. "khaki/M" or, for a leash, "khaki/2.5".
+// - A colour that is made in some sizes only is listed in `sizesByColour`.
+//   Its other sizes are not on the site at all, not even as sold out.
 // - The order of colours and sizes here is the order on the site.
 // - A new colour or size needs more than this file: its name in all four
 //   languages (src/features/storefront/data/messages.json, and for Elegant
@@ -20,7 +22,7 @@
 
 type Size = { price: number; inStock: boolean };
 
-type Product = {
+export type Product = {
   inStock: boolean;
   /** Colour id → can be bought in this colour. */
   colours: Record<string, boolean>;
@@ -28,6 +30,8 @@ type Product = {
   sizes: Record<string, Size>;
   /** Single sold-out variants, "colour/size". */
   soldOut: readonly string[];
+  /** Colour id → the only sizes it is made in. Other colours: every size. */
+  sizesByColour?: Record<string, readonly string[]>;
 };
 
 export const products = {
@@ -56,6 +60,7 @@ export const products = {
         "2.5": { price: 19000, inStock: true },
       },
       soldOut: [],
+      sizesByColour: { "khaki-orange": ["2.5"], "black-orange": ["2.5"] },
     },
     harness: {
       inStock: true,

@@ -1,4 +1,4 @@
-import { products } from "./products";
+import { products, type Product } from "./products";
 import { shippingFor } from "./shipping";
 
 export type ProductKind = "collar" | "leash" | "harness";
@@ -50,6 +50,18 @@ export function variantPrices(
   return sizePrices(collection, kind);
 }
 
+/** The sizes a colour is made in, in the order of the products file. */
+export function variantSizes({
+  collection,
+  kind,
+  colour,
+}: Omit<ProductVariant, "size">): readonly string[] {
+  const product: Product = products[collection][kind];
+  const sizes = Object.keys(product.sizes);
+  const made = product.sizesByColour?.[colour];
+  return made ? sizes.filter((size) => made.includes(size)) : sizes;
+}
+
 export function isProductVariant(value: unknown): value is ProductVariant {
   if (!value || typeof value !== "object") return false;
   const variant = value as Partial<ProductVariant>;
@@ -60,7 +72,7 @@ export function isProductVariant(value: unknown): value is ProductVariant {
     typeof colour === "string" &&
     typeof size === "string" &&
     variantColours(collection, kind).includes(colour) &&
-    Object.hasOwn(variantPrices(collection, kind), size)
+    variantSizes({ collection, kind, colour }).includes(size)
   );
 }
 

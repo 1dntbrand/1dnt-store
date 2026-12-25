@@ -11,6 +11,7 @@ import {
   colourSoldOut,
   productOptions,
   swatchColours,
+  variantSizeOptions,
   withStock,
 } from "../lib/product-options";
 import { ColourSwatches, ProductHeading } from "./product-options";
@@ -80,7 +81,7 @@ export function ProductDetail({ kind }: { kind: ProductKind }) {
             />
             <ProductSizeOptions
               kind={kind}
-              options={withStock(config.sizes, variant)}
+              options={withStock(variantSizeOptions(variant), variant)}
               selected={size}
               onSelect={chooseSize}
               onOpenGuide={(pick) => openSizeGuide(kind, size, pick)}

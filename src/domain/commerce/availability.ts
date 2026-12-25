@@ -1,4 +1,4 @@
-import type { ProductVariant } from "./catalog";
+import { variantSizes, type ProductVariant } from "./catalog";
 import { products } from "./products";
 
 // What can be bought is set in src/domain/commerce/products.ts: a product,
@@ -22,6 +22,7 @@ export function variantInStock({
     product.inStock &&
     colours[colour] === true &&
     sizes[size]?.inStock === true &&
+    variantSizes({ collection, kind, colour }).includes(size) &&
     !soldOut.includes(`${colour}/${size}`)
   );
 }

@@ -4,6 +4,7 @@ import {
   variantColours,
   variantKey,
   variantPrices,
+  variantSizes,
   type CartItem,
   type Collection,
 } from "@/domain/commerce/catalog";
@@ -124,6 +125,30 @@ const allowed: Record<FieldName, readonly string[]> = {
 
 export function validField(name: FieldName, value: string) {
   return allowed[name].includes(value);
+}
+
+/** The base leash is chosen in three places: its page and two sets. */
+const leashChoices = [
+  ["leashColour", "length"],
+  ["collarSetLeashColour", "collarSetLeashLength"],
+  ["harnessSetLeashColour", "harnessSetLeashLength"],
+] as const;
+
+/**
+ * Two-colour leashes come in one length only. A length the chosen colour is
+ * not made in gives way to one it is; the colour stays.
+ */
+export function withMadeLengths(fields: Fields): Fields {
+  const next = { ...fields };
+  for (const [colour, length] of leashChoices) {
+    const made = variantSizes({
+      collection: "base",
+      kind: "leash",
+      colour: next[colour],
+    });
+    if (!made.includes(next[length])) next[length] = made[0];
+  }
+  return next;
 }
 function read(
   key: string,
@@ -288,7 +313,7 @@ export function readSnapshot(fallbackLanguage = "en"): Snapshot {
   if (!languages.includes(language)) language = fallbackLanguage;
   const snapshot: Snapshot = {
     language,
-    fields,
+    fields: withMadeLengths(fields),
     categories,
     bundleExtras,
     cart: freshCart(saved),
