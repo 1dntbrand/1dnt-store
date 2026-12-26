@@ -336,6 +336,31 @@ dialog:focus-visible {
   color: var(--ink);
   font-weight: 600;
 }
+/* On a phone all three steps stay on one line. */
+@media (max-width: 480px) {
+  .checkout-steps {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    column-gap: var(--space-2);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+  }
+  .checkout-steps li,
+  .checkout-steps button {
+    gap: 6px;
+  }
+}
+/* On the narrowest ones the last step is its number; screen readers still
+   hear the name. */
+@media (max-width: 359px) {
+  .checkout-step-next {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
 .checkout-step-mark {
   display: inline-grid;
   place-items: center;

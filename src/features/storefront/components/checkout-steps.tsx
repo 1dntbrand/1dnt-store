@@ -28,7 +28,7 @@ export function CheckoutSteps() {
         <span className="checkout-step-mark" aria-hidden="true">
           3
         </span>
-        {t("stepPayment")}
+        <span className="checkout-step-next">{t("stepPayment")}</span>
       </li>
     </ol>
   );
