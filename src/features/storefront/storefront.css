@@ -767,9 +767,13 @@ html:lang(uk) .hero-copy h1 em {
 .gallery-thumb {
   position: relative;
   display: block;
-  /* One row while each thumbnail keeps 44px, up to 72px when there is room. */
-  flex: 1 1 44px;
-  max-width: 72px;
+  /* An equal share of one row, from 72px down to 40px; then a second row. */
+  flex: 0 0
+    clamp(
+      40px,
+      (100% - (var(--thumbs) - 1) * var(--space-2)) / var(--thumbs) - 0.1px,
+      72px
+    );
   aspect-ratio: 9 / 10;
   padding: 0;
   border: 1px solid transparent;
@@ -911,6 +915,15 @@ html:lang(uk) .hero-copy h1 em {
   --tip-x: 0%;
   --tip-arrow: 22px;
   left: 0;
+}
+/* The fifth ends at its edge on the narrowest phones, for the same reason. */
+@media (max-width: 359px) {
+  .swatch:nth-child(5) .swatch-tip {
+    --tip-x: 0%;
+    --tip-arrow: calc(100% - 22px);
+    right: 0;
+    left: auto;
+  }
 }
 @media (hover: hover) {
   .swatch[aria-pressed="false"]:hover .swatch-tip {
@@ -3929,13 +3942,13 @@ dialog::backdrop {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
+  /* Two-colour names take a second line, so the size is never cut off. */
   .purchase-dock-summary span {
     display: block;
-    overflow: hidden;
     color: var(--muted);
     font-size: var(--text-xs);
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.2;
+    text-wrap: balance;
   }
   .purchase-dock .btn {
     flex: none;

@@ -2,7 +2,12 @@
 
 import { ArrowIcon } from "./icons";
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import {
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import { blurProps } from "../lib/image-placeholder";
 import { useStorefront } from "../storefront-context";
 import { Lightbox } from "./lightbox";
@@ -185,6 +190,7 @@ export function MediaGallery({
       {multiple && (
         <div
           className="gallery-thumbs"
+          style={{ "--thumbs": photos.length } as CSSProperties}
           role="group"
           aria-label={t("productPhotos")}
         >
