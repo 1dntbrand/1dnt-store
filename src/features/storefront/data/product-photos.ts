@@ -6,8 +6,8 @@ import type { ProductVariant } from "@/domain/commerce/catalog";
  * the product in the bag. A product with no photos here shows a "photo
  * coming soon" frame instead, so the gaps are plain to see on the site.
  *
- * Leashes open with a close-up, then the whole leash, then other studio
- * shots, then the leash in use.
+ * Studio shots and photos from a walk take turns: a close-up of the leash
+ * first, then the leash in use, then the whole leash, and so on.
  *
  * Add new shoots with scripts/media/import-product-photos.mjs.
  */
@@ -16,9 +16,9 @@ const photos: Partial<Record<string, readonly string[]>> = {
   "base/collar/khaki": [
     "dscf5779",
     "dscf7461",
+    "dscf5719",
     "dscf7476",
     "dscf5761",
-    "dscf5719",
     "dscf5784",
   ],
   "base/collar/orange": ["dscf6080", "dscf6022", "dscf6029"],
@@ -26,57 +26,55 @@ const photos: Partial<Record<string, readonly string[]>> = {
   "base/leash/black/1.5": ["dscf7360", "dscf7321", "dscf7335"],
   "base/leash/black/2.5": [
     "dscf7078",
+    "dscf6413",
     "dscf7044",
+    "dscf6431",
     "dscf7071",
     "dscf6599",
-    "dscf6537",
-    "dscf6413",
-    "dscf6431",
     "dscf6502",
+    "dscf6537",
   ],
   "base/leash/khaki/1.5": [
     "dscf7258",
-    "dscf7231",
-    "dscf7266",
     "dscf5947",
+    "dscf7231",
     "dscf5861",
     "dscf5854",
   ],
   "base/leash/khaki/2.5": [
     "dscf7023",
-    "dscf6998",
-    "dscf7037",
-    "dscf7015",
     "dscf5947",
+    "dscf6998",
     "dscf5654",
-    "dscf5806",
+    "dscf7037",
     "dscf5810",
+    "dscf5806",
   ],
   "base/leash/orange/1.5": [
     "dscf7307",
+    "dscf6237",
     "dscf7273",
+    "dscf6103",
     "dscf7291",
     "dscf6250",
-    "dscf6237",
-    "dscf6103",
   ],
   "base/leash/orange/2.5": [
     "dscf7157",
-    "dscf7101",
-    "dscf7134",
-    "dscf7127",
-    "dscf6250",
-    "dscf5983",
     "dscf6006",
+    "dscf7101",
+    "dscf5983",
+    "dscf7127",
     "dscf6146",
+    "dscf7134",
+    "dscf6250",
     "dscf6129",
   ],
   "base/leash/khaki-orange/2.5": [
     "dscf6982",
-    "dscf6949",
-    "dscf6977",
     "dscf6361",
+    "dscf6949",
     "dscf6316",
+    "dscf6977",
   ],
   "base/leash/black-orange/2.5": ["dscf7187", "dscf7160", "dscf7197"],
 

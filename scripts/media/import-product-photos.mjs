@@ -24,6 +24,10 @@ await mkdir(output, { recursive: true });
  * `widen` is for a whole product on a plain backdrop: the gallery's 4:5 frame
  * would cut its ends off, so the backdrop at both sides is stretched until
  * the whole shot is 4:5. The product itself stays as it is.
+ * `deepen` is for a black product lit until it looks grey: everything darker
+ * than the backdrop gets darker, so black reads as black again.
+ * `warmBackdrop` gives a cold backdrop the warm grey of the other studio
+ * shots; coloured straps keep their colour.
  */
 const adjustments = {
   dscf5761: { rotate: -90 },
@@ -37,8 +41,9 @@ const adjustments = {
   dscf7231: { widen: true },
   dscf7273: { widen: true },
   dscf7321: { widen: true },
-  dscf7461: { widen: true },
-  dscf7476: { widen: true },
+  dscf7360: { deepen: true },
+  dscf7461: { widen: true, warmBackdrop: true },
+  dscf7476: { widen: true, warmBackdrop: true },
 };
 
 /** Stretches the outer 7% at each side of an upright shot to make it 4:5. */
@@ -74,6 +79,46 @@ async function widen(photo) {
   ]);
 }
 
+/** Repaints a shot pixel by pixel: `change` gets and returns [r, g, b]. */
+async function repaint(photo, change) {
+  const { data, info } = await photo
+    .resize(2000, 2000, { fit: "inside", withoutEnlargement: true })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  for (let at = 0; at < data.length; at += 3) {
+    const pixel = change([data[at], data[at + 1], data[at + 2]]);
+    for (let channel = 0; channel < 3; channel++)
+      data[at + channel] = Math.min(255, Math.round(pixel[channel]));
+  }
+  const { width, height } = info;
+  return sharp(data, { raw: { width, height, channels: 3 } });
+}
+
+const brightness = ([r, g, b]) => 0.299 * r + 0.587 * g + 0.114 * b;
+
+/** Tones below the backdrop's (about 172) sink; lighter ones stay. */
+function deepen(pixel) {
+  const light = brightness(pixel);
+  if (light === 0 || light >= 172) return pixel;
+  const share = (light / 172) ** 0.45;
+  return pixel.map((value) => value * share);
+}
+
+/** The backdrop of the leash shots: its red, green and blue by brightness. */
+const warmGrey = [1.011, 1, 0.972];
+
+/** Greys take the warm tint in full, clearly coloured pixels not at all. */
+function warmBackdrop(pixel) {
+  const high = Math.max(...pixel);
+  const saturation = high ? (high - Math.min(...pixel)) / high : 0;
+  const grey = Math.min(1, Math.max(0, (0.26 - saturation) / 0.12));
+  const light = brightness(pixel);
+  return pixel.map(
+    (value, channel) => value * (1 - grey) + light * warmGrey[channel] * grey,
+  );
+}
+
 const files = (await readdir(source, { recursive: true }))
   .filter((name) => /\.jpe?g$/i.test(name))
   .sort();
@@ -85,7 +130,8 @@ for (const file of files) {
   if (written.has(name)) continue;
   written.add(name);
   const target = join(output, `${name}.webp`);
-  const { rotate = 0, left, widen: wide } = adjustments[name] ?? {};
+  const fix = adjustments[name] ?? {};
+  const { rotate = 0, left } = fix;
   // A turn needs the upright pixels first; a lossless step keeps the quality.
   let photo = rotate
     ? sharp(await sharp(join(source, file)).rotate().png().toBuffer()).rotate(
@@ -103,7 +149,9 @@ for (const file of files) {
     });
   }
   // A composite is drawn after a resize, so the widened shot is flattened.
-  if (wide) photo = sharp(await (await widen(photo)).png().toBuffer());
+  if (fix.widen) photo = sharp(await (await widen(photo)).png().toBuffer());
+  if (fix.deepen) photo = await repaint(photo, deepen);
+  if (fix.warmBackdrop) photo = await repaint(photo, warmBackdrop);
   await photo
     .resize(2000, 2000, { fit: "inside", withoutEnlargement: true })
     .webp({ quality: 80, effort: 6 })
