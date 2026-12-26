@@ -7,6 +7,19 @@ import { ProductSafety } from "./product-safety";
 import { Disclosure } from "./disclosure";
 import { fidlockVideo } from "../data/brand";
 
+const descriptions: Record<Collection, Record<ProductKind, string>> = {
+  base: {
+    collar: "baseCollarDescription",
+    leash: "baseLeashDescription",
+    harness: "baseHarnessDescription",
+  },
+  elegant: {
+    collar: "elegantCollarDescription",
+    leash: "elegantLeashDescription",
+    harness: "elegantHarnessDescription",
+  },
+};
+
 /** Description, features, hardware, care and safety, shared by both collections. */
 export function ProductInformation({
   collection,
@@ -37,7 +50,7 @@ export function ProductInformation({
     <div className="product-information">
       <>
         <Disclosure defaultOpen summary={t("baseDescriptionTitle")}>
-          <p>{t(elegant ? "elegantFullDescription" : "baseDescription")}</p>
+          <p>{t(descriptions[collection][kind])}</p>
         </Disclosure>
         <Disclosure summary={t("baseFeaturesTitle")}>
           <ul>

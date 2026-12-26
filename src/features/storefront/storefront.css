@@ -1046,6 +1046,9 @@ html:lang(uk) .hero-copy h1 em {
   font-size: var(--text-xs);
   line-height: 1.4;
 }
+.size-range {
+  white-space: nowrap;
+}
 .field-hint {
   color: var(--muted);
   font-size: var(--text-xs);

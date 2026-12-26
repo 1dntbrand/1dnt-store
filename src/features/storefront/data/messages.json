@@ -359,6 +359,24 @@
     "ru": "Base — ошейники, поводки и шлейки из оригинального BioThane® на каждый день: лаконичная форма, водонепроницаемая лента и простой уход.",
     "uk": "Base — нашийники, повідці та шлеї з оригінального BioThane® на кожен день: лаконічна форма, водонепроникна стрічка і простий догляд."
   },
+  "baseCollarDescription": {
+    "en": "The FIDLOCK fastening pulls together magnetically and locks mechanically. Waterproof webbing in original BioThane® does not absorb odours and is easy to clean.",
+    "pl": "Zapięcie FIDLOCK przyciąga się magnetycznie i blokuje mechanicznie. Wodoodporna taśma z oryginalnego BioThane® nie chłonie zapachów i łatwo ją wyczyścić.",
+    "ru": "Застёжка FIDLOCK притягивается магнитом и фиксируется механически. Водонепроницаемая лента из оригинального BioThane® не впитывает запахи и легко моется.",
+    "uk": "Застібка FIDLOCK притягується магнітом і фіксується механічно. Водонепроникна стрічка з оригінального BioThane® не вбирає запахи й легко миється."
+  },
+  "baseLeashDescription": {
+    "en": "Wear the 2.5 m leash three ways: at full length, shortened, or across your body with both hands free. The 1.5 m leash is held in the hand. Waterproof webbing in original BioThane® is easy to clean.",
+    "pl": "Smycz 2,5 m nosisz na trzy sposoby: na pełnej długości, skróconą albo przez ramię, z wolnymi rękami. Smycz 1,5 m trzymasz w dłoni. Wodoodporną taśmę z oryginalnego BioThane® łatwo wyczyścić.",
+    "ru": "Поводок 2,5 м можно носить тремя способами: на полную длину, укоротить или надеть через плечо и освободить руки. Поводок 1,5 м держат в руке. Водонепроницаемая лента из оригинального BioThane® легко моется.",
+    "uk": "Повідець 2,5 м можна носити трьома способами: на повну довжину, вкоротити або надягти через плече й звільнити руки. Повідець 1,5 м тримають у руці. Водонепроникна стрічка з оригінального BioThane® легко миється."
+  },
+  "baseHarnessDescription": {
+    "en": "The neck and chest adjust to fit your dog, and the FIDLOCK fastening pulls together magnetically and locks mechanically. Waterproof webbing in original BioThane® is easy to clean.",
+    "pl": "Obwód szyi i klatki piersiowej dopasujesz do swojego psa, a zapięcie FIDLOCK przyciąga się magnetycznie i blokuje mechanicznie. Wodoodporną taśmę z oryginalnego BioThane® łatwo wyczyścić.",
+    "ru": "Обхват шеи и груди регулируется под вашу собаку, а застёжка FIDLOCK притягивается магнитом и фиксируется механически. Водонепроницаемая лента из оригинального BioThane® легко моется.",
+    "uk": "Обхват шиї та грудей регулюється під вашого собаку, а застібка FIDLOCK притягується магнітом і фіксується механічно. Водонепроникна стрічка з оригінального BioThane® легко миється."
+  },
   "baseWebbing": {
     "en": "Webbing: 100% original BioThane®.",
     "pl": "Taśma: 100% oryginalny BioThane®.",
@@ -888,10 +906,10 @@
     "uk": "Жінка в помаранчевій шапці тримає за передні лапи собаку на помаранчевому повідці."
   },
   "storyIntro": {
-    "en": "ONE IDENTITY creates accessories for dogs and people who appreciate clean lines, minimalism and understated, solid colours.",
-    "pl": "ONE IDENTITY tworzy akcesoria dla psów i ludzi, którym bliskie są proste linie, minimalizm i stonowane, jednolite kolory.",
-    "ru": "ONE IDENTITY создаёт аксессуары для собак и людей, которым близки чистые линии, минимализм и сдержанные однотонные оттенки.",
-    "uk": "ONE IDENTITY створює аксесуари для собак і людей, яким близькі чисті лінії, мінімалізм і стримані однотонні відтінки."
+    "en": "ONE IDENTITY creates accessories for dogs and people who appreciate clean lines, minimalism and expressive colours.",
+    "pl": "ONE IDENTITY tworzy akcesoria dla psów i ludzi, którym bliskie są proste linie, minimalizm i wyraziste kolory.",
+    "ru": "ONE IDENTITY создаёт аксессуары для собак и людей, которым близки чистые линии, минимализм и выразительные цвета.",
+    "uk": "ONE IDENTITY створює аксесуари для собак і людей, яким близькі чисті лінії, мінімалізм і виразні кольори."
   },
   "faqEyebrow": {
     "en": "Questions & answers",
@@ -1480,6 +1498,24 @@
     "pl": "Elegant to obroże, smycze i szelki w głębokich odcieniach z okuciami w kolorze antycznego mosiądzu.",
     "ru": "Elegant — ошейники, поводки и шлейки в глубоких оттенках с фурнитурой цвета античной латуни.",
     "uk": "Elegant — нашийники, повідці та шлеї в глибоких відтінках із фурнітурою кольору античної латуні."
+  },
+  "elegantCollarDescription": {
+    "en": "A deep tone with antique brass hardware. The fit is adjustable, and the waterproof webbing in original BioThane® does not absorb odours and is easy to clean.",
+    "pl": "Głęboki odcień i okucia w kolorze antycznego mosiądzu. Obwód dopasujesz do swojego psa, a wodoodporna taśma z oryginalnego BioThane® nie chłonie zapachów i łatwo ją wyczyścić.",
+    "ru": "Глубокий оттенок и фурнитура цвета античной латуни. Обхват регулируется под вашу собаку, а водонепроницаемая лента из оригинального BioThane® не впитывает запахи и легко моется.",
+    "uk": "Глибокий відтінок і фурнітура кольору античної латуні. Обхват регулюється під вашого собаку, а водонепроникна стрічка з оригінального BioThane® не вбирає запахи й легко миється."
+  },
+  "elegantLeashDescription": {
+    "en": "A round solid wood handle, a deep tone and antique brass hardware. Waterproof webbing in original BioThane® does not absorb odours and is easy to clean.",
+    "pl": "Okrągła rączka z litego drewna, głęboki odcień i okucia w kolorze antycznego mosiądzu. Wodoodporna taśma z oryginalnego BioThane® nie chłonie zapachów i łatwo ją wyczyścić.",
+    "ru": "Круглая ручка из массива дерева, глубокий оттенок и фурнитура цвета античной латуни. Водонепроницаемая лента из оригинального BioThane® не впитывает запахи и легко моется.",
+    "uk": "Кругла ручка з масиву дерева, глибокий відтінок і фурнітура кольору античної латуні. Водонепроникна стрічка з оригінального BioThane® не вбирає запахи й легко миється."
+  },
+  "elegantHarnessDescription": {
+    "en": "A deep tone with antique brass hardware. The neck and chest adjust to fit your dog, and the waterproof webbing in original BioThane® is easy to clean.",
+    "pl": "Głęboki odcień i okucia w kolorze antycznego mosiądzu. Obwód szyi i klatki piersiowej dopasujesz do swojego psa, a wodoodporną taśmę z oryginalnego BioThane® łatwo wyczyścić.",
+    "ru": "Глубокий оттенок и фурнитура цвета античной латуни. Обхват шеи и груди регулируется под вашу собаку, а водонепроницаемая лента из оригинального BioThane® легко моется.",
+    "uk": "Глибокий відтінок і фурнітура кольору античної латуні. Обхват шиї та грудей регулюється під вашого собаку, а водонепроникна стрічка з оригінального BioThane® легко миється."
   },
   "elegantHardwareColour": {
     "en": "Colour: antique brass.",

@@ -1,9 +1,22 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import type { ProductKind } from "@/domain/commerce/catalog";
 import type { VariantOption } from "../lib/product-options";
 import { useStorefront } from "../storefront-context";
+
+/** "32–46 / 43–56 cm": on a narrow button each range keeps its own line. */
+function SizeRanges({ text }: { text: string }) {
+  const ranges = text.split(" / ");
+  return ranges.map((range, index) => (
+    <Fragment key={range}>
+      <span className="size-range">
+        {range}
+        {index < ranges.length - 1 && " /"}
+      </span>{" "}
+    </Fragment>
+  ));
+}
 
 export function ProductSizeOptions({
   kind,
@@ -53,7 +66,7 @@ export function ProductSizeOptions({
           gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))`,
         }}
       >
-        {options.map(({ value, label: sizeLabel, detail, soldOut }) => {
+        {options.map(({ value, label: sizeLabel, detail, useKey, soldOut }) => {
           // A length reads in the shopper's language: 1.5 m, 1,5 м.
           const shown = isLeash ? metres(value) : sizeLabel;
           return (
@@ -68,11 +81,19 @@ export function ProductSizeOptions({
               onAnimationEnd={() => setFromGuide(null)}
             >
               <span>{shown}</span>
-              <small>
-                {soldOut
-                  ? t("outOfStock")
-                  : detail && centimetres(detail.replace(/ cm$/, ""))}
-              </small>
+              {soldOut ? (
+                <small>{t("outOfStock")}</small>
+              ) : useKey ? (
+                <small>{t(useKey)}</small>
+              ) : (
+                detail && (
+                  <small>
+                    <SizeRanges
+                      text={centimetres(detail.replace(/ cm$/, ""))}
+                    />
+                  </small>
+                )
+              )}
             </button>
           );
         })}

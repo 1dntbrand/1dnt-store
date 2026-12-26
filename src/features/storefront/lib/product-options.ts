@@ -17,6 +17,8 @@ export interface VariantOption {
   value: string;
   label: string;
   detail?: string;
+  /** Message key: how a leash of this length is worn. */
+  useKey?: string;
   /** Out of stock in the chosen colour. */
   soldOut?: boolean;
 }
@@ -48,8 +50,8 @@ export const productOptions: Record<ProductKind, ProductConfiguration> = {
     sizeField: "length",
     colours: variantColours("base", "leash"),
     sizes: [
-      { value: "1.5", label: "1.5 m" },
-      { value: "2.5", label: "2.5 m" },
+      { value: "1.5", label: "1.5 m", useKey: "handHeldOnly" },
+      { value: "2.5", label: "2.5 m", useKey: "convertibleUse" },
     ],
   },
   harness: {
