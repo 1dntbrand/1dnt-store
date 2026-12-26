@@ -29,7 +29,7 @@ import {
   saveCartAndLanguage,
   saveSelection,
   validField,
-  withMadeLengths,
+  withMadeSizes,
   type Category,
   type FieldName,
   type Snapshot,
@@ -87,7 +87,11 @@ const languageHelpers = Object.fromEntries(
         metres,
         centimetres: (value: string) => `${value} ${t("centimetreUnit")}`,
         choiceSummary: (colour: string, size: string) =>
-          variantChoiceSummary(colour, size, t, language),
+          // The size stays with its unit: "2,5 м" never breaks in two.
+          variantChoiceSummary(colour, size, t, language).replace(
+            /(\d) (?=\S+$)/,
+            "$1\u00a0",
+          ),
       },
     ];
   }),
@@ -204,7 +208,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
     function updateField(name: FieldName, value: string) {
       if (get().fields[name] === value || !validField(name, value))
         return false;
-      const fields = withMadeLengths({ ...get().fields, [name]: value });
+      const fields = withMadeSizes({ ...get().fields, [name]: value });
       set({ fields });
       saveSelection(get());
       return true;

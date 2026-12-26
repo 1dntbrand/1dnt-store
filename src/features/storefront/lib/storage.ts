@@ -7,6 +7,7 @@ import {
   variantSizes,
   type CartItem,
   type Collection,
+  type ProductKind,
 } from "@/domain/commerce/catalog";
 import { isCartItem, languages } from "./catalog";
 
@@ -127,29 +128,49 @@ export function validField(name: FieldName, value: string) {
   return allowed[name].includes(value);
 }
 
-/** The base leash is chosen in three places: its page and two sets. */
-const leashChoices = [
-  ["leashColour", "length"],
-  ["collarSetLeashColour", "collarSetLeashLength"],
-  ["harnessSetLeashColour", "harnessSetLeashLength"],
-] as const;
+/**
+ * Every place where a colour and a size are chosen together. The Elegant
+ * leash is not here: it has one length and no size field.
+ */
+const sizeChoices: readonly [Collection, ProductKind, FieldName, FieldName][] =
+  [
+    ["base", "collar", "collarColour", "collarProductSize"],
+    ["base", "collar", "collarBundleColour", "collarSize"],
+    ["base", "collar", "tripleCollarColour", "tripleCollarSize"],
+    ["base", "leash", "leashColour", "length"],
+    ["base", "leash", "collarSetLeashColour", "collarSetLeashLength"],
+    ["base", "leash", "harnessSetLeashColour", "harnessSetLeashLength"],
+    ["base", "harness", "harnessColour", "harnessSize"],
+    ["elegant", "collar", "elegantCollarColour", "elegantCollarSize"],
+    [
+      "elegant",
+      "collar",
+      "elegantTripleCollarColour",
+      "elegantTripleCollarSize",
+    ],
+    [
+      "elegant",
+      "collar",
+      "elegantLeashSetCollarColour",
+      "elegantLeashSetCollarSize",
+    ],
+    ["elegant", "harness", "elegantHarnessColour", "elegantHarnessSize"],
+  ];
 
 /**
- * Two-colour leashes come in one length only. A length the chosen colour is
- * not made in gives way to one it is; the colour stays.
+ * Some colours are made in some sizes only (two-colour leashes: 2.5 m). A
+ * size the chosen colour is not made in gives way to the first one it is;
+ * the colour stays.
  */
-export function withMadeLengths(fields: Fields): Fields {
+export function withMadeSizes(fields: Fields): Fields {
   const next = { ...fields };
-  for (const [colour, length] of leashChoices) {
-    const made = variantSizes({
-      collection: "base",
-      kind: "leash",
-      colour: next[colour],
-    });
-    if (!made.includes(next[length])) next[length] = made[0];
+  for (const [collection, kind, colourField, sizeField] of sizeChoices) {
+    const made = variantSizes({ collection, kind, colour: next[colourField] });
+    if (!made.includes(next[sizeField])) next[sizeField] = made[0];
   }
   return next;
 }
+
 function read(
   key: string,
   storage: "localStorage" | "sessionStorage" = "localStorage",
@@ -313,7 +334,7 @@ export function readSnapshot(fallbackLanguage = "en"): Snapshot {
   if (!languages.includes(language)) language = fallbackLanguage;
   const snapshot: Snapshot = {
     language,
-    fields: withMadeLengths(fields),
+    fields: withMadeSizes(fields),
     categories,
     bundleExtras,
     cart: freshCart(saved),

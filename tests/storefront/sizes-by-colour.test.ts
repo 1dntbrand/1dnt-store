@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
+import { products, type Product } from "../../src/domain/commerce/products";
 import { quoteCart } from "../../src/domain/commerce/quote-cart";
 import {
   CART_STORAGE_KEY,
@@ -82,4 +83,33 @@ test("a short two-colour leash leaves an old bag and is refused at checkout", ()
     ok: false,
     code: "invalid_variant",
   });
+});
+
+test("any product can limit a colour to some sizes", () => {
+  const cases = [
+    ["base", "collar", "collarColour", "collarProductSize", "khaki"],
+    ["base", "harness", "harnessColour", "harnessSize", "orange"],
+    [
+      "elegant",
+      "collar",
+      "elegantCollarColour",
+      "elegantCollarSize",
+      "coyote-brown",
+    ],
+  ] as const;
+  for (const [collection, kind, colourField, sizeField, colour] of cases) {
+    const product: Product = products[collection][kind];
+    product.sizesByColour = { [colour]: ["L"] };
+    try {
+      const store = createStorefrontStore("pl");
+      // Start from another colour, so the choice is a real change.
+      const other = Object.keys(product.colours).find((id) => id !== colour)!;
+      store.getState().setField(colourField, other);
+      store.getState().setField(sizeField, "S");
+      store.getState().setField(colourField, colour);
+      assert.equal(store.getState().fields[sizeField], "L", sizeField);
+    } finally {
+      delete product.sizesByColour;
+    }
+  }
 });
