@@ -21,12 +21,58 @@ await mkdir(output, { recursive: true });
 /**
  * Fixes for single shots: a turn the file lacks, or an upright 4:5 cut of a
  * landscape shot. `left` is where the cut starts, as a share of the width.
+ * `widen` is for a whole product on a plain backdrop: the gallery's 4:5 frame
+ * would cut its ends off, so the backdrop at both sides is stretched until
+ * the whole shot is 4:5. The product itself stays as it is.
  */
 const adjustments = {
   dscf5761: { rotate: -90 },
   dscf5823: { left: 0.21 },
   dscf5854: { left: 0.12 },
+  dscf6949: { widen: true },
+  dscf6998: { widen: true },
+  dscf7044: { widen: true },
+  dscf7101: { widen: true },
+  dscf7160: { widen: true },
+  dscf7231: { widen: true },
+  dscf7273: { widen: true },
+  dscf7321: { widen: true },
+  dscf7461: { widen: true },
+  dscf7476: { widen: true },
 };
+
+/** Stretches the outer 7% at each side of an upright shot to make it 4:5. */
+async function widen(photo) {
+  const { data, info } = await photo
+    .resize(2000, 2000, { fit: "inside" })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+  const { width, height } = info;
+  const edge = Math.round(width * 0.07);
+  const added = Math.round((height * 0.8 - width) / 2);
+  const side = (left) =>
+    sharp(data)
+      .extract({ left, top: 0, width: edge, height })
+      .resize(edge + added, height, { fit: "fill" })
+      .png()
+      .toBuffer();
+  const middle = await sharp(data)
+    .extract({ left: edge, top: 0, width: width - edge * 2, height })
+    .png()
+    .toBuffer();
+  return sharp({
+    create: {
+      width: width + added * 2,
+      height,
+      channels: 3,
+      background: "#fff",
+    },
+  }).composite([
+    { input: await side(0), left: 0, top: 0 },
+    { input: middle, left: edge + added, top: 0 },
+    { input: await side(width - edge), left: width + added - edge, top: 0 },
+  ]);
+}
 
 const files = (await readdir(source, { recursive: true }))
   .filter((name) => /\.jpe?g$/i.test(name))
@@ -39,7 +85,7 @@ for (const file of files) {
   if (written.has(name)) continue;
   written.add(name);
   const target = join(output, `${name}.webp`);
-  const { rotate = 0, left } = adjustments[name] ?? {};
+  const { rotate = 0, left, widen: wide } = adjustments[name] ?? {};
   // A turn needs the upright pixels first; a lossless step keeps the quality.
   let photo = rotate
     ? sharp(await sharp(join(source, file)).rotate().png().toBuffer()).rotate(
@@ -56,6 +102,8 @@ for (const file of files) {
       height,
     });
   }
+  // A composite is drawn after a resize, so the widened shot is flattened.
+  if (wide) photo = sharp(await (await widen(photo)).png().toBuffer());
   await photo
     .resize(2000, 2000, { fit: "inside", withoutEnlargement: true })
     .webp({ quality: 80, effort: 6 })

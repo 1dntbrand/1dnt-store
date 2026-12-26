@@ -6,31 +6,79 @@ import type { ProductVariant } from "@/domain/commerce/catalog";
  * the product in the bag. A product with no photos here shows a "photo
  * coming soon" frame instead, so the gaps are plain to see on the site.
  *
+ * Leashes open with a close-up, then the whole leash, then other studio
+ * shots, then the leash in use.
+ *
  * Add new shoots with scripts/media/import-product-photos.mjs.
  */
 const photos: Partial<Record<string, readonly string[]>> = {
   "base/collar/black": ["dscf6565", "dscf6472", "dscf6569"],
-  "base/collar/khaki": ["dscf5779", "dscf5761", "dscf5719", "dscf5784"],
+  "base/collar/khaki": [
+    "dscf5779",
+    "dscf7461",
+    "dscf7476",
+    "dscf5761",
+    "dscf5719",
+    "dscf5784",
+  ],
   "base/collar/orange": ["dscf6080", "dscf6022", "dscf6029"],
 
+  "base/leash/black/1.5": ["dscf7360", "dscf7321", "dscf7335"],
   "base/leash/black/2.5": [
+    "dscf7078",
+    "dscf7044",
+    "dscf7071",
     "dscf6599",
     "dscf6537",
     "dscf6413",
     "dscf6431",
     "dscf6502",
   ],
-  "base/leash/khaki/1.5": ["dscf5947", "dscf5861", "dscf5854"],
-  "base/leash/khaki/2.5": ["dscf5947", "dscf5654", "dscf5806", "dscf5810"],
-  "base/leash/orange/1.5": ["dscf6250", "dscf6237", "dscf6103"],
+  "base/leash/khaki/1.5": [
+    "dscf7258",
+    "dscf7231",
+    "dscf7266",
+    "dscf5947",
+    "dscf5861",
+    "dscf5854",
+  ],
+  "base/leash/khaki/2.5": [
+    "dscf7023",
+    "dscf6998",
+    "dscf7037",
+    "dscf7015",
+    "dscf5947",
+    "dscf5654",
+    "dscf5806",
+    "dscf5810",
+  ],
+  "base/leash/orange/1.5": [
+    "dscf7307",
+    "dscf7273",
+    "dscf7291",
+    "dscf6250",
+    "dscf6237",
+    "dscf6103",
+  ],
   "base/leash/orange/2.5": [
+    "dscf7157",
+    "dscf7101",
+    "dscf7134",
+    "dscf7127",
     "dscf6250",
     "dscf5983",
     "dscf6006",
     "dscf6146",
     "dscf6129",
   ],
-  "base/leash/khaki-orange/2.5": ["dscf6361", "dscf6316"],
+  "base/leash/khaki-orange/2.5": [
+    "dscf6982",
+    "dscf6949",
+    "dscf6977",
+    "dscf6361",
+    "dscf6316",
+  ],
+  "base/leash/black-orange/2.5": ["dscf7187", "dscf7160", "dscf7197"],
 
   "base/harness/black": ["dscf6630", "dscf6611", "dscf6592", "dscf6647"],
   "base/harness/khaki": [

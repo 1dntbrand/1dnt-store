@@ -767,9 +767,10 @@ html:lang(uk) .hero-copy h1 em {
 .gallery-thumb {
   position: relative;
   display: block;
-  flex: 0 0 72px;
-  width: 72px;
-  height: 80px;
+  /* One row while each thumbnail keeps 44px, up to 72px when there is room. */
+  flex: 1 1 44px;
+  max-width: 72px;
+  aspect-ratio: 9 / 10;
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--control-radius);

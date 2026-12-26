@@ -225,15 +225,19 @@ test("each line names its colour and size, as the bag does", () => {
 });
 
 test("each line shows the product photo from a public https origin", () => {
-  // The black 1.5 m leash has no photo yet: its line simply has none.
-  const order = storedOrder([collar, { ...leash, size: "2.5" }, leash]);
+  // The black and orange harness has no photo yet: its line simply has none.
+  const order = storedOrder([
+    collar,
+    leash,
+    { ...leash, kind: "harness", colour: "black-orange", size: "S" },
+  ]);
   const images = (origin: string | null) =>
     buildLineItems(order.snapshot, origin).map(
       (line) => line.price_data?.product_data?.images,
     );
 
-  const [collarPhoto, longLeashPhoto, noPhoto] = images("https://1dnt.eu");
-  for (const list of [collarPhoto, longLeashPhoto]) {
+  const [collarPhoto, leashPhoto, noPhoto] = images("https://1dnt.eu");
+  for (const list of [collarPhoto, leashPhoto]) {
     assert.equal(list?.length, 1);
     assert.match(
       list?.[0] ?? "",
