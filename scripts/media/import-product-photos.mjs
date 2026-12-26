@@ -44,6 +44,10 @@ const adjustments = {
   dscf7360: { deepen: true },
   dscf7461: { widen: true, warmBackdrop: true },
   dscf7476: { widen: true, warmBackdrop: true },
+  dscf7536: { widen: true, warmBackdrop: true },
+  dscf7577: { widen: true, deepen: true },
+  dscf7589: { widen: true, deepen: true },
+  dscf7595: { widen: true, warmBackdrop: true },
 };
 
 /** Stretches the outer 7% at each side of an upright shot to make it 4:5. */

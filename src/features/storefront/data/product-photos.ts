@@ -7,12 +7,20 @@ import type { ProductVariant } from "@/domain/commerce/catalog";
  * coming soon" frame instead, so the gaps are plain to see on the site.
  *
  * Studio shots and photos from a walk take turns: a close-up of the leash
- * first, then the leash in use, then the whole leash, and so on.
+ * first, then the leash in use, then the whole leash, and so on. Collars and
+ * harnesses open on the dog.
  *
  * Add new shoots with scripts/media/import-product-photos.mjs.
  */
 const photos: Partial<Record<string, readonly string[]>> = {
-  "base/collar/black": ["dscf6565", "dscf6472", "dscf6569"],
+  "base/collar/black": [
+    "dscf6565",
+    "dscf7589",
+    "dscf6472",
+    "dscf7577",
+    "dscf6569",
+    "dscf7595",
+  ],
   "base/collar/khaki": [
     "dscf5779",
     "dscf7461",
@@ -21,7 +29,14 @@ const photos: Partial<Record<string, readonly string[]>> = {
     "dscf5761",
     "dscf5784",
   ],
-  "base/collar/orange": ["dscf6080", "dscf6022", "dscf6029"],
+  "base/collar/orange": [
+    "dscf6080",
+    "dscf7519",
+    "dscf6022",
+    "dscf7551",
+    "dscf6029",
+    "dscf7536",
+  ],
 
   "base/leash/black/1.5": ["dscf7360", "dscf7321", "dscf7335"],
   "base/leash/black/2.5": [
