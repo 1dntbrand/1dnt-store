@@ -11,6 +11,7 @@ import {
 } from "@/domain/commerce/catalog";
 import { isCartItem, languages } from "./catalog";
 
+// The pieces of a set start in the product's own colour (see set-colours.ts).
 export const defaultFields = {
   collarColour: "khaki",
   collarProductSize: "S",
@@ -20,11 +21,11 @@ export const defaultFields = {
   collarSize: "S",
   harnessColour: "khaki",
   harnessSize: "S",
-  collarSetLeashColour: "black",
+  collarSetLeashColour: "khaki",
   collarSetLeashLength: "1.5",
-  tripleCollarColour: "black",
+  tripleCollarColour: "khaki",
   tripleCollarSize: "S",
-  harnessSetLeashColour: "black",
+  harnessSetLeashColour: "khaki",
   harnessSetLeashLength: "1.5",
   elegantCollarColour: "dark-brown",
   elegantCollarSize: "S",

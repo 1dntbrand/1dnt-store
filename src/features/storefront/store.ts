@@ -29,11 +29,11 @@ import {
   saveCartAndLanguage,
   saveSelection,
   validField,
-  withMadeSizes,
   type Category,
   type FieldName,
   type Snapshot,
 } from "./lib/storage";
+import { withField } from "./lib/set-colours";
 
 const dictionary: Record<string, Partial<Record<Language, string>>> = messages;
 
@@ -208,7 +208,7 @@ export function createStorefrontStore(initialLanguage: Language = "en") {
     function updateField(name: FieldName, value: string) {
       if (get().fields[name] === value || !validField(name, value))
         return false;
-      const fields = withMadeSizes({ ...get().fields, [name]: value });
+      const fields = withField(get().fields, name, value);
       set({ fields });
       saveSelection(get());
       return true;
