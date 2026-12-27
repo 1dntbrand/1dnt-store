@@ -2,6 +2,7 @@ import type { ElegantColourId, ProductKind } from "@/domain/commerce/catalog";
 
 export const elegantColours = {
   "dark-brown": { label: "Dark Brown", swatch: "#43291e" },
+  // An approximate shade, to be matched to the product photos.
   "saddle-brown": { label: "Saddle Brown", swatch: "#8b4513" },
 } as const satisfies Record<ElegantColour, { label: string; swatch: string }>;
 

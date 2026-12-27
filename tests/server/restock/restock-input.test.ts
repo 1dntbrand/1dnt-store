@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseRestockInput } from "../../../src/server/restock/restock-input";
+import { sellOut } from "../../sell-out";
+
+sellOut("elegant", "harness", "saddle-brown");
 
 const request = {
   email: " Ann@Example.com ",

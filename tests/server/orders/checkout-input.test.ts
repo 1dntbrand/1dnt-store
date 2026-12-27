@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseCheckoutInput } from "../../../src/server/orders/checkout-input";
+import { sellOut } from "../../sell-out";
+
+sellOut("elegant", "harness", "saddle-brown");
 
 const checkout = {
   attemptId: "72d9de90-b0da-4db1-b26a-cc9ae987c450",

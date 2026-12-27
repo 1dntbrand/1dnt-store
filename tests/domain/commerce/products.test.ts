@@ -14,6 +14,9 @@ import {
   type ProductKind,
 } from "../../../src/domain/commerce/catalog";
 import { products, type Product } from "../../../src/domain/commerce/products";
+import { sellOut } from "../../sell-out";
+
+sellOut("elegant", "collar", "saddle-brown");
 
 const kinds: ProductKind[] = ["collar", "leash", "harness"];
 

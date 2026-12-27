@@ -5,6 +5,9 @@ import {
   SHIPPING_PRICE,
   shippingFor,
 } from "../../../src/domain/commerce/shipping";
+import { sellOut } from "../../sell-out";
+
+sellOut("elegant", "harness", "saddle-brown");
 
 const collar = {
   collection: "base",

@@ -2,6 +2,9 @@ import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
 import { Redis } from "@upstash/redis";
 import { POST } from "../../../src/app/api/restock/route";
+import { sellOut } from "../../sell-out";
+
+sellOut("elegant", "harness", "saddle-brown");
 
 const restockBody = {
   email: "customer@example.com",

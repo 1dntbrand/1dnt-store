@@ -6,6 +6,10 @@ import {
   writeRestockRequest,
 } from "../../../src/server/integrations/sheets";
 import { parseRestockInput } from "../../../src/server/restock/restock-input";
+import { sellOut } from "../../sell-out";
+
+for (const kind of ["collar", "leash", "harness"] as const)
+  sellOut("elegant", kind, "saddle-brown");
 
 test("builds a Sheets payload with a Russian product title and language name", () => {
   const request = parseRestockInput({
