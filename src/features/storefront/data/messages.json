@@ -707,18 +707,6 @@
     "ru": "Банковские карты, BLIK, Apple Pay, Google Pay, Revolut Pay и Link на странице оплаты Stripe. Apple Pay и Google Pay появляются на устройствах, которые их поддерживают. Индивидуальный заказ оплачивается по ссылке Stripe, которую мы пришлём на почту.",
     "uk": "Банківські картки, BLIK, Apple Pay, Google Pay, Revolut Pay і Link на сторінці оплати Stripe. Apple Pay і Google Pay з’являються на пристроях, які їх підтримують. Індивідуальне замовлення оплачується за посиланням Stripe, яке ми надішлемо на пошту."
   },
-  "faqInvoiceQ": {
-    "en": "Do you issue VAT invoices?",
-    "pl": "Czy wystawiacie faktury VAT?",
-    "ru": "Вы выставляете фактуры с НДС?",
-    "uk": "Ви виставляєте фактури з ПДВ?"
-  },
-  "faqInvoiceA": {
-    "en": "Yes. Email us within 3 months of the end of the month of purchase with your order number. For an invoice to a company, add its NIP. We will send the invoice by email.",
-    "pl": "Tak. Napisz do nas e-mailem w ciągu 3 miesięcy od końca miesiąca zakupu i podaj numer zamówienia. Jeśli faktura ma być na firmę, dopisz jej NIP. Fakturę wyślemy e-mailem.",
-    "ru": "Да. Напишите нам на почту в течение 3 месяцев после окончания месяца покупки и укажите номер заказа. Если фактура нужна на фирму, добавьте её NIP. Фактуру пришлём на почту.",
-    "uk": "Так. Напишіть нам на пошту протягом 3 місяців після закінчення місяця покупки й укажіть номер замовлення. Якщо фактура потрібна на фірму, додайте її NIP. Фактуру надішлемо на пошту."
-  },
   "faqReturnTitle": {
     "en": "Returns",
     "pl": "Zwroty",
