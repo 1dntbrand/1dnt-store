@@ -6,7 +6,7 @@ const request = {
   email: " Ann@Example.com ",
   collection: "elegant",
   kind: "harness",
-  colour: "coyote-brown",
+  colour: "saddle-brown",
   size: "M",
   language: "pl",
 };
@@ -23,7 +23,7 @@ test("normalizes a restock request and derives the key from the verified variant
       value: {
         ...request,
         email: "ann@example.com",
-        variantKey: "elegant/harness/coyote-brown/M",
+        variantKey: "elegant/harness/saddle-brown/M",
       },
     },
   );
@@ -36,8 +36,8 @@ test("keeps distinct sizes separate when the normalized email matches", () => {
   assert.ok(small.ok);
   assert.ok(medium.ok);
   assert.equal(small.value.email, medium.value.email);
-  assert.equal(small.value.variantKey, "elegant/harness/coyote-brown/S");
-  assert.equal(medium.value.variantKey, "elegant/harness/coyote-brown/M");
+  assert.equal(small.value.variantKey, "elegant/harness/saddle-brown/S");
+  assert.equal(medium.value.variantKey, "elegant/harness/saddle-brown/M");
 });
 
 test("rejects requests for available and made-to-order variants", () => {

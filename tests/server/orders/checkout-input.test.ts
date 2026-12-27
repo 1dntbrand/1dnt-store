@@ -164,7 +164,7 @@ test("preserves the cart failure code", () => {
         {
           collection: "elegant",
           kind: "harness",
-          colour: "coyote-brown",
+          colour: "saddle-brown",
           size: "M",
           qty: 1,
         },

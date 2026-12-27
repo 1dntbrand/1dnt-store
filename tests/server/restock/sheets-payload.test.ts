@@ -12,7 +12,7 @@ test("builds a Sheets payload with a Russian product title and language name", (
     email: " Zoe@Example.com ",
     collection: "elegant",
     kind: "collar",
-    colour: "coyote-brown",
+    colour: "saddle-brown",
     size: "S",
     language: "en",
   });
@@ -26,11 +26,11 @@ test("builds a Sheets payload with a Russian product title and language name", (
   assert.equal(payload.requestedAt, "2026-11-20T09:30:00.000Z");
   assert.equal(
     payload.productLabel,
-    "Ошейник Elegant BioThane® · Coyote Brown · S",
+    "Ошейник Elegant BioThane® · Saddle Brown · S",
   );
   assert.equal(payload.email, "zoe@example.com");
   assert.equal(payload.languageLabel, "Английский");
-  assert.equal(payload.variantKey, "elegant/collar/coyote-brown/S");
+  assert.equal(payload.variantKey, "elegant/collar/saddle-brown/S");
 });
 
 test("formats leash length for the Russian Sheets label", () => {
@@ -38,7 +38,7 @@ test("formats leash length for the Russian Sheets label", () => {
     email: "ann@example.com",
     collection: "elegant",
     kind: "leash",
-    colour: "coyote-brown",
+    colour: "saddle-brown",
     size: "1.5",
     language: "pl",
   });
@@ -51,18 +51,18 @@ test("formats leash length for the Russian Sheets label", () => {
 
   assert.equal(
     payload.productLabel,
-    "Поводок Elegant BioThane® · Coyote Brown · 1,5 м",
+    "Поводок Elegant BioThane® · Saddle Brown · 1,5 м",
   );
   assert.equal(payload.languageLabel, "Польский");
-  assert.equal(payload.variantKey, "elegant/leash/coyote-brown/1.5");
+  assert.equal(payload.variantKey, "elegant/leash/saddle-brown/1.5");
 });
 
 const signingPayload = {
   requestedAt: "2026-11-23T09:30:00.000Z",
-  productLabel: "Шлейка Elegant BioThane® · Coyote Brown · M",
+  productLabel: "Шлейка Elegant BioThane® · Saddle Brown · M",
   email: "ann@example.com",
   languageLabel: "Польский",
-  variantKey: "elegant/harness/coyote-brown/M",
+  variantKey: "elegant/harness/saddle-brown/M",
 };
 const signingSecret = "restock-unit-test-secret";
 const issuedAt = 1795426201000;
@@ -77,7 +77,7 @@ test("signs the exact UTF-8 request body and timestamp using Base64 HMAC-SHA256"
   );
   assert.equal(
     request.signature,
-    "Xb3i/0GR2CoxpBSewY+++iajUV1gn1qv27XpV6Xu+0E=",
+    "nyX75JdHv3xGGl1dYsjPwAizmSCrrY6TUIIzWn+XECY=",
   );
 });
 
@@ -122,7 +122,7 @@ function configureRestockClient(t: TestContext) {
     email: signingPayload.email,
     collection: "elegant",
     kind: "harness",
-    colour: "coyote-brown",
+    colour: "saddle-brown",
     size: "M",
     language: "pl",
   });

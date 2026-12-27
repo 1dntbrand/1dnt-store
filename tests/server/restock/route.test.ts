@@ -7,7 +7,7 @@ const restockBody = {
   email: "customer@example.com",
   collection: "elegant",
   kind: "harness",
-  colour: "coyote-brown",
+  colour: "saddle-brown",
   size: "M",
   language: "pl",
 };

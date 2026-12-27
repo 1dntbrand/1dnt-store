@@ -94,7 +94,7 @@ test("any product can limit a colour to some sizes", () => {
       "collar",
       "elegantCollarColour",
       "elegantCollarSize",
-      "coyote-brown",
+      "saddle-brown",
     ],
   ] as const;
   for (const [collection, kind, colourField, sizeField, colour] of cases) {

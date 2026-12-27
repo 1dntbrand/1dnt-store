@@ -82,7 +82,7 @@ export const products = {
   elegant: {
     collar: {
       inStock: true,
-      colours: { "dark-brown": true, "coyote-brown": false },
+      colours: { "dark-brown": true, "saddle-brown": false },
       sizes: {
         S: { price: 15000, inStock: true },
         M: { price: 17000, inStock: true },
@@ -92,7 +92,7 @@ export const products = {
     },
     leash: {
       inStock: true,
-      colours: { "dark-brown": true, "coyote-brown": false },
+      colours: { "dark-brown": true, "saddle-brown": false },
       sizes: {
         "1.5": { price: 13000, inStock: true },
       },
@@ -100,7 +100,7 @@ export const products = {
     },
     harness: {
       inStock: true,
-      colours: { "dark-brown": true, "coyote-brown": false },
+      colours: { "dark-brown": true, "saddle-brown": false },
       sizes: {
         S: { price: 23000, inStock: true },
         M: { price: 25000, inStock: true },

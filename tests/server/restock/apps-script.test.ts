@@ -12,10 +12,10 @@ const source = readFileSync(
 
 const validPayload = {
   requestedAt: "2026-11-23T09:30:00.000Z",
-  productLabel: "Шлейка Elegant · Coyote Brown · M",
+  productLabel: "Шлейка Elegant · Saddle Brown · M",
   email: "ann@example.com",
   languageLabel: "Польский",
-  variantKey: "elegant/harness/coyote-brown/M",
+  variantKey: "elegant/harness/saddle-brown/M",
 };
 
 const googleServices = {

@@ -2,7 +2,7 @@ import type { ElegantColourId, ProductKind } from "@/domain/commerce/catalog";
 
 export const elegantColours = {
   "dark-brown": { label: "Dark Brown", swatch: "#43291e" },
-  "coyote-brown": { label: "Coyote Brown", swatch: "#8a795d" },
+  "saddle-brown": { label: "Saddle Brown", swatch: "#8b4513" },
 } as const satisfies Record<ElegantColour, { label: string; swatch: string }>;
 
 export type ElegantColour = ElegantColourId;

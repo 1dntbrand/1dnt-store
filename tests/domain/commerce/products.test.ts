@@ -51,7 +51,7 @@ test("colours keep the order of the products file", () => {
   ]);
   assert.deepEqual(variantColours("elegant", "leash"), [
     "dark-brown",
-    "coyote-brown",
+    "saddle-brown",
   ]);
 });
 
@@ -60,7 +60,7 @@ test("a colour switched off is sold out in every size", () => {
     const variant = {
       collection: "elegant",
       kind: "collar",
-      colour: "coyote-brown",
+      colour: "saddle-brown",
       size,
     } as const;
     assert.equal(variantInStock(variant), false);
